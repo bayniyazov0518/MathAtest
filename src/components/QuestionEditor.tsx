@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import type { BankQuestion, Localized } from '../attestation/bank';
-import { editOf, isUsable, withEdit, type QuestionEdit } from '../attestation/contentEdits';
+import { editOf, isUsable, withEdit, type ContentEdit, type QuestionEdit } from '../attestation/contentEdits';
 import { localize } from '../attestation/bank';
 import { useLanguage } from '../i18n/LanguageContext';
 import type { AppLanguage } from '../i18n/types';
-import { isPermissionError, saveContentEdit } from '../services/manageService';
+import { isPermissionError } from '../services/manageService';
 import { MathPreview } from './MathText';
 import { StatementFigure } from './SolutionSteps';
 
@@ -18,12 +18,15 @@ export function QuestionEditor({
   question,
   original,
   changed,
+  onSave,
   onClose,
 }: {
   question: BankQuestion;
   original: BankQuestion;
   /** An admin has already changed it, so the original can be brought back. */
   changed: boolean;
+  /** null brings back the original. */
+  onSave: (edit: ContentEdit | null) => Promise<void>;
   onClose: () => void;
 }) {
   const { t, lang } = useLanguage();
@@ -60,7 +63,7 @@ export function QuestionEditor({
     setSaving(true);
     setError(null);
     try {
-      await saveContentEdit(question.id, next && { hidden: false, question: next });
+      await onSave(next && { hidden: false, question: next });
       onClose();
     } catch (err) {
       console.error(err);

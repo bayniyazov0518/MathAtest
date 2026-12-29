@@ -16,8 +16,8 @@ Bul papkadaǵı hár bir `.json` fayl bir bank. Jańa bank qosıw ushın jańa f
   - Qádemdegi `add` jańa bólekti qosadı (oǵan shekem kórinbeydi), `mark` reń menen ajıratadı.
   - Test sızılmadaǵı uzınlıq hám múyesh jazıwların koordinatalar menen salıstıradı: sáykes kelmese, qáte shıǵadı.
 - Kod ishindegi dáslepki 35 sorawdıń sheshimleri `src/data/starterSolutions.json` da, soraw `id` si boyınsha.
-- `use`: `practice` bolsa, sorawlar izbe-iz tapsırmalarda shıǵadı; jazılmasa yamasa `diagnostic` bolsa, tek diagnostika testinde; `tests` bolsa, metodist panelindegi «Tayar bazadan sorawlar tańlaw» diziminde óz bóliminde shıǵadı (tek Y1; sızılma bolsa, tek `main`, `between` siz, sebebi Firestore ishpe-ish massivti saqlamaydı). Bunday fayldıń atı `test-bazasi-` dan baslanadı. Járiyalanǵan testler sorawdı `id` boyınsha tabadı, sonlıqtan `id` lerdi ózgertpeń.
-- Tapsırmalar `../stages.json` da dúziledi: hár bólimde ańsattan quramalıǵa qaray 5 tapsırma, hár tapsırmada 5 sorawdıń `id` leri. Hár `practice` sorawı bir tapsırmada turıwı kerek, artıq sorawlar `test-bazasi-` faylına ótkeriledi.
+- `use`: `practice` bolsa, sorawlar izbe-iz tapsırmalarda shıǵadı; jazılmasa yamasa `diagnostic` bolsa, tek diagnostika testinde. Metodist panelindegi «Tayar bazadan sorawlar tańlaw» bazası (`"use": "tests"`) bul papkada SAQLANBAYDI: repo hám sayt faylları hámmege ashıq. Ol tek Firestore da (`testBanks`), onı tek adminler oqıydı. Jańa soraw metodist panelinen fayl arqalı qosıladı (tek Y1; sızılma bolsa, tek `main`, `between` siz). Járiyalanǵan testler sorawdı `id` boyınsha tabadı, sonlıqtan `id` lerdi ózgertpeń.
+- Tapsırmalar `../stages.json` da dúziledi: hár bólimde ańsattan quramalıǵa qaray 5 tapsırma, hár tapsırmada 5 sorawdıń `id` leri. Hár `practice` sorawı bir tapsırmada turıwı kerek, artıq soraw bul papkada qalmawı kerek.
 - Muǵallimniń nátiyjesinde tapsırmanıń tártip nomeri saqlanadı (`practice.ts`, `savedNumber`). Tapsırma ishindegi sorawdı almastırıwǵa boladı, biraq tapsırmalardıń ornın almastırmań.
 - `status` metodist tastıyıqlaǵansha `draft`, sońınan `approved`.
 

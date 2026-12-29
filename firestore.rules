@@ -158,6 +158,14 @@ service cloud.firestore {
       data.updatedAt == request.time;
     }
 
+    function isValidTestBank(data) {
+      return data.keys().hasAll(['json', 'updatedAt']) &&
+      data.keys().hasOnly(['json', 'edits', 'updatedAt']) &&
+      data.json is string && data.json.size() >= 2 && data.json.size() <= 900000 &&
+      data.get('edits', {}) is map &&
+      data.updatedAt == request.time;
+    }
+
     // Results of a scheduled test are taken until it closes, plus five minutes to send them.
     function isBeforeClosing(testId) {
       let path = /databases/$(database)/documents/tests/$(testId);
@@ -361,6 +369,13 @@ service cloud.firestore {
       allow list: if request.query.limit <= 1000;
       allow create, update: if isAdmin() && isValidId(itemId) && isValidContentEdit(incoming());
       allow delete: if isAdmin() && isValidId(itemId);
+    }
+
+    // 3d. The banks tests are made from: for admins alone. Published tests carry their own copies
+    match /testBanks/{bankId} {
+      allow get, list: if isAdmin();
+      allow create, update: if isAdmin() && isValidId(bankId) && isValidTestBank(incoming());
+      allow delete: if isAdmin() && isValidId(bankId);
     }
 
     // 4. Test Attempts (Immutable Progress History)
