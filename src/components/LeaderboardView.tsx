@@ -107,7 +107,7 @@ export function LeaderboardView({ profiles, currentUid }: LeaderboardViewProps) 
 
       {/* Filter & Sort Controls */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-        <div className="inline-flex items-center gap-1 p-[3px] bg-subtle border border-line rounded-[10px] self-start">
+        <div className="inline-flex flex-wrap items-center gap-1 p-[3px] bg-subtle border border-line rounded-[10px] self-start">
           {(
             [
               ['weeklyPoints', t.leaderboard.sortWeekly],

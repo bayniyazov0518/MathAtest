@@ -404,7 +404,7 @@ export function DiscussionsView({
                     · {formatTimestamp(activeThread.createdAt, t.discussions.nowLabel)}
                   </span>
 
-                  <div className="flex items-center gap-3">
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
                     {isMethodist && (
                       <button
                         type="button"

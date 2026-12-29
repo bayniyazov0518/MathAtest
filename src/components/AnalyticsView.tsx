@@ -231,7 +231,7 @@ export function AnalyticsView({
             <p className="text-xs text-muted mt-0.5">{t.analytics.chartSubtitle}</p>
           </div>
 
-          <div className="inline-flex items-center gap-1 p-[3px] bg-subtle border border-line rounded-[10px] self-start">
+          <div className="inline-flex flex-wrap items-center gap-1 p-[3px] bg-subtle border border-line rounded-[10px] self-start">
             {(
               [
                 ['daily', t.analytics.tabDaily],

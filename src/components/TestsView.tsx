@@ -149,7 +149,7 @@ export function TestsView({
             </p>
             <h1 className="text-2xl font-extrabold text-heading mt-1">{t.tests.reviewTitle}</h1>
           </div>
-          <div className="flex items-center gap-3 shrink-0">
+          <div className="flex flex-wrap items-center gap-3">
             <button
               type="button"
               onClick={() => {
@@ -527,7 +527,7 @@ export function TestsView({
       </div>
 
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div className="inline-flex items-center gap-1 p-[3px] bg-subtle border border-line rounded-[10px] self-start">
+        <div className="inline-flex flex-wrap items-center gap-1 p-[3px] bg-subtle border border-line rounded-[10px] self-start">
           {(
             [
               ['all', t.cadence.all],
