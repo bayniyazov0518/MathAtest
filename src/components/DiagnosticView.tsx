@@ -298,7 +298,7 @@ function Runner({
             <ArrowLeft className="w-3.5 h-3.5" />
             {t.tests.exitTest}
           </button>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <h1 className="text-base font-extrabold text-heading">{t.diagnostic.title}</h1>
             {draft && <DraftBadge />}
           </div>
@@ -621,7 +621,7 @@ function Result({
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <p className="text-xs text-muted">{t.tests.reviewCompleted}</p>
             {draft && <DraftBadge />}
           </div>
