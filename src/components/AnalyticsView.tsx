@@ -338,11 +338,7 @@ export function AnalyticsView({
                         {att.testTitle}
                       </td>
                       <td className="py-2.5 px-4 text-xs text-muted whitespace-nowrap">
-                        {att.cadence === 'daily'
-                          ? t.cadence.daily
-                          : att.cadence === 'weekly'
-                            ? t.cadence.weekly
-                            : t.cadence.full}
+                        {t.cadence[att.cadence]}
                       </td>
                       <td className="py-2.5 px-4 tabular-nums text-xs text-secondary text-right whitespace-nowrap">
                         {att.correctCount}/{att.totalCount}

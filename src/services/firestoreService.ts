@@ -25,11 +25,8 @@ import {
 import type {
   CustomTest,
   DiscussionTopic,
-  MathQuestion,
   TeacherProfile,
   TestAttempt,
-  TestCadence,
-  TestTopicFilter,
   TopicStatsMap,
 } from '../types';
 import { computeWeakestTopic, getDayKey, getWeekKey, mergeTopicStats } from '../utils/dateUtils';
@@ -48,6 +45,7 @@ import {
   type PracticePass,
 } from '../attestation/practice';
 import { correctProfile, correctTerms, METHODIST_SCHOOL } from '../utils/terminology';
+import { POINTS_FACTOR } from '../utils/schedule';
 import { isGuest } from '../utils/guest';
 import { forgetResultsBefore, RESET_TEST_ID, resetTimeOf } from '../utils/resetResults';
 
@@ -190,7 +188,7 @@ export async function submitTestAttempt(params: {
   const newBest = Math.max(profile.bestScore, scorePercent);
   const mergedTopics = mergeTopicStats(profile.topicStats || {}, topicBreakdown);
   const weakestTopic = computeWeakestTopic(mergedTopics);
-  const earnedPoints = Math.round(scorePercent * (test.cadence === 'full' ? 2 : test.cadence === 'weekly' ? 1.5 : 1));
+  const earnedPoints = Math.round(scorePercent * POINTS_FACTOR[test.cadence]);
   const newWeeklyPoints = Math.min(100000, profile.weeklyPoints + earnedPoints);
   const newStreak = Math.min(3650, Math.max(1, profile.streakDays + (prevCount === 0 ? 1 : 0)));
 
@@ -312,50 +310,6 @@ async function saveOnce(
       () => false
     );
     if (!alreadySaved) handleFirestoreError(error, OperationType.CREATE, `attempts/${attemptId}`);
-  }
-}
-
-export async function createCustomTest(params: {
-  authorId: string;
-  title: string;
-  description: string;
-  topic: TestTopicFilter;
-  cadence: TestCadence;
-  durationMin: number;
-  questions: MathQuestion[];
-}): Promise<string> {
-  const testId = makeSafeId('test');
-  const cleanTitle = params.title.trim().slice(0, 120);
-  const cleanDesc = params.description.trim().slice(0, 400);
-
-  if (cleanTitle.length < 3 || params.questions.length === 0) {
-    throw new Error('Test atı hám keminde 1 soraw bolıwı kerek.');
-  }
-
-  try {
-    await setDoc(doc(db, 'tests', testId), {
-      title: cleanTitle,
-      description: cleanDesc,
-      topic: params.topic,
-      cadence: params.cadence,
-      durationMin: Math.max(2, Math.min(180, params.durationMin)),
-      questions: params.questions.slice(0, 30),
-      authorId: params.authorId,
-      cohortGroup: COHORT_GROUP,
-      createdAt: serverTimestamp(),
-      updatedAt: serverTimestamp(),
-    });
-    return testId;
-  } catch (error) {
-    handleFirestoreError(error, OperationType.CREATE, `tests/${testId}`);
-  }
-}
-
-export async function deleteCustomTest(testId: string): Promise<void> {
-  try {
-    await deleteDoc(doc(db, 'tests', testId));
-  } catch (error) {
-    handleFirestoreError(error, OperationType.DELETE, `tests/${testId}`);
   }
 }
 

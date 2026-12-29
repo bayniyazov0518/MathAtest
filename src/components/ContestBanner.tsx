@@ -26,10 +26,19 @@ function MonthEndPicture() {
   );
 }
 
-/** Announces the monthly contest. The date comes from src/config/contest.ts. */
-export function ContestBanner({ onPrepare }: { onPrepare?: () => void }) {
+/**
+ * Announces the monthly contest. The date is that of the scheduled contest test, where the page
+ * knows it, and otherwise the one in src/config/contest.ts.
+ */
+export function ContestBanner({
+  startsAt = CONTEST.startsAt,
+  onPrepare,
+}: {
+  startsAt?: string | null;
+  onPrepare?: () => void;
+}) {
   const { t } = useLanguage();
-  const start = contestStart(CONTEST.startsAt);
+  const start = contestStart(startsAt);
   const when = !start
     ? t.contest.dateSoon
     : start.time

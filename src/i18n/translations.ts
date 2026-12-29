@@ -1,3 +1,4 @@
+import { MANAGE_TEXTS, type ManageTexts } from './manageTexts';
 import type { AppLanguage } from './types';
 import type { SectionId } from '../attestation/spec2026';
 import type { AppSection, DiscussionTopic, MathTopic } from '../types';
@@ -16,9 +17,11 @@ export interface TranslationDictionary {
     all: string;
     daily: string;
     weekly: string;
+    monthly: string;
     full: string;
     dailyLong: string;
     weeklyLong: string;
+    monthlyLong: string;
     fullLong: string;
   };
   readiness: {
@@ -364,6 +367,7 @@ export interface TranslationDictionary {
     selectThreadHint: string;
     nowLabel: string;
   };
+  manage: ManageTexts;
   methodist: {
     title: string;
     subtitle: string;
@@ -503,10 +507,12 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationDictionary> = {
       all: 'Barlıǵı',
       daily: 'Kúnlik',
       weekly: 'Háptelik',
+      monthly: 'Aylıq jarıs',
       full: 'Tolıq sınaw',
-      dailyLong: 'Kúnlik shınıǵıw',
-      weeklyLong: 'Háptelik baqlaw',
-      fullLong: 'Tolıq atestaciya',
+      dailyLong: 'Kúnlik sınaw',
+      weeklyLong: 'Háptelik bahalaw',
+      monthlyLong: 'Aylıq jarıs',
+      fullLong: 'Tolıq sınaw',
     },
     readiness: {
       readyFull: 'Atestaciyaǵa tayar (≥70%)',
@@ -917,6 +923,7 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationDictionary> = {
       selectThreadHint: 'Talqılawdı kóriw ushın shep tárepten temanı tańlań yamasa jańa tema ashıń.',
       nowLabel: 'Házir',
     },
+    manage: MANAGE_TEXTS.kaa,
     methodist: {
       title: 'Metodist paneli',
       subtitle: 'Barlıq matematika muǵallimleri ushın jańa kúnlik yamasa háptelik atestaciya testlerin dúziw hám diagnostikanı basqarıw.',
@@ -938,7 +945,7 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationDictionary> = {
       addQBtn: 'Sorawdı qosıw',
       bankHeading: (count) => `Tayar bazadan sorawlar tańlaw (${count} tańlandı)`,
       bankLoadError: 'Bazanıń jańa bólimi júklenbedi. Internetti tekserip, betti qayta ashıń.',
-      totalQCount: (count) => `Jámi test sorawları: ${count} / 30`,
+      totalQCount: (count) => `Jámi test sorawları: ${count} / 50`,
       errFillQuestion: 'Jańa soraw teksti hám barlıq 4 juwap variantın toltırıń.',
       errTitleLen: 'Test atı keminde 3 hárip bolıwı kerek.',
       errNeedQuestion: 'Keminde 1 soraw tańlań yamasa jańa soraw qosıń.',
@@ -1055,10 +1062,12 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationDictionary> = {
       all: 'Barchasi',
       daily: 'Kunlik',
       weekly: 'Haftalik',
+      monthly: 'Oylik musobaqa',
       full: 'To‘liq sinov',
-      dailyLong: 'Kunlik mashq',
-      weeklyLong: 'Haftalik nazorat',
-      fullLong: 'To‘liq attestatsiya',
+      dailyLong: 'Kunlik sinov',
+      weeklyLong: 'Haftalik baholash',
+      monthlyLong: 'Oylik musobaqa',
+      fullLong: 'To‘liq sinov',
     },
     readiness: {
       readyFull: 'Attestatsiyaga tayyor (≥70%)',
@@ -1469,6 +1478,7 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationDictionary> = {
       selectThreadHint: 'Muhokamani ko‘rish uchun chap tomondan mavzuni tanlang yoki yangi mavzu oching.',
       nowLabel: 'Hozir',
     },
+    manage: MANAGE_TEXTS.uz,
     methodist: {
       title: 'Metodist paneli',
       subtitle: 'Barcha matematika o‘qituvchilari uchun yangi kunlik yoki haftalik attestatsiya testlarini tuzish va diagnostikani boshqarish.',
@@ -1490,7 +1500,7 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationDictionary> = {
       addQBtn: 'Savolni qo‘shish',
       bankHeading: (count) => `Tayyor bazadan savollar tanlash (${count} tanlandi)`,
       bankLoadError: 'Bazaning yangi qismi yuklanmadi. Internetni tekshirib, sahifani qayta oching.',
-      totalQCount: (count) => `Jami test savollari: ${count} / 30`,
+      totalQCount: (count) => `Jami test savollari: ${count} / 50`,
       errFillQuestion: 'Yangi savol matni va barcha 4 ta javob variantini to‘ldiring.',
       errTitleLen: 'Test nomi kamida 3 ta harf bo‘lishi kerak.',
       errNeedQuestion: 'Kamida 1 ta savol tanlang yoki yangi savol qo‘shing.',
@@ -1607,10 +1617,12 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationDictionary> = {
       all: 'Все',
       daily: 'Ежедневный',
       weekly: 'Еженедельный',
+      monthly: 'Соревнование',
       full: 'Полный пробник',
-      dailyLong: 'Ежедневная тренировка',
-      weeklyLong: 'Еженедельный контроль',
-      fullLong: 'Полная аттестация',
+      dailyLong: 'Ежедневный тест',
+      weeklyLong: 'Еженедельная оценка',
+      monthlyLong: 'Ежемесячное соревнование',
+      fullLong: 'Полный тест',
     },
     readiness: {
       readyFull: 'Готов к аттестации (≥70%)',
@@ -2021,6 +2033,7 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationDictionary> = {
       selectThreadHint: 'Выберите тему слева или создайте новое обсуждение.',
       nowLabel: 'Сейчас',
     },
+    manage: MANAGE_TEXTS.ru,
     methodist: {
       title: 'Панель методиста',
       subtitle: 'Создание ежедневных и еженедельных тестов аттестации и диагностика всех учителей математики.',
@@ -2042,7 +2055,7 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationDictionary> = {
       addQBtn: 'Добавить вопрос',
       bankHeading: (count) => `Выбор вопросов из банка (${count} выбрано)`,
       bankLoadError: 'Новая часть банка не загрузилась. Проверьте интернет и откройте страницу заново.',
-      totalQCount: (count) => `Всего вопросов в тесте: ${count} / 30`,
+      totalQCount: (count) => `Всего вопросов в тесте: ${count} / 50`,
       errFillQuestion: 'Заполните текст вопроса и все 4 варианта ответа.',
       errTitleLen: 'Название теста должно содержать минимум 3 символа.',
       errNeedQuestion: 'Выберите хотя бы 1 вопрос или добавьте новый.',

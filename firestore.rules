@@ -102,18 +102,68 @@ service cloud.firestore {
       ]) &&
       data.keys().hasOnly([
         'title', 'description', 'topic', 'cadence', 'durationMin',
-        'questions', 'authorId', 'cohortGroup', 'createdAt', 'updatedAt'
+        'questions', 'authorId', 'cohortGroup', 'createdAt', 'updatedAt',
+        'opensAt', 'closesAt', 'questionCount'
       ]) &&
       data.title is string && data.title.size() >= 3 && data.title.size() <= 120 &&
       data.description is string && data.description.size() <= 400 &&
       isValidTopic(data.topic) &&
-      data.cadence is string && data.cadence.size() <= 20 && data.cadence in ['daily', 'weekly', 'full'] &&
+      data.cadence is string && data.cadence.size() <= 20 && data.cadence in ['daily', 'weekly', 'monthly', 'full'] &&
       data.durationMin is number && data.durationMin >= 2 && data.durationMin <= 180 &&
-      data.questions is list && data.questions.size() >= 1 && data.questions.size() <= 30 && data.questions[0] is map &&
+      hasValidSchedule(data) &&
       isValidId(data.authorId) &&
       data.cohortGroup is string && data.cohortGroup.size() <= 20 && data.cohortGroup == 'math-25' &&
       data.createdAt is timestamp &&
       data.updatedAt is timestamp;
+    }
+
+    // Everyone signed in can read /tests, so a test with an opening time must not carry its
+    // questions: they are in /testQuestions, closed until then.
+    function hasValidSchedule(data) {
+      return data.questions is list && (
+        ('opensAt' in data &&
+          data.opensAt is timestamp &&
+          data.questions.size() == 0 &&
+          data.questionCount is int && data.questionCount >= 1 && data.questionCount <= 50) ||
+        (!('opensAt' in data) && !('questionCount' in data) && isQuestionList(data.questions))
+      ) && (
+        !('closesAt' in data) ||
+        (data.closesAt is timestamp && (!('opensAt' in data) || data.closesAt > data.opensAt))
+      );
+    }
+
+    function isQuestionList(list) {
+      return list is list && list.size() >= 1 && list.size() <= 50 && list[0] is map;
+    }
+
+    function isValidTestQuestions(data) {
+      return data.keys().hasAll(['questions', 'updatedAt']) &&
+      data.keys().hasOnly(['questions', 'updatedAt']) &&
+      isQuestionList(data.questions) &&
+      data.updatedAt == request.time;
+    }
+
+    // Changes admins make to the questions and tests in the app's own files.
+    function isValidContentEdit(data) {
+      return data.keys().hasAll(['hidden', 'updatedAt']) &&
+      data.keys().hasOnly(['hidden', 'question', 'updatedAt']) &&
+      data.hidden is bool &&
+      (!('question' in data) || (
+        data.question is map &&
+        data.question.keys().hasAll(['prompt', 'solution']) &&
+        data.question.keys().hasOnly([
+          'prompt', 'solution', 'correct', 'wrong', 'pairs', 'extra', 'steps', 'stepsHidden'
+        ])
+      )) &&
+      data.updatedAt == request.time;
+    }
+
+    // Results of a scheduled test are taken until it closes, plus five minutes to send them.
+    function isBeforeClosing(testId) {
+      let path = /databases/$(database)/documents/tests/$(testId);
+      return !exists(path) || (
+        get(path).data.get('closesAt', request.time) + duration.value(5, 'm') >= request.time
+      );
     }
 
     function isValidAttempt(data) {
@@ -132,7 +182,7 @@ service cloud.firestore {
       isValidId(data.testId) &&
       data.testTitle is string && data.testTitle.size() >= 2 && data.testTitle.size() <= 140 &&
       isValidTopic(data.topic) &&
-      data.cadence is string && data.cadence.size() <= 20 && data.cadence in ['daily', 'weekly', 'full'] &&
+      data.cadence is string && data.cadence.size() <= 20 && data.cadence in ['daily', 'weekly', 'monthly', 'full'] &&
       data.scorePercent is number && data.scorePercent >= 0 && data.scorePercent <= 100 &&
       data.correctCount is number && data.correctCount >= 0 && data.correctCount <= 100 &&
       data.totalCount is number && data.totalCount >= 1 && data.totalCount <= 100 &&
@@ -288,9 +338,29 @@ service cloud.firestore {
         incoming().createdAt == existing().createdAt &&
         incoming().updatedAt == request.time &&
         incoming().diff(existing()).affectedKeys().hasOnly([
-          'title', 'description', 'topic', 'cadence', 'durationMin', 'questions', 'updatedAt'
+          'title', 'description', 'topic', 'cadence', 'durationMin', 'questions', 'updatedAt',
+          'opensAt', 'closesAt', 'questionCount'
         ]);
       allow delete: if isAdmin() && isValidId(testId);
+    }
+
+    // 3b. Questions of scheduled tests: closed to teachers until the opening time
+    match /testQuestions/{testId} {
+      allow get: if isSignedIn() && isValidId(testId) && (
+        isAdmin() ||
+        get(/databases/$(database)/documents/tests/$(testId)).data.opensAt <= request.time
+      );
+      allow list: if false;
+      allow create, update: if isAdmin() && isValidId(testId) && isValidTestQuestions(incoming());
+      allow delete: if isAdmin() && isValidId(testId);
+    }
+
+    // 3c. Changes to the app's own questions and tests. Open to guests: those are public anyway
+    match /contentEdits/{itemId} {
+      allow get: if isValidId(itemId);
+      allow list: if request.query.limit <= 1000;
+      allow create, update: if isAdmin() && isValidId(itemId) && isValidContentEdit(incoming());
+      allow delete: if isAdmin() && isValidId(itemId);
     }
 
     // 4. Test Attempts (Immutable Progress History)
@@ -306,7 +376,7 @@ service cloud.firestore {
         isValidId(attemptId) &&
         isValidAttempt(incoming()) &&
         incoming().createdAt == request.time && (
-          incoming().uid == request.auth.uid ||
+          (incoming().uid == request.auth.uid && isBeforeClosing(incoming().testId)) ||
           isAdmin()
         );
       allow update: if false;

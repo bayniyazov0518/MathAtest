@@ -117,7 +117,7 @@ export function SolutionSteps({ question }: { question: BankQuestion }) {
   const [open, setOpen] = useState(0);
   const views = useMemo(() => stepViews(question), [question]);
   const steps = question.solutionSteps;
-  if (!steps) return null;
+  if (!steps || question.stepsHidden) return null;
 
   if (open === 0) {
     return (

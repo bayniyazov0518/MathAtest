@@ -71,12 +71,27 @@ test('a task opens only after the one before it', () => {
   for (let done = 0; done <= 5; done += 1) {
     const passes = Array.from({ length: done }, (_, i) => ({ section: 'planimetry' as const, stage: savedNumber(i + 1) }));
     const progress = progressOf(passes);
-    const open = stages.filter(({ number }) => isStageOpen(progress, 'planimetry', number));
+    const open = stages.filter((stage) => isStageOpen(stages, progress, 'planimetry', stage));
     assert.equal(open.length, Math.min(done + 1, 5));
-    assert.equal(stages.filter(({ number }) => isPassed(progress, 'planimetry', number)).length, done);
+    assert.equal(stages.filter((stage) => isPassed(progress, 'planimetry', stage)).length, done);
     assert.equal(nextStage(stages, progress, 'planimetry')?.number, done < 5 ? done + 1 : undefined);
-    assert.equal(isPassed(progress, 'numbers', 1), false);
+    assert.equal(isPassed(progress, 'numbers', stages[0]), false);
   }
+});
+
+test('a deleted task leaves no gap and does not block the next one', () => {
+  const gone = new Set(plans.planimetry![1]);
+  const banks = [starter, ...written].map((bank) => ({
+    ...bank,
+    questions: bank.questions.map((q) => (gone.has(q.id) ? { ...q, hidden: true } : q)),
+  }));
+  const stages = buildStages(banks).planimetry!;
+  assert.deepEqual(stages.map(({ place, number }) => [place, number]), [[1, 1], [3, 2], [4, 3], [5, 4]]);
+  const progress = progressOf([{ section: 'planimetry', stage: savedNumber(1) }]);
+  assert.deepEqual(
+    stages.map((stage) => isStageOpen(stages, progress, 'planimetry', stage)),
+    [true, true, false, false]
+  );
 });
 
 test('results of the earlier tasks carry over', () => {

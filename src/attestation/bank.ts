@@ -41,6 +41,10 @@ interface QuestionBase {
   solution: Localized;
   /** The same solution step by step, for the questions that have one. */
   solutionSteps?: SolutionStep[];
+  /** Deleted by an admin: no longer given to anyone, but a sitting that has it can go on. */
+  hidden?: boolean;
+  /** An admin's edit made the worked steps out of date, so they are not shown. */
+  stepsHidden?: boolean;
   /** Drawings by name; `main` is shown with the statement. */
   figures?: Record<string, Figure>;
 }
@@ -256,7 +260,7 @@ export function assembleTest(
   const random = options.random ?? Math.random;
   const missing: Assembly['missing'] = {};
   const pool = shuffled(
-    banks.flatMap((bank) => bank.questions).filter((q) => !options.exclude?.has(q.id)),
+    banks.flatMap((bank) => bank.questions).filter((q) => !q.hidden && !options.exclude?.has(q.id)),
     random
   );
 

@@ -204,7 +204,8 @@ export function PracticeView({
   const order = practiceOrder(diagnostic ?? null);
   const ready = order.filter((id) => stages[id]);
   const notReady = SECTION_IDS.filter((id) => !stages[id]);
-  const doneIn = (id: SectionId) => progress[id] ?? 0;
+  const doneIn = (id: SectionId) =>
+    (stages[id] ?? []).filter((stage) => isPassed(progress, id, stage)).length;
   const start = diagnostic ? ready.find((id) => doneIn(id) < stages[id]!.length) : undefined;
 
   return (
@@ -273,8 +274,8 @@ export function PracticeView({
                 <li key={item.number}>
                   <StageButton
                     item={item}
-                    done={isPassed(progress, id, item.number)}
-                    open={isStageOpen(progress, id, item.number)}
+                    done={isPassed(progress, id, item)}
+                    open={isStageOpen(stages[id]!, progress, id, item)}
                     onOpen={() => setCurrent({ section: id, stage: item })}
                   />
                 </li>
@@ -380,7 +381,7 @@ function StageView({
     if (result.correct < needed) return;
     const passed = {
       section,
-      stage: savedNumber(stage.number),
+      stage: savedNumber(stage.place),
       ...result,
       durationSec: durationSec(finished),
       finishedAt: finished.finishedAt,
