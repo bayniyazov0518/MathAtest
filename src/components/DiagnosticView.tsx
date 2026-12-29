@@ -12,7 +12,13 @@ import {
   XCircle,
 } from 'lucide-react';
 import type { DiscussionTopic, TeacherProfile, TestAttempt } from '../types';
-import { assembleTest, localize, type BankQuestion, type QuestionBank } from '../attestation/bank';
+import {
+  assembleTest,
+  localize,
+  promptText,
+  type BankQuestion,
+  type QuestionBank,
+} from '../attestation/bank';
 import {
   BLANK,
   choicesOf,
@@ -44,6 +50,7 @@ import { saveDiagnosticAttempt } from '../services/firestoreService';
 import { formatDuration } from '../utils/dateUtils';
 import { IconTile } from './IconTile';
 import { MathText } from './MathText';
+import { SolutionSteps, StatementFigure } from './SolutionSteps';
 
 const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
 const POINTS = SPEC_2026.pointsPerQuestion;
@@ -401,6 +408,7 @@ function Runner({
         <h2 className="text-lg font-extrabold text-heading leading-relaxed mb-6">
           <MathText>{localize(q.prompt, lang)}</MathText>
         </h2>
+        <StatementFigure question={q} />
 
         <AnswerInput
           key={q.id}
@@ -735,7 +743,7 @@ function Result({
               onAskInDiscussion(
                 topic,
                 `${d.sections[q.section]}: ${t.tests.discussionTopicSuffix}`,
-                t.tests.discussionBodyTemplate(d.title, localize(q.prompt, lang), correctText(q, lang))
+                t.tests.discussionBodyTemplate(d.title, promptText(q, lang), correctText(q, lang))
               );
             }}
           />
@@ -799,6 +807,7 @@ export function ReviewCard({
       <p className="text-sm font-medium text-heading mb-4 leading-relaxed">
         <MathText>{localize(q.prompt, lang)}</MathText>
       </p>
+      <StatementFigure question={q} />
 
       {q.type === 'Y1' && (
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-4">
@@ -873,6 +882,7 @@ export function ReviewCard({
         <span className="font-semibold text-heading">{t.tests.solutionPrefix} </span>
         <MathText>{localize(q.solution, lang)}</MathText>
       </div>
+      <SolutionSteps question={q} />
     </div>
   );
 }

@@ -662,7 +662,61 @@
         "(−5; 3)",
         "(−∞; −3) ∪ (5; +∞)"
       ],
-      "solution": "D < 0: (a − 1)² < 16 ⇒ −4 < a − 1 < 4 ⇒ −3 < a < 5."
+      "solution": "D < 0: (a − 1)² < 16 ⇒ −4 < a − 1 < 4 ⇒ −3 < a < 5.",
+      "solutionSteps": [
+        {
+          "title": {
+            "kaa": "Shártti diskriminant arqalı jazamız.",
+            "uz": "Shartni diskriminant orqali yozamiz.",
+            "ru": "Записываем условие через дискриминант."
+          },
+          "reason": {
+            "kaa": "x² aldındaǵı koefficient 1 > 0, sonlıqtan parabolanıń tarmaqları joqarıǵa baǵdarlanǵan. Ol Ox kósherinen tolıq joqarıda jatıwı ushın teńlemeniń haqıyqıy koreni bolmawı kerek.",
+            "uz": "x² oldidagi koeffitsient 1 > 0, shuning uchun parabolaning tarmoqlari yuqoriga yo‘nalgan. U Ox o‘qidan to‘liq yuqorida yotishi uchun tenglamaning haqiqiy ildizi bo‘lmasligi kerak.",
+            "ru": "Коэффициент при x² равен 1 > 0, поэтому ветви параболы направлены вверх. Чтобы она целиком лежала выше оси Ox, у уравнения не должно быть действительных корней."
+          },
+          "calc": "D < 0"
+        },
+        {
+          "title": {
+            "kaa": "Diskriminanttı tabamız.",
+            "uz": "Diskriminantni topamiz.",
+            "ru": "Находим дискриминант."
+          },
+          "reason": {
+            "kaa": "D = b² − 4ac, bul jerde b = a − 1, bas koefficient 1, bos aǵza 4.",
+            "uz": "D = b² − 4ac, bu yerda b = a − 1, bosh koeffitsient 1, ozod had 4.",
+            "ru": "D = b² − 4ac, где b = a − 1, старший коэффициент 1, свободный член 4."
+          },
+          "calc": "D = (a − 1)² − 4 · 1 · 4 = (a − 1)² − 16"
+        },
+        {
+          "title": {
+            "kaa": "D < 0 teńsizligin sheshemiz.",
+            "uz": "D < 0 tengsizligini yechamiz.",
+            "ru": "Решаем неравенство D < 0."
+          },
+          "reason": {
+            "kaa": "t² < 16 teńsizligi −4 < t < 4 ke teń kúshli. Keyin hár bir bólekke 1 qosamız.",
+            "uz": "t² < 16 tengsizligi −4 < t < 4 ga teng kuchli. Keyin har bir qismga 1 qo‘shamiz.",
+            "ru": "Неравенство t² < 16 равносильно −4 < t < 4. Затем прибавляем 1 к каждой части."
+          },
+          "calc": "(a − 1)² < 16 ⇒ −4 < a − 1 < 4 ⇒ −3 < a < 5"
+        },
+        {
+          "title": {
+            "kaa": "Shegaralıq mánislerdi tekseremiz.",
+            "uz": "Chegaraviy qiymatlarni tekshiramiz.",
+            "ru": "Проверяем граничные значения."
+          },
+          "reason": {
+            "kaa": "a = 5 te x = −2 noqatında, a = −3 te x = 2 noqatında ańlatpa 0 ge teń boladı, al teńsizlik qatań. Sonlıqtan −3 hám 5 juwapqa kirmeydi.",
+            "uz": "a = 5 da x = −2 nuqtada, a = −3 da x = 2 nuqtada ifoda 0 ga teng bo‘ladi, tengsizlik esa qat’iy. Shuning uchun −3 va 5 javobga kirmaydi.",
+            "ru": "При a = 5 в точке x = −2, а при a = −3 в точке x = 2 выражение равно 0, а неравенство строгое. Поэтому −3 и 5 не входят в ответ."
+          },
+          "calc": "a = 5: x² + 4x + 4 = (x + 2)², a = −3: x² − 4x + 4 = (x − 2)²"
+        }
+      ]
     },
     {
       "id": "p1-034",

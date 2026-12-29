@@ -176,6 +176,11 @@ export interface TranslationDictionary {
     wrongTag: string;
     askInDiscussionBtn: string;
     solutionPrefix: string;
+    stepsBtn: string;
+    nextStepBtn: string;
+    allStepsBtn: string;
+    stepLabel: (step: number, total: number) => string;
+    answerPrefix: string;
     discussionTopicSuffix: string;
     discussionBodyTemplate: (testTitle: string, prompt: string, correctOpt: string) => string;
   };
@@ -662,6 +667,11 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationDictionary> = {
       wrongTag: 'Qáte juwap',
       askInDiscussionBtn: 'Pikir almasıwda soraw',
       solutionPrefix: 'Sheshimi:',
+      stepsBtn: 'Qádemlep kóriw',
+      nextStepBtn: 'Keyingi qádem',
+      allStepsBtn: 'Barlıq qádemler',
+      stepLabel: (n, total) => `${n}/${total}-qádem`,
+      answerPrefix: 'Juwabı:',
       discussionTopicSuffix: 'Soraw boyınsha talqılaw',
       discussionBodyTemplate: (testTitle, prompt, correctOpt) =>
         `Test: ${testTitle}\n\nSoraw: ${prompt}\n\nDurıs juwap: ${correctOpt}\n\nUsı máseleniń basqa ańsatıraq sheshiw jolı bar ma?`,
@@ -1162,6 +1172,11 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationDictionary> = {
       wrongTag: 'Xato javob',
       askInDiscussionBtn: 'Fikr almashishda so‘rash',
       solutionPrefix: 'Yechimi:',
+      stepsBtn: 'Qadamma-qadam ko‘rish',
+      nextStepBtn: 'Keyingi qadam',
+      allStepsBtn: 'Barcha qadamlar',
+      stepLabel: (n, total) => `${n}/${total}-qadam`,
+      answerPrefix: 'Javobi:',
       discussionTopicSuffix: 'Savol bo‘yicha muhokama',
       discussionBodyTemplate: (testTitle, prompt, correctOpt) =>
         `Test: ${testTitle}\n\nSavol: ${prompt}\n\nTo‘g‘ri javob: ${correctOpt}\n\nUshbu masalaning boshqa osonroq yechish usuli bormi?`,
@@ -1662,6 +1677,11 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationDictionary> = {
       wrongTag: 'Ошибка',
       askInDiscussionBtn: 'Обсудить на форуме',
       solutionPrefix: 'Решение:',
+      stepsBtn: 'Решение по шагам',
+      nextStepBtn: 'Следующий шаг',
+      allStepsBtn: 'Все шаги',
+      stepLabel: (n, total) => `Шаг ${n} из ${total}`,
+      answerPrefix: 'Ответ:',
       discussionTopicSuffix: 'Разбор вопроса',
       discussionBodyTemplate: (testTitle, prompt, correctOpt) =>
         `Тест: ${testTitle}\n\nВопрос: ${prompt}\n\nВерный ответ: ${correctOpt}\n\nЕсть ли более простой способ решения этой задачи?`,

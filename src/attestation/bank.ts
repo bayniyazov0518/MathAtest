@@ -1,4 +1,5 @@
 import type { AppLanguage } from '../i18n/types';
+import { figureProblems, type Figure } from './figure';
 import {
   LEVEL_IDS,
   SECTION_IDS,
@@ -10,6 +11,25 @@ import {
 /** One string for all languages (formulas), or a text per language. */
 export type Localized = string | Record<AppLanguage, string>;
 
+/** The drawing that belongs to the statement; other drawings appear only in the solution. */
+export const MAIN_FIGURE = 'main';
+
+/** One step of a worked solution. */
+export interface SolutionStep {
+  /** What is done in this step. */
+  title: Localized;
+  /** Why it is allowed: the theorem or the rule. */
+  reason?: Localized;
+  /** The calculation. */
+  calc?: Localized;
+  /** Which drawing the step shows; the main one if left out. */
+  figure?: string;
+  /** Drawing elements that appear in this step and stay; a shaded area stays only while marked. */
+  add?: string[];
+  /** Drawing elements this step is about; they are highlighted. */
+  mark?: string[];
+}
+
 interface QuestionBase {
   /** Unique across all banks. */
   id: string;
@@ -17,7 +37,12 @@ interface QuestionBase {
   level: CognitiveLevel;
   difficulty: 'easy' | 'medium' | 'hard';
   prompt: Localized;
+  /** The short solution. */
   solution: Localized;
+  /** The same solution step by step, for the questions that have one. */
+  solutionSteps?: SolutionStep[];
+  /** Drawings by name; `main` is shown with the statement. */
+  figures?: Record<string, Figure>;
 }
 
 /** Y1: one correct answer. Options carry no order, so the screen must shuffle them. */
@@ -65,6 +90,47 @@ export function localize(text: Localized, lang: AppLanguage): string {
   return typeof text === 'string' ? text : text[lang];
 }
 
+/** The drawing of the statement without anything that only the solution adds. */
+export function givenElements(q: BankQuestion): string[] {
+  const added = new Set((q.solutionSteps ?? []).flatMap((step) => step.add ?? []));
+  return (q.figures?.[MAIN_FIGURE]?.elements ?? []).map((el) => el.id).filter((id) => !added.has(id));
+}
+
+export interface StepView {
+  figure: Figure;
+  shown: string[];
+  marked: string[];
+}
+
+/** What each solution step draws; null for a step without a drawing. */
+export function stepViews(q: BankQuestion): (StepView | null)[] {
+  const steps = q.solutionSteps ?? [];
+  const added = new Set(steps.flatMap((step) => step.add ?? []));
+  return steps.map((step, index) => {
+    const name = step.figure ?? MAIN_FIGURE;
+    const figure = q.figures?.[name];
+    if (!figure) return null;
+    const later = new Set(
+      steps
+        .slice(index + 1)
+        .filter((item) => (item.figure ?? MAIN_FIGURE) === name)
+        .flatMap((item) => item.add ?? [])
+    );
+    const marked = step.mark ?? [];
+    // Shading left over from earlier steps would look like the area the problem asks about.
+    const shown = figure.elements
+      .filter((el) => !later.has(el.id) && !('area' in el && added.has(el.id) && !marked.includes(el.id)))
+      .map((el) => el.id);
+    return { figure, shown, marked };
+  });
+}
+
+/** The statement for places that show text only, such as the forum. */
+export function promptText(q: BankQuestion, lang: AppLanguage): string {
+  const figure = q.figures?.[MAIN_FIGURE];
+  return localize(q.prompt, lang) + (figure ? ` (${localize(figure.alt, lang)})` : '');
+}
+
 /** Returns readable problems; an empty list means the banks can be used together. */
 export function validateBanks(banks: QuestionBank[]): string[] {
   const problems: string[] = [];
@@ -96,6 +162,26 @@ export function validateBanks(banks: QuestionBank[]): string[] {
       if (!['easy', 'medium', 'hard'].includes(q.difficulty)) report('bad difficulty');
       checkTexts('prompt', [q.prompt]);
       checkTexts('solution', [q.solution]);
+
+      for (const [name, figure] of Object.entries(q.figures ?? {})) {
+        checkTexts(`drawing ${name}`, [figure.alt]);
+        for (const el of figure.elements) {
+          if ('label' in el && el.label) checkTexts(`drawing ${name} label`, [el.label]);
+        }
+        for (const problem of figureProblems(figure)) report(`drawing ${name}: ${problem}`);
+      }
+      if (q.solutionSteps?.length === 0) report('solutionSteps is empty');
+      (q.solutionSteps ?? []).forEach((step, index) => {
+        const at = `solution step ${index + 1}`;
+        checkTexts(at, [step.title]);
+        if (step.reason) checkTexts(at, [step.reason]);
+        if (step.calc) checkTexts(at, [step.calc]);
+        const figure = q.figures?.[step.figure ?? MAIN_FIGURE];
+        if (step.figure && !figure) report(`${at}: unknown drawing ${step.figure}`);
+        for (const id of [...(step.add ?? []), ...(step.mark ?? [])]) {
+          if (!figure?.elements.some((el) => el.id === id)) report(`${at}: unknown element ${id}`);
+        }
+      });
 
       switch (q.type) {
         case 'Y1':
