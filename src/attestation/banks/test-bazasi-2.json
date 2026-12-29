@@ -174,7 +174,7 @@
         }
       ],
       "solution": {
-        "kaa": "Kvadrattan úsh tik múyeshli úshmúyeshlikti alamız: 12² − (12 · 6)/2 − (12 · 6)/2 − (6 · 6)/2 = 144 − 36 − 36 − 18 = 54.",
+        "kaa": "Kvadrattan úsh tuwrı múyeshli úshmúyeshlikti alamız: 12² − (12 · 6)/2 − (12 · 6)/2 − (6 · 6)/2 = 144 − 36 − 36 − 18 = 54.",
         "uz": "Kvadratdan uchta to‘g‘ri burchakli uchburchakni ayiramiz: 12² − (12 · 6)/2 − (12 · 6)/2 − (6 · 6)/2 = 144 − 36 − 36 − 18 = 54.",
         "ru": "Вычтем из квадрата три прямоугольных треугольника: 12² − (12 · 6)/2 − (12 · 6)/2 − (6 · 6)/2 = 144 − 36 − 36 − 18 = 54."
       },
@@ -716,7 +716,7 @@
       "figures": {
         "main": {
           "alt": {
-            "kaa": "ABC tik múyeshli úshmúyeshligi, ∠C = 90°, AC = 15 sm, BC = 20 sm, CH — gipotenuzaǵa túsirilgen biyiklik.",
+            "kaa": "ABC tuwrı múyeshli úshmúyeshligi, ∠C = 90°, AC = 15 sm, BC = 20 sm, CH — gipotenuzaǵa túsirilgen biyiklik.",
             "uz": "ABC to‘g‘ri burchakli uchburchak, ∠C = 90°, AC = 15 sm, BC = 20 sm, CH — gipotenuzaga tushirilgan balandlik.",
             "ru": "Прямоугольный треугольник ABC, ∠C = 90°, AC = 15 см, BC = 20 см, CH — высота к гипотенузе."
           },
@@ -2357,7 +2357,7 @@
       "difficulty": "medium",
       "type": "Y1",
       "prompt": {
-        "kaa": "Sızılmada tik múyeshli parallelepiped berilgen. Onıń kólemin tabıń.",
+        "kaa": "Sızılmada tuwrı múyeshli parallelepiped berilgen. Onıń kólemin tabıń.",
         "uz": "Chizmada to‘g‘ri burchakli parallelepiped berilgan. Uning hajmini toping.",
         "ru": "На рисунке дан прямоугольный параллелепипед. Найдите его объём."
       },
@@ -2391,7 +2391,7 @@
       "figures": {
         "main": {
           "alt": {
-            "kaa": "ABCDA₁B₁C₁D₁ tik múyeshli parallelepipedi: AB = 8 sm, BC = 6 sm, BD₁ diagonalı BD menen 45° múyesh jasaydı.",
+            "kaa": "ABCDA₁B₁C₁D₁ tuwrı múyeshli parallelepipedi: AB = 8 sm, BC = 6 sm, BD₁ diagonalı BD menen 45° múyesh jasaydı.",
             "uz": "ABCDA₁B₁C₁D₁ to‘g‘ri burchakli parallelepiped: AB = 8 sm, BC = 6 sm, BD₁ diagonal BD bilan 45° burchak tashkil etadi.",
             "ru": "Прямоугольный параллелепипед ABCDA₁B₁C₁D₁: AB = 8 см, BC = 6 см, диагональ BD₁ образует с BD угол 45°."
           },

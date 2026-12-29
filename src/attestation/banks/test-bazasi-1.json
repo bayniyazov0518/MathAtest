@@ -1825,7 +1825,7 @@
       "difficulty": "medium",
       "type": "Y1",
       "prompt": {
-        "kaa": "Tik múyeshli úshmúyeshliktiń gipotenuzasına ótkerilgen medianası 6,5 sm, bir kateti 5 sm. Ekinshi katetin tabıń.",
+        "kaa": "Tuwrı múyeshli úshmúyeshliktiń gipotenuzasına ótkerilgen medianası 6,5 sm, bir kateti 5 sm. Ekinshi katetin tabıń.",
         "uz": "To‘g‘ri burchakli uchburchakning gipotenuzasiga o‘tkazilgan medianasi 6,5 sm, bir kateti 5 sm. Ikkinchi katetini toping.",
         "ru": "Медиана прямоугольного треугольника, проведённая к гипотенузе, равна 6,5 см, один из катетов 5 см. Найдите второй катет."
       },
@@ -2360,7 +2360,7 @@
       "difficulty": "medium",
       "type": "Y1",
       "prompt": {
-        "kaa": "Tik múyeshli parallelepipedtiń úsh qońsı jaqlarınıń maydanları 6 sm², 10 sm² hám 15 sm². Kólemin tabıń.",
+        "kaa": "Tuwrı múyeshli parallelepipedtiń úsh qońsı jaqlarınıń maydanları 6 sm², 10 sm² hám 15 sm². Kólemin tabıń.",
         "uz": "To‘g‘ri burchakli parallelepipedning uchta qo‘shni yoqlari yuzlari 6 sm², 10 sm² va 15 sm². Hajmini toping.",
         "ru": "Площади трёх смежных граней прямоугольного параллелепипеда равны 6 см², 10 см² и 15 см². Найдите его объём."
       },
@@ -2484,7 +2484,7 @@
       "difficulty": "medium",
       "type": "Y1",
       "prompt": {
-        "kaa": "Katetleri 3 sm hám 4 sm bolǵan tik múyeshli úshmúyeshlik úlken kateti átirapında aylandırıldı. Payda bolǵan deneniń kólemin tabıń.",
+        "kaa": "Katetleri 3 sm hám 4 sm bolǵan tuwrı múyeshli úshmúyeshlik úlken kateti átirapında aylandırıldı. Payda bolǵan deneniń kólemin tabıń.",
         "uz": "Katetlari 3 sm va 4 sm bo‘lgan to‘g‘ri burchakli uchburchak katta kateti atrofida aylantirildi. Hosil bo‘lgan jism hajmini toping.",
         "ru": "Прямоугольный треугольник с катетами 3 см и 4 см вращают вокруг большего катета. Найдите объём полученного тела."
       },

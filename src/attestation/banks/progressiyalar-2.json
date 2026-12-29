@@ -607,7 +607,7 @@
             "ru": "Находим площадь второго квадрата."
           },
           "reason": {
-            "kaa": "Onıń tárepi — katetleri 4 sm bolǵan tik múyeshli úshmúyeshliktiń gipotenuzası.",
+            "kaa": "Onıń tárepi — katetleri 4 sm bolǵan tuwrı múyeshli úshmúyeshliktiń gipotenuzası.",
             "uz": "Uning tomoni — katetlari 4 sm bo‘lgan to‘g‘ri burchakli uchburchakning gipotenuzasi.",
             "ru": "Его сторона — гипотенуза прямоугольного треугольника с катетами 4 см."
           },
@@ -737,7 +737,7 @@
       "level": "apply",
       "difficulty": "hard",
       "prompt": {
-        "kaa": "Tik múyeshli úshmúyeshliktiń tárepleri arifmetikalıq progressiya dúzedi, maydanı 54 sm². Gipotenuzasın tabıń.",
+        "kaa": "Tuwrı múyeshli úshmúyeshliktiń tárepleri arifmetikalıq progressiya dúzedi, maydanı 54 sm². Gipotenuzasın tabıń.",
         "uz": "To‘g‘ri burchakli uchburchakning tomonlari arifmetik progressiya tashkil qiladi, yuzi 54 sm². Gipotenuzasini toping.",
         "ru": "Стороны прямоугольного треугольника образуют арифметическую прогрессию, его площадь равна 54 см². Найдите гипотенузу."
       },

@@ -453,7 +453,7 @@ const TRILINGUAL_BANK: TrilingualQuestion[] = [
     correctIndex: 0,
     text: {
       kaa: {
-        prompt: 'Tik múyeshli úshmúyeshliktiń gipotenuzasına túsirilgen medianası 7.5 sm bolsa, gipotenuza uzınlıǵı neshe sm?',
+        prompt: 'Tuwrı múyeshli úshmúyeshliktiń gipotenuzasına túsirilgen medianası 7.5 sm bolsa, gipotenuza uzınlıǵı neshe sm?',
         options: ['15 sm', '12 sm', '14 sm', '10 sm'],
         explanation: 'Mediana gipotenuzanıń yarımına teń: c = 2·7.5 = 15 sm.',
       },

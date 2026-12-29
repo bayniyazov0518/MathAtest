@@ -3724,7 +3724,7 @@
       "level": "apply",
       "difficulty": "medium",
       "prompt": {
-        "kaa": "Katetleri 6 sm hám 8 sm bolǵan tik múyeshli úshmúyeshlikke ishley sızılǵan sheńberdiń radiusın tabıń.",
+        "kaa": "Katetleri 6 sm hám 8 sm bolǵan tuwrı múyeshli úshmúyeshlikke ishley sızılǵan sheńberdiń radiusın tabıń.",
         "uz": "Katetlari 6 sm va 8 sm bo‘lgan to‘g‘ri burchakli uchburchakka ichki chizilgan aylananing radiusini toping.",
         "ru": "Найдите радиус окружности, вписанной в прямоугольный треугольник с катетами 6 см и 8 см."
       },
@@ -4537,7 +4537,7 @@
       "level": "apply",
       "difficulty": "easy",
       "prompt": {
-        "kaa": "Tik múyeshli parallelepipedtiń ólshemleri 3 sm, 4 sm hám 12 sm. Onıń diagonalın tabıń.",
+        "kaa": "Tuwrı múyeshli parallelepipedtiń ólshemleri 3 sm, 4 sm hám 12 sm. Onıń diagonalın tabıń.",
         "uz": "To‘g‘ri burchakli parallelepipedning o‘lchamlari 3 sm, 4 sm va 12 sm. Uning diagonalini toping.",
         "ru": "Измерения прямоугольного параллелепипеда 3 см, 4 см и 12 см. Найдите его диагональ."
       },
@@ -4567,7 +4567,7 @@
       "figures": {
         "g": {
           "alt": {
-            "kaa": "Tik múyeshli parallelepiped, ólshemleri 3 sm, 4 sm hám 12 sm, diagonalı BD₁.",
+            "kaa": "Tuwrı múyeshli parallelepiped, ólshemleri 3 sm, 4 sm hám 12 sm, diagonalı BD₁.",
             "uz": "To‘g‘ri burchakli parallelepiped, o‘lchamlari 3 sm, 4 sm va 12 sm, diagonali BD₁.",
             "ru": "Прямоугольный параллелепипед с измерениями 3 см, 4 см и 12 см, диагональ BD₁."
           },
@@ -4779,7 +4779,7 @@
             "ru": "Находим диагональ параллелепипеда."
           },
           "reason": {
-            "kaa": "DD₁ ⊥ BD, sonlıqtan $BDD_1$ úshmúyeshligi tik múyeshli.",
+            "kaa": "DD₁ ⊥ BD, sonlıqtan $BDD_1$ úshmúyeshligi tuwrı múyeshli.",
             "uz": "DD₁ ⊥ BD, shuning uchun $BDD_1$ uchburchak to‘g‘ri burchakli.",
             "ru": "DD₁ ⊥ BD, поэтому треугольник $BDD_1$ прямоугольный."
           },
@@ -5044,7 +5044,7 @@
       "solutionSteps": [
         {
           "title": {
-            "kaa": "Tik múyeshli úshmúyeshlik dúzemiz.",
+            "kaa": "Tuwrı múyeshli úshmúyeshlik dúzemiz.",
             "uz": "To‘g‘ri burchakli uchburchak tuzamiz.",
             "ru": "Строим прямоугольный треугольник."
           },
