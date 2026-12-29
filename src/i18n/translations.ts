@@ -688,7 +688,7 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationDictionary> = {
       mainTopicLabel: 'Tiykarǵı bólim',
       mixedOption: 'Aralas (barlıq bólimler)',
       customQHeading: (count) => `Óz sorawıńızdı qosıw (qálew boyınsha · qosılǵan: ${count})`,
-      qPromptPlaceholder: 'Soraw teksti (mısalı: 2x² − 8 = 0 teńlemeniń túbirlerin tabıń)',
+      qPromptPlaceholder: 'Soraw teksti (mısalı: 2x² − 8 = 0 teńlemeniń korenlerin tabıń)',
       optPlaceholders: ['A variantı', 'B variantı', 'C variantı', 'D variantı'],
       correctLabels: ['Durıs juwap: A', 'Durıs juwap: B', 'Durıs juwap: C', 'Durıs juwap: D'],
       explanationPlaceholder: 'Sheshimi (qısqasha túsindirme)',

@@ -202,7 +202,7 @@
         "(x − 1)(x − 6)"
       ],
       "solution": {
-        "kaa": "Viyet teoreması: túbirlerdiń qosındısı hám kóbeymesi boyınsha tekseriledi, mısalı 2 + 3 = 5, 2 · 3 = 6.",
+        "kaa": "Viyet teoreması: korenlerdiń qosındısı hám kóbeymesi boyınsha tekseriledi, mısalı 2 + 3 = 5, 2 · 3 = 6.",
         "uz": "Viyet teoremasi: ildizlar yig‘indisi va ko‘paytmasi bo‘yicha tekshiriladi, masalan 2 + 3 = 5, 2 · 3 = 6.",
         "ru": "По теореме Виета проверяем сумму и произведение корней, например 2 + 3 = 5, 2 · 3 = 6."
       }
@@ -233,7 +233,7 @@
       "level": "apply",
       "difficulty": "medium",
       "prompt": {
-        "kaa": "a nıń qanday mánislerinde x² − 2ax + a + 6 = 0 teńlemesi eki teń túbirge iye boladı?",
+        "kaa": "a nıń qanday mánislerinde x² − 2ax + a + 6 = 0 teńlemesi eki teń korenge iye boladı?",
         "uz": "a ning qanday qiymatlarida x² − 2ax + a + 6 = 0 tenglama ikkita teng ildizga ega bo‘ladi?",
         "ru": "При каких значениях a уравнение x² − 2ax + a + 6 = 0 имеет два равных корня?"
       },
@@ -294,7 +294,7 @@
       "level": "apply",
       "difficulty": "medium",
       "prompt": {
-        "kaa": "2sin²x + sin x − 1 = 0 teńlemesiniń [0; 2π] kesindisinde neshe túbiri bar?",
+        "kaa": "2sin²x + sin x − 1 = 0 teńlemesiniń [0; 2π] kesindisinde neshe koreni bar?",
         "uz": "2sin²x + sin x − 1 = 0 tenglamaning [0; 2π] kesmada nechta ildizi bor?",
         "ru": "Сколько корней имеет уравнение 2sin²x + sin x − 1 = 0 на отрезке [0; 2π]?"
       },
@@ -329,23 +329,23 @@
           "ru": "Перенести все члены в одну часть: x² − 2x − 3 = 0"
         },
         {
-          "kaa": "Kvadrat teńlemeniń túbirlerin tabıw: x = 3 hám x = −1",
+          "kaa": "Kvadrat teńlemeniń korenlerin tabıw: x = 3 hám x = −1",
           "uz": "Kvadrat tenglamaning ildizlarini topish: x = 3 va x = −1",
           "ru": "Найти корни квадратного уравнения: x = 3 и x = −1"
         },
         {
-          "kaa": "Tabılǵan túbirlerdi dáslepki teńlemege qoyıp tekseriw",
+          "kaa": "Tabılǵan korenlerdi dáslepki teńlemege qoyıp tekseriw",
           "uz": "Topilgan ildizlarni dastlabki tenglamaga qo‘yib tekshirish",
           "ru": "Проверить найденные корни подстановкой в исходное уравнение"
         },
         {
-          "kaa": "Bóten túbirdi taslap, juwaptı jazıw: x = 3",
+          "kaa": "Bóten korendi taslap, juwaptı jazıw: x = 3",
           "uz": "Chet ildizni tashlab, javobni yozish: x = 3",
           "ru": "Отбросить посторонний корень и записать ответ: x = 3"
         }
       ],
       "solution": {
-        "kaa": "Kvadratqa kótergende bóten túbir payda bolıwı múmkin: x = −1 de √1 = 1 ≠ −1. Juwap: x = 3.",
+        "kaa": "Kvadratqa kótergende bóten koren payda bolıwı múmkin: x = −1 de √1 = 1 ≠ −1. Juwap: x = 3.",
         "uz": "Kvadratga ko‘targanda chet ildiz paydo bo‘lishi mumkin: x = −1 da √1 = 1 ≠ −1. Javob: x = 3.",
         "ru": "При возведении в квадрат может появиться посторонний корень: при x = −1 получаем √1 = 1 ≠ −1. Ответ: x = 3."
       }
