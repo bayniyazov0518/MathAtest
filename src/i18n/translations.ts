@@ -78,6 +78,15 @@ export interface TranslationDictionary {
     footerRight: string;
     footerCredit: string;
   };
+  /** The announcement of the monthly contest; its date is set in src/config/contest.ts. */
+  contest: {
+    title: string;
+    desc: string;
+    dateSoon: string;
+    startLabel: string;
+    timeZone: string;
+    prepareBtn: string;
+  };
   /** The mode for looking around without signing in. */
   guest: {
     lookAroundBtn: string;
@@ -578,6 +587,14 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationDictionary> = {
       footerLeft: 'KAAAtest — MathKAA ekosisteması atestaciya moduli',
       footerRight: 'Matematika muǵallimleri ushın',
       footerCredit: 'Islegen: Abdikadir',
+    },
+    contest: {
+      title: 'Aylıq matematika jarısı',
+      desc: 'Hár aydıń juwmaǵında matematika muǵallimleri ushın jarıs ótkeriledi. Barlıq muǵallimlerdi qatnasıwǵa shaqıramız!',
+      dateSoon: 'Sánesi hám waqtı usı jerde daǵazalanadı.',
+      startLabel: 'Baslanıwı:',
+      timeZone: '(Tashkent waqtı)',
+      prepareBtn: 'Jarısqa tayarlanıw',
     },
     guest: {
       lookAroundBtn: 'Kirmesten kórip shıǵıw',
@@ -1094,6 +1111,14 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationDictionary> = {
       footerRight: 'Matematika o‘qituvchilari uchun',
       footerCredit: 'Ishlab chiqqan: Abdikadir',
     },
+    contest: {
+      title: 'Oylik matematika musobaqasi',
+      desc: 'Har oy yakunida matematika o‘qituvchilari uchun musobaqa o‘tkaziladi. Barcha o‘qituvchilarni qatnashishga taklif qilamiz!',
+      dateSoon: 'Sanasi va vaqti shu yerda e’lon qilinadi.',
+      startLabel: 'Boshlanishi:',
+      timeZone: '(Toshkent vaqti)',
+      prepareBtn: 'Musobaqaga tayyorlanish',
+    },
     guest: {
       lookAroundBtn: 'Kirmasdan ko‘rib chiqish',
       name: 'Mehmon',
@@ -1608,6 +1633,14 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationDictionary> = {
       footerLeft: 'KAAAtest — аттестационный модуль экосистемы MathKAA',
       footerRight: 'Для учителей математики',
       footerCredit: 'Разработчик: Abdikadir',
+    },
+    contest: {
+      title: 'Ежемесячное соревнование по математике',
+      desc: 'В конце каждого месяца будет проходить соревнование для учителей математики. Приглашаем к участию всех учителей!',
+      dateSoon: 'Дату и время объявим здесь.',
+      startLabel: 'Начало:',
+      timeZone: '(по ташкентскому времени)',
+      prepareBtn: 'Готовиться к соревнованию',
     },
     guest: {
       lookAroundBtn: 'Посмотреть без входа',
