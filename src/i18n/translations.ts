@@ -76,6 +76,7 @@ export interface TranslationDictionary {
     ecosystemSteps: { index: string; title: string; description: string }[];
     footerLeft: string;
     footerRight: string;
+    footerCredit: string;
   };
   /** The mode for looking around without signing in. */
   guest: {
@@ -501,10 +502,10 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationDictionary> = {
       navEcosystem: 'MathKAA ekosisteması',
       signInGoogle: 'Google arqalı kiriw',
       signingIn: 'Kiriwde...',
-      eyebrow: 'MathKAA ekosisteması · Qaraqalpaqstan matematika muǵallimleri ushın atestaciya orayı',
+      eyebrow: 'MathKAA ekosisteması · Matematika muǵallimleri ushın atestaciya orayı',
       heroTitle: 'KAAAtest — matematika atestaciyasına sistemalı tayarlıq platforması',
       heroDesc:
-        'Barlıq matematika muǵallimleri ushın sheklewsiz ashıq tayarlıq maydanı. Kúnlik qısqa shınıǵıwlar, háptelik baqlaw testleri, bekkemletuǵın temalar diagnostikası hám respublikalıq reyting bir orında jámlesken.',
+        'Barlıq matematika muǵallimleri ushın sheklewsiz ashıq tayarlıq maydanı. Kúnlik qısqa shınıǵıwlar, háptelik baqlaw testleri, bekkemletuǵın temalar diagnostikası hám ulıwma reyting bir orında jámlesken.',
       primaryCta: 'KAAAtestke kiriw',
       signingInLong: 'Kiriw ámelge asırılmaqta...',
       googleNote: 'Google akkauntı arqalı tez qosılıw',
@@ -573,7 +574,8 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationDictionary> = {
         },
       ],
       footerLeft: 'KAAAtest — MathKAA ekosisteması atestaciya moduli',
-      footerRight: 'Qaraqalpaqstan matematika muǵallimleri ushın',
+      footerRight: 'Matematika muǵallimleri ushın',
+      footerCredit: 'Islegen: Abdikadir',
     },
     guest: {
       lookAroundBtn: 'Kirmesten kórip shıǵıw',
@@ -1086,6 +1088,7 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationDictionary> = {
       ],
       footerLeft: 'KAAAtest — MathKAA ekotizimi attestatsiya moduli',
       footerRight: 'Matematika o‘qituvchilari uchun',
+      footerCredit: 'Ishlab chiqqan: Abdikadir',
     },
     guest: {
       lookAroundBtn: 'Kirmasdan ko‘rib chiqish',
@@ -1598,6 +1601,7 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationDictionary> = {
       ],
       footerLeft: 'KAAAtest — аттестационный модуль экосистемы MathKAA',
       footerRight: 'Для учителей математики',
+      footerCredit: 'Разработчик: Abdikadir',
     },
     guest: {
       lookAroundBtn: 'Посмотреть без входа',
