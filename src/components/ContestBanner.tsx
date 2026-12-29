@@ -1,5 +1,5 @@
 import { ArrowRight, CalendarClock } from 'lucide-react';
-import { CONTEST, contestStartLabel } from '../config/contest';
+import { CONTEST, contestStart } from '../config/contest';
 import { useLanguage } from '../i18n/LanguageContext';
 
 const DAYS = Array.from({ length: 28 }, (_, i) => i);
@@ -29,23 +29,28 @@ function MonthEndPicture() {
 /** Announces the monthly contest. The date comes from src/config/contest.ts. */
 export function ContestBanner({ onPrepare }: { onPrepare?: () => void }) {
   const { t } = useLanguage();
-  const start = contestStartLabel(CONTEST.startsAt);
+  const start = contestStart(CONTEST.startsAt);
+  const when = !start
+    ? t.contest.dateSoon
+    : start.time
+      ? `${t.contest.startLabel} ${start.date}, ${start.time} ${t.contest.timeZone}`
+      : `${t.contest.dateLabel} ${start.date}. ${t.contest.timeSoon}`;
 
   return (
     <section className="mk-contest" aria-labelledby="contest-title">
       <MonthEndPicture />
       <div className="mk-contest-text">
-        <h2 id="contest-title" className="mk-section-title">
+        <h2 id="contest-title" className="mk-contest-title">
           {t.contest.title}
         </h2>
-        <p className="mt-1 text-sm leading-relaxed text-secondary">{t.contest.desc}</p>
-        <p className="mt-2 flex items-start gap-1.5 text-sm font-semibold text-warn">
-          <CalendarClock className="w-4 h-4 mt-0.5 shrink-0" aria-hidden="true" />
-          {start ? `${t.contest.startLabel} ${start} ${t.contest.timeZone}` : t.contest.dateSoon}
+        <p className="mt-0.5 text-[0.8rem] leading-snug text-secondary">{t.contest.desc}</p>
+        <p className="mt-1 flex items-start gap-1.5 text-[0.8rem] leading-snug font-semibold text-warn">
+          <CalendarClock className="w-3.5 h-3.5 mt-0.5 shrink-0" aria-hidden="true" />
+          {when}
         </p>
       </div>
       {onPrepare && (
-        <button type="button" onClick={onPrepare} className="btn btn-primary">
+        <button type="button" onClick={onPrepare} className="btn btn-sm btn-primary">
           {t.contest.prepareBtn}
           <ArrowRight className="w-4 h-4" aria-hidden="true" />
         </button>
