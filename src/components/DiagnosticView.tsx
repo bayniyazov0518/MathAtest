@@ -11,7 +11,7 @@ import {
   RotateCcw,
   XCircle,
 } from 'lucide-react';
-import type { DiscussionTopic, MathTopic, TeacherProfile, TestAttempt } from '../types';
+import type { DiscussionTopic, TeacherProfile, TestAttempt } from '../types';
 import { assembleTest, localize, type BankQuestion, type QuestionBank } from '../attestation/bank';
 import {
   BLANK,
@@ -47,9 +47,9 @@ import { MathText } from './MathText';
 
 const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
 const POINTS = SPEC_2026.pointsPerQuestion;
-const CARD = 'bg-surface border border-line rounded-xl shadow-sm';
+export const CARD = 'bg-surface border border-line rounded-xl shadow-sm';
 
-function DraftBadge() {
+export function DraftBadge() {
   const { t } = useLanguage();
   return (
     <span className="inline-flex items-center px-2 py-0.5 text-xs font-semibold rounded-md border border-warn-line bg-warn-soft text-warn whitespace-nowrap">
@@ -74,7 +74,7 @@ export function DiagnosticCard({
   // Also fetches the questions ahead of time, so the test opens at once.
   const [draft, setDraft] = useState(false);
   useEffect(() => {
-    loadBanks().then(
+    loadBanks('diagnostic').then(
       (banks) => setDraft(banks.some((bank) => bank.status === 'draft')),
       () => undefined
     );
@@ -138,11 +138,10 @@ interface DiagnosticViewProps {
   profile: TeacherProfile;
   /** Start a new sitting even if a finished one is stored. */
   restart: boolean;
-  /** Topics that have a practice test of their own. */
-  practiceTopics: ReadonlySet<MathTopic>;
   onClose: () => void;
   onSaved: () => Promise<void>;
-  onPractice: (topic: MathTopic) => void;
+  /** Opens the step-by-step tasks. */
+  onPractice: () => void;
   onAskInDiscussion: (topic: DiscussionTopic, title: string, body: string) => void;
 }
 
@@ -161,7 +160,7 @@ export function DiagnosticView(props: DiagnosticViewProps) {
 
   const load = useCallback(() => {
     setFailed(false);
-    loadBanks().then(
+    loadBanks('diagnostic').then(
       (loaded) => {
         const stored = restart ? null : loadSession(uid);
         setBanks(loaded);
@@ -439,7 +438,7 @@ function Runner({
   );
 }
 
-function AnswerInput({
+export function AnswerInput({
   question: q,
   order,
   answer,
@@ -549,7 +548,6 @@ function Result({
   session,
   questions,
   draft,
-  practiceTopics,
   onClose,
   onSaved,
   onPractice,
@@ -685,16 +683,10 @@ function Result({
                 </p>
               )}
             </div>
-            {practiceTopics.has(SECTION_TOPIC[start]) && (
-              <button
-                type="button"
-                onClick={() => onPractice(SECTION_TOPIC[start])}
-                className="btn btn-sm btn-primary shrink-0"
-              >
-                {d.practiceBtn}
-                <ArrowRight className="w-4 h-4" />
-              </button>
-            )}
+            <button type="button" onClick={onPractice} className="btn btn-sm btn-primary shrink-0">
+              {d.practiceBtn}
+              <ArrowRight className="w-4 h-4" />
+            </button>
           </>
         ) : (
           <p className="text-base font-extrabold text-heading">{d.allCorrect}</p>
@@ -753,7 +745,7 @@ function Result({
   );
 }
 
-function ReviewCard({
+export function ReviewCard({
   number,
   question: q,
   order,

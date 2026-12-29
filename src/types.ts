@@ -21,9 +21,12 @@ export interface TopicMetric {
 
 export type TopicStatsMap = Partial<Record<MathTopic, TopicMetric>>;
 
-/** In a diagnostic attempt, each topic also carries its sections of the specification. */
+/**
+ * In diagnostic and practice attempts, each topic also carries its sections of the
+ * specification; a practice attempt adds the number of the passed stage.
+ */
 export type AttemptBreakdown = Partial<
-  Record<MathTopic, TopicMetric & { sections?: Partial<Record<SectionId, TopicMetric>> }>
+  Record<MathTopic, TopicMetric & { sections?: Partial<Record<SectionId, TopicMetric>>; stage?: number }>
 >;
 
 export interface TeacherProfile {
