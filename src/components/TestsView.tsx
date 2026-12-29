@@ -9,6 +9,7 @@ import {
   MessageSquarePlus,
   Play,
   RotateCcw,
+  Trophy,
   XCircle,
 } from 'lucide-react';
 import type {
@@ -28,6 +29,7 @@ import { localize, type BankQuestion } from '../attestation/bank';
 import { loadStarterBank } from '../attestation/loadBanks';
 import { DiagnosticCard, DiagnosticView } from './DiagnosticView';
 import { PracticeCard, PracticeView } from './PracticeView';
+import { IconTile } from './IconTile';
 import { MathText } from './MathText';
 import { ScheduleNote } from './ScheduleNote';
 import { SolutionSteps, TestFigure } from './SolutionSteps';
@@ -627,6 +629,12 @@ export function TestsView({
   }
 
   // --- TEST CATALOG ---
+  // A contest stands above everything else until it closes, so the list need not repeat it.
+  const contests = tests
+    .filter((item) => item.cadence === 'monthly' && phaseOf(item) !== 'closed')
+    .sort((a, b) => (a.opensAt?.toMillis() ?? 0) - (b.opensAt?.toMillis() ?? 0));
+  const listedTests =
+    cadenceFilter === 'monthly' ? filteredTests : filteredTests.filter((item) => !contests.includes(item));
   return (
     <div className="space-y-6">
       <div>
@@ -639,6 +647,10 @@ export function TestsView({
           {t.manage.startErrors[startError]}
         </p>
       )}
+
+      {contests.map((item) => (
+        <ContestCard key={item.id} test={item} onStart={() => onSelectTest(item)} />
+      ))}
 
       <DiagnosticCard
         uid={profile.uid}
@@ -688,9 +700,9 @@ export function TestsView({
         </select>
       </div>
 
-      {filteredTests.length > 0 ? (
+      {listedTests.length > 0 ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {filteredTests.map((item) => (
+          {listedTests.map((item) => (
             <div
               key={item.id}
               className="bg-surface border border-line rounded-xl shadow-sm p-6 flex flex-col justify-between gap-5"
@@ -714,25 +726,7 @@ export function TestsView({
                   {questionCountOf(item)} {t.dashboard.questionsUnit} ·{' '}
                   {item.topic === 'all' ? t.tests.mixedTopic : t.topicsShort[item.topic]}
                 </span>
-                <button
-                  type="button"
-                  disabled={phaseOf(item) !== 'open'}
-                  onClick={() => onSelectTest(item)}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-accent hover:bg-accent-hover disabled:bg-subtle disabled:text-secondary rounded-lg transition-colors whitespace-nowrap shrink-0"
-                >
-                  {phaseOf(item) === 'open' ? (
-                    <Play className="w-3.5 h-3.5" />
-                  ) : (
-                    <Lock className="w-3.5 h-3.5" />
-                  )}
-                  {
-                    {
-                      open: t.tests.startBtn,
-                      upcoming: t.manage.upcomingBtn,
-                      closed: t.manage.closedBtn,
-                    }[phaseOf(item)]
-                  }
-                </button>
+                <StartButton test={item} onStart={() => onSelectTest(item)} />
               </div>
             </div>
           ))}
@@ -753,5 +747,50 @@ export function TestsView({
         </div>
       )}
     </div>
+  );
+}
+
+/** Starts a test, or says why it cannot be started now. */
+function StartButton({ test, onStart }: { test: CustomTest; onStart: () => void }) {
+  const { t } = useLanguage();
+  const phase = phaseOf(test);
+  const Icon = phase === 'open' ? Play : Lock;
+  const label = {
+    open: t.tests.startBtn,
+    upcoming: t.manage.upcomingBtn,
+    closed: t.manage.closedBtn,
+  }[phase];
+  return (
+    <button
+      type="button"
+      disabled={phase !== 'open'}
+      onClick={onStart}
+      className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-accent hover:bg-accent-hover disabled:bg-subtle disabled:text-secondary rounded-lg transition-colors whitespace-nowrap shrink-0"
+    >
+      <Icon className="w-3.5 h-3.5" />
+      {label}
+    </button>
+  );
+}
+
+/** A published monthly contest, above the diagnostic test. */
+function ContestCard({ test, onStart }: { test: CustomTest; onStart: () => void }) {
+  const { t } = useLanguage();
+  return (
+    <section className="bg-surface border border-warn-line rounded-xl shadow-sm p-6 flex flex-col md:flex-row md:items-center gap-5">
+      <IconTile icon={Trophy} color="#F59E0B" />
+      <div className="flex-1 min-w-0">
+        <p className="text-xs font-semibold text-warn">{t.cadence.monthlyLong}</p>
+        <h2 className="text-base font-extrabold text-heading mt-0.5">{test.title}</h2>
+        <p className="text-sm text-secondary mt-1.5 leading-relaxed">{test.description}</p>
+        <p className="text-xs text-muted tabular-nums mt-1">
+          {questionCountOf(test)} {t.dashboard.questionsUnit} · {test.durationMin} {t.dashboard.minUnit}
+        </p>
+        <ScheduleNote test={test} />
+      </div>
+      <div className="self-start md:self-auto shrink-0">
+        <StartButton test={test} onStart={onStart} />
+      </div>
+    </section>
   );
 }
