@@ -217,6 +217,34 @@ export interface TranslationDictionary {
     correctOrder: string;
     sections: Record<SectionId, string>;
   };
+  practice: {
+    title: string;
+    cardDesc: string;
+    openBtn: string;
+    subtitle: string;
+    draftNote: string;
+    noDiagnostic: string;
+    diagnosticBtn: string;
+    fromDiagnostic: string;
+    task: (stage: number) => string;
+    questions: (count: number) => string;
+    done: string;
+    locked: (previous: number) => string;
+    sectionProgress: (done: number, total: number) => string;
+    notReady: string;
+    loadProgressError: string;
+    needed: (needed: number, total: number) => string;
+    finishBtn: string;
+    passedTitle: (stage: number) => string;
+    passedNext: (next: number) => string;
+    passedLast: string;
+    againTitle: string;
+    againText: (correct: number, needed: number, total: number) => string;
+    nextBtn: string;
+    repeatBtn: string;
+    backBtn: string;
+    saveError: string;
+  };
   analytics: {
     title: string;
     subtitle: string;
@@ -666,7 +694,7 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationDictionary> = {
       nextSections: 'Keyin:',
       pointsUnit: 'ball',
       sectionsTitle: 'Bólimler boyınsha nátiyje',
-      practiceBtn: 'Usı bólimnen shınıǵıw',
+      practiceBtn: 'Tapsırmalarǵa ótiw',
       saving: 'Nátiyje saqlanbaqta...',
       saved: 'Nátiyje saqlandı.',
       saveError: 'Nátiyje ele saqlanbadı, ol usı brauzerde turıptı.',
@@ -689,6 +717,34 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationDictionary> = {
         pedagogy: 'Ulıwma pedagogika',
         method: 'Matematika oqıtıw metodikası',
       },
+    },
+    practice: {
+      title: 'Izbe-iz tapsırmalar',
+      cardDesc: 'Hár bólim basqıshlarǵa bólingen: bir tapsırmanı orınlasańız, keyingisi ashıladı. Qayta tapsırıw sheklenbegen.',
+      openBtn: 'Tapsırmalardı ashıw',
+      subtitle: 'Hár bólimniń birinshi tapsırması ashıq. Keyingisi shama menen 70% durıs juwaptan soń ashıladı, qayta tapsırıw sheklenbegen.',
+      draftNote: 'Sorawlar joyba: metodist olardı ele tastıyıqlaǵan joq.',
+      noDiagnostic: 'Diagnostika testin tapsırsańız, bólimler sizge qolaylı tártipte turadı. Onsız da qálegen bólimnen baslawǵa boladı.',
+      diagnosticBtn: 'Diagnostikaǵa ótiw',
+      fromDiagnostic: 'Bólimler diagnostika nátiyjeńiz boyınsha tártiplengen.',
+      task: (n) => `${n}-tapsırma`,
+      questions: (n) => `${n} soraw`,
+      done: 'Orınlandı',
+      locked: (n) => `${n}-tapsırmadan keyin ashıladı`,
+      sectionProgress: (done, total) => `${done}/${total} orınlandı`,
+      notReady: 'Bul bólimlerge tapsırmalar ele qosılmaǵan:',
+      loadProgressError: 'Saqlanǵan nátiyjelerdi júklew múmkin bolmadı. Házir tek usı brauzerdegi nátiyjeler kórinip tur.',
+      needed: (need, total) => `Orınlaw ushın ${total} sorawdan ${need} durıs juwap kerek`,
+      finishBtn: 'Tekseriw',
+      passedTitle: (n) => `${n}-tapsırma orınlandı`,
+      passedNext: (n) => `${n}-tapsırma ashıq.`,
+      passedLast: 'Bul bólimdegi barlıq tapsırmalar orınlandı.',
+      againTitle: 'Jáne bir márte kóriń',
+      againText: (c, need, total) => `Durıs juwaplar: ${c}/${total}. Keyingisi ushın ${need} durıs juwap kerek. Tómendegi sheshimlerdi kórip, qayta tapsırıń.`,
+      nextBtn: 'Keyingi tapsırma',
+      repeatBtn: 'Qayta tapsırıw',
+      backBtn: 'Tapsırmalar dizimi',
+      saveError: 'Nátiyje bazaǵa ele saqlanbadı, ol usı brauzerde turıptı.',
     },
     analytics: {
       title: 'Kúnlik hám háptelik progres analizi',
@@ -1138,7 +1194,7 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationDictionary> = {
       nextSections: 'Keyin:',
       pointsUnit: 'ball',
       sectionsTitle: 'Bo‘limlar bo‘yicha natija',
-      practiceBtn: 'Shu bo‘limdan mashq',
+      practiceBtn: 'Topshiriqlarga o‘tish',
       saving: 'Natija saqlanmoqda...',
       saved: 'Natija saqlandi.',
       saveError: 'Natija hali saqlanmadi, u shu brauzerda turibdi.',
@@ -1161,6 +1217,34 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationDictionary> = {
         pedagogy: 'Umumiy pedagogika',
         method: 'Matematika o‘qitish metodikasi',
       },
+    },
+    practice: {
+      title: 'Ketma-ket topshiriqlar',
+      cardDesc: 'Har bir bo‘lim bosqichlarga bo‘lingan: bitta topshiriqni bajarsangiz, keyingisi ochiladi. Qayta topshirish cheklanmagan.',
+      openBtn: 'Topshiriqlarni ochish',
+      subtitle: 'Har bir bo‘limning birinchi topshirig‘i ochiq. Keyingisi taxminan 70% to‘g‘ri javobdan so‘ng ochiladi, qayta topshirish cheklanmagan.',
+      draftNote: 'Savollar loyiha: metodist ularni hali tasdiqlamagan.',
+      noDiagnostic: 'Diagnostika testini topshirsangiz, bo‘limlar sizga qulay tartibda turadi. Usiz ham istalgan bo‘limdan boshlash mumkin.',
+      diagnosticBtn: 'Diagnostikaga o‘tish',
+      fromDiagnostic: 'Bo‘limlar diagnostika natijangiz bo‘yicha tartiblangan.',
+      task: (n) => `${n}-topshiriq`,
+      questions: (n) => `${n} ta savol`,
+      done: 'Bajarildi',
+      locked: (n) => `${n}-topshiriqdan keyin ochiladi`,
+      sectionProgress: (done, total) => `${done}/${total} bajarildi`,
+      notReady: 'Bu bo‘limlarga topshiriqlar hali qo‘shilmagan:',
+      loadProgressError: 'Saqlangan natijalarni yuklab bo‘lmadi. Hozir faqat shu brauzerdagi natijalar ko‘rinib turibdi.',
+      needed: (need, total) => `Bajarish uchun ${total} ta savoldan ${need} tasiga to‘g‘ri javob kerak`,
+      finishBtn: 'Tekshirish',
+      passedTitle: (n) => `${n}-topshiriq bajarildi`,
+      passedNext: (n) => `${n}-topshiriq ochiq.`,
+      passedLast: 'Bu bo‘limdagi barcha topshiriqlar bajarildi.',
+      againTitle: 'Yana bir marta ko‘ring',
+      againText: (c, need, total) => `To‘g‘ri javoblar: ${c}/${total}. Keyingisi uchun ${need} ta to‘g‘ri javob kerak. Quyidagi yechimlarni ko‘rib, qayta topshiring.`,
+      nextBtn: 'Keyingi topshiriq',
+      repeatBtn: 'Qayta topshirish',
+      backBtn: 'Topshiriqlar ro‘yxati',
+      saveError: 'Natija bazaga hali saqlanmadi, u shu brauzerda turibdi.',
     },
     analytics: {
       title: 'Kunlik va haftalik progress tahlili',
@@ -1610,7 +1694,7 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationDictionary> = {
       nextSections: 'Затем:',
       pointsUnit: 'балл.',
       sectionsTitle: 'Результат по разделам',
-      practiceBtn: 'Тренировка по разделу',
+      practiceBtn: 'Перейти к заданиям',
       saving: 'Сохраняем результат...',
       saved: 'Результат сохранён.',
       saveError: 'Результат пока не сохранён, он остаётся в этом браузере.',
@@ -1633,6 +1717,34 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationDictionary> = {
         pedagogy: 'Общая педагогика',
         method: 'Методика преподавания математики',
       },
+    },
+    practice: {
+      title: 'Задания по шагам',
+      cardDesc: 'Каждый раздел разбит на этапы: выполнив одно задание, вы открываете следующее. Число попыток не ограничено.',
+      openBtn: 'Открыть задания',
+      subtitle: 'Первое задание каждого раздела открыто. Следующее открывается примерно после 70% верных ответов, число попыток не ограничено.',
+      draftNote: 'Вопросы в проекте: методист их ещё не утвердил.',
+      noDiagnostic: 'После диагностического теста разделы встанут в удобном для вас порядке. Но начать можно с любого раздела и без него.',
+      diagnosticBtn: 'Перейти к диагностике',
+      fromDiagnostic: 'Разделы упорядочены по результату вашей диагностики.',
+      task: (n) => `Задание ${n}`,
+      questions: (n) => `Вопросов: ${n}`,
+      done: 'Выполнено',
+      locked: (n) => `Откроется после задания ${n}`,
+      sectionProgress: (done, total) => `Выполнено ${done}/${total}`,
+      notReady: 'В эти разделы задания ещё не добавлены:',
+      loadProgressError: 'Не удалось загрузить сохранённые результаты. Сейчас видны только результаты из этого браузера.',
+      needed: (need, total) => `Нужно верных ответов: ${need} из ${total}`,
+      finishBtn: 'Проверить',
+      passedTitle: (n) => `Задание ${n} выполнено`,
+      passedNext: (n) => `Задание ${n} открыто.`,
+      passedLast: 'Все задания этого раздела выполнены.',
+      againTitle: 'Попробуйте ещё раз',
+      againText: (c, need, total) => `Верных ответов: ${c}/${total}. Чтобы открыть следующее, нужно ${need}. Посмотрите решения ниже и пройдите снова.`,
+      nextBtn: 'Следующее задание',
+      repeatBtn: 'Пройти снова',
+      backBtn: 'К списку заданий',
+      saveError: 'Результат пока не сохранён в базе, он остаётся в этом браузере.',
     },
     analytics: {
       title: 'Дневной и недельный анализ прогресса',

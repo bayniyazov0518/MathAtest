@@ -1,4 +1,6 @@
 import type { AppLanguage } from '../i18n/types';
+import type { Localized, QuestionBank } from '../attestation/bank';
+import type { CognitiveLevel, SectionId } from '../attestation/spec2026';
 import type { CustomTest, DiscussionTopic, MathQuestion, MathTopic } from '../types';
 
 export const TOPIC_LABELS: Record<MathTopic, string> = {
@@ -966,6 +968,76 @@ export function getMathQuestionBank(lang: AppLanguage = 'kaa'): MathQuestion[] {
     options: q.text[lang].options,
     explanation: q.text[lang].explanation,
   }));
+}
+
+/** Where each question belongs in the 2026 specification; not yet checked by the methodist. */
+const SPEC_PLACE: Record<string, [SectionId, CognitiveLevel]> = {
+  'alg-1': ['equations', 'apply'],
+  'alg-2': ['equations', 'apply'],
+  'alg-3': ['equations', 'apply'],
+  'alg-4': ['equations', 'apply'],
+  'alg-5': ['progressions', 'apply'],
+  'alg-6': ['equations', 'apply'],
+  'ana-1': ['analysis', 'apply'],
+  'ana-2': ['analysis', 'apply'],
+  'ana-3': ['analysis', 'apply'],
+  'ana-4': ['analysis', 'apply'],
+  'ana-5': ['analysis', 'apply'],
+  'ana-6': ['analysis', 'apply'],
+  'geo-1': ['planimetry', 'apply'],
+  'geo-2': ['planimetry', 'apply'],
+  'geo-3': ['planimetry', 'apply'],
+  'geo-4': ['stereometry', 'apply'],
+  'geo-5': ['planimetry', 'apply'],
+  'geo-6': ['planimetry', 'apply'],
+  'ste-1': ['stereometry', 'apply'],
+  'ste-2': ['stereometry', 'apply'],
+  'ste-3': ['stereometry', 'apply'],
+  'ste-4': ['stereometry', 'apply'],
+  'ste-5': ['stereometry', 'apply'],
+  'tri-1': ['expressions', 'apply'],
+  'tri-2': ['expressions', 'apply'],
+  'tri-3': ['equations', 'apply'],
+  'tri-4': ['expressions', 'apply'],
+  'tri-5': ['analysis', 'apply'],
+  'tri-6': ['expressions', 'apply'],
+  'met-1': ['pedagogy', 'know'],
+  'met-2': ['method', 'know'],
+  'met-3': ['pedagogy', 'know'],
+  'met-4': ['method', 'know'],
+  'met-5': ['pedagogy', 'know'],
+  'met-6': ['method', 'know'],
+};
+
+/** The same questions as a practice bank, for the step-by-step tasks. */
+export function getStarterPracticeBank(): QuestionBank {
+  const perLang = (pick: (text: LocalizedQuestionText) => string, q: TrilingualQuestion): Localized => ({
+    kaa: pick(q.text.kaa),
+    uz: pick(q.text.uz),
+    ru: pick(q.text.ru),
+  });
+  return {
+    id: 'starter-practice',
+    spec: 'matematika-2026',
+    title: { kaa: 'Dáslepki sorawlar', uz: 'Dastlabki savollar', ru: 'Начальные вопросы' },
+    use: 'practice',
+    status: 'draft',
+    questions: TRILINGUAL_BANK.map((q) => {
+      const [section, level] = SPEC_PLACE[q.id];
+      const options = [0, 1, 2, 3].map((index) => perLang((text) => text.options[index], q));
+      return {
+        id: q.id,
+        section,
+        level,
+        difficulty: q.difficulty,
+        type: 'Y1',
+        prompt: perLang((text) => text.prompt, q),
+        correct: options[q.correctIndex],
+        wrong: options.filter((_, index) => index !== q.correctIndex),
+        solution: perLang((text) => text.explanation, q),
+      };
+    }),
+  };
 }
 
 export const MATH_QUESTION_BANK: MathQuestion[] = getMathQuestionBank('kaa');

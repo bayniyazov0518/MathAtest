@@ -24,6 +24,7 @@ import type {
 import { ALL_TOPICS } from '../data/mathQuestionBank';
 import { useLanguage } from '../i18n/LanguageContext';
 import { DiagnosticCard, DiagnosticView } from './DiagnosticView';
+import { PracticeCard, PracticeView } from './PracticeView';
 import { MathText } from './MathText';
 import { formatDuration, getReadinessStatus } from '../utils/dateUtils';
 import { submitTestAttempt } from '../services/firestoreService';
@@ -55,6 +56,8 @@ export function TestsView({
 
   const [diagnostic, setDiagnostic] = useState<{ restart: boolean } | null>(null);
 
+  const [practice, setPractice] = useState(false);
+
   const [currentIdx, setCurrentIdx] = useState(0);
   const [answers, setAnswers] = useState<Record<number, number>>({});
   const [flagged, setFlagged] = useState<Record<number, boolean>>({});
@@ -74,6 +77,7 @@ export function TestsView({
   useEffect(() => {
     if (activeTest) {
       setDiagnostic(null);
+      setPractice(false);
       setCurrentIdx(0);
       setAnswers({});
       setFlagged({});
@@ -99,11 +103,6 @@ export function TestsView({
       return true;
     });
   }, [tests, cadenceFilter, topicFilter]);
-
-  const practiceTopics = useMemo(
-    () => new Set(tests.map((item) => item.topic).filter((topic) => topic !== 'all')),
-    [tests]
-  );
 
   const handleSubmitTest = async () => {
     if (!activeTest || submitting) return;
@@ -538,13 +537,27 @@ export function TestsView({
       <DiagnosticView
         profile={profile}
         restart={diagnostic.restart}
-        practiceTopics={practiceTopics}
         onClose={() => setDiagnostic(null)}
         onSaved={onAttemptSaved}
-        onPractice={(topic) => {
-          setCadenceFilter('all');
-          setTopicFilter(topic);
+        onPractice={() => {
           setDiagnostic(null);
+          setPractice(true);
+        }}
+        onAskInDiscussion={onAskInDiscussion}
+      />
+    );
+  }
+
+  // --- STEP-BY-STEP TASKS ---
+  if (practice) {
+    return (
+      <PracticeView
+        profile={profile}
+        attempts={attempts}
+        onClose={() => setPractice(false)}
+        onOpenDiagnostic={() => {
+          setPractice(false);
+          setDiagnostic({ restart: false });
         }}
         onAskInDiscussion={onAskInDiscussion}
       />
@@ -564,6 +577,7 @@ export function TestsView({
         attempts={attempts}
         onOpen={(restart) => setDiagnostic({ restart })}
       />
+      <PracticeCard onOpen={() => setPractice(true)} />
 
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="inline-flex flex-wrap items-center gap-1 p-[3px] bg-subtle border border-line rounded-[10px] self-start">

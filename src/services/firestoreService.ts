@@ -40,6 +40,13 @@ import {
   totals,
   type SectionResults,
 } from '../attestation/diagnostic';
+import {
+  passAttemptId,
+  passOf,
+  PRACTICE_TEST_ID,
+  toPassBreakdown,
+  type PracticePass,
+} from '../attestation/practice';
 import { correctTerms } from '../utils/terminology';
 
 function makeSafeId(prefix: string): string {
@@ -221,25 +228,77 @@ export async function saveDiagnosticAttempt(params: {
   durationSec: number;
   finishedAt: number;
 }): Promise<void> {
-  const { profile, attemptId, sections } = params;
-  const { correct, total } = totals(sections);
-  const finished = new Date(params.finishedAt);
+  const { correct, total } = totals(params.sections);
+  await saveOnce(params.profile, params.attemptId, {
+    testId: DIAGNOSTIC_TEST_ID,
+    testTitle: params.title,
+    cadence: 'full',
+    correctCount: correct,
+    totalCount: total,
+    durationSec: params.durationSec,
+    finishedAt: params.finishedAt,
+    topicBreakdown: toTopicBreakdown(params.sections),
+  });
+}
+
+/** Saves a passed practice stage; like the diagnostic, it does not touch the ranking. */
+export async function savePracticePass(
+  profile: TeacherProfile,
+  pass: PracticePass,
+  title: string
+): Promise<void> {
+  await saveOnce(profile, passAttemptId(profile.uid, pass), {
+    testId: PRACTICE_TEST_ID,
+    testTitle: title,
+    cadence: 'daily',
+    correctCount: pass.correct,
+    totalCount: pass.total,
+    durationSec: pass.durationSec,
+    finishedAt: pass.finishedAt,
+    topicBreakdown: toPassBreakdown(pass),
+  });
+}
+
+export async function fetchPracticePasses(uid: string): Promise<PracticePass[]> {
+  try {
+    const snap = await getDocs(
+      query(
+        collection(db, 'attempts'),
+        where('uid', '==', uid),
+        where('testId', '==', PRACTICE_TEST_ID),
+        limit(500)
+      )
+    );
+    return snap.docs
+      .map((d) => passOf(d.data() as TestAttempt))
+      .filter((pass): pass is PracticePass => pass !== null);
+  } catch (error) {
+    handleFirestoreError(error, OperationType.LIST, 'attempts');
+  }
+}
+
+async function saveOnce(
+  profile: TeacherProfile,
+  attemptId: string,
+  data: Pick<
+    TestAttempt,
+    'testId' | 'testTitle' | 'cadence' | 'correctCount' | 'totalCount' | 'durationSec' | 'topicBreakdown'
+  > & { finishedAt: number }
+): Promise<void> {
+  const { finishedAt, ...rest } = data;
+  const finished = new Date(finishedAt);
   const ref = doc(db, 'attempts', attemptId);
   try {
     await setDoc(ref, {
       uid: profile.uid,
       displayName: profile.displayName.slice(0, 80),
-      testId: DIAGNOSTIC_TEST_ID,
-      testTitle: params.title.slice(0, 140),
+      ...rest,
+      testTitle: data.testTitle.slice(0, 140),
       topic: 'all',
-      cadence: 'full',
-      scorePercent: Math.round((correct / Math.max(1, total)) * 100),
-      correctCount: correct,
-      totalCount: total,
-      durationSec: params.durationSec,
+      scorePercent: Math.round((data.correctCount / Math.max(1, data.totalCount)) * 100),
+      durationSec: Math.min(14400, data.durationSec),
       dayKey: getDayKey(finished),
       weekKey: getWeekKey(finished),
-      topicBreakdown: toTopicBreakdown(sections),
       cohortGroup: COHORT_GROUP,
       createdAt: serverTimestamp(),
     });
@@ -443,7 +502,7 @@ export async function fetchUserAttempts(
     const rows = snap.docs.map((d) => ({
       id: d.id,
       ...(d.data() as Omit<TestAttempt, 'id'>),
-    }));
+    })).filter((row) => row.testId !== PRACTICE_TEST_ID); // Passed stages are not test results.
     rows.sort((a, b) => {
       const ta = a.createdAt?.toMillis?.() ?? 0;
       const tb = b.createdAt?.toMillis?.() ?? 0;
