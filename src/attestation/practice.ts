@@ -2,26 +2,52 @@ import type { AttemptBreakdown, TestAttempt } from '../types';
 import type { BankQuestion, QuestionBank } from './bank';
 import { SECTION_TOPIC, studyOrder, type SectionResults } from './diagnostic';
 import { SECTION_IDS, type SectionId } from './spec2026';
+import stagePlans from './stages.json';
 import { storageFor } from '../utils/guest';
 
 /**
- * Practice tasks: each section is a row of stages, and passing one opens the next.
+ * Practice tasks: each section has stages on three levels, and passing one opens the next.
  * Only passed stages are saved, once each, as attempts with this test id.
  */
 export const PRACTICE_TEST_ID = 'practice';
 
 const PASS_SHARE = 0.7;
-/** With fewer questions than this a section has no stages yet. */
-export const MIN_STAGE_QUESTIONS = 3;
-const TARGET_STAGE_QUESTIONS = 4;
 
-export type SectionStages = Partial<Record<SectionId, BankQuestion[][]>>;
-/** How many stages, counted from the first, are passed in each section. */
-export type PracticeProgress = Partial<Record<SectionId, number>>;
+export const TIER_IDS = ['basic', 'exam', 'composite'] as const;
+export type Tier = (typeof TIER_IDS)[number];
+
+/**
+ * One line of stages.json. Its place in the section's list, counted from 1, is the stage number
+ * saved with a teacher's result. So the file only grows at the end of each list: changing or
+ * moving a published stage would change what teachers have already passed.
+ */
+export interface StagePlan {
+  tier: Tier;
+  /** The stage that opens this one. Without it the stage is open from the start. */
+  after?: number;
+  /** Question ids. */
+  questions: string[];
+}
+export type StagePlans = Partial<Record<SectionId, StagePlan[]>>;
+
+export interface Stage {
+  /** The permanent number that is saved. */
+  stage: number;
+  tier: Tier;
+  /** Place within the level, counted from 1; this is the number people see. */
+  number: number;
+  after?: number;
+  questions: BankQuestion[];
+}
+
+/** In the order they are shown: level by level. */
+export type SectionStages = Partial<Record<SectionId, Stage[]>>;
+/** The permanent numbers of the passed stages in each section. */
+export type PracticeProgress = Partial<Record<SectionId, ReadonlySet<number>>>;
 
 export interface PracticePass {
   section: SectionId;
-  /** Counted from 1. */
+  /** The permanent number, see StagePlan. */
   stage: number;
   correct: number;
   total: number;
@@ -34,35 +60,66 @@ export function neededToPass(total: number): number {
   return Math.round(total * PASS_SHARE);
 }
 
-/**
- * Splits every section into stages of 3 to 5 questions, from easy to hard. New questions
- * only ever add stages, so nothing a teacher has already opened closes again.
- */
-export function buildStages(banks: QuestionBank[]): SectionStages {
-  const difficulty = ['easy', 'medium', 'hard'];
-  const all = banks.flatMap((bank) => bank.questions);
+/** Fills the planned stages with their questions. A stage with a missing question is left out. */
+export function buildStages(
+  banks: QuestionBank[],
+  plans: StagePlans = stagePlans as StagePlans
+): SectionStages {
+  const byId = new Map(banks.flatMap((bank) => bank.questions).map((q) => [q.id, q]));
   const result: SectionStages = {};
   for (const section of SECTION_IDS) {
-    const questions = all
-      .filter((q) => q.section === section)
-      .sort((a, b) => difficulty.indexOf(a.difficulty) - difficulty.indexOf(b.difficulty));
-    if (questions.length < MIN_STAGE_QUESTIONS) continue;
-    const count = Math.max(1, Math.round(questions.length / TARGET_STAGE_QUESTIONS));
-    const at = (i: number) => Math.round((i * questions.length) / count);
-    result[section] = Array.from({ length: count }, (_, i) => questions.slice(at(i), at(i + 1)));
+    const planned = (plans[section] ?? []).map((plan, i) => ({ ...plan, stage: i + 1 }));
+    const stages = TIER_IDS.flatMap((tier) =>
+      planned
+        .filter((plan) => plan.tier === tier)
+        .map((plan, i): Stage => ({
+          ...plan,
+          number: i + 1,
+          questions: plan.questions.flatMap((id) => byId.get(id) ?? []),
+        }))
+        .filter(({ stage, questions }) => questions.length === planned[stage - 1].questions.length)
+    );
+    if (stages.length) result[section] = stages;
   }
   return result;
 }
 
-export function isStageOpen(progress: PracticeProgress, section: SectionId, stage: number): boolean {
-  return stage <= (progress[section] ?? 0) + 1;
+export function isPassed(progress: PracticeProgress, section: SectionId, stage: number): boolean {
+  return progress[section]?.has(stage) ?? false;
 }
 
-/** A stage opens only after the one before it, so the highest passed stage says it all. */
-export function progressOf(passes: PracticePass[]): PracticeProgress {
-  const progress: PracticeProgress = {};
+export function isStageOpen(
+  progress: PracticeProgress,
+  section: SectionId,
+  { stage, after }: Pick<Stage, 'stage' | 'after'>
+): boolean {
+  return after === undefined || isPassed(progress, section, after) || isPassed(progress, section, stage);
+}
+
+/** The next open stage not passed yet, in the order shown; after the last one it starts over. */
+export function nextStage(
+  stages: Stage[],
+  progress: PracticeProgress,
+  section: SectionId,
+  current?: number
+): Stage | undefined {
+  const from = stages.findIndex(({ stage }) => stage === current) + 1;
+  return [...stages.slice(from), ...stages.slice(0, from)].find(
+    (item) => isStageOpen(progress, section, item) && !isPassed(progress, section, item.stage)
+  );
+}
+
+/** A stage opens only after another one, so passing it counts for all those before it too. */
+export function progressOf(
+  passes: Pick<PracticePass, 'section' | 'stage'>[],
+  plans: StagePlans = stagePlans as StagePlans
+): PracticeProgress {
+  const progress: Partial<Record<SectionId, Set<number>>> = {};
   for (const { section, stage } of passes) {
-    progress[section] = Math.max(progress[section] ?? 0, stage);
+    const passed = (progress[section] ??= new Set());
+    for (let n: number | undefined = stage; n && !passed.has(n); n = plans[section]?.[n - 1]?.after) {
+      passed.add(n);
+    }
   }
   return progress;
 }

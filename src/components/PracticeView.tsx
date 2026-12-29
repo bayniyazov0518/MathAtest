@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, ArrowRight, Check, ListChecks, Lock, Play, RotateCcw } from 'lucide-react';
 import type { DiscussionTopic, TeacherProfile, TestAttempt } from '../types';
-import { localize, promptText, type BankQuestion, type QuestionBank } from '../attestation/bank';
+import { localize, promptText, type QuestionBank } from '../attestation/bank';
 import {
   correctText,
   createSession,
@@ -19,13 +19,17 @@ import {
 import { loadBanks, loadStarterBank } from '../attestation/loadBanks';
 import {
   buildStages,
+  isPassed,
   isStageOpen,
   loadPasses,
   neededToPass,
+  nextStage,
   practiceOrder,
   progressOf,
   storePass,
+  TIER_IDS,
   type PracticePass,
+  type Stage,
 } from '../attestation/practice';
 import { SECTION_IDS, type SectionId } from '../attestation/spec2026';
 import { useLanguage } from '../i18n/LanguageContext';
@@ -54,6 +58,9 @@ export function PracticeCard({ onOpen }: { onOpen: () => void }) {
     </div>
   );
 }
+
+const stageTitle = (t: ReturnType<typeof useLanguage>['t'], section: SectionId, { tier, number }: Stage) =>
+  `${t.diagnostic.sections[section]}. ${t.practice.tiers[tier]}: ${t.practice.task(number)}`;
 
 /** The newest diagnostic result, including one that has not reached the database yet. */
 function latestDiagnostic(
@@ -95,12 +102,10 @@ export function PracticeView({
   const [banks, setBanks] = useState<{ practice: QuestionBank[]; diagnostic: QuestionBank[] }>();
   const [failed, setFailed] = useState(false);
   const [passes, setPasses] = useState<PracticePass[]>(() => loadPasses(uid));
+  const [savedPasses, setSavedPasses] = useState<PracticePass[]>();
   const [progressReady, setProgressReady] = useState(false);
   const [progressFailed, setProgressFailed] = useState(false);
-  const [current, setCurrent] = useState<{ section: SectionId; stage: number } | null>(null);
-
-  const passTitle = (pass: { section: SectionId; stage: number }) =>
-    `${t.diagnostic.sections[pass.section]}: ${p.task(pass.stage)}`;
+  const [current, setCurrent] = useState<{ section: SectionId; stage: Stage } | null>(null);
 
   const load = useCallback(() => {
     setFailed(false);
@@ -117,12 +122,7 @@ export function PracticeView({
     try {
       const saved = await fetchPracticePasses(uid);
       setPasses((prev) => [...prev, ...saved]);
-      // Send again whatever an earlier failed save left only in this browser.
-      const isSaved = (pass: PracticePass) =>
-        saved.some((item) => item.section === pass.section && item.stage === pass.stage);
-      for (const pass of loadPasses(uid)) {
-        if (!isSaved(pass)) savePracticePass(profile, pass, passTitle(pass)).catch(() => undefined);
-      }
+      setSavedPasses(saved);
     } catch {
       setProgressFailed(true);
     } finally {
@@ -132,6 +132,21 @@ export function PracticeView({
   useEffect(() => void loadProgress(), [loadProgress]);
 
   const stages = useMemo(() => banks && buildStages(banks.practice), [banks]);
+
+  // Send again whatever an earlier failed save left only in this browser.
+  useEffect(() => {
+    if (!stages || !savedPasses) return;
+    for (const pass of loadPasses(uid)) {
+      const stage = stages[pass.section]?.find((item) => item.stage === pass.stage);
+      const isSaved = savedPasses.some(
+        (item) => item.section === pass.section && item.stage === pass.stage
+      );
+      if (stage && !isSaved) {
+        savePracticePass(profile, pass, stageTitle(t, pass.section, stage)).catch(() => undefined);
+      }
+    }
+  }, [stages, savedPasses]);
+
   const diagnostic = useMemo(
     () => banks && latestDiagnostic(uid, attempts, banks.diagnostic),
     [uid, attempts, banks]
@@ -167,20 +182,20 @@ export function PracticeView({
 
   if (current) {
     const { section, stage } = current;
+    const next = nextStage(stages[section]!, progress, section, stage.stage);
     return (
       <StageView
-        key={`${section}-${stage}`}
+        key={`${section}-${stage.stage}`}
         section={section}
         stage={stage}
-        questions={stages[section]![stage - 1]}
-        hasNext={stage < stages[section]!.length}
+        next={next}
         draft={draft}
         onPassed={(pass) => {
           storePass(uid, pass);
           setPasses((prev) => [...prev, pass]);
-          return savePracticePass(profile, pass, passTitle(pass));
+          return savePracticePass(profile, pass, stageTitle(t, section, stage));
         }}
-        onNext={() => setCurrent({ section, stage: stage + 1 })}
+        onNext={() => next && setCurrent({ section, stage: next })}
         onBack={() => setCurrent(null)}
         onAskInDiscussion={onAskInDiscussion}
       />
@@ -190,7 +205,8 @@ export function PracticeView({
   const order = practiceOrder(diagnostic ?? null);
   const ready = order.filter((id) => stages[id]);
   const notReady = SECTION_IDS.filter((id) => !stages[id]);
-  const doneIn = (id: SectionId) => Math.min(progress[id] ?? 0, stages[id]!.length);
+  const doneIn = (id: SectionId) =>
+    stages[id]!.filter((item) => isPassed(progress, id, item.stage)).length;
   const start = diagnostic ? ready.find((id) => doneIn(id) < stages[id]!.length) : undefined;
 
   return (
@@ -254,43 +270,30 @@ export function PracticeView({
                 {p.sectionProgress(doneIn(id), stages[id]!.length)}
               </span>
             </div>
-            <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-              {stages[id]!.map((questions, index) => {
-                const stage = index + 1;
-                const done = stage <= doneIn(id);
-                const open = isStageOpen(progress, id, stage);
-                const Icon = done ? Check : open ? Play : Lock;
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-x-4 gap-y-5">
+              {TIER_IDS.map((tier) => {
+                const row = stages[id]!.filter((item) => item.tier === tier);
+                if (!row.length) return null;
                 return (
-                  <li key={stage}>
-                    <button
-                      type="button"
-                      disabled={!open}
-                      onClick={() => setCurrent({ section: id, stage })}
-                      className={`w-full h-full text-left px-4 py-3.5 rounded-lg border transition-colors flex items-center gap-3.5 ${
-                        done
-                          ? 'border-ok-line bg-ok-soft'
-                          : open
-                            ? 'border-accent bg-accent-soft'
-                            : 'border-line bg-page cursor-not-allowed'
-                      }`}
-                    >
-                      <Icon
-                        aria-hidden="true"
-                        className={`w-4 h-4 shrink-0 ${done ? 'text-ok' : open ? 'text-accent-ink' : 'text-muted'}`}
-                      />
-                      <span className="min-w-0">
-                        <span className={`block text-sm font-semibold ${open ? 'text-heading' : 'text-secondary'}`}>
-                          {p.task(stage)}
-                        </span>
-                        <span className="block text-xs text-secondary mt-0.5">
-                          {done ? p.done : open ? p.questions(questions.length) : p.locked(stage - 1)}
-                        </span>
-                      </span>
-                    </button>
-                  </li>
+                  <div key={tier}>
+                    <h3 className="text-xs font-semibold text-secondary mb-2">{p.tiers[tier]}</h3>
+                    <ol className="space-y-2">
+                      {row.map((item) => (
+                        <li key={item.stage}>
+                          <StageButton
+                            item={item}
+                            done={isPassed(progress, id, item.stage)}
+                            open={isStageOpen(progress, id, item)}
+                            opensAfter={stages[id]!.find(({ stage }) => stage === item.after)}
+                            onOpen={() => setCurrent({ section: id, stage: item })}
+                          />
+                        </li>
+                      ))}
+                    </ol>
+                  </div>
                 );
               })}
-            </ol>
+            </div>
           </section>
         ))}
       </div>
@@ -304,11 +307,60 @@ export function PracticeView({
   );
 }
 
+function StageButton({
+  item,
+  done,
+  open,
+  opensAfter,
+  onOpen,
+}: {
+  item: Stage;
+  done: boolean;
+  open: boolean;
+  opensAfter: Stage | undefined;
+  onOpen: () => void;
+}) {
+  const { t } = useLanguage();
+  const p = t.practice;
+  const Icon = done ? Check : open ? Play : Lock;
+  const locked =
+    opensAfter &&
+    (opensAfter.tier === item.tier
+      ? p.locked(opensAfter.number)
+      : p.lockedByTier(p.tiers[opensAfter.tier], opensAfter.number));
+  return (
+    <button
+      type="button"
+      disabled={!open}
+      onClick={onOpen}
+      className={`w-full text-left px-4 py-3 rounded-lg border transition-colors flex items-center gap-3.5 ${
+        done
+          ? 'border-ok-line bg-ok-soft'
+          : open
+            ? 'border-accent bg-accent-soft'
+            : 'border-line bg-page cursor-not-allowed'
+      }`}
+    >
+      <Icon
+        aria-hidden="true"
+        className={`w-4 h-4 shrink-0 ${done ? 'text-ok' : open ? 'text-accent-ink' : 'text-muted'}`}
+      />
+      <span className="min-w-0">
+        <span className={`block text-sm font-semibold ${open ? 'text-heading' : 'text-secondary'}`}>
+          {p.task(item.number)}
+        </span>
+        <span className="block text-xs text-secondary mt-0.5">
+          {done ? p.done : open ? p.questions(item.questions.length) : locked}
+        </span>
+      </span>
+    </button>
+  );
+}
+
 function StageView({
   section,
   stage,
-  questions,
-  hasNext,
+  next,
   draft,
   onPassed,
   onNext,
@@ -316,9 +368,9 @@ function StageView({
   onAskInDiscussion,
 }: {
   section: SectionId;
-  stage: number;
-  questions: BankQuestion[];
-  hasNext: boolean;
+  stage: Stage;
+  /** What to do after this one; unknown until it is passed. */
+  next: Stage | undefined;
   draft: boolean;
   onPassed: (pass: PracticePass) => Promise<void>;
   onNext: () => void;
@@ -327,13 +379,14 @@ function StageView({
 }) {
   const { t, lang } = useLanguage();
   const p = t.practice;
+  const { questions } = stage;
   const [session, setSession] = useState<DiagnosticSession>(() => createSession(questions));
   const [index, setIndex] = useState(0);
   const [pass, setPass] = useState<PracticePass | null>(null);
   const [saveFailed, setSaveFailed] = useState(false);
 
   const needed = neededToPass(questions.length);
-  const title = `${t.diagnostic.sections[section]}: ${p.task(stage)}`;
+  const title = stageTitle(t, section, stage);
 
   const save = (passed: PracticePass) => {
     setSaveFailed(false);
@@ -348,7 +401,7 @@ function StageView({
     if (result.correct < needed) return;
     const passed = {
       section,
-      stage,
+      stage: stage.stage,
       ...result,
       durationSec: durationSec(finished),
       finishedAt: finished.finishedAt,
@@ -372,12 +425,12 @@ function StageView({
         <div className={`${CARD} p-6 ${pass ? 'border-ok-line' : ''}`} role="status">
           <p className="text-xs text-muted">{title}</p>
           <h1 className="text-xl font-extrabold text-heading mt-1">
-            {pass ? p.passedTitle(stage) : p.againTitle}
+            {pass ? p.passedTitle(stage.number) : p.againTitle}
           </h1>
           <p className="text-sm text-secondary mt-1.5 leading-relaxed">
             {pass
               ? `${t.tests.correctAnswersLabel}: ${correct}/${questions.length}. ${
-                  hasNext ? p.passedNext(stage + 1) : p.passedLast
+                  next ? p.passedNext(p.tiers[next.tier], next.number) : p.passedLast
                 }`
               : p.againText(correct, needed, questions.length)}
           </p>
@@ -394,7 +447,7 @@ function StageView({
             </p>
           )}
           <div className="flex flex-wrap gap-2 mt-5">
-            {pass && hasNext && (
+            {pass && next && (
               <button type="button" onClick={onNext} className="btn btn-sm btn-primary">
                 {p.nextBtn}
                 <ArrowRight className="w-4 h-4" />
