@@ -461,7 +461,7 @@
   }
 }
 
-/* KaTeX sets formulas 21% larger than the text, which is too much next to DM Sans. */
+/* KaTeX sets formulas 21% larger than the text, which is too much next to the text font. */
 .katex {
   font-size: 1.12em;
 }
