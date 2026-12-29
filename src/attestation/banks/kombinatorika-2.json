@@ -1,0 +1,915 @@
+{
+  "id": "kombinatorika-2",
+  "spec": "matematika-2026",
+  "title": {
+    "kaa": "Kombinatorika 2",
+    "uz": "Kombinatorika 2",
+    "ru": "Комбинаторика 2"
+  },
+  "use": "practice",
+  "status": "draft",
+  "questions": [
+    {
+      "id": "cmb2-01",
+      "section": "combinatorics",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "easy",
+      "prompt": {
+        "kaa": "6!/4! ańlatpasınıń mánisin tabıń.",
+        "uz": "6!/4! ifodaning qiymatini toping.",
+        "ru": "Найдите значение выражения 6!/4!."
+      },
+      "correct": "30",
+      "wrong": [
+        "2",
+        "12",
+        "24"
+      ],
+      "solution": "6 · 5 = 30.",
+      "solutionSteps": [
+        {
+          "title": {
+            "kaa": "Ańlatpanı ápiwayılastıramız.",
+            "uz": "Ifodani soddalashtiramiz.",
+            "ru": "Упрощаем выражение."
+          },
+          "reason": {
+            "kaa": "6! = 6 · 5 · 4!, sonlıqtan 4! qısqaradı.",
+            "uz": "6! = 6 · 5 · 4!, shuning uchun 4! qisqaradi.",
+            "ru": "6! = 6 · 5 · 4!, поэтому 4! сокращается."
+          },
+          "calc": "6!/4! = 6 · 5"
+        },
+        {
+          "title": {
+            "kaa": "Mánisin esaplaymız.",
+            "uz": "Qiymatini hisoblaymiz.",
+            "ru": "Вычисляем значение."
+          },
+          "calc": "6 · 5 = 30"
+        }
+      ]
+    },
+    {
+      "id": "cmb2-02",
+      "section": "combinatorics",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "easy",
+      "prompt": {
+        "kaa": "Dúkanda 3 túrli kóylek hám 4 túrli shalbar bar. Bir kóylek hám bir shalbardan ibarat jıynaqtı neshe usıl menen tańlawǵa boladı?",
+        "uz": "Do‘konda 3 xil ko‘ylak va 4 xil shim bor. Bitta ko‘ylak va bitta shimdan iborat to‘plamni necha usulda tanlash mumkin?",
+        "ru": "В магазине 3 вида рубашек и 4 вида брюк. Сколькими способами можно выбрать комплект из одной рубашки и одних брюк?"
+      },
+      "correct": "12",
+      "wrong": [
+        "7",
+        "24",
+        "81"
+      ],
+      "solution": "3 · 4 = 12.",
+      "solutionSteps": [
+        {
+          "title": {
+            "kaa": "Kóbeytiw qaǵıydasın qollanamız.",
+            "uz": "Ko‘paytirish qoidasini qo‘llaymiz.",
+            "ru": "Применяем правило умножения."
+          },
+          "reason": {
+            "kaa": "Hár kóylekke 4 shalbardıń qálegenin tańlawǵa boladı.",
+            "uz": "Har bir ko‘ylakka 4 ta shimning istalganini tanlash mumkin.",
+            "ru": "К каждой рубашке подходят любые из 4 брюк."
+          },
+          "calc": "3 · 4 = 12"
+        }
+      ]
+    },
+    {
+      "id": "cmb2-03",
+      "section": "combinatorics",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "easy",
+      "prompt": {
+        "kaa": "$C_8^6$ nıń mánisin tabıń.",
+        "uz": "$C_8^6$ ning qiymatini toping.",
+        "ru": "Найдите значение $C_8^6$."
+      },
+      "correct": "28",
+      "wrong": [
+        "14",
+        "48",
+        "56"
+      ],
+      "solution": "$C_8^6 = C_8^2 = \\dfrac{8 \\cdot 7}{2} = 28$",
+      "solutionSteps": [
+        {
+          "title": {
+            "kaa": "Formulanı qollanamız.",
+            "uz": "Formulani qo‘llaymiz.",
+            "ru": "Применяем формулу."
+          },
+          "reason": {
+            "kaa": "8 den 6 nı tańlaw — qalatuǵın 2 ni tańlaw menen birdey.",
+            "uz": "8 tadan 6 tani tanlash — qoladigan 2 tani tanlash bilan bir xil.",
+            "ru": "Выбрать 6 из 8 — то же, что выбрать 2 оставшихся."
+          },
+          "calc": "$C_8^6 = C_8^2$"
+        },
+        {
+          "title": {
+            "kaa": "Mánisin esaplaymız.",
+            "uz": "Qiymatini hisoblaymiz.",
+            "ru": "Вычисляем значение."
+          },
+          "calc": "(8 · 7)/2 = 28"
+        }
+      ]
+    },
+    {
+      "id": "cmb2-04",
+      "section": "combinatorics",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "easy",
+      "prompt": {
+        "kaa": "Dóńes jetimúyeshliktiń neshe diagonalı bar?",
+        "uz": "Qavariq yettiburchakning nechta diagonali bor?",
+        "ru": "Сколько диагоналей у выпуклого семиугольника?"
+      },
+      "correct": "14",
+      "wrong": [
+        "7",
+        "21",
+        "28"
+      ],
+      "solution": "7 · (7 − 3)/2 = 14.",
+      "solutionSteps": [
+        {
+          "title": {
+            "kaa": "Bir tóbeden shıǵatuǵın diagonallardı sanaymız.",
+            "uz": "Bir uchdan chiqadigan diagonallarni sanaymiz.",
+            "ru": "Считаем диагонали из одной вершины."
+          },
+          "reason": {
+            "kaa": "Tóbe ózi hám eki qońsısı menen tutastırılmaydı.",
+            "uz": "Uch o‘zi va ikki qo‘shnisi bilan tutashtirilmaydi.",
+            "ru": "Вершина не соединяется диагональю с собой и двумя соседними."
+          },
+          "calc": "7 − 3 = 4"
+        },
+        {
+          "title": {
+            "kaa": "Juwaptı tabamız.",
+            "uz": "Javobni topamiz.",
+            "ru": "Находим ответ."
+          },
+          "reason": {
+            "kaa": "Hár diagonal eki tóbeden eki márte sanaladı.",
+            "uz": "Har bir diagonal ikki uchdan ikki marta sanaladi.",
+            "ru": "Каждая диагональ посчитана дважды."
+          },
+          "calc": "(7 · 4)/2 = 14"
+        }
+      ]
+    },
+    {
+      "id": "cmb2-05",
+      "section": "combinatorics",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "hard",
+      "prompt": {
+        "kaa": "Eki parallel tuwrınıń birinde 4, ekinshisinde 5 noqat belgilengen. Tóbeleri usı noqatlarda bolǵan neshe úshmúyeshlik bar?",
+        "uz": "Ikki parallel to‘g‘ri chiziqning birida 4 ta, ikkinchisida 5 ta nuqta belgilangan. Uchlari shu nuqtalarda bo‘lgan nechta uchburchak bor?",
+        "ru": "На одной из двух параллельных прямых отмечены 4 точки, на другой — 5. Сколько существует треугольников с вершинами в этих точках?"
+      },
+      "correct": "70",
+      "wrong": [
+        "40",
+        "60",
+        "84"
+      ],
+      "solution": "$C_4^2 \\cdot 5 + 4 \\cdot C_5^2 = 30 + 40 = 70$",
+      "figures": {
+        "main": {
+          "alt": {
+            "kaa": "Eki parallel tuwrı: joqarısında 4 noqat, tómeninde 5 noqat.",
+            "uz": "Ikki parallel to‘g‘ri chiziq: yuqorisida 4 ta nuqta, pastida 5 ta nuqta.",
+            "ru": "Две параллельные прямые: на верхней 4 точки, на нижней 5 точек."
+          },
+          "points": {
+            "P": [
+              0,
+              4
+            ],
+            "Q": [
+              12,
+              4
+            ],
+            "R": [
+              0,
+              0
+            ],
+            "S": [
+              12,
+              0
+            ],
+            "A₁": [
+              2,
+              4
+            ],
+            "A₂": [
+              5,
+              4
+            ],
+            "A₃": [
+              8,
+              4
+            ],
+            "A₄": [
+              11,
+              4
+            ],
+            "B₁": [
+              1,
+              0
+            ],
+            "B₂": [
+              "3,5",
+              0
+            ],
+            "B₃": [
+              6,
+              0
+            ],
+            "B₄": [
+              "8,5",
+              0
+            ],
+            "B₅": [
+              11,
+              0
+            ]
+          },
+          "names": {
+            "A₁": 90,
+            "A₂": 90,
+            "A₃": 90,
+            "A₄": 90,
+            "B₁": 270,
+            "B₂": 270,
+            "B₃": 270,
+            "B₄": 270,
+            "B₅": 270
+          },
+          "elements": [
+            {
+              "id": "t1",
+              "area": [
+                "A₁",
+                "A₂",
+                "B₁"
+              ]
+            },
+            {
+              "id": "t2",
+              "area": [
+                "A₄",
+                "B₃",
+                "B₅"
+              ]
+            },
+            {
+              "id": "top",
+              "line": [
+                "P",
+                "Q"
+              ]
+            },
+            {
+              "id": "bottom",
+              "line": [
+                "R",
+                "S"
+              ]
+            },
+            {
+              "id": "names",
+              "points": [
+                "A₁",
+                "A₂",
+                "A₃",
+                "A₄",
+                "B₁",
+                "B₂",
+                "B₃",
+                "B₄",
+                "B₅"
+              ]
+            }
+          ]
+        }
+      },
+      "solutionSteps": [
+        {
+          "title": {
+            "kaa": "Eki tóbesi joqarǵı tuwrıda bolǵanların sanaymız.",
+            "uz": "Ikki uchi yuqori to‘g‘ri chiziqda bo‘lganlarini sanaymiz.",
+            "ru": "Считаем треугольники с двумя вершинами на верхней прямой."
+          },
+          "reason": {
+            "kaa": "4 noqattan ekewi $C_4^2 = 6$ usıl menen, tómengi noqat 5 usıl menen tańlanadı.",
+            "uz": "4 ta nuqtadan ikkitasi $C_4^2 = 6$ usulda, pastki nuqta 5 usulda tanlanadi.",
+            "ru": "Две точки из 4 выбираем $C_4^2 = 6$ способами, нижнюю — 5 способами."
+          },
+          "calc": "6 · 5 = 30",
+          "add": [
+            "t1"
+          ],
+          "mark": [
+            "t1"
+          ]
+        },
+        {
+          "title": {
+            "kaa": "Eki tóbesi tómengi tuwrıda bolǵanların sanaymız.",
+            "uz": "Ikki uchi pastki to‘g‘ri chiziqda bo‘lganlarini sanaymiz.",
+            "ru": "Считаем треугольники с двумя вершинами на нижней прямой."
+          },
+          "reason": {
+            "kaa": "5 noqattan ekewi $C_5^2 = 10$ usıl menen tańlanadı.",
+            "uz": "5 ta nuqtadan ikkitasi $C_5^2 = 10$ usulda tanlanadi.",
+            "ru": "Две точки из 5 выбираем $C_5^2 = 10$ способами."
+          },
+          "calc": "4 · 10 = 40",
+          "add": [
+            "t2"
+          ],
+          "mark": [
+            "t2"
+          ]
+        },
+        {
+          "title": {
+            "kaa": "Juwaptı tabamız.",
+            "uz": "Javobni topamiz.",
+            "ru": "Находим ответ."
+          },
+          "reason": {
+            "kaa": "Úsh noqat bir tuwrıda jatsa, úshmúyeshlik bolmaydı.",
+            "uz": "Uchta nuqta bir to‘g‘ri chiziqda yotsa, uchburchak bo‘lmaydi.",
+            "ru": "Три точки одной прямой треугольника не образуют."
+          },
+          "calc": "30 + 40 = 70"
+        }
+      ]
+    },
+    {
+      "id": "cmb2-06",
+      "section": "combinatorics",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "hard",
+      "prompt": {
+        "kaa": "Sızılmada qala kósheleriniń torı berilgen. A dan B ǵa eń qısqa jol menen (tek ońǵa hám joqarıǵa) neshe usıl menen barıwǵa boladı?",
+        "uz": "Chizmada shahar ko‘chalarining to‘ri berilgan. A dan B ga eng qisqa yo‘l bilan (faqat o‘ngga va yuqoriga) necha usulda borish mumkin?",
+        "ru": "На чертеже дана сетка городских улиц. Сколькими кратчайшими путями (только вправо и вверх) можно пройти из A в B?"
+      },
+      "correct": "35",
+      "wrong": [
+        "12",
+        "21",
+        "70"
+      ],
+      "solution": "$C_7^3 = \\dfrac{7 \\cdot 6 \\cdot 5}{6} = 35$",
+      "figures": {
+        "main": {
+          "alt": {
+            "kaa": "4 × 3 ólshemli kósheler torı, A — tómengi sol múyesh, B — joqarǵı oń múyesh.",
+            "uz": "4 × 3 o‘lchamli ko‘chalar to‘ri, A — pastki chap burchak, B — yuqori o‘ng burchak.",
+            "ru": "Сетка улиц 4 × 3, A — левый нижний угол, B — правый верхний."
+          },
+          "points": {
+            "A": [
+              0,
+              0
+            ],
+            "B": [
+              4,
+              3
+            ],
+            "v0": [
+              0,
+              0
+            ],
+            "v1": [
+              1,
+              0
+            ],
+            "v2": [
+              2,
+              0
+            ],
+            "v3": [
+              3,
+              0
+            ],
+            "v4": [
+              4,
+              0
+            ],
+            "w0": [
+              0,
+              3
+            ],
+            "w1": [
+              1,
+              3
+            ],
+            "w2": [
+              2,
+              3
+            ],
+            "w3": [
+              3,
+              3
+            ],
+            "w4": [
+              4,
+              3
+            ],
+            "h0": [
+              0,
+              0
+            ],
+            "h1": [
+              0,
+              1
+            ],
+            "h2": [
+              0,
+              2
+            ],
+            "h3": [
+              0,
+              3
+            ],
+            "g0": [
+              4,
+              0
+            ],
+            "g1": [
+              4,
+              1
+            ],
+            "g2": [
+              4,
+              2
+            ],
+            "g3": [
+              4,
+              3
+            ],
+            "p": [
+              2,
+              0
+            ],
+            "r": [
+              2,
+              2
+            ],
+            "s": [
+              4,
+              2
+            ]
+          },
+          "elements": [
+            {
+              "id": "V0",
+              "line": [
+                "v0",
+                "w0"
+              ]
+            },
+            {
+              "id": "V1",
+              "line": [
+                "v1",
+                "w1"
+              ]
+            },
+            {
+              "id": "V2",
+              "line": [
+                "v2",
+                "w2"
+              ]
+            },
+            {
+              "id": "V3",
+              "line": [
+                "v3",
+                "w3"
+              ]
+            },
+            {
+              "id": "V4",
+              "line": [
+                "v4",
+                "w4"
+              ]
+            },
+            {
+              "id": "H0",
+              "line": [
+                "h0",
+                "g0"
+              ]
+            },
+            {
+              "id": "H1",
+              "line": [
+                "h1",
+                "g1"
+              ]
+            },
+            {
+              "id": "H2",
+              "line": [
+                "h2",
+                "g2"
+              ]
+            },
+            {
+              "id": "H3",
+              "line": [
+                "h3",
+                "g3"
+              ]
+            },
+            {
+              "id": "path",
+              "line": [
+                "A",
+                "p",
+                "r",
+                "s",
+                "B"
+              ]
+            },
+            {
+              "id": "names",
+              "points": [
+                "A",
+                "B"
+              ]
+            }
+          ]
+        }
+      },
+      "solutionSteps": [
+        {
+          "title": {
+            "kaa": "Bir joldı kóremiz.",
+            "uz": "Bitta yo‘lni ko‘ramiz.",
+            "ru": "Рассматриваем один путь."
+          },
+          "reason": {
+            "kaa": "Hár eń qısqa jol 7 kesindiden turadı: 4 márte ońǵa, 3 márte joqarıǵa.",
+            "uz": "Har bir eng qisqa yo‘l 7 ta kesmadan iborat: 4 marta o‘ngga, 3 marta yuqoriga.",
+            "ru": "Каждый кратчайший путь состоит из 7 отрезков: 4 вправо и 3 вверх."
+          },
+          "calc": "4 + 3 = 7",
+          "add": [
+            "path"
+          ],
+          "mark": [
+            "path"
+          ]
+        },
+        {
+          "title": {
+            "kaa": "Barlıq jaǵdaylardı sanaymız.",
+            "uz": "Barcha hollarni sanaymiz.",
+            "ru": "Считаем все случаи."
+          },
+          "reason": {
+            "kaa": "Joldı tańlaw ushın 7 adımnıń qaysı 3 ewi joqarıǵa ekenin kórsetiw jetkilikli.",
+            "uz": "Yo‘lni tanlash uchun 7 qadamning qaysi 3 tasi yuqoriga ekanini ko‘rsatish yetarli.",
+            "ru": "Чтобы задать путь, достаточно указать, какие 3 из 7 шагов идут вверх."
+          },
+          "calc": "$C_7^3 = \\dfrac{7 \\cdot 6 \\cdot 5}{3!} = 35$",
+          "mark": [
+            "path"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cmb2-07",
+      "section": "combinatorics",
+      "type": "Y1",
+      "level": "reason",
+      "difficulty": "hard",
+      "prompt": {
+        "kaa": "8 birdey konfet 3 balaǵa bólindi, hár balaǵa keminde bir konfet tiydi. Neshe usıl menen bóliwge boladı?",
+        "uz": "8 ta bir xil konfet 3 bolaga bo‘lindi, har bir bolaga kamida bitta konfet tegdi. Necha usulda bo‘lish mumkin?",
+        "ru": "8 одинаковых конфет раздали 3 детям, каждому досталась хотя бы одна. Сколькими способами это можно сделать?"
+      },
+      "correct": "21",
+      "wrong": [
+        "24",
+        "45",
+        "56"
+      ],
+      "solution": "$C_7^2 = 21$",
+      "solutionSteps": [
+        {
+          "title": {
+            "kaa": "Konfetlerdi bir qatarǵa dizemiz.",
+            "uz": "Konfetlarni bir qatorga teramiz.",
+            "ru": "Выкладываем конфеты в ряд."
+          },
+          "reason": {
+            "kaa": "8 konfettiń arasında 7 orın bar. Úsh bólekke bóliw ushın solardıń ekewine shegara qoyamız.",
+            "uz": "8 ta konfetning orasida 7 ta joy bor. Uch qismga bo‘lish uchun shularning ikkitasiga chegara qo‘yamiz.",
+            "ru": "Между 8 конфетами 7 промежутков. Чтобы получить три части, ставим перегородки в два из них."
+          },
+          "calc": "8 − 1 = 7"
+        },
+        {
+          "title": {
+            "kaa": "Barlıq jaǵdaylardı sanaymız.",
+            "uz": "Barcha hollarni sanaymiz.",
+            "ru": "Считаем все случаи."
+          },
+          "calc": "(7 · 6)/2 = 21"
+        }
+      ]
+    },
+    {
+      "id": "cmb2-08",
+      "section": "combinatorics",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "hard",
+      "prompt": {
+        "kaa": "5 muǵallim bir qatarǵa turadı. A hám B muǵallimleri qatar turmaytuǵın jaǵdaylar neshew?",
+        "uz": "5 o‘qituvchi bir qatorga turadi. A va B o‘qituvchilar yonma-yon turmaydigan hollar nechta?",
+        "ru": "5 учителей встают в ряд. Во скольких случаях учителя A и B не стоят рядом?"
+      },
+      "correct": "72",
+      "wrong": [
+        "48",
+        "60",
+        "96"
+      ],
+      "solution": "5! − 2 · 4! = 120 − 48 = 72.",
+      "solutionSteps": [
+        {
+          "title": {
+            "kaa": "Barlıq jaǵdaylardı sanaymız.",
+            "uz": "Barcha hollarni sanaymiz.",
+            "ru": "Считаем все случаи."
+          },
+          "calc": "5! = 120"
+        },
+        {
+          "title": {
+            "kaa": "Shártke sáykes emes jaǵdaylardı sanaymız.",
+            "uz": "Shartga mos kelmaydigan hollarni sanaymiz.",
+            "ru": "Считаем случаи, не подходящие под условие."
+          },
+          "reason": {
+            "kaa": "A menen B nı bir adam dep esaplaymız, olar óz ara 2 usıl menen orın almasadı.",
+            "uz": "A bilan B ni bir kishi deb hisoblaymiz, ular o‘zaro 2 usulda o‘rin almashadi.",
+            "ru": "Считаем A и B одним человеком, внутри пары они меняются местами 2 способами."
+          },
+          "calc": "2 · 4! = 48"
+        },
+        {
+          "title": {
+            "kaa": "Juwaptı tabamız.",
+            "uz": "Javobni topamiz.",
+            "ru": "Находим ответ."
+          },
+          "calc": "120 − 48 = 72"
+        }
+      ]
+    },
+    {
+      "id": "cmb2-09",
+      "section": "combinatorics",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "hard",
+      "prompt": {
+        "kaa": "$C_n^3 = 5n$ bolsa, n di tabıń.",
+        "uz": "$C_n^3 = 5n$ bo‘lsa, n ni toping.",
+        "ru": "Найдите n, если $C_n^3 = 5n$."
+      },
+      "correct": "7",
+      "wrong": [
+        "5",
+        "6",
+        "8"
+      ],
+      "solution": "(n − 1)(n − 2) = 30 ⇒ n = 7.",
+      "solutionSteps": [
+        {
+          "title": {
+            "kaa": "Teńleme dúzemiz.",
+            "uz": "Tenglama tuzamiz.",
+            "ru": "Составляем уравнение."
+          },
+          "calc": "n(n − 1)(n − 2)/6 = 5n"
+        },
+        {
+          "title": {
+            "kaa": "Ańlatpanı ápiwayılastıramız.",
+            "uz": "Ifodani soddalashtiramiz.",
+            "ru": "Упрощаем выражение."
+          },
+          "reason": {
+            "kaa": "n ≥ 3, sonlıqtan n ge qısqartıwǵa boladı.",
+            "uz": "n ≥ 3, shuning uchun n ga qisqartirish mumkin.",
+            "ru": "n ≥ 3, поэтому можно сократить на n."
+          },
+          "calc": "(n − 1)(n − 2) = 30 ⇒ n² − 3n − 28 = 0"
+        },
+        {
+          "title": {
+            "kaa": "Teńlemeni sheshemiz.",
+            "uz": "Tenglamani yechamiz.",
+            "ru": "Решаем уравнение."
+          },
+          "reason": {
+            "kaa": "Korenleri 7 hám −4, shártke 7 sáykes.",
+            "uz": "Ildizlari 7 va −4, shartga 7 mos.",
+            "ru": "Корни 7 и −4, условию подходит 7."
+          },
+          "calc": "n = 7"
+        }
+      ]
+    },
+    {
+      "id": "cmb2-10",
+      "section": "combinatorics",
+      "type": "Y1",
+      "level": "reason",
+      "difficulty": "hard",
+      "prompt": {
+        "kaa": "1, 2, 3, …, 9 sanlarınan úsh túrli san tańlandı. Qosındısı jup bolatuǵın tańlawlar neshew?",
+        "uz": "1, 2, 3, …, 9 sonlaridan uchta turli son tanlandi. Yig‘indisi juft bo‘ladigan tanlashlar nechta?",
+        "ru": "Из чисел 1, 2, 3, …, 9 выбирают три разных. Во скольких случаях их сумма чётна?"
+      },
+      "correct": "44",
+      "wrong": [
+        "40",
+        "42",
+        "84"
+      ],
+      "solution": "4 + 4 · 10 = 44.",
+      "solutionSteps": [
+        {
+          "title": {
+            "kaa": "Jup hám taq sanlardı sanaymız.",
+            "uz": "Juft va toq sonlarni sanaymiz.",
+            "ru": "Считаем чётные и нечётные числа."
+          },
+          "reason": {
+            "kaa": "Jup sanlar 4 (2, 4, 6, 8), taq sanlar 5. Qosındı jup bolıwı ushın taq sanlar 0 yamasa 2 bolıwı kerek.",
+            "uz": "Juft sonlar 4 ta (2, 4, 6, 8), toq sonlar 5 ta. Yig‘indi juft bo‘lishi uchun toq sonlar 0 yoki 2 ta bo‘lishi kerak.",
+            "ru": "Чётных чисел 4 (2, 4, 6, 8), нечётных 5. Сумма чётна, если нечётных выбрано 0 или 2."
+          }
+        },
+        {
+          "title": {
+            "kaa": "Úshewi de jup bolǵan jaǵdaylardı sanaymız.",
+            "uz": "Uchalasi ham juft bo‘lgan hollarni sanaymiz.",
+            "ru": "Считаем случаи, когда все три числа чётные."
+          },
+          "calc": "$C_4^3 = 4$"
+        },
+        {
+          "title": {
+            "kaa": "Bir jup, eki taq san bolǵan jaǵdaylardı sanaymız.",
+            "uz": "Bitta juft, ikkita toq son bo‘lgan hollarni sanaymiz.",
+            "ru": "Считаем случаи с одним чётным и двумя нечётными."
+          },
+          "calc": "$4 \\cdot C_5^2 = 4 \\cdot 10 = 40$"
+        },
+        {
+          "title": {
+            "kaa": "Juwaptı tabamız.",
+            "uz": "Javobni topamiz.",
+            "ru": "Находим ответ."
+          },
+          "calc": "4 + 40 = 44"
+        }
+      ]
+    },
+    {
+      "id": "cmb2-11",
+      "section": "combinatorics",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "hard",
+      "prompt": {
+        "kaa": "MATEMATIKA sóziniń háriplerin orın almastırıp, neshe túrli hárip izbe-izligin dúziwge boladı?",
+        "uz": "MATEMATIKA so‘zining harflarini o‘rin almashtirib, nechta turli harf ketma-ketligini tuzish mumkin?",
+        "ru": "Сколько различных последовательностей букв можно получить перестановкой букв слова MATEMATIKA?"
+      },
+      "correct": "151200",
+      "wrong": [
+        "75600",
+        "302400",
+        "3628800"
+      ],
+      "solution": "10!/(2! · 3! · 2!) = 151200.",
+      "solutionSteps": [
+        {
+          "title": {
+            "kaa": "Qaytalanatuǵın háriplerdi sanaymız.",
+            "uz": "Takrorlanadigan harflarni sanaymiz.",
+            "ru": "Считаем повторяющиеся буквы."
+          },
+          "reason": {
+            "kaa": "10 hárip: M — 2, A — 3, T — 2, E, I, K — birewden.",
+            "uz": "10 ta harf: M — 2, A — 3, T — 2, E, I, K — bittadan.",
+            "ru": "10 букв: M — 2, A — 3, T — 2, E, I, K — по одной."
+          },
+          "calc": "2 + 3 + 2 + 3 = 10"
+        },
+        {
+          "title": {
+            "kaa": "Formulanı qollanamız.",
+            "uz": "Formulani qo‘llaymiz.",
+            "ru": "Применяем формулу."
+          },
+          "reason": {
+            "kaa": "Birdey háripler orın almasqanda izbe-izlik ózgermeydi.",
+            "uz": "Bir xil harflar o‘rin almashganda ketma-ketlik o‘zgarmaydi.",
+            "ru": "Перестановка одинаковых букв не меняет последовательность."
+          },
+          "calc": "10!/(2! · 3! · 2!) = 3628800/24 = 151200"
+        }
+      ]
+    },
+    {
+      "id": "cmb2-12",
+      "section": "combinatorics",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "hard",
+      "prompt": {
+        "kaa": "6 ul hám 4 qızdan 4 adamlıq komanda dúziledi. Komandada keminde 2 qız bolıwı kerek. Neshe usıl bar?",
+        "uz": "6 o‘g‘il va 4 qizdan 4 kishilik jamoa tuziladi. Jamoada kamida 2 qiz bo‘lishi kerak. Nechta usul bor?",
+        "ru": "Из 6 мальчиков и 4 девочек составляют команду из 4 человек. В ней должно быть не менее 2 девочек. Сколько есть способов?"
+      },
+      "correct": "115",
+      "wrong": [
+        "90",
+        "114",
+        "210"
+      ],
+      "solution": "90 + 24 + 1 = 115.",
+      "solutionSteps": [
+        {
+          "title": {
+            "kaa": "2 qız hám 2 ul bolǵan jaǵdaylar.",
+            "uz": "2 qiz va 2 o‘g‘il bo‘lgan hollar.",
+            "ru": "Две девочки и два мальчика."
+          },
+          "calc": "$C_4^2 \\cdot C_6^2 = 6 \\cdot 15 = 90$"
+        },
+        {
+          "title": {
+            "kaa": "3 qız hám 1 ul bolǵan jaǵdaylar.",
+            "uz": "3 qiz va 1 o‘g‘il bo‘lgan hollar.",
+            "ru": "Три девочки и один мальчик."
+          },
+          "calc": "$C_4^3 \\cdot C_6^1 = 4 \\cdot 6 = 24$"
+        },
+        {
+          "title": {
+            "kaa": "4 qız bolǵan jaǵday.",
+            "uz": "4 qiz bo‘lgan hol.",
+            "ru": "Четыре девочки."
+          },
+          "calc": "$C_4^4 = 1$"
+        },
+        {
+          "title": {
+            "kaa": "Juwaptı tabamız.",
+            "uz": "Javobni topamiz.",
+            "ru": "Находим ответ."
+          },
+          "calc": "90 + 24 + 1 = 115"
+        }
+      ]
+    }
+  ]
+}

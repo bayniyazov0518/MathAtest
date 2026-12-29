@@ -1,0 +1,1054 @@
+{
+  "id": "analiz-2",
+  "spec": "matematika-2026",
+  "title": {
+    "kaa": "Matematikalıq analiz 2",
+    "uz": "Matematik analiz 2",
+    "ru": "Математический анализ 2"
+  },
+  "use": "practice",
+  "status": "draft",
+  "questions": [
+    {
+      "id": "ana2-01",
+      "section": "analysis",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "easy",
+      "prompt": {
+        "kaa": "f(x) = 3x² + 5x funkciyasınıń tuwındısın tabıń.",
+        "uz": "f(x) = 3x² + 5x funksiyaning hosilasini toping.",
+        "ru": "Найдите производную функции f(x) = 3x² + 5x."
+      },
+      "correct": "6x + 5",
+      "wrong": [
+        "3x + 5",
+        "6x",
+        "6x² + 5"
+      ],
+      "solution": "f′(x) = 3 · 2x + 5 = 6x + 5.",
+      "solutionSteps": [
+        {
+          "title": {
+            "kaa": "Tuwındını tabamız.",
+            "uz": "Hosilani topamiz.",
+            "ru": "Находим производную."
+          },
+          "reason": "(xⁿ)′ = nxⁿ⁻¹.",
+          "calc": "f′(x) = 3 · 2x + 5 = 6x + 5"
+        }
+      ]
+    },
+    {
+      "id": "ana2-02",
+      "section": "analysis",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "easy",
+      "prompt": {
+        "kaa": "∫₁³ 2x dx integralın esaplań.",
+        "uz": "∫₁³ 2x dx integralni hisoblang.",
+        "ru": "Вычислите интеграл ∫₁³ 2x dx."
+      },
+      "correct": "8",
+      "wrong": [
+        "4",
+        "9",
+        "10"
+      ],
+      "solution": "3² − 1² = 8.",
+      "solutionSteps": [
+        {
+          "title": {
+            "kaa": "Dáslepki funkciyanı tabamız.",
+            "uz": "Boshlang‘ich funksiyani topamiz.",
+            "ru": "Находим первообразную."
+          },
+          "calc": "F(x) = x²"
+        },
+        {
+          "title": {
+            "kaa": "Nyuton — Leybnic formulasın qollanamız.",
+            "uz": "Nyuton — Leybnis formulasini qo‘llaymiz.",
+            "ru": "Применяем формулу Ньютона — Лейбница."
+          },
+          "calc": "F(3) − F(1) = 3² − 1² = 8"
+        }
+      ]
+    },
+    {
+      "id": "ana2-03",
+      "section": "analysis",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "easy",
+      "prompt": {
+        "kaa": "y = √(6 − 2x) funkciyasınıń anıqlanıw oblastın tabıń.",
+        "uz": "y = √(6 − 2x) funksiyaning aniqlanish sohasini toping.",
+        "ru": "Найдите область определения функции y = √(6 − 2x)."
+      },
+      "correct": "(−∞; 3]",
+      "wrong": [
+        "(−∞; 3)",
+        "[3; +∞)",
+        "[−3; +∞)"
+      ],
+      "solution": "6 − 2x ≥ 0 ⇒ x ≤ 3.",
+      "solutionSteps": [
+        {
+          "title": {
+            "kaa": "Shártti jazamız.",
+            "uz": "Shartni yozamiz.",
+            "ru": "Записываем условие."
+          },
+          "reason": {
+            "kaa": "Kvadrat koren astındaǵı ańlatpa teris bolmawı kerek.",
+            "uz": "Kvadrat ildiz ostidagi ifoda manfiy bo‘lmasligi kerak.",
+            "ru": "Выражение под квадратным корнем не должно быть отрицательным."
+          },
+          "calc": "6 − 2x ≥ 0"
+        },
+        {
+          "title": {
+            "kaa": "Teńsizlikti sheshemiz.",
+            "uz": "Tengsizlikni yechamiz.",
+            "ru": "Решаем неравенство."
+          },
+          "calc": "2x ≤ 6 ⇒ x ≤ 3"
+        }
+      ]
+    },
+    {
+      "id": "ana2-04",
+      "section": "analysis",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "easy",
+      "prompt": {
+        "kaa": "f(x) = sin x + x funkciyası ushın f′(0) di tabıń.",
+        "uz": "f(x) = sin x + x funksiya uchun f′(0) ni toping.",
+        "ru": "Для функции f(x) = sin x + x найдите f′(0)."
+      },
+      "correct": "2",
+      "wrong": [
+        "−1",
+        "0",
+        "1"
+      ],
+      "solution": "f′(x) = cos x + 1; f′(0) = 2.",
+      "solutionSteps": [
+        {
+          "title": {
+            "kaa": "Tuwındını tabamız.",
+            "uz": "Hosilani topamiz.",
+            "ru": "Находим производную."
+          },
+          "calc": "f′(x) = cos x + 1"
+        },
+        {
+          "title": {
+            "kaa": "Mánisin esaplaymız.",
+            "uz": "Qiymatini hisoblaymiz.",
+            "ru": "Вычисляем значение."
+          },
+          "calc": "f′(0) = cos 0 + 1 = 2"
+        }
+      ]
+    },
+    {
+      "id": "ana2-05",
+      "section": "analysis",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "hard",
+      "prompt": {
+        "kaa": "y = x² parabolası hám y = x + 2 tuwrısı menen shegaralanǵan figuranıń maydanın tabıń.",
+        "uz": "y = x² parabola va y = x + 2 to‘g‘ri chiziq bilan chegaralangan figuraning yuzini toping.",
+        "ru": "Найдите площадь фигуры, ограниченной параболой y = x² и прямой y = x + 2."
+      },
+      "correct": "9/2",
+      "wrong": [
+        "7/2",
+        "5",
+        "9"
+      ],
+      "solution": "∫₋₁² (x + 2 − x²) dx = 9/2.",
+      "figures": {
+        "main": {
+          "alt": {
+            "kaa": "y = x² parabolası hám y = x + 2 tuwrısı, olardıń arasındaǵı figura boyalǵan.",
+            "uz": "y = x² parabola va y = x + 2 to‘g‘ri chiziq, ular orasidagi figura bo‘yalgan.",
+            "ru": "Парабола y = x² и прямая y = x + 2, фигура между ними закрашена."
+          },
+          "points": {
+            "P": [
+              -1,
+              1
+            ],
+            "Q": [
+              2,
+              4
+            ]
+          },
+          "names": {
+            "P": 200,
+            "Q": 340
+          },
+          "elements": [
+            {
+              "id": "axes",
+              "axes": [
+                -3,
+                3.5,
+                -0.8,
+                6
+              ],
+              "xs": [
+                -1,
+                2
+              ],
+              "ys": [
+                4
+              ]
+            },
+            {
+              "id": "area",
+              "between": [
+                [
+                  0,
+                  0,
+                  1
+                ],
+                [
+                  2,
+                  1
+                ]
+              ],
+              "from": -1,
+              "to": 2
+            },
+            {
+              "id": "par",
+              "curve": [
+                0,
+                0,
+                1
+              ],
+              "from": "−2,3",
+              "to": "2,3"
+            },
+            {
+              "id": "line",
+              "curve": [
+                2,
+                1
+              ],
+              "from": "−2,6",
+              "to": 3
+            },
+            {
+              "id": "ends",
+              "points": [
+                "P",
+                "Q"
+              ]
+            }
+          ]
+        }
+      },
+      "solutionSteps": [
+        {
+          "title": {
+            "kaa": "Kesilisiw noqatların tabamız.",
+            "uz": "Kesishish nuqtalarini topamiz.",
+            "ru": "Находим точки пересечения."
+          },
+          "calc": "x² = x + 2 ⇒ x₁ = −1, x₂ = 2",
+          "add": [
+            "ends"
+          ],
+          "mark": [
+            "ends"
+          ]
+        },
+        {
+          "title": {
+            "kaa": "Integral dúzemiz.",
+            "uz": "Integral tuzamiz.",
+            "ru": "Составляем интеграл."
+          },
+          "reason": {
+            "kaa": "[−1; 2] de tuwrı paraboladan joqarıda jatadı.",
+            "uz": "[−1; 2] da to‘g‘ri chiziq paraboladan yuqorida yotadi.",
+            "ru": "На [−1; 2] прямая лежит выше параболы."
+          },
+          "calc": "$S = \\int_{-1}^{2} (x + 2 - x^2)\\,dx$",
+          "mark": [
+            "area"
+          ]
+        },
+        {
+          "title": {
+            "kaa": "Integraldı esaplaymız.",
+            "uz": "Integralni hisoblaymiz.",
+            "ru": "Вычисляем интеграл."
+          },
+          "calc": "F(x) = x²/2 + 2x − x³/3, F(2) = 10/3, F(−1) = −7/6",
+          "mark": [
+            "area"
+          ]
+        },
+        {
+          "title": {
+            "kaa": "Juwaptı tabamız.",
+            "uz": "Javobni topamiz.",
+            "ru": "Находим ответ."
+          },
+          "calc": "10/3 + 7/6 = 27/6 = 9/2",
+          "mark": [
+            "area"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ana2-06",
+      "section": "analysis",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "hard",
+      "prompt": {
+        "kaa": "b nıń qanday mánisinde y = 2x + b tuwrısı y = x² − 4x + 7 parabolasına urınadı?",
+        "uz": "b ning qanday qiymatida y = 2x + b to‘g‘ri chiziq y = x² − 4x + 7 parabolaga urinadi?",
+        "ru": "При каком значении b прямая y = 2x + b касается параболы y = x² − 4x + 7?"
+      },
+      "correct": "−2",
+      "wrong": [
+        "2",
+        "3",
+        "7"
+      ],
+      "solution": "2x₀ − 4 = 2 ⇒ x₀ = 3, y₀ = 4; b = 4 − 6 = −2.",
+      "figures": {
+        "main": {
+          "alt": {
+            "kaa": "y = x² − 4x + 7 parabolası.",
+            "uz": "y = x² − 4x + 7 parabola.",
+            "ru": "Парабола y = x² − 4x + 7."
+          },
+          "points": {
+            "T": [
+              3,
+              4
+            ]
+          },
+          "names": {
+            "T": 330
+          },
+          "elements": [
+            {
+              "id": "axes",
+              "axes": [
+                -1,
+                6,
+                -2.5,
+                8.5
+              ],
+              "xs": [
+                2,
+                3
+              ],
+              "ys": [
+                3,
+                4
+              ]
+            },
+            {
+              "id": "par",
+              "curve": [
+                7,
+                -4,
+                1
+              ],
+              "from": "−0,2",
+              "to": "4,2"
+            },
+            {
+              "id": "line",
+              "curve": [
+                -2,
+                2
+              ],
+              "from": 0,
+              "to": 5
+            },
+            {
+              "id": "T",
+              "points": [
+                "T"
+              ]
+            }
+          ]
+        }
+      },
+      "solutionSteps": [
+        {
+          "title": {
+            "kaa": "Urınıw noqatınıń abscissasın tabamız.",
+            "uz": "Urinish nuqtasining abssissasini topamiz.",
+            "ru": "Находим абсциссу точки касания."
+          },
+          "reason": {
+            "kaa": "Urınıw noqatında tuwındı tuwrınıń múyeshlik koefficientine teń.",
+            "uz": "Urinish nuqtasida hosila to‘g‘ri chiziqning burchak koeffitsiyentiga teng.",
+            "ru": "В точке касания производная равна угловому коэффициенту прямой."
+          },
+          "calc": "2x₀ − 4 = 2 ⇒ x₀ = 3"
+        },
+        {
+          "title": {
+            "kaa": "Urınıw noqatınıń ordinatasın tabamız.",
+            "uz": "Urinish nuqtasining ordinatasini topamiz.",
+            "ru": "Находим ординату точки касания."
+          },
+          "calc": "y₀ = 3² − 4 · 3 + 7 = 4",
+          "add": [
+            "T"
+          ],
+          "mark": [
+            "T"
+          ]
+        },
+        {
+          "title": {
+            "kaa": "b nı tabamız.",
+            "uz": "b ni topamiz.",
+            "ru": "Находим b."
+          },
+          "reason": {
+            "kaa": "Tuwrı usı noqattan ótedi.",
+            "uz": "To‘g‘ri chiziq shu nuqtadan o‘tadi.",
+            "ru": "Прямая проходит через эту точку."
+          },
+          "calc": "4 = 2 · 3 + b ⇒ b = −2",
+          "add": [
+            "line"
+          ],
+          "mark": [
+            "line",
+            "T"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ana2-07",
+      "section": "analysis",
+      "type": "Y1",
+      "level": "reason",
+      "difficulty": "hard",
+      "prompt": {
+        "kaa": "Tárepi 12 sm bolǵan kvadrat qańıltırdıń múyeshlerinen birdey kvadratlar kesip alınıp, shetleri búklenip, ústi ashıq qutı islendi. Qutınıń eń úlken kólemin tabıń.",
+        "uz": "Tomoni 12 sm bo‘lgan kvadrat tunukaning burchaklaridan bir xil kvadratlar kesib olinib, chetlari bukilib, usti ochiq quti yasaldi. Qutining eng katta hajmini toping.",
+        "ru": "Из углов квадратного листа жести со стороной 12 см вырезали одинаковые квадраты, загнули края и получили открытую сверху коробку. Найдите наибольший объём коробки."
+      },
+      "correct": {
+        "kaa": "128 sm³",
+        "uz": "128 sm³",
+        "ru": "128 см³"
+      },
+      "wrong": [
+        {
+          "kaa": "100 sm³",
+          "uz": "100 sm³",
+          "ru": "100 см³"
+        },
+        {
+          "kaa": "108 sm³",
+          "uz": "108 sm³",
+          "ru": "108 см³"
+        },
+        {
+          "kaa": "144 sm³",
+          "uz": "144 sm³",
+          "ru": "144 см³"
+        }
+      ],
+      "solution": "V(x) = x(12 − 2x)², V′ = 0 ⇒ x = 2, V = 128.",
+      "figures": {
+        "main": {
+          "alt": {
+            "kaa": "Tárepi 12 sm bolǵan kvadrat, múyeshlerinde birdey kishi kvadratlar.",
+            "uz": "Tomoni 12 sm bo‘lgan kvadrat, burchaklarida bir xil kichik kvadratlar.",
+            "ru": "Квадрат со стороной 12 см, в углах — одинаковые маленькие квадраты."
+          },
+          "points": {
+            "A": [
+              0,
+              0
+            ],
+            "B": [
+              12,
+              0
+            ],
+            "C": [
+              12,
+              12
+            ],
+            "D": [
+              0,
+              12
+            ],
+            "a1": [
+              2,
+              0
+            ],
+            "a2": [
+              2,
+              2
+            ],
+            "a3": [
+              0,
+              2
+            ],
+            "b1": [
+              10,
+              0
+            ],
+            "b2": [
+              10,
+              2
+            ],
+            "b3": [
+              12,
+              2
+            ],
+            "c1": [
+              12,
+              10
+            ],
+            "c2": [
+              10,
+              10
+            ],
+            "c3": [
+              10,
+              12
+            ],
+            "d1": [
+              2,
+              12
+            ],
+            "d2": [
+              2,
+              10
+            ],
+            "d3": [
+              0,
+              10
+            ]
+          },
+          "elements": [
+            {
+              "id": "base",
+              "area": [
+                "a2",
+                "b2",
+                "c2",
+                "d2"
+              ]
+            },
+            {
+              "id": "sheet",
+              "line": [
+                "A",
+                "B",
+                "C",
+                "D"
+              ],
+              "closed": true
+            },
+            {
+              "id": "AB",
+              "line": [
+                "A",
+                "B"
+              ],
+              "label": {
+                "kaa": "12 sm",
+                "uz": "12 sm",
+                "ru": "12 см"
+              }
+            },
+            {
+              "id": "cut",
+              "line": [
+                "a1",
+                "a2",
+                "a3"
+              ]
+            },
+            {
+              "id": "cb",
+              "line": [
+                "b1",
+                "b2",
+                "b3"
+              ]
+            },
+            {
+              "id": "cc",
+              "line": [
+                "c1",
+                "c2",
+                "c3"
+              ]
+            },
+            {
+              "id": "cd",
+              "line": [
+                "d1",
+                "d2",
+                "d3"
+              ]
+            },
+            {
+              "id": "f1",
+              "line": [
+                "a2",
+                "b2"
+              ],
+              "dashed": true
+            },
+            {
+              "id": "f2",
+              "line": [
+                "b2",
+                "c2"
+              ],
+              "dashed": true
+            },
+            {
+              "id": "f3",
+              "line": [
+                "c2",
+                "d2"
+              ],
+              "dashed": true
+            },
+            {
+              "id": "f4",
+              "line": [
+                "d2",
+                "a2"
+              ],
+              "dashed": true
+            },
+            {
+              "id": "x",
+              "line": [
+                "d3",
+                "D"
+              ],
+              "label": "x"
+            }
+          ]
+        }
+      },
+      "solutionSteps": [
+        {
+          "title": {
+            "kaa": "Kólemdi x arqalı jazamız.",
+            "uz": "Hajmni x orqali yozamiz.",
+            "ru": "Выражаем объём через x."
+          },
+          "reason": {
+            "kaa": "x — kesilgen kvadrattıń tárepi, 0 < x < 6. Ultanınıń tárepi 12 − 2x.",
+            "uz": "x — kesilgan kvadratning tomoni, 0 < x < 6. Asosining tomoni 12 − 2x.",
+            "ru": "x — сторона вырезанного квадрата, 0 < x < 6. Сторона дна 12 − 2x."
+          },
+          "calc": "V(x) = x(12 − 2x)² = 4x³ − 48x² + 144x",
+          "mark": [
+            "base",
+            "cut"
+          ]
+        },
+        {
+          "title": {
+            "kaa": "Tuwındını tabamız.",
+            "uz": "Hosilani topamiz.",
+            "ru": "Находим производную."
+          },
+          "calc": "V′(x) = 12x² − 96x + 144 = 12(x − 2)(x − 6)"
+        },
+        {
+          "title": {
+            "kaa": "Eń úlken mánisti tabamız.",
+            "uz": "Eng katta qiymatni topamiz.",
+            "ru": "Находим наибольшее значение."
+          },
+          "reason": {
+            "kaa": "0 < x < 6 da V′ belgisi x = 2 de oń nan teriske ózgeredi.",
+            "uz": "0 < x < 6 da V′ ishorasi x = 2 da musbatdan manfiyga o‘zgaradi.",
+            "ru": "При 0 < x < 6 знак V′ меняется в точке x = 2 с плюса на минус."
+          },
+          "calc": "V(2) = 2 · 8² = 128",
+          "mark": [
+            "base"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ana2-08",
+      "section": "analysis",
+      "type": "Y1",
+      "level": "reason",
+      "difficulty": "hard",
+      "prompt": {
+        "kaa": "a nıń qanday mánislerinde f(x) = x³ + ax² + 3x funkciyası pútin san kósherinde ósedi?",
+        "uz": "a ning qanday qiymatlarida f(x) = x³ + ax² + 3x funksiya butun son o‘qida o‘sadi?",
+        "ru": "При каких значениях a функция f(x) = x³ + ax² + 3x возрастает на всей числовой оси?"
+      },
+      "correct": "[−3; 3]",
+      "wrong": [
+        "[−6; 6]",
+        "(−∞; 3]",
+        "[3; +∞)"
+      ],
+      "solution": "3x² + 2ax + 3 ≥ 0 ⇒ a² ≤ 9.",
+      "solutionSteps": [
+        {
+          "title": {
+            "kaa": "Tuwındını tabamız.",
+            "uz": "Hosilani topamiz.",
+            "ru": "Находим производную."
+          },
+          "calc": "f′(x) = 3x² + 2ax + 3"
+        },
+        {
+          "title": {
+            "kaa": "Shártti jazamız.",
+            "uz": "Shartni yozamiz.",
+            "ru": "Записываем условие."
+          },
+          "reason": {
+            "kaa": "Funkciya barlıq x ushın ósiwi ushın f′(x) ≥ 0 bolıwı kerek, yaǵnıy D ≤ 0.",
+            "uz": "Funksiya barcha x uchun o‘sishi uchun f′(x) ≥ 0 bo‘lishi kerak, ya’ni D ≤ 0.",
+            "ru": "Чтобы функция возрастала при всех x, нужно f′(x) ≥ 0, то есть D ≤ 0."
+          },
+          "calc": "D/4 = a² − 9 ≤ 0"
+        },
+        {
+          "title": {
+            "kaa": "Teńsizlikti sheshemiz.",
+            "uz": "Tengsizlikni yechamiz.",
+            "ru": "Решаем неравенство."
+          },
+          "calc": "a² ≤ 9 ⇒ −3 ≤ a ≤ 3"
+        }
+      ]
+    },
+    {
+      "id": "ana2-09",
+      "section": "analysis",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "hard",
+      "prompt": {
+        "kaa": "Noqat s(t) = t³ − 6t² + 15t nızamı boyınsha tuwrı sızıqlı háreket etedi (s — metrde, t — sekundta). Onıń eń kishi tezligin tabıń.",
+        "uz": "Nuqta s(t) = t³ − 6t² + 15t qonuni bo‘yicha to‘g‘ri chiziqli harakat qiladi (s — metrda, t — sekundda). Uning eng kichik tezligini toping.",
+        "ru": "Точка движется прямолинейно по закону s(t) = t³ − 6t² + 15t (s — в метрах, t — в секундах). Найдите её наименьшую скорость."
+      },
+      "correct": {
+        "kaa": "3 m/s",
+        "uz": "3 m/s",
+        "ru": "3 м/с"
+      },
+      "wrong": [
+        {
+          "kaa": "2 m/s",
+          "uz": "2 m/s",
+          "ru": "2 м/с"
+        },
+        {
+          "kaa": "6 m/s",
+          "uz": "6 m/s",
+          "ru": "6 м/с"
+        },
+        {
+          "kaa": "15 m/s",
+          "uz": "15 m/s",
+          "ru": "15 м/с"
+        }
+      ],
+      "solution": "v(t) = 3(t − 2)² + 3 ⇒ 3.",
+      "solutionSteps": [
+        {
+          "title": {
+            "kaa": "Tezlikti tabamız.",
+            "uz": "Tezlikni topamiz.",
+            "ru": "Находим скорость."
+          },
+          "reason": {
+            "kaa": "Tezlik — joldıń waqıt boyınsha tuwındısı.",
+            "uz": "Tezlik — yo‘lning vaqt bo‘yicha hosilasi.",
+            "ru": "Скорость — производная пути по времени."
+          },
+          "calc": "v(t) = 3t² − 12t + 15"
+        },
+        {
+          "title": {
+            "kaa": "Eń kishi mánisin tabamız.",
+            "uz": "Eng kichik qiymatini topamiz.",
+            "ru": "Находим наименьшее значение."
+          },
+          "reason": {
+            "kaa": "Tolıq kvadrat teris bolmaydı, ol t = 2 de nolge teń.",
+            "uz": "To‘liq kvadrat manfiy bo‘lmaydi, u t = 2 da nolga teng.",
+            "ru": "Полный квадрат неотрицателен и равен нулю при t = 2."
+          },
+          "calc": "v(t) = 3(t − 2)² + 3, v(2) = 3"
+        }
+      ]
+    },
+    {
+      "id": "ana2-10",
+      "section": "analysis",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "hard",
+      "prompt": {
+        "kaa": "x → 0 bolǵanda (1 − cos 4x)/x² ańlatpasınıń shegin tabıń.",
+        "uz": "x → 0 bo‘lganda (1 − cos 4x)/x² ifodaning limitini toping.",
+        "ru": "Найдите предел выражения (1 − cos 4x)/x² при x → 0."
+      },
+      "correct": "8",
+      "wrong": [
+        "2",
+        "4",
+        "16"
+      ],
+      "solution": "2sin²2x/x² = 8 · (sin 2x/(2x))² → 8.",
+      "solutionSteps": [
+        {
+          "title": {
+            "kaa": "Alımın ápiwayılastıramız.",
+            "uz": "Suratini soddalashtiramiz.",
+            "ru": "Преобразуем числитель."
+          },
+          "reason": "1 − cos 2α = 2sin²α.",
+          "calc": "1 − cos 4x = 2sin²2x"
+        },
+        {
+          "title": {
+            "kaa": "Birinshi ájayıp shekti qollanamız.",
+            "uz": "Birinchi ajoyib limitni qo‘llaymiz.",
+            "ru": "Применяем первый замечательный предел."
+          },
+          "reason": {
+            "kaa": "x → 0 bolǵanda sin 2x/(2x) → 1.",
+            "uz": "x → 0 bo‘lganda sin 2x/(2x) → 1.",
+            "ru": "При x → 0 sin 2x/(2x) → 1."
+          },
+          "calc": "2sin²2x/x² = 8 · (sin 2x/(2x))²"
+        },
+        {
+          "title": {
+            "kaa": "Juwaptı tabamız.",
+            "uz": "Javobni topamiz.",
+            "ru": "Находим ответ."
+          },
+          "calc": "8 · 1² = 8"
+        }
+      ]
+    },
+    {
+      "id": "ana2-11",
+      "section": "analysis",
+      "type": "Y1",
+      "level": "reason",
+      "difficulty": "hard",
+      "prompt": {
+        "kaa": "a nıń qanday mánislerinde x³ − 3x + 1 = a teńlemesiniń úsh túrli koreni bar?",
+        "uz": "a ning qanday qiymatlarida x³ − 3x + 1 = a tenglamaning uchta turli ildizi bor?",
+        "ru": "При каких значениях a уравнение x³ − 3x + 1 = a имеет три различных корня?"
+      },
+      "correct": "(−1; 3)",
+      "wrong": [
+        "[−1; 3]",
+        "(−3; 1)",
+        "(1; 3)"
+      ],
+      "solution": "f(−1) = 3, f(1) = −1 ⇒ −1 < a < 3.",
+      "figures": {
+        "main": {
+          "alt": {
+            "kaa": "y = x³ − 3x + 1 funkciyasınıń grafigi.",
+            "uz": "y = x³ − 3x + 1 funksiyaning grafigi.",
+            "ru": "График функции y = x³ − 3x + 1."
+          },
+          "points": {
+            "M": [
+              -1,
+              3
+            ],
+            "N": [
+              1,
+              -1
+            ]
+          },
+          "names": {
+            "M": 90,
+            "N": 270
+          },
+          "elements": [
+            {
+              "id": "axes",
+              "axes": [
+                -3,
+                3.2,
+                -3,
+                5.5
+              ],
+              "xs": [
+                -1,
+                1
+              ],
+              "ys": [
+                -1,
+                3
+              ]
+            },
+            {
+              "id": "par",
+              "curve": [
+                1,
+                -3,
+                0,
+                1
+              ],
+              "from": "−2,15",
+              "to": "2,2"
+            },
+            {
+              "id": "top",
+              "curve": [
+                3
+              ],
+              "from": "−2,7",
+              "to": "2,7"
+            },
+            {
+              "id": "low",
+              "curve": [
+                -1
+              ],
+              "from": "−2,7",
+              "to": "2,7"
+            },
+            {
+              "id": "ends",
+              "points": [
+                "M",
+                "N"
+              ]
+            }
+          ]
+        }
+      },
+      "solutionSteps": [
+        {
+          "title": {
+            "kaa": "Tuwındını tabamız.",
+            "uz": "Hosilani topamiz.",
+            "ru": "Находим производную."
+          },
+          "calc": "f(x) = x³ − 3x + 1, f′(x) = 3x² − 3 = 0 ⇒ x = ±1"
+        },
+        {
+          "title": {
+            "kaa": "Ekstremumlardı tabamız.",
+            "uz": "Ekstremumlarni topamiz.",
+            "ru": "Находим экстремумы."
+          },
+          "calc": "f(−1) = −1 + 3 + 1 = 3, f(1) = 1 − 3 + 1 = −1",
+          "add": [
+            "ends"
+          ],
+          "mark": [
+            "ends"
+          ]
+        },
+        {
+          "title": {
+            "kaa": "Tuwrılar arasındaǵı mánislerdi alamız.",
+            "uz": "To‘g‘ri chiziqlar orasidagi qiymatlarni olamiz.",
+            "ru": "Берём значения между прямыми."
+          },
+          "reason": {
+            "kaa": "y = a tuwrısı grafikti úsh noqatta kesiwi ushın minimum menen maksimumnıń arasında bolıwı kerek.",
+            "uz": "y = a to‘g‘ri chiziq grafikni uch nuqtada kesishi uchun minimum bilan maksimumning orasida bo‘lishi kerak.",
+            "ru": "Чтобы прямая y = a пересекла график в трёх точках, она должна лежать между минимумом и максимумом."
+          },
+          "calc": "−1 < a < 3",
+          "add": [
+            "top",
+            "low"
+          ],
+          "mark": [
+            "top",
+            "low"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ana2-12",
+      "section": "analysis",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "hard",
+      "prompt": {
+        "kaa": "y = √x grafigi, x = 4 tuwrısı hám abscissa kósheri menen shegaralanǵan figura abscissa kósheri átirapında aylandırıldı. Payda bolǵan deneniń kólemin tabıń.",
+        "uz": "y = √x grafigi, x = 4 to‘g‘ri chiziq va abssissa o‘qi bilan chegaralangan figura abssissa o‘qi atrofida aylantirildi. Hosil bo‘lgan jismning hajmini toping.",
+        "ru": "Фигуру, ограниченную графиком y = √x, прямой x = 4 и осью абсцисс, вращают вокруг оси абсцисс. Найдите объём полученного тела."
+      },
+      "correct": "8π",
+      "wrong": [
+        "4π",
+        "16π",
+        "16π/3"
+      ],
+      "solution": "V = π∫₀⁴ x dx = 8π.",
+      "solutionSteps": [
+        {
+          "title": {
+            "kaa": "Formulanı qollanamız.",
+            "uz": "Formulani qo‘llaymiz.",
+            "ru": "Применяем формулу."
+          },
+          "reason": {
+            "kaa": "Aylanıw denesiniń kólemi y² tıń integralı menen π diń kóbeymesine teń.",
+            "uz": "Aylanish jismining hajmi y² ning integrali bilan π ning ko‘paytmasiga teng.",
+            "ru": "Объём тела вращения равен произведению π на интеграл от y²."
+          },
+          "calc": "$V = \\pi \\int_{0}^{4} (\\sqrt{x})^2\\,dx = \\pi \\int_{0}^{4} x\\,dx$"
+        },
+        {
+          "title": {
+            "kaa": "Integraldı esaplaymız.",
+            "uz": "Integralni hisoblaymiz.",
+            "ru": "Вычисляем интеграл."
+          },
+          "reason": {
+            "kaa": "Dáslepki funkciya — x²/2.",
+            "uz": "Boshlang‘ich funksiya — x²/2.",
+            "ru": "Первообразная — x²/2."
+          },
+          "calc": "V = π · 4²/2 = 8π"
+        }
+      ]
+    }
+  ]
+}

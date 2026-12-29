@@ -1,0 +1,693 @@
+{
+  "id": "itimalliq-2",
+  "spec": "matematika-2026",
+  "title": {
+    "kaa": "Itimallıq 2",
+    "uz": "Ehtimollik 2",
+    "ru": "Вероятность 2"
+  },
+  "use": "practice",
+  "status": "draft",
+  "questions": [
+    {
+      "id": "prb2-01",
+      "section": "probability",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "easy",
+      "prompt": {
+        "kaa": "1 den 20 ǵa shekemgi natural sanlardan birewi tosınnan alındı. Onıń 3 ke bóliniw itimallıǵın tabıń.",
+        "uz": "1 dan 20 gacha natural sonlardan biri tasodifan olindi. Uning 3 ga bo‘linish ehtimolligini toping.",
+        "ru": "Случайно выбрано натуральное число от 1 до 20. Найдите вероятность того, что оно делится на 3."
+      },
+      "correct": "0,3",
+      "wrong": [
+        "0,2",
+        "0,35",
+        "0,6"
+      ],
+      "solution": "6/20 = 0,3.",
+      "solutionSteps": [
+        {
+          "title": {
+            "kaa": "Qolaylı jaǵdaylardı sanaymız.",
+            "uz": "Qulay hollarni sanaymiz.",
+            "ru": "Считаем благоприятные случаи."
+          },
+          "reason": "3, 6, 9, 12, 15, 18."
+        },
+        {
+          "title": {
+            "kaa": "Itimallıqtı tabamız.",
+            "uz": "Ehtimollikni topamiz.",
+            "ru": "Находим вероятность."
+          },
+          "calc": "6/20 = 0,3"
+        }
+      ]
+    },
+    {
+      "id": "prb2-02",
+      "section": "probability",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "easy",
+      "prompt": {
+        "kaa": "Teńge eki márte taslandı. Keminde bir márte gerb túsiw itimallıǵın tabıń.",
+        "uz": "Tanga ikki marta tashlandi. Kamida bir marta gerb tushish ehtimolligini toping.",
+        "ru": "Монету бросили дважды. Найдите вероятность того, что герб выпал хотя бы один раз."
+      },
+      "correct": "3/4",
+      "wrong": [
+        "1/4",
+        "1/2",
+        "2/3"
+      ],
+      "solution": "1 − 1/4 = 3/4.",
+      "solutionSteps": [
+        {
+          "title": {
+            "kaa": "Shártke sáykes emes jaǵdaylardı sanaymız.",
+            "uz": "Shartga mos kelmaydigan hollarni sanaymiz.",
+            "ru": "Считаем случаи, не подходящие под условие."
+          },
+          "reason": {
+            "kaa": "Barlıǵı 4 nátiyje bar, gerb birde-bir márte túspeytuǵını birew.",
+            "uz": "Jami 4 ta natija bor, gerb biror marta ham tushmaydigani bitta.",
+            "ru": "Всего 4 исхода, без герба — только один."
+          },
+          "calc": "1/2 · 1/2 = 1/4"
+        },
+        {
+          "title": {
+            "kaa": "Itimallıqtı tabamız.",
+            "uz": "Ehtimollikni topamiz.",
+            "ru": "Находим вероятность."
+          },
+          "calc": "1 − 1/4 = 3/4"
+        }
+      ]
+    },
+    {
+      "id": "prb2-03",
+      "section": "probability",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "easy",
+      "prompt": {
+        "kaa": "A hádiysesiniń itimallıǵı 0,35. Oǵan qarama-qarsı hádiyseniń itimallıǵın tabıń.",
+        "uz": "A hodisaning ehtimolligi 0,35. Unga qarama-qarshi hodisaning ehtimolligini toping.",
+        "ru": "Вероятность события A равна 0,35. Найдите вероятность противоположного события."
+      },
+      "correct": "0,65",
+      "wrong": [
+        "0,35",
+        "0,55",
+        "0,75"
+      ],
+      "solution": "1 − 0,35 = 0,65.",
+      "solutionSteps": [
+        {
+          "title": {
+            "kaa": "Formulanı qollanamız.",
+            "uz": "Formulani qo‘llaymiz.",
+            "ru": "Применяем формулу."
+          },
+          "reason": {
+            "kaa": "Qarama-qarsı hádiyseler itimallıqlarınıń qosındısı 1 ge teń.",
+            "uz": "Qarama-qarshi hodisalar ehtimolliklarining yig‘indisi 1 ga teng.",
+            "ru": "Сумма вероятностей противоположных событий равна 1."
+          },
+          "calc": "1 − 0,35 = 0,65"
+        }
+      ]
+    },
+    {
+      "id": "prb2-04",
+      "section": "probability",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "easy",
+      "prompt": {
+        "kaa": "Imtixanda 25 bilet bar, oqıwshı olardıń 20 sın úyrengen. Oǵan úyrenbegen bileti túsiw itimallıǵın tabıń.",
+        "uz": "Imtihonda 25 ta bilet bor, o‘quvchi ularning 20 tasini o‘rgangan. Unga o‘rganmagan bileti tushish ehtimolligini toping.",
+        "ru": "На экзамене 25 билетов, ученик выучил 20 из них. Найдите вероятность того, что ему достанется невыученный билет."
+      },
+      "correct": "0,2",
+      "wrong": [
+        "0,05",
+        "0,25",
+        "0,8"
+      ],
+      "solution": "5/25 = 0,2.",
+      "solutionSteps": [
+        {
+          "title": {
+            "kaa": "Qolaylı jaǵdaylardı sanaymız.",
+            "uz": "Qulay hollarni sanaymiz.",
+            "ru": "Считаем благоприятные случаи."
+          },
+          "calc": "25 − 20 = 5"
+        },
+        {
+          "title": {
+            "kaa": "Itimallıqtı tabamız.",
+            "uz": "Ehtimollikni topamiz.",
+            "ru": "Находим вероятность."
+          },
+          "calc": "5/25 = 0,2"
+        }
+      ]
+    },
+    {
+      "id": "prb2-05",
+      "section": "probability",
+      "type": "Y1",
+      "level": "reason",
+      "difficulty": "hard",
+      "prompt": {
+        "kaa": "Eki dos 12:00 menen 13:00 arasında ushırasıwǵa kelisti. Hár biri tosınnan bir waqıtta keledi hám ekinshisin 20 minut kútedi. Olardıń ushırasıw itimallıǵın tabıń.",
+        "uz": "Ikki do‘st 12:00 bilan 13:00 orasida uchrashishga kelishdi. Har biri tasodifiy vaqtda keladi va ikkinchisini 20 daqiqa kutadi. Ularning uchrashish ehtimolligini toping.",
+        "ru": "Два друга договорились встретиться между 12:00 и 13:00. Каждый приходит в случайный момент и ждёт другого 20 минут. Найдите вероятность встречи."
+      },
+      "correct": "5/9",
+      "wrong": [
+        "1/3",
+        "4/9",
+        "2/3"
+      ],
+      "solution": "1 − (40/60)² = 1 − 4/9 = 5/9.",
+      "figures": {
+        "main": {
+          "alt": {
+            "kaa": "Koordinata tegisliginde tárepi 60 bolǵan kvadrat.",
+            "uz": "Koordinatalar tekisligida tomoni 60 bo‘lgan kvadrat.",
+            "ru": "Квадрат со стороной 60 на координатной плоскости."
+          },
+          "points": {
+            "A": [
+              0,
+              0
+            ],
+            "B": [
+              60,
+              0
+            ],
+            "C": [
+              60,
+              60
+            ],
+            "D": [
+              0,
+              60
+            ],
+            "E": [
+              20,
+              0
+            ],
+            "F": [
+              60,
+              40
+            ],
+            "G": [
+              40,
+              60
+            ],
+            "H": [
+              0,
+              20
+            ]
+          },
+          "elements": [
+            {
+              "id": "axes",
+              "axes": [
+                0,
+                72,
+                0,
+                72
+              ],
+              "xs": [
+                20,
+                60
+              ],
+              "ys": [
+                20,
+                60
+              ]
+            },
+            {
+              "id": "band",
+              "area": [
+                "A",
+                "E",
+                "F",
+                "C",
+                "G",
+                "H"
+              ]
+            },
+            {
+              "id": "square",
+              "line": [
+                "A",
+                "B",
+                "C",
+                "D"
+              ],
+              "closed": true
+            },
+            {
+              "id": "b1",
+              "line": [
+                "E",
+                "F"
+              ]
+            },
+            {
+              "id": "b2",
+              "line": [
+                "H",
+                "G"
+              ]
+            }
+          ]
+        }
+      },
+      "solutionSteps": [
+        {
+          "title": {
+            "kaa": "Keliw waqıtların kvadrattıń noqatı etip belgileymiz.",
+            "uz": "Kelish vaqtlarini kvadratning nuqtasi qilib belgilaymiz.",
+            "ru": "Изображаем моменты прихода точкой квадрата."
+          },
+          "reason": {
+            "kaa": "x hám y — 12:00 den keyingi minutlar, ekewi de 0 den 60 qa shekem.",
+            "uz": "x va y — 12:00 dan keyingi daqiqalar, ikkalasi ham 0 dan 60 gacha.",
+            "ru": "x и y — минуты после 12:00, обе от 0 до 60."
+          },
+          "calc": "60 · 60 = 3600",
+          "mark": [
+            "square"
+          ]
+        },
+        {
+          "title": {
+            "kaa": "Ushırasıw shártin jazamız.",
+            "uz": "Uchrashish shartini yozamiz.",
+            "ru": "Записываем условие встречи."
+          },
+          "reason": {
+            "kaa": "Bul kvadrattaǵı boyalǵan jolaq.",
+            "uz": "Bu kvadratdagi bo‘yalgan yo‘lak.",
+            "ru": "Это закрашенная полоса квадрата."
+          },
+          "calc": "|x − y| ≤ 20",
+          "add": [
+            "band",
+            "b1",
+            "b2"
+          ],
+          "mark": [
+            "band",
+            "b1",
+            "b2"
+          ]
+        },
+        {
+          "title": {
+            "kaa": "Jolaqtıń maydanın tabamız.",
+            "uz": "Yo‘lakning yuzini topamiz.",
+            "ru": "Находим площадь полосы."
+          },
+          "reason": {
+            "kaa": "Jolaqtan tıs eki tik múyeshli úshmúyeshlik qaladı, katetleri 40.",
+            "uz": "Yo‘lakdan tashqarida ikkita to‘g‘ri burchakli uchburchak qoladi, katetlari 40.",
+            "ru": "Вне полосы остаются два прямоугольных треугольника с катетами 40."
+          },
+          "calc": "3600 − 2 · 1/2 · 40 · 40 = 2000",
+          "mark": [
+            "band"
+          ]
+        },
+        {
+          "title": {
+            "kaa": "Itimallıqtı tabamız.",
+            "uz": "Ehtimollikni topamiz.",
+            "ru": "Находим вероятность."
+          },
+          "calc": "2000/3600 = 5/9",
+          "mark": [
+            "band"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prb2-06",
+      "section": "probability",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "hard",
+      "prompt": {
+        "kaa": "Testte 4 soraw bar, hár birinde 4 variant hám tek birewi durıs. Oqıwshı juwaplardı tosınnan belgiledi. Dál 2 juwaptıń durıs bolıw itimallıǵın tabıń.",
+        "uz": "Testda 4 ta savol bor, har birida 4 ta variant va faqat bittasi to‘g‘ri. O‘quvchi javoblarni tasodifan belgiladi. Roppa-rosa 2 ta javobning to‘g‘ri bo‘lish ehtimolligini toping.",
+        "ru": "В тесте 4 вопроса, в каждом 4 варианта и только один верный. Ученик отвечал наугад. Найдите вероятность того, что верны ровно 2 ответа."
+      },
+      "correct": "27/128",
+      "wrong": [
+        "1/16",
+        "9/256",
+        "3/8"
+      ],
+      "solution": "$C_4^2 \\cdot \\left(\\dfrac{1}{4}\\right)^2 \\cdot \\left(\\dfrac{3}{4}\\right)^2 = \\dfrac{27}{128}$",
+      "solutionSteps": [
+        {
+          "title": {
+            "kaa": "Bernulli formulasın jazamız.",
+            "uz": "Bernulli formulasini yozamiz.",
+            "ru": "Записываем формулу Бернулли."
+          },
+          "reason": {
+            "kaa": "Bir sorawda durıs juwaptıń itimallıǵı 1/4, qáteniki 3/4.",
+            "uz": "Bitta savolda to‘g‘ri javobning ehtimolligi 1/4, xatoniki 3/4.",
+            "ru": "Вероятность верного ответа на один вопрос 1/4, неверного — 3/4."
+          },
+          "calc": "$C_4^2 \\cdot \\left(\\dfrac{1}{4}\\right)^2 \\cdot \\left(\\dfrac{3}{4}\\right)^2$"
+        },
+        {
+          "title": {
+            "kaa": "Mánisin esaplaymız.",
+            "uz": "Qiymatini hisoblaymiz.",
+            "ru": "Вычисляем значение."
+          },
+          "calc": "6 · 1/16 · 9/16 = 54/256 = 27/128"
+        }
+      ]
+    },
+    {
+      "id": "prb2-07",
+      "section": "probability",
+      "type": "Y1",
+      "level": "reason",
+      "difficulty": "hard",
+      "prompt": {
+        "kaa": "Eki oyın kubigi taslandı, ochkolar qosındısı 8 ge teń boldı. Eki kubikte de birdey ochko túsken bolıw itimallıǵın tabıń.",
+        "uz": "Ikkita o‘yin kubigi tashlandi, ochkolar yig‘indisi 8 ga teng bo‘ldi. Ikkala kubikda ham bir xil ochko tushgan bo‘lish ehtimolligini toping.",
+        "ru": "Бросили два игральных кубика, сумма очков оказалась равна 8. Найдите вероятность того, что на обоих кубиках выпало одинаковое число."
+      },
+      "correct": "1/5",
+      "wrong": [
+        "1/6",
+        "1/36",
+        "5/36"
+      ],
+      "solution": "(2; 6), (3; 5), (4; 4), (5; 3), (6; 2) ⇒ 1/5.",
+      "solutionSteps": [
+        {
+          "title": {
+            "kaa": "Shártke sáykes nátiyjelerdi jazamız.",
+            "uz": "Shartga mos natijalarni yozamiz.",
+            "ru": "Выписываем исходы, подходящие под условие."
+          },
+          "reason": {
+            "kaa": "Qosındı 8 ekeni belgili, sonlıqtan 36 emes, tek usı nátiyjelerdi kóremiz.",
+            "uz": "Yig‘indi 8 ekani ma’lum, shuning uchun 36 ta emas, faqat shu natijalarni ko‘ramiz.",
+            "ru": "Сумма 8 уже известна, поэтому рассматриваем не 36 исходов, а только эти."
+          },
+          "calc": "(2; 6), (3; 5), (4; 4), (5; 3), (6; 2)"
+        },
+        {
+          "title": {
+            "kaa": "Itimallıqtı tabamız.",
+            "uz": "Ehtimollikni topamiz.",
+            "ru": "Находим вероятность."
+          },
+          "reason": {
+            "kaa": "Olardan tek (4; 4) qolaylı.",
+            "uz": "Ulardan faqat (4; 4) qulay.",
+            "ru": "Из них подходит только (4; 4)."
+          },
+          "calc": "1/5"
+        }
+      ]
+    },
+    {
+      "id": "prb2-08",
+      "section": "probability",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "hard",
+      "prompt": {
+        "kaa": "Qutıda 6 aq hám n qara shar bar. Bir waqıtta alınǵan 2 shardıń ekewiniń de aq bolıw itimallıǵı 1/3 ge teń. n di tabıń.",
+        "uz": "Qutida 6 ta oq va n ta qora shar bor. Bir vaqtda olingan 2 ta sharning ikkalasi ham oq bo‘lish ehtimolligi 1/3 ga teng. n ni toping.",
+        "ru": "В коробке 6 белых и n чёрных шаров. Вероятность того, что два одновременно взятых шара оба белые, равна 1/3. Найдите n."
+      },
+      "correct": "4",
+      "wrong": [
+        "3",
+        "5",
+        "9"
+      ],
+      "solution": "30/((n + 6)(n + 5)) = 1/3 ⇒ n = 4.",
+      "solutionSteps": [
+        {
+          "title": {
+            "kaa": "Teńleme dúzemiz.",
+            "uz": "Tenglama tuzamiz.",
+            "ru": "Составляем уравнение."
+          },
+          "calc": "6/(n + 6) · 5/(n + 5) = 1/3"
+        },
+        {
+          "title": {
+            "kaa": "Teńlemeni sheshemiz.",
+            "uz": "Tenglamani yechamiz.",
+            "ru": "Решаем уравнение."
+          },
+          "reason": {
+            "kaa": "Izbe-iz eki natural sannıń kóbeymesi 90: 9 hám 10.",
+            "uz": "Ketma-ket ikki natural sonning ko‘paytmasi 90: 9 va 10.",
+            "ru": "Произведение двух последовательных натуральных чисел равно 90: это 9 и 10."
+          },
+          "calc": "(n + 6)(n + 5) = 90 ⇒ n + 6 = 10 ⇒ n = 4"
+        },
+        {
+          "title": {
+            "kaa": "Juwaptı tekseremiz.",
+            "uz": "Javobni tekshiramiz.",
+            "ru": "Проверяем ответ."
+          },
+          "calc": "6/10 · 5/9 = 1/3"
+        }
+      ]
+    },
+    {
+      "id": "prb2-09",
+      "section": "probability",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "hard",
+      "prompt": {
+        "kaa": "Birinshi qutıda 3 aq, 2 qara shar, ekinshisinde 1 aq, 4 qara shar bar. Birinshi qutıdan tosınnan alınǵan shar ekinshisine salındı, sońınan ekinshi qutıdan bir shar alındı. Onıń aq bolıw itimallıǵın tabıń.",
+        "uz": "Birinchi qutida 3 ta oq, 2 ta qora shar, ikkinchisida 1 ta oq, 4 ta qora shar bor. Birinchi qutidan tasodifan olingan shar ikkinchisiga solindi, keyin ikkinchi qutidan bitta shar olindi. Uning oq bo‘lish ehtimolligini toping.",
+        "ru": "В первой коробке 3 белых и 2 чёрных шара, во второй — 1 белый и 4 чёрных. Из первой наугад переложили шар во вторую, затем из второй достали один шар. Найдите вероятность того, что он белый."
+      },
+      "correct": "4/15",
+      "wrong": [
+        "1/5",
+        "1/3",
+        "2/5"
+      ],
+      "solution": "3/5 · 2/6 + 2/5 · 1/6 = 4/15.",
+      "solutionSteps": [
+        {
+          "title": {
+            "kaa": "Aq shar kóshirilgen jaǵday.",
+            "uz": "Oq shar ko‘chirilgan hol.",
+            "ru": "Переложили белый шар."
+          },
+          "reason": {
+            "kaa": "Ekinshi qutıda 2 aq, 4 qara shar boladı.",
+            "uz": "Ikkinchi qutida 2 ta oq, 4 ta qora shar bo‘ladi.",
+            "ru": "Во второй коробке станет 2 белых и 4 чёрных."
+          },
+          "calc": "3/5 · 2/6 = 1/5"
+        },
+        {
+          "title": {
+            "kaa": "Qara shar kóshirilgen jaǵday.",
+            "uz": "Qora shar ko‘chirilgan hol.",
+            "ru": "Переложили чёрный шар."
+          },
+          "reason": {
+            "kaa": "Ekinshi qutıda 1 aq, 5 qara shar boladı.",
+            "uz": "Ikkinchi qutida 1 ta oq, 5 ta qora shar bo‘ladi.",
+            "ru": "Во второй коробке станет 1 белый и 5 чёрных."
+          },
+          "calc": "2/5 · 1/6 = 1/15"
+        },
+        {
+          "title": {
+            "kaa": "Itimallıqtı tabamız.",
+            "uz": "Ehtimollikni topamiz.",
+            "ru": "Находим вероятность."
+          },
+          "reason": {
+            "kaa": "Tolıq itimallıq formulası.",
+            "uz": "To‘la ehtimollik formulasi.",
+            "ru": "Формула полной вероятности."
+          },
+          "calc": "1/5 + 1/15 = 4/15"
+        }
+      ]
+    },
+    {
+      "id": "prb2-10",
+      "section": "probability",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "hard",
+      "prompt": {
+        "kaa": "1, 2, 3, …, 10 sanlarınan eki túrli san tosınnan alındı. Olardıń kóbeymesi jup bolıw itimallıǵın tabıń.",
+        "uz": "1, 2, 3, …, 10 sonlaridan ikkita turli son tasodifan olindi. Ularning ko‘paytmasi juft bo‘lish ehtimolligini toping.",
+        "ru": "Из чисел 1, 2, 3, …, 10 случайно выбрали два разных. Найдите вероятность того, что их произведение чётно."
+      },
+      "correct": "7/9",
+      "wrong": [
+        "2/9",
+        "1/2",
+        "3/4"
+      ],
+      "solution": "1 − 10/45 = 7/9.",
+      "solutionSteps": [
+        {
+          "title": {
+            "kaa": "Barlıq jaǵdaylardı sanaymız.",
+            "uz": "Barcha hollarni sanaymiz.",
+            "ru": "Считаем все случаи."
+          },
+          "calc": "(10 · 9)/2 = 45"
+        },
+        {
+          "title": {
+            "kaa": "Shártke sáykes emes jaǵdaylardı sanaymız.",
+            "uz": "Shartga mos kelmaydigan hollarni sanaymiz.",
+            "ru": "Считаем случаи, не подходящие под условие."
+          },
+          "reason": {
+            "kaa": "Eki san da taq bolsa ǵana kóbeyme taq boladı. Taq sanlar 5.",
+            "uz": "Ikkala son ham toq bo‘lsagina ko‘paytma toq bo‘ladi. Toq sonlar 5 ta.",
+            "ru": "Произведение нечётно, только если оба числа нечётны. Нечётных чисел 5."
+          },
+          "calc": "(5 · 4)/2 = 10"
+        },
+        {
+          "title": {
+            "kaa": "Itimallıqtı tabamız.",
+            "uz": "Ehtimollikni topamiz.",
+            "ru": "Находим вероятность."
+          },
+          "calc": "1 − 10/45 = 35/45 = 7/9"
+        }
+      ]
+    },
+    {
+      "id": "prb2-11",
+      "section": "probability",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "hard",
+      "prompt": {
+        "kaa": "Úsh mergenniń nıshanaǵa tiygiziw itimallıqları 0,5; 0,6 hám 0,8. Hár biri bir márteden atadı. Nıshanaǵa dál birewiniń tiygiziw itimallıǵın tabıń.",
+        "uz": "Uch merganning nishonga tekkizish ehtimolliklari 0,5; 0,6 va 0,8. Har biri bir martadan otadi. Nishonga roppa-rosa bittasining tekkizish ehtimolligini toping.",
+        "ru": "Вероятности попадания в цель у трёх стрелков равны 0,5; 0,6 и 0,8. Каждый стреляет один раз. Найдите вероятность того, что попадёт ровно один."
+      },
+      "correct": "0,26",
+      "wrong": [
+        "0,04",
+        "0,24",
+        "0,96"
+      ],
+      "solution": "0,04 + 0,06 + 0,16 = 0,26.",
+      "solutionSteps": [
+        {
+          "title": {
+            "kaa": "Tiygize almaw itimallıqların jazamız.",
+            "uz": "Tekkiza olmaslik ehtimolliklarini yozamiz.",
+            "ru": "Записываем вероятности промаха."
+          },
+          "calc": "0,5; 0,4; 0,2"
+        },
+        {
+          "title": {
+            "kaa": "Hár jaǵdaydı bólek esaplaymız.",
+            "uz": "Har bir holni alohida hisoblaymiz.",
+            "ru": "Считаем каждый случай отдельно."
+          },
+          "reason": {
+            "kaa": "Biri tiygizedi, qalǵan ekewi tiygize almaydı.",
+            "uz": "Biri tekkizadi, qolgan ikkitasi tekkiza olmaydi.",
+            "ru": "Один попадает, двое других промахиваются."
+          },
+          "calc": "0,5 · 0,4 · 0,2 = 0,04, 0,5 · 0,6 · 0,2 = 0,06, 0,5 · 0,4 · 0,8 = 0,16"
+        },
+        {
+          "title": {
+            "kaa": "Itimallıqtı tabamız.",
+            "uz": "Ehtimollikni topamiz.",
+            "ru": "Находим вероятность."
+          },
+          "calc": "0,04 + 0,06 + 0,16 = 0,26"
+        }
+      ]
+    },
+    {
+      "id": "prb2-12",
+      "section": "probability",
+      "type": "Y1",
+      "level": "reason",
+      "difficulty": "hard",
+      "prompt": {
+        "kaa": "Eki oyınshı gezek penen teńge taslaydı, birinshi bolıp gerb túsirgeni utadı. Oyındı baslaǵan oyınshınıń utıw itimallıǵın tabıń.",
+        "uz": "Ikki o‘yinchi navbat bilan tanga tashlaydi, birinchi bo‘lib gerb tushirgani yutadi. O‘yinni boshlagan o‘yinchining yutish ehtimolligini toping.",
+        "ru": "Два игрока по очереди бросают монету, выигрывает тот, у кого первым выпадет герб. Найдите вероятность выигрыша начинающего игрока."
+      },
+      "correct": "2/3",
+      "wrong": [
+        "1/3",
+        "1/2",
+        "3/4"
+      ],
+      "solution": "1/2 + 1/8 + 1/32 + … = (1/2)/(1 − 1/4) = 2/3.",
+      "solutionSteps": [
+        {
+          "title": {
+            "kaa": "Utıw jaǵdayların jazamız.",
+            "uz": "Yutish hollarini yozamiz.",
+            "ru": "Выписываем случаи выигрыша."
+          },
+          "reason": {
+            "kaa": "Baslaǵan oyınshı 1-, 3-, 5-, … taslawda utıwı múmkin, oǵan shekem tek cifr túsedi.",
+            "uz": "Boshlagan o‘yinchi 1-, 3-, 5-, … tashlashda yutishi mumkin, ungacha faqat raqam tushadi.",
+            "ru": "Начинающий может выиграть на 1-м, 3-м, 5-м, … броске, до этого выпадают только решки."
+          },
+          "calc": "1/2 + 1/8 + 1/32 + …"
+        },
+        {
+          "title": {
+            "kaa": "Formulanı qollanamız.",
+            "uz": "Formulani qo‘llaymiz.",
+            "ru": "Применяем формулу."
+          },
+          "reason": {
+            "kaa": "Bul — bólimi 1/4 bolǵan sheksiz kemeyiwshi geometriyalıq progressiya.",
+            "uz": "Bu — maxraji 1/4 bo‘lgan cheksiz kamayuvchi geometrik progressiya.",
+            "ru": "Это бесконечно убывающая геометрическая прогрессия со знаменателем 1/4."
+          },
+          "calc": "(1/2)/(1 − 1/4) = 2/3"
+        }
+      ]
+    }
+  ]
+}

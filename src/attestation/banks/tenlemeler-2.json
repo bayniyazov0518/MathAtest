@@ -1,0 +1,811 @@
+{
+  "id": "tenlemeler-2",
+  "spec": "matematika-2026",
+  "title": {
+    "kaa": "Teńlemeler hám teńsizlikler 2",
+    "uz": "Tenglamalar va tengsizliklar 2",
+    "ru": "Уравнения и неравенства 2"
+  },
+  "use": "practice",
+  "status": "draft",
+  "questions": [
+    {
+      "id": "eqn2-01",
+      "section": "equations",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "easy",
+      "prompt": {
+        "kaa": "2(x − 3) = 5x + 9 teńlemesin sheshiń.",
+        "uz": "2(x − 3) = 5x + 9 tenglamani yeching.",
+        "ru": "Решите уравнение 2(x − 3) = 5x + 9."
+      },
+      "correct": "−5",
+      "wrong": [
+        "−1",
+        "1",
+        "5"
+      ],
+      "solution": "−3x = 15 ⇒ x = −5.",
+      "solutionSteps": [
+        {
+          "title": {
+            "kaa": "Qawıstı ashamız.",
+            "uz": "Qavsni ochamiz.",
+            "ru": "Раскрываем скобки."
+          },
+          "calc": "2x − 6 = 5x + 9"
+        },
+        {
+          "title": {
+            "kaa": "Teńlemeni sheshemiz.",
+            "uz": "Tenglamani yechamiz.",
+            "ru": "Решаем уравнение."
+          },
+          "calc": "−3x = 15 ⇒ x = −5"
+        }
+      ]
+    },
+    {
+      "id": "eqn2-02",
+      "section": "equations",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "easy",
+      "prompt": {
+        "kaa": "x² − 7x + 10 = 0 teńlemesiniń úlken korenin tabıń.",
+        "uz": "x² − 7x + 10 = 0 tenglamaning katta ildizini toping.",
+        "ru": "Найдите больший корень уравнения x² − 7x + 10 = 0."
+      },
+      "correct": "5",
+      "wrong": [
+        "2",
+        "7",
+        "10"
+      ],
+      "solution": "(x − 2)(x − 5) = 0.",
+      "solutionSteps": [
+        {
+          "title": {
+            "kaa": "Kóbeytiwshilerge ajıratamız.",
+            "uz": "Ko‘paytuvchilarga ajratamiz.",
+            "ru": "Раскладываем на множители."
+          },
+          "reason": {
+            "kaa": "Viet teoreması boyınsha korenlerdiń qosındısı 7, kóbeymesi 10.",
+            "uz": "Viyet teoremasi bo‘yicha ildizlarning yig‘indisi 7, ko‘paytmasi 10.",
+            "ru": "По теореме Виета сумма корней 7, произведение 10."
+          },
+          "calc": "(x − 2)(x − 5) = 0"
+        },
+        {
+          "title": {
+            "kaa": "Juwaptı tabamız.",
+            "uz": "Javobni topamiz.",
+            "ru": "Находим ответ."
+          },
+          "calc": "x₁ = 2, x₂ = 5"
+        }
+      ]
+    },
+    {
+      "id": "eqn2-03",
+      "section": "equations",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "easy",
+      "prompt": {
+        "kaa": "5 − 2x ≥ 11 teńsizligin sheshiń.",
+        "uz": "5 − 2x ≥ 11 tengsizlikni yeching.",
+        "ru": "Решите неравенство 5 − 2x ≥ 11."
+      },
+      "correct": "(−∞; −3]",
+      "wrong": [
+        "[−3; +∞)",
+        "(−∞; 3]",
+        "[3; +∞)"
+      ],
+      "solution": "−2x ≥ 6 ⇒ x ≤ −3.",
+      "solutionSteps": [
+        {
+          "title": {
+            "kaa": "5 ti oń tárepke ótkeremiz.",
+            "uz": "5 ni o‘ng tomonga o‘tkazamiz.",
+            "ru": "Переносим 5 в правую часть."
+          },
+          "calc": "−2x ≥ 6"
+        },
+        {
+          "title": {
+            "kaa": "−2 ge bólemiz.",
+            "uz": "−2 ga bo‘lamiz.",
+            "ru": "Делим на −2."
+          },
+          "reason": {
+            "kaa": "Teris sanǵa bólgende teńsizlik belgisi qarama-qarsısına ózgeredi.",
+            "uz": "Manfiy songa bo‘lganda tengsizlik belgisi qarama-qarshisiga o‘zgaradi.",
+            "ru": "При делении на отрицательное число знак неравенства меняется."
+          },
+          "calc": "x ≤ −3"
+        }
+      ]
+    },
+    {
+      "id": "eqn2-04",
+      "section": "equations",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "easy",
+      "prompt": {
+        "kaa": "3^x = 1/9 teńlemesin sheshiń.",
+        "uz": "3^x = 1/9 tenglamani yeching.",
+        "ru": "Решите уравнение 3^x = 1/9."
+      },
+      "correct": "−2",
+      "wrong": [
+        "−3",
+        "1/3",
+        "2"
+      ],
+      "solution": "3^x = 3^(−2) ⇒ x = −2.",
+      "solutionSteps": [
+        {
+          "title": {
+            "kaa": "Oń tárepti 3 tiń dárejesi etip jazamız.",
+            "uz": "O‘ng tomonni 3 ning darajasi qilib yozamiz.",
+            "ru": "Записываем правую часть как степень числа 3."
+          },
+          "calc": "1/9 = 3^(−2)"
+        },
+        {
+          "title": {
+            "kaa": "Juwaptı tabamız.",
+            "uz": "Javobni topamiz.",
+            "ru": "Находим ответ."
+          },
+          "reason": {
+            "kaa": "Tiykarları birdey, sonlıqtan kórsetkishleri teń.",
+            "uz": "Asoslari bir xil, shuning uchun ko‘rsatkichlari teng.",
+            "ru": "Основания одинаковы, поэтому показатели равны."
+          },
+          "calc": "x = −2"
+        }
+      ]
+    },
+    {
+      "id": "eqn2-05",
+      "section": "equations",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "hard",
+      "prompt": {
+        "kaa": "(x² − 3x)² − 2(x² − 3x) − 8 = 0 teńlemesi barlıq korenleriniń qosındısın tabıń.",
+        "uz": "(x² − 3x)² − 2(x² − 3x) − 8 = 0 tenglama barcha ildizlarining yig‘indisini toping.",
+        "ru": "Найдите сумму всех корней уравнения (x² − 3x)² − 2(x² − 3x) − 8 = 0."
+      },
+      "correct": "6",
+      "wrong": [
+        "2",
+        "3",
+        "8"
+      ],
+      "solution": "t = 4 ⇒ x = −1; 4. t = −2 ⇒ x = 1; 2.",
+      "solutionSteps": [
+        {
+          "title": {
+            "kaa": "Jańa ózgeriwshi kirgizemiz.",
+            "uz": "Yangi o‘zgaruvchi kiritamiz.",
+            "ru": "Вводим новую переменную."
+          },
+          "calc": "t = x² − 3x ⇒ t² − 2t − 8 = 0 ⇒ t₁ = 4, t₂ = −2"
+        },
+        {
+          "title": {
+            "kaa": "Dáslepki ózgeriwshige qaytamız.",
+            "uz": "Dastlabki o‘zgaruvchiga qaytamiz.",
+            "ru": "Возвращаемся к исходной переменной."
+          },
+          "calc": "x² − 3x − 4 = 0 ⇒ x₁ = −1, x₂ = 4"
+        },
+        {
+          "title": {
+            "kaa": "Ekinshi teńlemeni sheshemiz.",
+            "uz": "Ikkinchi tenglamani yechamiz.",
+            "ru": "Решаем второе уравнение."
+          },
+          "calc": "x² − 3x + 2 = 0 ⇒ x₃ = 1, x₄ = 2"
+        },
+        {
+          "title": {
+            "kaa": "Juwaptı tabamız.",
+            "uz": "Javobni topamiz.",
+            "ru": "Находим ответ."
+          },
+          "calc": "−1 + 4 + 1 + 2 = 6"
+        }
+      ]
+    },
+    {
+      "id": "eqn2-06",
+      "section": "equations",
+      "type": "Y1",
+      "level": "reason",
+      "difficulty": "hard",
+      "prompt": {
+        "kaa": "a nıń qanday mánisinde |x² − 4x| = a teńlemesiniń dál úsh koreni bar?",
+        "uz": "a ning qanday qiymatida |x² − 4x| = a tenglamaning roppa-rosa uchta ildizi bor?",
+        "ru": "При каком значении a уравнение |x² − 4x| = a имеет ровно три корня?"
+      },
+      "correct": "4",
+      "wrong": [
+        "0",
+        "2",
+        "8"
+      ],
+      "solution": {
+        "kaa": "Tuwrı y = a grafiktiń (2; 4) tóbesinen ótiwi kerek.",
+        "uz": "y = a to‘g‘ri chiziq grafikning (2; 4) uchidan o‘tishi kerak.",
+        "ru": "Прямая y = a должна пройти через вершину графика (2; 4)."
+      },
+      "figures": {
+        "main": {
+          "alt": {
+            "kaa": "y = |x² − 4x| funkciyasınıń grafigi.",
+            "uz": "y = |x² − 4x| funksiyaning grafigi.",
+            "ru": "График функции y = |x² − 4x|."
+          },
+          "points": {
+            "V": [
+              2,
+              4
+            ]
+          },
+          "names": {
+            "V": 90
+          },
+          "elements": [
+            {
+              "id": "axes",
+              "axes": [
+                -1.5,
+                6,
+                -1,
+                6
+              ],
+              "xs": [
+                2,
+                4
+              ],
+              "ys": [
+                4
+              ]
+            },
+            {
+              "id": "left",
+              "curve": [
+                0,
+                -4,
+                1
+              ],
+              "from": -1,
+              "to": 0
+            },
+            {
+              "id": "mid",
+              "curve": [
+                0,
+                4,
+                -1
+              ],
+              "from": 0,
+              "to": 4
+            },
+            {
+              "id": "right",
+              "curve": [
+                0,
+                -4,
+                1
+              ],
+              "from": 4,
+              "to": 5
+            },
+            {
+              "id": "line",
+              "curve": [
+                4
+              ],
+              "from": -1.4,
+              "to": 5.6
+            },
+            {
+              "id": "V",
+              "points": [
+                "V"
+              ]
+            }
+          ]
+        }
+      },
+      "solutionSteps": [
+        {
+          "title": {
+            "kaa": "y = |x² − 4x| grafigin sızamız.",
+            "uz": "y = |x² − 4x| grafigini chizamiz.",
+            "ru": "Строим график y = |x² − 4x|."
+          },
+          "reason": {
+            "kaa": "Parabolanıń Ox kósherinen tómengi bólegi joqarıǵa simmetriyalı kóshedi.",
+            "uz": "Parabolaning Ox o‘qidan pastdagi qismi yuqoriga simmetrik ko‘chadi.",
+            "ru": "Часть параболы ниже оси Ox симметрично отражается вверх."
+          },
+          "calc": "x² − 4x = 0 ⇒ x₁ = 0, x₂ = 4",
+          "mark": [
+            "left",
+            "mid",
+            "right"
+          ]
+        },
+        {
+          "title": {
+            "kaa": "Tóbeniń koordinataların tabamız.",
+            "uz": "Uchining koordinatalarini topamiz.",
+            "ru": "Находим координаты вершины."
+          },
+          "calc": "x = 2, |2² − 4 · 2| = 4",
+          "add": [
+            "V"
+          ],
+          "mark": [
+            "V",
+            "mid"
+          ]
+        },
+        {
+          "title": {
+            "kaa": "y = a tuwrısın júrgizemiz.",
+            "uz": "y = a to‘g‘ri chiziqni o‘tkazamiz.",
+            "ru": "Проводим прямую y = a."
+          },
+          "reason": {
+            "kaa": "0 < a < 4 te kesilisiw noqatları tórtew, a > 4 te ekew. Dál úshew tek a = 4 te boladı.",
+            "uz": "0 < a < 4 da kesishish nuqtalari to‘rtta, a > 4 da ikkita. Roppa-rosa uchta faqat a = 4 da bo‘ladi.",
+            "ru": "При 0 < a < 4 точек пересечения четыре, при a > 4 — две. Ровно три — только при a = 4."
+          },
+          "calc": "a = 4",
+          "add": [
+            "line"
+          ],
+          "mark": [
+            "line",
+            "V"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eqn2-07",
+      "section": "equations",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "hard",
+      "prompt": {
+        "kaa": "Qayıq dárya aǵısı boyınsha 24 km hám aǵısqa qarsı 24 km júzip, barlıǵına 5 saat jumsadı. Aǵıs tezligi 2 km/saat. Qayıqtıń óz tezligin tabıń.",
+        "uz": "Qayiq daryo oqimi bo‘yicha 24 km va oqimga qarshi 24 km suzib, jami 5 soat sarfladi. Oqim tezligi 2 km/soat. Qayiqning o‘z tezligini toping.",
+        "ru": "Лодка прошла 24 км по течению и 24 км против течения, затратив на весь путь 5 часов. Скорость течения 2 км/ч. Найдите собственную скорость лодки."
+      },
+      "correct": {
+        "kaa": "10 km/saat",
+        "uz": "10 km/soat",
+        "ru": "10 км/ч"
+      },
+      "wrong": [
+        {
+          "kaa": "8 km/saat",
+          "uz": "8 km/soat",
+          "ru": "8 км/ч"
+        },
+        {
+          "kaa": "9,6 km/saat",
+          "uz": "9,6 km/soat",
+          "ru": "9,6 км/ч"
+        },
+        {
+          "kaa": "12 km/saat",
+          "uz": "12 km/soat",
+          "ru": "12 км/ч"
+        }
+      ],
+      "solution": "24/(v + 2) + 24/(v − 2) = 5 ⇒ v = 10.",
+      "solutionSteps": [
+        {
+          "title": {
+            "kaa": "Teńleme dúzemiz.",
+            "uz": "Tenglama tuzamiz.",
+            "ru": "Составляем уравнение."
+          },
+          "reason": {
+            "kaa": "v — qayıqtıń óz tezligi, v > 2.",
+            "uz": "v — qayiqning o‘z tezligi, v > 2.",
+            "ru": "v — собственная скорость лодки, v > 2."
+          },
+          "calc": "24/(v + 2) + 24/(v − 2) = 5"
+        },
+        {
+          "title": {
+            "kaa": "Teńlemeni sheshemiz.",
+            "uz": "Tenglamani yechamiz.",
+            "ru": "Решаем уравнение."
+          },
+          "reason": {
+            "kaa": "Korenleri 10 hám −0,4. Shártke tek v = 10 sáykes.",
+            "uz": "Ildizlari 10 va −0,4. Shartga faqat v = 10 mos.",
+            "ru": "Корни 10 и −0,4. Условию подходит только v = 10."
+          },
+          "calc": "48v = 5(v² − 4) ⇒ 5v² − 48v − 20 = 0"
+        },
+        {
+          "title": {
+            "kaa": "Juwaptı tekseremiz.",
+            "uz": "Javobni tekshiramiz.",
+            "ru": "Проверяем ответ."
+          },
+          "calc": "24/12 + 24/8 = 2 + 3 = 5"
+        }
+      ]
+    },
+    {
+      "id": "eqn2-08",
+      "section": "equations",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "hard",
+      "prompt": {
+        "kaa": "(log₂x)² − 3log₂x + 2 ≤ 0 teńsizliginiń neshe pútin sheshimi bar?",
+        "uz": "(log₂x)² − 3log₂x + 2 ≤ 0 tengsizlikning nechta butun yechimi bor?",
+        "ru": "Сколько целых решений имеет неравенство (log₂x)² − 3log₂x + 2 ≤ 0?"
+      },
+      "correct": "3",
+      "wrong": [
+        "1",
+        "2",
+        "4"
+      ],
+      "solution": "1 ≤ log₂x ≤ 2 ⇒ 2 ≤ x ≤ 4.",
+      "solutionSteps": [
+        {
+          "title": {
+            "kaa": "Jańa ózgeriwshi kirgizemiz.",
+            "uz": "Yangi o‘zgaruvchi kiritamiz.",
+            "ru": "Вводим новую переменную."
+          },
+          "calc": "t = log₂x ⇒ t² − 3t + 2 ≤ 0"
+        },
+        {
+          "title": {
+            "kaa": "Teńsizlikti sheshemiz.",
+            "uz": "Tengsizlikni yechamiz.",
+            "ru": "Решаем неравенство."
+          },
+          "reason": {
+            "kaa": "Tarmaqları joqarıǵa qaraǵan parabola korenler arasında teris.",
+            "uz": "Tarmoqlari yuqoriga qaragan parabola ildizlar orasida manfiy.",
+            "ru": "Парабола с ветвями вверх отрицательна между корнями."
+          },
+          "calc": "(t − 1)(t − 2) ≤ 0 ⇒ 1 ≤ t ≤ 2"
+        },
+        {
+          "title": {
+            "kaa": "Dáslepki ózgeriwshige qaytamız.",
+            "uz": "Dastlabki o‘zgaruvchiga qaytamiz.",
+            "ru": "Возвращаемся к исходной переменной."
+          },
+          "reason": {
+            "kaa": "log₂x — ósiwshi funkciya.",
+            "uz": "log₂x — o‘suvchi funksiya.",
+            "ru": "log₂x — возрастающая функция."
+          },
+          "calc": "2 ≤ x ≤ 4"
+        },
+        {
+          "title": {
+            "kaa": "Sáykes mánislerdi tańlaymız.",
+            "uz": "Mos qiymatlarni tanlaymiz.",
+            "ru": "Отбираем подходящие значения."
+          },
+          "calc": "x = 2; 3; 4"
+        }
+      ]
+    },
+    {
+      "id": "eqn2-09",
+      "section": "equations",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "hard",
+      "prompt": {
+        "kaa": "√(x + 3) + √(x − 2) = 5 teńlemesin sheshiń.",
+        "uz": "√(x + 3) + √(x − 2) = 5 tenglamani yeching.",
+        "ru": "Решите уравнение √(x + 3) + √(x − 2) = 5."
+      },
+      "correct": "6",
+      "wrong": [
+        "1",
+        "11",
+        "13"
+      ],
+      "solution": "√(x + 3) = 5 − √(x − 2) ⇒ √(x − 2) = 2 ⇒ x = 6.",
+      "solutionSteps": [
+        {
+          "title": {
+            "kaa": "Bir korendi oń tárepke ótkerip, kvadratqa kóteremiz.",
+            "uz": "Bitta ildizni o‘ng tomonga o‘tkazib, kvadratga ko‘taramiz.",
+            "ru": "Переносим один корень вправо и возводим в квадрат."
+          },
+          "calc": "x + 3 = 25 − 10√(x − 2) + x − 2"
+        },
+        {
+          "title": {
+            "kaa": "Teńlemeni sheshemiz.",
+            "uz": "Tenglamani yechamiz.",
+            "ru": "Решаем уравнение."
+          },
+          "calc": "10√(x − 2) = 20 ⇒ √(x − 2) = 2 ⇒ x = 6"
+        },
+        {
+          "title": {
+            "kaa": "Juwaptı tekseremiz.",
+            "uz": "Javobni tekshiramiz.",
+            "ru": "Проверяем ответ."
+          },
+          "calc": "√(6 + 3) + √(6 − 2) = 3 + 2 = 5"
+        }
+      ]
+    },
+    {
+      "id": "eqn2-10",
+      "section": "equations",
+      "type": "Y1",
+      "level": "reason",
+      "difficulty": "hard",
+      "prompt": {
+        "kaa": "a nıń qanday mánislerinde (a − 2)x² + 2(a − 2)x + 3 > 0 teńsizligi barlıq x ushın orınlı?",
+        "uz": "a ning qanday qiymatlarida (a − 2)x² + 2(a − 2)x + 3 > 0 tengsizlik barcha x uchun o‘rinli?",
+        "ru": "При каких значениях a неравенство (a − 2)x² + 2(a − 2)x + 3 > 0 верно для всех x?"
+      },
+      "correct": "[2; 5)",
+      "wrong": [
+        "(2; 5)",
+        "(2; 5]",
+        "(−∞; 5)"
+      ],
+      "solution": {
+        "kaa": "a = 2 ⇒ 3 > 0; a > 2 hám D < 0 ⇒ 2 < a < 5.",
+        "uz": "a = 2 ⇒ 3 > 0; a > 2 va D < 0 ⇒ 2 < a < 5.",
+        "ru": "a = 2 ⇒ 3 > 0; a > 2 и D < 0 ⇒ 2 < a < 5."
+      },
+      "solutionSteps": [
+        {
+          "title": {
+            "kaa": "a = 2 jaǵdayın bólek kóremiz.",
+            "uz": "a = 2 holatini alohida ko‘ramiz.",
+            "ru": "Отдельно рассматриваем случай a = 2."
+          },
+          "reason": {
+            "kaa": "Bunda x² aldındaǵı koefficient nolge teń, teńsizlik 3 > 0 túrine keledi hám barlıq x ushın orınlı.",
+            "uz": "Bunda x² oldidagi koeffitsiyent nolga teng, tengsizlik 3 > 0 ko‘rinishiga keladi va barcha x uchun o‘rinli.",
+            "ru": "Коэффициент при x² равен нулю, неравенство принимает вид 3 > 0 и верно для всех x."
+          },
+          "calc": "a = 2"
+        },
+        {
+          "title": {
+            "kaa": "a ≠ 2 ushın shártti jazamız.",
+            "uz": "a ≠ 2 uchun shartni yozamiz.",
+            "ru": "Записываем условие для a ≠ 2."
+          },
+          "reason": {
+            "kaa": "Parabola tolıq Ox kósherinen joqarıda bolıwı kerek: a − 2 > 0 hám D/4 < 0.",
+            "uz": "Parabola butunlay Ox o‘qidan yuqorida bo‘lishi kerak: a − 2 > 0 va D/4 < 0.",
+            "ru": "Парабола должна целиком лежать выше оси Ox: a − 2 > 0 и D/4 < 0."
+          },
+          "calc": "(a − 2)² − 3(a − 2) < 0 ⇒ (a − 2)(a − 5) < 0 ⇒ 2 < a < 5"
+        },
+        {
+          "title": {
+            "kaa": "Eki jaǵdaydı biriktiremiz.",
+            "uz": "Ikki holatni birlashtiramiz.",
+            "ru": "Объединяем оба случая."
+          },
+          "calc": "2 ≤ a < 5"
+        }
+      ]
+    },
+    {
+      "id": "eqn2-11",
+      "section": "equations",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "hard",
+      "prompt": {
+        "kaa": "sin x + cos x = 1 teńlemesiniń [0; 2π] kesindisinde neshe koreni bar?",
+        "uz": "sin x + cos x = 1 tenglamaning [0; 2π] kesmada nechta ildizi bor?",
+        "ru": "Сколько корней имеет уравнение sin x + cos x = 1 на отрезке [0; 2π]?"
+      },
+      "correct": "3",
+      "wrong": [
+        "1",
+        "2",
+        "4"
+      ],
+      "solution": "sin (x + π/4) = √2/2 ⇒ x = 0; π/2; 2π.",
+      "solutionSteps": [
+        {
+          "title": {
+            "kaa": "Sol tárepti bir sinus arqalı jazamız.",
+            "uz": "Chap tomonni bitta sinus orqali yozamiz.",
+            "ru": "Записываем левую часть через один синус."
+          },
+          "reason": "sin x + cos x = √2 · sin (x + π/4).",
+          "calc": "sin (x + π/4) = √2/2"
+        },
+        {
+          "title": {
+            "kaa": "Teńlemeni sheshemiz.",
+            "uz": "Tenglamani yechamiz.",
+            "ru": "Решаем уравнение."
+          },
+          "reason": {
+            "kaa": "k — pútin san.",
+            "uz": "k — butun son.",
+            "ru": "k — целое число."
+          },
+          "calc": "x = 2πk, x = π/2 + 2πk"
+        },
+        {
+          "title": {
+            "kaa": "Sáykes mánislerdi tańlaymız.",
+            "uz": "Mos qiymatlarni tanlaymiz.",
+            "ru": "Отбираем подходящие значения."
+          },
+          "reason": {
+            "kaa": "Kesindiniń shetleri de kiredi.",
+            "uz": "Kesmaning uchlari ham kiradi.",
+            "ru": "Концы отрезка тоже входят."
+          },
+          "calc": "x = 0; π/2; 2π"
+        }
+      ]
+    },
+    {
+      "id": "eqn2-12",
+      "section": "equations",
+      "type": "Y1",
+      "level": "reason",
+      "difficulty": "hard",
+      "prompt": {
+        "kaa": "a nıń qanday mánisinde x² + y² = a, x + y = 4 sistemasınıń jalǵız sheshimi bar?",
+        "uz": "a ning qanday qiymatida x² + y² = a, x + y = 4 sistemaning yagona yechimi bor?",
+        "ru": "При каком значении a система x² + y² = a, x + y = 4 имеет единственное решение?"
+      },
+      "correct": "8",
+      "wrong": [
+        "2",
+        "4",
+        "16"
+      ],
+      "solution": "2x² − 8x + 16 − a = 0, D = 0 ⇒ a = 8.",
+      "figures": {
+        "main": {
+          "alt": {
+            "kaa": "Koordinata tegisliginde x + y = 4 tuwrısı.",
+            "uz": "Koordinatalar tekisligida x + y = 4 to‘g‘ri chiziq.",
+            "ru": "Прямая x + y = 4 на координатной плоскости."
+          },
+          "points": {
+            "O": [
+              0,
+              0
+            ],
+            "T": [
+              2,
+              2
+            ]
+          },
+          "names": {
+            "T": 45
+          },
+          "elements": [
+            {
+              "id": "axes",
+              "axes": [
+                -3.5,
+                5.5,
+                -3.5,
+                5.5
+              ],
+              "xs": [
+                4
+              ],
+              "ys": [
+                4
+              ]
+            },
+            {
+              "id": "line",
+              "curve": [
+                4,
+                -1
+              ],
+              "from": -1,
+              "to": 5
+            },
+            {
+              "id": "circle",
+              "circle": "O",
+              "radius": "2√2"
+            },
+            {
+              "id": "T",
+              "points": [
+                "T"
+              ]
+            }
+          ]
+        }
+      },
+      "solutionSteps": [
+        {
+          "title": {
+            "kaa": "y ti x arqalı ańlatamız.",
+            "uz": "y ni x orqali ifodalaymiz.",
+            "ru": "Выражаем y через x."
+          },
+          "calc": "y = 4 − x ⇒ x² + (4 − x)² = a ⇒ 2x² − 8x + 16 − a = 0",
+          "mark": [
+            "line"
+          ]
+        },
+        {
+          "title": {
+            "kaa": "Shártti jazamız.",
+            "uz": "Shartni yozamiz.",
+            "ru": "Записываем условие."
+          },
+          "reason": {
+            "kaa": "Tuwrı sheńberge urınıwı ushın kvadrat teńlemeniń jalǵız koreni bolıwı kerek.",
+            "uz": "To‘g‘ri chiziq aylanaga urinishi uchun kvadrat tenglamaning yagona ildizi bo‘lishi kerak.",
+            "ru": "Чтобы прямая касалась окружности, квадратное уравнение должно иметь один корень."
+          },
+          "calc": "D/4 = 16 − 2(16 − a) = 0 ⇒ 2a = 16 ⇒ a = 8",
+          "add": [
+            "circle"
+          ],
+          "mark": [
+            "circle",
+            "line"
+          ]
+        },
+        {
+          "title": {
+            "kaa": "Juwaptı tekseremiz.",
+            "uz": "Javobni tekshiramiz.",
+            "ru": "Проверяем ответ."
+          },
+          "reason": {
+            "kaa": "Urınıw noqatı — (2; 2).",
+            "uz": "Urinish nuqtasi — (2; 2).",
+            "ru": "Точка касания — (2; 2)."
+          },
+          "calc": "2² + 2² = 8, 2 + 2 = 4",
+          "add": [
+            "T"
+          ],
+          "mark": [
+            "T"
+          ]
+        }
+      ]
+    }
+  ]
+}

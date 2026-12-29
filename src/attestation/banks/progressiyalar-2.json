@@ -1,0 +1,805 @@
+{
+  "id": "progressiyalar-2",
+  "spec": "matematika-2026",
+  "title": {
+    "kaa": "Progressiyalar 2",
+    "uz": "Progressiyalar 2",
+    "ru": "Прогрессии 2"
+  },
+  "use": "practice",
+  "status": "draft",
+  "questions": [
+    {
+      "id": "prg2-01",
+      "section": "progressions",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "easy",
+      "prompt": {
+        "kaa": "−5; −1; 3; … arifmetikalıq progressiyasınıń 20-aǵzasın tabıń.",
+        "uz": "−5; −1; 3; … arifmetik progressiyaning 20-hadini toping.",
+        "ru": "Найдите 20-й член арифметической прогрессии −5; −1; 3; …"
+      },
+      "correct": "71",
+      "wrong": [
+        "67",
+        "75",
+        "76"
+      ],
+      "solution": "d = 4, a₂₀ = −5 + 19 · 4 = 71.",
+      "solutionSteps": [
+        {
+          "title": {
+            "kaa": "Ayırmanı tabamız.",
+            "uz": "Ayirmani topamiz.",
+            "ru": "Находим разность."
+          },
+          "calc": "d = −1 − (−5) = 4"
+        },
+        {
+          "title": {
+            "kaa": "Formulanı qollanamız.",
+            "uz": "Formulani qo‘llaymiz.",
+            "ru": "Применяем формулу."
+          },
+          "reason": "aₙ = a₁ + (n − 1)d.",
+          "calc": "a₂₀ = −5 + 19 · 4 = 71"
+        }
+      ]
+    },
+    {
+      "id": "prg2-02",
+      "section": "progressions",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "easy",
+      "prompt": {
+        "kaa": "Geometriyalıq progressiyada b₂ = 6 hám b₃ = 18. b₁ di tabıń.",
+        "uz": "Geometrik progressiyada b₂ = 6 va b₃ = 18. b₁ ni toping.",
+        "ru": "В геометрической прогрессии b₂ = 6 и b₃ = 18. Найдите b₁."
+      },
+      "correct": "2",
+      "wrong": [
+        "1",
+        "3",
+        "12"
+      ],
+      "solution": "q = 3, b₁ = 6/3 = 2.",
+      "solutionSteps": [
+        {
+          "title": {
+            "kaa": "Bólimin tabamız.",
+            "uz": "Maxrajini topamiz.",
+            "ru": "Находим знаменатель прогрессии."
+          },
+          "calc": "q = 18/6 = 3"
+        },
+        {
+          "title": {
+            "kaa": "Juwaptı tabamız.",
+            "uz": "Javobni topamiz.",
+            "ru": "Находим ответ."
+          },
+          "calc": "b₁ = 6/3 = 2"
+        }
+      ]
+    },
+    {
+      "id": "prg2-03",
+      "section": "progressions",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "easy",
+      "prompt": {
+        "kaa": "1 den 50 ge shekemgi barlıq natural sanlardıń qosındısın tabıń.",
+        "uz": "1 dan 50 gacha bo‘lgan barcha natural sonlarning yig‘indisini toping.",
+        "ru": "Найдите сумму всех натуральных чисел от 1 до 50."
+      },
+      "correct": "1275",
+      "wrong": [
+        "1225",
+        "1250",
+        "2550"
+      ],
+      "solution": "(1 + 50)/2 · 50 = 1275.",
+      "solutionSteps": [
+        {
+          "title": {
+            "kaa": "Formulanı qollanamız.",
+            "uz": "Formulani qo‘llaymiz.",
+            "ru": "Применяем формулу."
+          },
+          "reason": {
+            "kaa": "Arifmetikalıq progressiyanıń qosındısı: Sₙ = (a₁ + aₙ)/2 · n.",
+            "uz": "Arifmetik progressiyaning yig‘indisi: Sₙ = (a₁ + aₙ)/2 · n.",
+            "ru": "Сумма арифметической прогрессии: Sₙ = (a₁ + aₙ)/2 · n."
+          },
+          "calc": "S₅₀ = (1 + 50)/2 · 50"
+        },
+        {
+          "title": {
+            "kaa": "Mánisin esaplaymız.",
+            "uz": "Qiymatini hisoblaymiz.",
+            "ru": "Вычисляем значение."
+          },
+          "calc": "25,5 · 50 = 1275"
+        }
+      ]
+    },
+    {
+      "id": "prg2-04",
+      "section": "progressions",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "easy",
+      "prompt": {
+        "kaa": "3; x; 27 sanları oń aǵzalı geometriyalıq progressiya dúzedi. x ti tabıń.",
+        "uz": "3; x; 27 sonlari musbat hadli geometrik progressiya tashkil qiladi. x ni toping.",
+        "ru": "Числа 3; x; 27 образуют геометрическую прогрессию с положительными членами. Найдите x."
+      },
+      "correct": "9",
+      "wrong": [
+        "12",
+        "15",
+        "24"
+      ],
+      "solution": "x² = 3 · 27 = 81 ⇒ x = 9.",
+      "solutionSteps": [
+        {
+          "title": {
+            "kaa": "Shártti jazamız.",
+            "uz": "Shartni yozamiz.",
+            "ru": "Записываем условие."
+          },
+          "reason": {
+            "kaa": "Ortadaǵı aǵzanıń kvadratı qońsı aǵzalardıń kóbeymesine teń.",
+            "uz": "O‘rtadagi hadning kvadrati qo‘shni hadlarning ko‘paytmasiga teng.",
+            "ru": "Квадрат среднего члена равен произведению соседних."
+          },
+          "calc": "x² = 3 · 27 = 81"
+        },
+        {
+          "title": {
+            "kaa": "Juwaptı tabamız.",
+            "uz": "Javobni topamiz.",
+            "ru": "Находим ответ."
+          },
+          "reason": {
+            "kaa": "Aǵzalar oń, sonlıqtan x > 0.",
+            "uz": "Hadlar musbat, shuning uchun x > 0.",
+            "ru": "Члены положительны, поэтому x > 0."
+          },
+          "calc": "x = 9"
+        }
+      ]
+    },
+    {
+      "id": "prg2-05",
+      "section": "progressions",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "hard",
+      "prompt": {
+        "kaa": "Ósiwshi geometriyalıq progressiya dúziwshi úsh sannıń qosındısı 14, kóbeymesi 64. Olardıń eń úlkenin tabıń.",
+        "uz": "O‘suvchi geometrik progressiya tashkil qiluvchi uchta sonning yig‘indisi 14, ko‘paytmasi 64. Ularning eng kattasini toping.",
+        "ru": "Три числа образуют возрастающую геометрическую прогрессию. Их сумма равна 14, а произведение — 64. Найдите наибольшее из них."
+      },
+      "correct": "8",
+      "wrong": [
+        "4",
+        "10",
+        "16"
+      ],
+      "solution": {
+        "kaa": "b₂³ = 64 ⇒ b₂ = 4; b₁ + b₃ = 10, b₁b₃ = 16 ⇒ 2 hám 8.",
+        "uz": "b₂³ = 64 ⇒ b₂ = 4; b₁ + b₃ = 10, b₁b₃ = 16 ⇒ 2 va 8.",
+        "ru": "b₂³ = 64 ⇒ b₂ = 4; b₁ + b₃ = 10, b₁b₃ = 16 ⇒ 2 и 8."
+      },
+      "solutionSteps": [
+        {
+          "title": {
+            "kaa": "Ortadaǵı sandı tabamız.",
+            "uz": "O‘rtadagi sonni topamiz.",
+            "ru": "Находим среднее число."
+          },
+          "reason": {
+            "kaa": "b₁ · b₃ = b₂², sonlıqtan úsh sannıń kóbeymesi b₂³ qa teń.",
+            "uz": "b₁ · b₃ = b₂², shuning uchun uchta sonning ko‘paytmasi b₂³ ga teng.",
+            "ru": "b₁ · b₃ = b₂², поэтому произведение трёх чисел равно b₂³."
+          },
+          "calc": "b₂³ = 64 ⇒ b₂ = 4"
+        },
+        {
+          "title": {
+            "kaa": "Teńleme dúzemiz.",
+            "uz": "Tenglama tuzamiz.",
+            "ru": "Составляем уравнение."
+          },
+          "reason": {
+            "kaa": "Viet teoreması boyınsha b₁ hám b₃ — kvadrat teńlemeniń korenleri.",
+            "uz": "Viyet teoremasi bo‘yicha b₁ va b₃ — kvadrat tenglamaning ildizlari.",
+            "ru": "По теореме Виета b₁ и b₃ — корни квадратного уравнения."
+          },
+          "calc": "b₁ + b₃ = 14 − 4 = 10, b₁ · b₃ = 16 ⇒ t² − 10t + 16 = 0"
+        },
+        {
+          "title": {
+            "kaa": "Teńlemeni sheshemiz.",
+            "uz": "Tenglamani yechamiz.",
+            "ru": "Решаем уравнение."
+          },
+          "reason": {
+            "kaa": "Progressiya ósiwshi, sonlıqtan b₁ = 2, b₃ = 8.",
+            "uz": "Progressiya o‘suvchi, shuning uchun b₁ = 2, b₃ = 8.",
+            "ru": "Прогрессия возрастающая, поэтому b₁ = 2, b₃ = 8."
+          },
+          "calc": "b₃ = 8"
+        }
+      ]
+    },
+    {
+      "id": "prg2-06",
+      "section": "progressions",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "hard",
+      "prompt": {
+        "kaa": "x − 1; 2x; 5x + 3 sanları geometriyalıq progressiya dúzedi. x tiń oń mánisin tabıń.",
+        "uz": "x − 1; 2x; 5x + 3 sonlari geometrik progressiya tashkil qiladi. x ning musbat qiymatini toping.",
+        "ru": "Числа x − 1; 2x; 5x + 3 образуют геометрическую прогрессию. Найдите положительное значение x."
+      },
+      "correct": "3",
+      "wrong": [
+        "1",
+        "2",
+        "6"
+      ],
+      "solution": "4x² = (x − 1)(5x + 3) ⇒ x² − 2x − 3 = 0 ⇒ x = 3.",
+      "solutionSteps": [
+        {
+          "title": {
+            "kaa": "Shártti jazamız.",
+            "uz": "Shartni yozamiz.",
+            "ru": "Записываем условие."
+          },
+          "calc": "(2x)² = (x − 1)(5x + 3)"
+        },
+        {
+          "title": {
+            "kaa": "Teńlemeni sheshemiz.",
+            "uz": "Tenglamani yechamiz.",
+            "ru": "Решаем уравнение."
+          },
+          "reason": {
+            "kaa": "Korenleri 3 hám −1, oń koreni — 3.",
+            "uz": "Ildizlari 3 va −1, musbat ildizi — 3.",
+            "ru": "Корни 3 и −1, положительный — 3."
+          },
+          "calc": "4x² = 5x² − 2x − 3 ⇒ x² − 2x − 3 = 0"
+        },
+        {
+          "title": {
+            "kaa": "Juwaptı tekseremiz.",
+            "uz": "Javobni tekshiramiz.",
+            "ru": "Проверяем ответ."
+          },
+          "reason": {
+            "kaa": "x = 3 bolǵanda sanlar 2; 6; 18, bólimi 3.",
+            "uz": "x = 3 bo‘lganda sonlar 2; 6; 18, maxraji 3.",
+            "ru": "При x = 3 числа 2; 6; 18, знаменатель 3."
+          },
+          "calc": "6² = 2 · 18"
+        }
+      ]
+    },
+    {
+      "id": "prg2-07",
+      "section": "progressions",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "hard",
+      "prompt": {
+        "kaa": "100 den kishi, 3 ke bólinetuǵın, biraq 2 ge bólinbeytuǵın natural sanlardıń qosındısın tabıń.",
+        "uz": "100 dan kichik, 3 ga bo‘linadigan, lekin 2 ga bo‘linmaydigan natural sonlarning yig‘indisini toping.",
+        "ru": "Найдите сумму натуральных чисел, меньших 100, которые делятся на 3, но не делятся на 2."
+      },
+      "correct": "867",
+      "wrong": [
+        "816",
+        "850",
+        "1683"
+      ],
+      "solution": "3; 9; 15; …; 99: n = 17, S = (3 + 99)/2 · 17 = 867.",
+      "solutionSteps": [
+        {
+          "title": {
+            "kaa": "Sanlardıń izbe-izligin jazamız.",
+            "uz": "Sonlar ketma-ketligini yozamiz.",
+            "ru": "Записываем последовательность чисел."
+          },
+          "reason": {
+            "kaa": "3 ke bólinetuǵın taq sanlar hár 6 dan keledi: 3; 9; 15; …; 99.",
+            "uz": "3 ga bo‘linadigan toq sonlar har 6 dan keladi: 3; 9; 15; …; 99.",
+            "ru": "Нечётные числа, кратные 3, идут через 6: 3; 9; 15; …; 99."
+          },
+          "calc": "a₁ = 3, d = 6"
+        },
+        {
+          "title": {
+            "kaa": "Aǵzalar sanın tabamız.",
+            "uz": "Hadlar sonini topamiz.",
+            "ru": "Находим число членов."
+          },
+          "calc": "3 + 6(n − 1) = 99 ⇒ n = 17"
+        },
+        {
+          "title": {
+            "kaa": "Formulanı qollanamız.",
+            "uz": "Formulani qo‘llaymiz.",
+            "ru": "Применяем формулу."
+          },
+          "calc": "S = (3 + 99)/2 · 17 = 867"
+        }
+      ]
+    },
+    {
+      "id": "prg2-08",
+      "section": "progressions",
+      "type": "Y1",
+      "level": "reason",
+      "difficulty": "hard",
+      "prompt": {
+        "kaa": "Arifmetikalıq progressiyada a₁ = 20 hám d = −3. Dáslepki n aǵza qosındısınıń eń úlken mánisin tabıń.",
+        "uz": "Arifmetik progressiyada a₁ = 20 va d = −3. Dastlabki n ta had yig‘indisining eng katta qiymatini toping.",
+        "ru": "В арифметической прогрессии a₁ = 20 и d = −3. Найдите наибольшее значение суммы первых n членов."
+      },
+      "correct": "77",
+      "wrong": [
+        "70",
+        "75",
+        "80"
+      ],
+      "solution": "a₇ = 2 > 0, a₈ = −1 < 0 ⇒ S₇ = (20 + 2)/2 · 7 = 77.",
+      "solutionSteps": [
+        {
+          "title": {
+            "kaa": "Oń aǵzalardı tabamız.",
+            "uz": "Musbat hadlarni topamiz.",
+            "ru": "Находим положительные члены."
+          },
+          "reason": {
+            "kaa": "Qosındı oń aǵzalar qosılǵansha ósedi, sońınan kemeyedi.",
+            "uz": "Yig‘indi musbat hadlar qo‘shilguncha o‘sadi, keyin kamayadi.",
+            "ru": "Сумма растёт, пока прибавляются положительные члены, затем убывает."
+          },
+          "calc": "20 − 3(n − 1) > 0 ⇒ n < 23/3 ⇒ n = 7"
+        },
+        {
+          "title": {
+            "kaa": "Aqırǵı oń aǵzanı tabamız.",
+            "uz": "Oxirgi musbat hadni topamiz.",
+            "ru": "Находим последний положительный член."
+          },
+          "calc": "a₇ = 20 − 3 · 6 = 2"
+        },
+        {
+          "title": {
+            "kaa": "Formulanı qollanamız.",
+            "uz": "Formulani qo‘llaymiz.",
+            "ru": "Применяем формулу."
+          },
+          "calc": "S₇ = (20 + 2)/2 · 7 = 77"
+        }
+      ]
+    },
+    {
+      "id": "prg2-09",
+      "section": "progressions",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "hard",
+      "prompt": {
+        "kaa": "Tárepi 8 sm bolǵan kvadrat tárepleriniń ortaları tutastırılıp, ekinshi kvadrat, onıń tárepleriniń ortalarınan úshinshi kvadrat sızıldı, usılay sheksiz dawam etedi. Barlıq kvadratlar maydanlarınıń qosındısın tabıń.",
+        "uz": "Tomoni 8 sm bo‘lgan kvadrat tomonlarining o‘rtalari tutashtirilib, ikkinchi kvadrat, uning tomonlari o‘rtalaridan uchinchi kvadrat chizildi, shu tarzda cheksiz davom etadi. Barcha kvadratlar yuzlarining yig‘indisini toping.",
+        "ru": "Середины сторон квадрата со стороной 8 см соединили и получили второй квадрат, из середин его сторон — третий и так далее до бесконечности. Найдите сумму площадей всех квадратов."
+      },
+      "correct": {
+        "kaa": "128 sm²",
+        "uz": "128 sm²",
+        "ru": "128 см²"
+      },
+      "wrong": [
+        {
+          "kaa": "96 sm²",
+          "uz": "96 sm²",
+          "ru": "96 см²"
+        },
+        {
+          "kaa": "112 sm²",
+          "uz": "112 sm²",
+          "ru": "112 см²"
+        },
+        {
+          "kaa": "256 sm²",
+          "uz": "256 sm²",
+          "ru": "256 см²"
+        }
+      ],
+      "solution": "64/(1 − 1/2) = 128.",
+      "figures": {
+        "main": {
+          "alt": {
+            "kaa": "Tárepi 8 sm bolǵan kvadrat. Onıń tárepleriniń ortaları tutastırılıp, ishine jáne kvadratlar sızılǵan.",
+            "uz": "Tomoni 8 sm bo‘lgan kvadrat. Uning tomonlarining o‘rtalari tutashtirilib, ichiga yana kvadratlar chizilgan.",
+            "ru": "Квадрат со стороной 8 см. Середины его сторон соединены, внутри построены следующие квадраты."
+          },
+          "points": {
+            "A": [
+              0,
+              0
+            ],
+            "B": [
+              8,
+              0
+            ],
+            "C": [
+              8,
+              8
+            ],
+            "D": [
+              0,
+              8
+            ],
+            "K0": {
+              "mid": [
+                "A",
+                "B"
+              ]
+            },
+            "L0": {
+              "mid": [
+                "B",
+                "C"
+              ]
+            },
+            "M0": {
+              "mid": [
+                "C",
+                "D"
+              ]
+            },
+            "N0": {
+              "mid": [
+                "D",
+                "A"
+              ]
+            },
+            "K1": {
+              "mid": [
+                "K0",
+                "L0"
+              ]
+            },
+            "L1": {
+              "mid": [
+                "L0",
+                "M0"
+              ]
+            },
+            "M1": {
+              "mid": [
+                "M0",
+                "N0"
+              ]
+            },
+            "N1": {
+              "mid": [
+                "N0",
+                "K0"
+              ]
+            },
+            "K2": {
+              "mid": [
+                "K1",
+                "L1"
+              ]
+            },
+            "L2": {
+              "mid": [
+                "L1",
+                "M1"
+              ]
+            },
+            "M2": {
+              "mid": [
+                "M1",
+                "N1"
+              ]
+            },
+            "N2": {
+              "mid": [
+                "N1",
+                "K1"
+              ]
+            }
+          },
+          "elements": [
+            {
+              "id": "s0",
+              "line": [
+                "A",
+                "B",
+                "C",
+                "D"
+              ],
+              "closed": true
+            },
+            {
+              "id": "AB",
+              "line": [
+                "A",
+                "B"
+              ],
+              "label": {
+                "kaa": "8 sm",
+                "uz": "8 sm",
+                "ru": "8 см"
+              }
+            },
+            {
+              "id": "s1",
+              "line": [
+                "K0",
+                "L0",
+                "M0",
+                "N0"
+              ],
+              "closed": true
+            },
+            {
+              "id": "s2",
+              "line": [
+                "K1",
+                "L1",
+                "M1",
+                "N1"
+              ],
+              "closed": true
+            },
+            {
+              "id": "s3",
+              "line": [
+                "K2",
+                "L2",
+                "M2",
+                "N2"
+              ],
+              "closed": true
+            },
+            {
+              "id": "names",
+              "points": [
+                "A",
+                "B",
+                "C",
+                "D"
+              ]
+            }
+          ]
+        }
+      },
+      "solutionSteps": [
+        {
+          "title": {
+            "kaa": "Birinshi kvadrattıń maydanın tabamız.",
+            "uz": "Birinchi kvadratning yuzini topamiz.",
+            "ru": "Находим площадь первого квадрата."
+          },
+          "calc": "S₁ = 8² = 64",
+          "mark": [
+            "s0"
+          ]
+        },
+        {
+          "title": {
+            "kaa": "Ekinshi kvadrattıń maydanın tabamız.",
+            "uz": "Ikkinchi kvadratning yuzini topamiz.",
+            "ru": "Находим площадь второго квадрата."
+          },
+          "reason": {
+            "kaa": "Onıń tárepi — katetleri 4 sm bolǵan tik múyeshli úshmúyeshliktiń gipotenuzası.",
+            "uz": "Uning tomoni — katetlari 4 sm bo‘lgan to‘g‘ri burchakli uchburchakning gipotenuzasi.",
+            "ru": "Его сторона — гипотенуза прямоугольного треугольника с катетами 4 см."
+          },
+          "calc": "S₂ = 4² + 4² = 32, q = 32/64 = 1/2",
+          "mark": [
+            "s1"
+          ]
+        },
+        {
+          "title": {
+            "kaa": "Formulanı qollanamız.",
+            "uz": "Formulani qo‘llaymiz.",
+            "ru": "Применяем формулу."
+          },
+          "reason": {
+            "kaa": "Maydanlar sheksiz kemeyiwshi geometriyalıq progressiya dúzedi: S = S₁/(1 − q).",
+            "uz": "Yuzlar cheksiz kamayuvchi geometrik progressiya tashkil qiladi: S = S₁/(1 − q).",
+            "ru": "Площади образуют бесконечно убывающую геометрическую прогрессию: S = S₁/(1 − q)."
+          },
+          "calc": "S = 64/(1 − 1/2) = 128",
+          "mark": [
+            "s0",
+            "s1",
+            "s2",
+            "s3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prg2-10",
+      "section": "progressions",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "hard",
+      "prompt": {
+        "kaa": "Ayırması nolge teń emes arifmetikalıq progressiyada a₁ = 3, al a₁, a₃ hám a₉ geometriyalıq progressiya dúzedi. a₁₀ dı tabıń.",
+        "uz": "Ayirmasi nolga teng bo‘lmagan arifmetik progressiyada a₁ = 3, a₁, a₃ va a₉ esa geometrik progressiya tashkil qiladi. a₁₀ ni toping.",
+        "ru": "В арифметической прогрессии с ненулевой разностью a₁ = 3, а числа a₁, a₃ и a₉ образуют геометрическую прогрессию. Найдите a₁₀."
+      },
+      "correct": "30",
+      "wrong": [
+        "24",
+        "27",
+        "33"
+      ],
+      "solution": "(3 + 2d)² = 3(3 + 8d) ⇒ d = 3; a₁₀ = 30.",
+      "solutionSteps": [
+        {
+          "title": {
+            "kaa": "Shártti jazamız.",
+            "uz": "Shartni yozamiz.",
+            "ru": "Записываем условие."
+          },
+          "reason": "a₃ = 3 + 2d, a₉ = 3 + 8d.",
+          "calc": "(3 + 2d)² = 3 · (3 + 8d)"
+        },
+        {
+          "title": {
+            "kaa": "Teńlemeni sheshemiz.",
+            "uz": "Tenglamani yechamiz.",
+            "ru": "Решаем уравнение."
+          },
+          "reason": {
+            "kaa": "Shárt boyınsha d ≠ 0.",
+            "uz": "Shart bo‘yicha d ≠ 0.",
+            "ru": "По условию d ≠ 0."
+          },
+          "calc": "4d² + 12d + 9 = 9 + 24d ⇒ 4d² = 12d ⇒ d = 3"
+        },
+        {
+          "title": {
+            "kaa": "Juwaptı tabamız.",
+            "uz": "Javobni topamiz.",
+            "ru": "Находим ответ."
+          },
+          "calc": "a₁₀ = 3 + 9 · 3 = 30"
+        }
+      ]
+    },
+    {
+      "id": "prg2-11",
+      "section": "progressions",
+      "type": "Y1",
+      "level": "reason",
+      "difficulty": "hard",
+      "prompt": {
+        "kaa": "Izbe-izliktiń dáslepki n aǵzasınıń qosındısı Sₙ = 3ⁿ − 1. Onıń tórtinshi aǵzasın tabıń.",
+        "uz": "Ketma-ketlikning dastlabki n ta hadining yig‘indisi Sₙ = 3ⁿ − 1. Uning to‘rtinchi hadini toping.",
+        "ru": "Сумма первых n членов последовательности равна Sₙ = 3ⁿ − 1. Найдите её четвёртый член."
+      },
+      "correct": "54",
+      "wrong": [
+        "26",
+        "27",
+        "80"
+      ],
+      "solution": "S₄ − S₃ = 80 − 26 = 54.",
+      "solutionSteps": [
+        {
+          "title": {
+            "kaa": "Aǵzanı qosındılar arqalı jazamız.",
+            "uz": "Hadni yig‘indilar orqali yozamiz.",
+            "ru": "Выражаем член через суммы."
+          },
+          "reason": {
+            "kaa": "S₄ te S₃ ke qaraǵanda tek tórtinshi aǵza artıq.",
+            "uz": "S₄ da S₃ ga qaraganda faqat to‘rtinchi had ortiq.",
+            "ru": "В S₄ по сравнению с S₃ добавлен только четвёртый член."
+          },
+          "calc": "b₄ = S₄ − S₃"
+        },
+        {
+          "title": {
+            "kaa": "Mánisin esaplaymız.",
+            "uz": "Qiymatini hisoblaymiz.",
+            "ru": "Вычисляем значение."
+          },
+          "calc": "S₄ = 3⁴ − 1 = 80, S₃ = 3³ − 1 = 26, b₄ = 80 − 26 = 54"
+        }
+      ]
+    },
+    {
+      "id": "prg2-12",
+      "section": "progressions",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "hard",
+      "prompt": {
+        "kaa": "Tik múyeshli úshmúyeshliktiń tárepleri arifmetikalıq progressiya dúzedi, maydanı 54 sm². Gipotenuzasın tabıń.",
+        "uz": "To‘g‘ri burchakli uchburchakning tomonlari arifmetik progressiya tashkil qiladi, yuzi 54 sm². Gipotenuzasini toping.",
+        "ru": "Стороны прямоугольного треугольника образуют арифметическую прогрессию, его площадь равна 54 см². Найдите гипотенузу."
+      },
+      "correct": {
+        "kaa": "15 sm",
+        "uz": "15 sm",
+        "ru": "15 см"
+      },
+      "wrong": [
+        {
+          "kaa": "12 sm",
+          "uz": "12 sm",
+          "ru": "12 см"
+        },
+        {
+          "kaa": "18 sm",
+          "uz": "18 sm",
+          "ru": "18 см"
+        },
+        {
+          "kaa": "20 sm",
+          "uz": "20 sm",
+          "ru": "20 см"
+        }
+      ],
+      "solution": "a = 4d: 3d; 4d; 5d; 6d² = 54 ⇒ d = 3; 5d = 15.",
+      "solutionSteps": [
+        {
+          "title": {
+            "kaa": "Pifagor teoremasın jazamız.",
+            "uz": "Pifagor teoremasini yozamiz.",
+            "ru": "Записываем теорему Пифагора."
+          },
+          "reason": {
+            "kaa": "Táreplerin a − d, a, a + d dep belgileymiz.",
+            "uz": "Tomonlarini a − d, a, a + d deb belgilaymiz.",
+            "ru": "Обозначим стороны a − d, a, a + d."
+          },
+          "calc": "(a − d)² + a² = (a + d)² ⇒ a² = 4ad ⇒ a = 4d"
+        },
+        {
+          "title": {
+            "kaa": "Maydan boyınsha d nı tabamız.",
+            "uz": "Yuz bo‘yicha d ni topamiz.",
+            "ru": "По площади находим d."
+          },
+          "reason": {
+            "kaa": "Tárepleri 3d, 4d, 5d.",
+            "uz": "Tomonlari 3d, 4d, 5d.",
+            "ru": "Стороны равны 3d, 4d, 5d."
+          },
+          "calc": "1/2 · 3d · 4d = 54 ⇒ d² = 9 ⇒ d = 3"
+        },
+        {
+          "title": {
+            "kaa": "Juwaptı tabamız.",
+            "uz": "Javobni topamiz.",
+            "ru": "Находим ответ."
+          },
+          "calc": "5 · 3 = 15"
+        }
+      ]
+    }
+  ]
+}

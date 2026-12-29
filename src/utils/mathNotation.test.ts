@@ -23,6 +23,7 @@ const cases: [string, string][] = [
   ['(2 1/3 − 3/4) : 19/24', '⟦\\mathopen{}{\\left(2\\dfrac{1}{3}-\\dfrac{3}{4}\\right)}:\\dfrac{19}{24}⟧'],
   ['a⃗ = (3; −4) hám b⃗ = (8; 6)', '⟦\\vec{a}=\\mathopen{}{(3;\\-4)}⟧ hám ⟦\\vec{b}=\\mathopen{}{(8;\\6)}⟧'],
   ['sin 2α / (1 + cos 2α)', '⟦\\dfrac{\\operatorname{sin}2\\alpha}{1+\\operatorname{cos}2\\alpha}⟧'],
+  ['ABCDA₁B₁ kubı, A₁BD tegisligi', '⟦ABCDA_{1}B_{1}⟧ kubı, ⟦A_{1}BD⟧ tegisligi'],
   ['30√3 sm²', '⟦30\\sqrt{3}\\,\\text{sm}^2⟧'],
   ['$C_7^3 = 35$ usıl', '⟦C_7^3=35⟧ usıl'],
   // One line that can be read two ways keeps its slash.

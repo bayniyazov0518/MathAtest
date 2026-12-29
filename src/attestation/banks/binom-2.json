@@ -1,0 +1,577 @@
+{
+  "id": "binom-2",
+  "spec": "matematika-2026",
+  "title": {
+    "kaa": "Nyuton binomı 2",
+    "uz": "Nyuton binomi 2",
+    "ru": "Бином Ньютона 2"
+  },
+  "use": "practice",
+  "status": "draft",
+  "questions": [
+    {
+      "id": "bin2-01",
+      "section": "binomial",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "easy",
+      "prompt": {
+        "kaa": "(x + 2)³ jayılmasında x tıń koefficientin tabıń.",
+        "uz": "(x + 2)³ yoyilmasida x ning koeffitsiyentini toping.",
+        "ru": "Найдите коэффициент при x в разложении (x + 2)³."
+      },
+      "correct": "12",
+      "wrong": [
+        "4",
+        "6",
+        "8"
+      ],
+      "solution": "x³ + 6x² + 12x + 8.",
+      "solutionSteps": [
+        {
+          "title": {
+            "kaa": "Formulanı qollanamız.",
+            "uz": "Formulani qo‘llaymiz.",
+            "ru": "Применяем формулу."
+          },
+          "reason": "(a + b)³ = a³ + 3a²b + 3ab² + b³.",
+          "calc": "(x + 2)³ = x³ + 6x² + 12x + 8"
+        },
+        {
+          "title": {
+            "kaa": "Juwaptı tabamız.",
+            "uz": "Javobni topamiz.",
+            "ru": "Находим ответ."
+          },
+          "calc": "3 · 2² = 12"
+        }
+      ]
+    },
+    {
+      "id": "bin2-02",
+      "section": "binomial",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "easy",
+      "prompt": {
+        "kaa": "$C_9^2$ nıń mánisin tabıń.",
+        "uz": "$C_9^2$ ning qiymatini toping.",
+        "ru": "Найдите значение $C_9^2$."
+      },
+      "correct": "36",
+      "wrong": [
+        "18",
+        "72",
+        "81"
+      ],
+      "solution": "(9 · 8)/2 = 36.",
+      "solutionSteps": [
+        {
+          "title": {
+            "kaa": "Formulanı qollanamız.",
+            "uz": "Formulani qo‘llaymiz.",
+            "ru": "Применяем формулу."
+          },
+          "calc": "$C_9^2 = \\dfrac{9 \\cdot 8}{2!}$"
+        },
+        {
+          "title": {
+            "kaa": "Mánisin esaplaymız.",
+            "uz": "Qiymatini hisoblaymiz.",
+            "ru": "Вычисляем значение."
+          },
+          "calc": "72/2 = 36"
+        }
+      ]
+    },
+    {
+      "id": "bin2-03",
+      "section": "binomial",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "easy",
+      "prompt": {
+        "kaa": "(a − b)⁵ jayılmasındaǵı barlıq koefficientlerdiń qosındısın tabıń.",
+        "uz": "(a − b)⁵ yoyilmasidagi barcha koeffitsiyentlarning yig‘indisini toping.",
+        "ru": "Найдите сумму всех коэффициентов разложения (a − b)⁵."
+      },
+      "correct": "0",
+      "wrong": [
+        "−1",
+        "1",
+        "32"
+      ],
+      "solution": "a = b = 1 ⇒ (1 − 1)⁵ = 0.",
+      "solutionSteps": [
+        {
+          "title": {
+            "kaa": "a = 1, b = 1 dep alamız.",
+            "uz": "a = 1, b = 1 deb olamiz.",
+            "ru": "Подставляем a = 1, b = 1."
+          },
+          "reason": {
+            "kaa": "Bunda hár aǵzadan tek onıń koefficienti qaladı.",
+            "uz": "Bunda har bir haddan faqat uning koeffitsiyenti qoladi.",
+            "ru": "Тогда от каждого члена остаётся только его коэффициент."
+          },
+          "calc": "(1 − 1)⁵ = 0"
+        }
+      ]
+    },
+    {
+      "id": "bin2-04",
+      "section": "binomial",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "easy",
+      "prompt": {
+        "kaa": "(1 + x)¹⁰ jayılmasındaǵı eń úlken binomial koefficientti tabıń.",
+        "uz": "(1 + x)¹⁰ yoyilmasidagi eng katta binomial koeffitsiyentni toping.",
+        "ru": "Найдите наибольший биномиальный коэффициент разложения (1 + x)¹⁰."
+      },
+      "correct": "252",
+      "wrong": [
+        "120",
+        "210",
+        "1024"
+      ],
+      "solution": "$C_{10}^5 = 252$",
+      "solutionSteps": [
+        {
+          "title": {
+            "kaa": "Eń úlken koefficientti tańlaymız.",
+            "uz": "Eng katta koeffitsiyentni tanlaymiz.",
+            "ru": "Выбираем наибольший коэффициент."
+          },
+          "reason": {
+            "kaa": "Binomial koefficientler ortasına qaray ósedi, n = 10 da ortadaǵısı $C_{10}^5$.",
+            "uz": "Binomial koeffitsiyentlar o‘rtasiga qarab o‘sadi, n = 10 da o‘rtadagisi $C_{10}^5$.",
+            "ru": "Биномиальные коэффициенты растут к середине, при n = 10 средний — $C_{10}^5$."
+          },
+          "calc": "10 : 2 = 5"
+        },
+        {
+          "title": {
+            "kaa": "Mánisin esaplaymız.",
+            "uz": "Qiymatini hisoblaymiz.",
+            "ru": "Вычисляем значение."
+          },
+          "calc": "(10 · 9 · 8 · 7 · 6)/120 = 252"
+        }
+      ]
+    },
+    {
+      "id": "bin2-05",
+      "section": "binomial",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "hard",
+      "prompt": {
+        "kaa": "(1 + x)(1 + 2x)⁵ jayılmasında x² tıń koefficientin tabıń.",
+        "uz": "(1 + x)(1 + 2x)⁵ yoyilmasida x² ning koeffitsiyentini toping.",
+        "ru": "Найдите коэффициент при x² в разложении (1 + x)(1 + 2x)⁵."
+      },
+      "correct": "50",
+      "wrong": [
+        "20",
+        "40",
+        "90"
+      ],
+      "solution": "40 + 10 = 50.",
+      "solutionSteps": [
+        {
+          "title": {
+            "kaa": "(1 + 2x)⁵ jayılmasınıń kerekli aǵzaların tabamız.",
+            "uz": "(1 + 2x)⁵ yoyilmasining kerakli hadlarini topamiz.",
+            "ru": "Находим нужные члены разложения (1 + 2x)⁵."
+          },
+          "reason": "$C_5^1 = 5$, $C_5^2 = 10$.",
+          "calc": "5 · 2x = 10x, 10 · (2x)² = 40x²"
+        },
+        {
+          "title": {
+            "kaa": "Qawıslardı kóbeytemiz.",
+            "uz": "Qavslarni ko‘paytiramiz.",
+            "ru": "Перемножаем скобки."
+          },
+          "reason": {
+            "kaa": "x² eki jol menen payda boladı: 1 · 40x² hám x · 10x.",
+            "uz": "x² ikki yo‘l bilan hosil bo‘ladi: 1 · 40x² va x · 10x.",
+            "ru": "x² получается двумя путями: 1 · 40x² и x · 10x."
+          },
+          "calc": "40 + 10 = 50"
+        }
+      ]
+    },
+    {
+      "id": "bin2-06",
+      "section": "binomial",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "hard",
+      "prompt": {
+        "kaa": "(x + a)⁶ jayılmasında x⁴ tiń koefficienti 60 qa teń, a > 0. a nı tabıń.",
+        "uz": "(x + a)⁶ yoyilmasida x⁴ ning koeffitsiyenti 60 ga teng, a > 0. a ni toping.",
+        "ru": "В разложении (x + a)⁶ коэффициент при x⁴ равен 60, a > 0. Найдите a."
+      },
+      "correct": "2",
+      "wrong": [
+        "3",
+        "4",
+        "√2"
+      ],
+      "solution": "15a² = 60 ⇒ a = 2.",
+      "solutionSteps": [
+        {
+          "title": {
+            "kaa": "Ulıwma aǵzanı jazamız.",
+            "uz": "Umumiy hadni yozamiz.",
+            "ru": "Записываем общий член."
+          },
+          "reason": {
+            "kaa": "x⁴ bolıwı ushın a eki márte alınadı.",
+            "uz": "x⁴ bo‘lishi uchun a ikki marta olinadi.",
+            "ru": "Чтобы получить x⁴, a берём дважды."
+          },
+          "calc": "$C_6^2 \\cdot x^4 \\cdot a^2 = 15a^2x^4$"
+        },
+        {
+          "title": {
+            "kaa": "Teńlemeni sheshemiz.",
+            "uz": "Tenglamani yechamiz.",
+            "ru": "Решаем уравнение."
+          },
+          "calc": "15a² = 60 ⇒ a² = 4 ⇒ a = 2"
+        }
+      ]
+    },
+    {
+      "id": "bin2-07",
+      "section": "binomial",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "hard",
+      "prompt": {
+        "kaa": "(1 + x)ⁿ jayılmasında x, x² hám x³ tıń koefficientleri arifmetikalıq progressiya dúzedi (n ≥ 3). n di tabıń.",
+        "uz": "(1 + x)ⁿ yoyilmasida x, x² va x³ ning koeffitsiyentlari arifmetik progressiya tashkil qiladi (n ≥ 3). n ni toping.",
+        "ru": "В разложении (1 + x)ⁿ коэффициенты при x, x² и x³ образуют арифметическую прогрессию (n ≥ 3). Найдите n."
+      },
+      "correct": "7",
+      "wrong": [
+        "5",
+        "8",
+        "9"
+      ],
+      "solution": "n² − 9n + 14 = 0 ⇒ n = 7.",
+      "solutionSteps": [
+        {
+          "title": {
+            "kaa": "Shártti jazamız.",
+            "uz": "Shartni yozamiz.",
+            "ru": "Записываем условие."
+          },
+          "reason": {
+            "kaa": "Ortadaǵı aǵzanıń eki eselengeni shettegi aǵzalardıń qosındısına teń.",
+            "uz": "O‘rtadagi hadning ikkilangani chetdagi hadlarning yig‘indisiga teng.",
+            "ru": "Удвоенный средний член равен сумме крайних."
+          },
+          "calc": "$2C_n^2 = C_n^1 + C_n^3$"
+        },
+        {
+          "title": {
+            "kaa": "Ańlatpanı ápiwayılastıramız.",
+            "uz": "Ifodani soddalashtiramiz.",
+            "ru": "Упрощаем выражение."
+          },
+          "reason": {
+            "kaa": "Teńlikti n ge bólemiz.",
+            "uz": "Tenglikni n ga bo‘lamiz.",
+            "ru": "Делим равенство на n."
+          },
+          "calc": "n − 1 = 1 + (n − 1)(n − 2)/6 ⇒ n² − 9n + 14 = 0"
+        },
+        {
+          "title": {
+            "kaa": "Teńlemeni sheshemiz.",
+            "uz": "Tenglamani yechamiz.",
+            "ru": "Решаем уравнение."
+          },
+          "reason": {
+            "kaa": "Korenleri 2 hám 7, n ≥ 3 shártine 7 sáykes.",
+            "uz": "Ildizlari 2 va 7, n ≥ 3 shartiga 7 mos.",
+            "ru": "Корни 2 и 7, условию n ≥ 3 подходит 7."
+          },
+          "calc": "n = 7"
+        },
+        {
+          "title": {
+            "kaa": "Juwaptı tekseremiz.",
+            "uz": "Javobni tekshiramiz.",
+            "ru": "Проверяем ответ."
+          },
+          "calc": "7 + 35 = 2 · 21"
+        }
+      ]
+    },
+    {
+      "id": "bin2-08",
+      "section": "binomial",
+      "type": "Y1",
+      "level": "reason",
+      "difficulty": "hard",
+      "prompt": {
+        "kaa": "11¹⁰ sanın 100 ge bólgendegi qaldıqtı tabıń.",
+        "uz": "11¹⁰ sonini 100 ga bo‘lgandagi qoldiqni toping.",
+        "ru": "Найдите остаток от деления 11¹⁰ на 100."
+      },
+      "correct": "1",
+      "wrong": [
+        "10",
+        "11",
+        "21"
+      ],
+      "solution": "(10 + 1)¹⁰ = 100k + 10 · 10 + 1.",
+      "solutionSteps": [
+        {
+          "title": {
+            "kaa": "11 di 10 + 1 dep jazamız.",
+            "uz": "11 ni 10 + 1 deb yozamiz.",
+            "ru": "Записываем 11 как 10 + 1."
+          },
+          "calc": "11¹⁰ = (10 + 1)¹⁰"
+        },
+        {
+          "title": {
+            "kaa": "Jayılmanıń aǵzaların kóremiz.",
+            "uz": "Yoyilmaning hadlarini ko‘ramiz.",
+            "ru": "Рассматриваем члены разложения."
+          },
+          "reason": {
+            "kaa": "10² hám odan joqarı dárejeli aǵzalar 100 ge bólinedi. Aqırǵı eki aǵza qaladı.",
+            "uz": "10² va undan yuqori darajali hadlar 100 ga bo‘linadi. Oxirgi ikki had qoladi.",
+            "ru": "Члены с 10² и выше делятся на 100. Остаются два последних."
+          },
+          "calc": "10 · 10 + 1 = 101"
+        },
+        {
+          "title": {
+            "kaa": "Juwaptı tabamız.",
+            "uz": "Javobni topamiz.",
+            "ru": "Находим ответ."
+          },
+          "reason": {
+            "kaa": "101 di 100 ge bólgende qaldıq 1.",
+            "uz": "101 ni 100 ga bo‘lganda qoldiq 1.",
+            "ru": "При делении 101 на 100 остаток 1."
+          },
+          "calc": "101 = 100 + 1"
+        }
+      ]
+    },
+    {
+      "id": "bin2-09",
+      "section": "binomial",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "hard",
+      "prompt": {
+        "kaa": "(x + 1/x)ⁿ jayılmasındaǵı binomial koefficientlerdiń qosındısı 512. Usı jayılmadaǵı x³ tıń koefficientin tabıń.",
+        "uz": "(x + 1/x)ⁿ yoyilmasidagi binomial koeffitsiyentlarning yig‘indisi 512. Shu yoyilmadagi x³ ning koeffitsiyentini toping.",
+        "ru": "Сумма биномиальных коэффициентов разложения (x + 1/x)ⁿ равна 512. Найдите в этом разложении коэффициент при x³."
+      },
+      "correct": "84",
+      "wrong": [
+        "9",
+        "36",
+        "126"
+      ],
+      "solution": "2ⁿ = 512 ⇒ n = 9; 9 − 2k = 3 ⇒ k = 3; $C_9^3 = 84$.",
+      "solutionSteps": [
+        {
+          "title": {
+            "kaa": "n di tabamız.",
+            "uz": "n ni topamiz.",
+            "ru": "Находим n."
+          },
+          "reason": {
+            "kaa": "Binomial koefficientlerdiń qosındısı 2ⁿ ge teń.",
+            "uz": "Binomial koeffitsiyentlarning yig‘indisi 2ⁿ ga teng.",
+            "ru": "Сумма биномиальных коэффициентов равна 2ⁿ."
+          },
+          "calc": "2ⁿ = 512 ⇒ n = 9"
+        },
+        {
+          "title": {
+            "kaa": "Ulıwma aǵzanı jazamız.",
+            "uz": "Umumiy hadni yozamiz.",
+            "ru": "Записываем общий член."
+          },
+          "calc": "$C_9^k \\cdot x^{9-k} \\cdot x^{-k} = C_9^k \\cdot x^{9-2k}$"
+        },
+        {
+          "title": {
+            "kaa": "Juwaptı tabamız.",
+            "uz": "Javobni topamiz.",
+            "ru": "Находим ответ."
+          },
+          "calc": "9 − 2k = 3 ⇒ k = 3, (9 · 8 · 7)/6 = 84"
+        }
+      ]
+    },
+    {
+      "id": "bin2-10",
+      "section": "binomial",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "hard",
+      "prompt": {
+        "kaa": "(√x + 2/x)⁶ jayılmasınıń x qatnaspaytuǵın aǵzasın tabıń.",
+        "uz": "(√x + 2/x)⁶ yoyilmasining x qatnashmaydigan hadini toping.",
+        "ru": "Найдите член разложения (√x + 2/x)⁶, не содержащий x."
+      },
+      "correct": "60",
+      "wrong": [
+        "15",
+        "30",
+        "240"
+      ],
+      "solution": "(6 − k)/2 − k = 0 ⇒ k = 2; 15 · 2² = 60.",
+      "solutionSteps": [
+        {
+          "title": {
+            "kaa": "Ulıwma aǵzanı jazamız.",
+            "uz": "Umumiy hadni yozamiz.",
+            "ru": "Записываем общий член."
+          },
+          "calc": "$C_6^k \\cdot (\\sqrt{x})^{6-k} \\cdot \\left(\\dfrac{2}{x}\\right)^k$"
+        },
+        {
+          "title": {
+            "kaa": "Shártti jazamız.",
+            "uz": "Shartni yozamiz.",
+            "ru": "Записываем условие."
+          },
+          "reason": {
+            "kaa": "x tıń dáreje kórsetkishi nolge teń bolıwı kerek.",
+            "uz": "x ning daraja ko‘rsatkichi nolga teng bo‘lishi kerak.",
+            "ru": "Показатель степени x должен быть равен нулю."
+          },
+          "calc": "(6 − k)/2 − k = 0 ⇒ 6 − 3k = 0 ⇒ k = 2"
+        },
+        {
+          "title": {
+            "kaa": "Mánisin esaplaymız.",
+            "uz": "Qiymatini hisoblaymiz.",
+            "ru": "Вычисляем значение."
+          },
+          "reason": "$C_6^2 = 15$.",
+          "calc": "15 · 2² = 60"
+        }
+      ]
+    },
+    {
+      "id": "bin2-11",
+      "section": "binomial",
+      "type": "Y1",
+      "level": "reason",
+      "difficulty": "hard",
+      "prompt": {
+        "kaa": "(1 + x + x²)⁴ jayılmasında x² tıń koefficientin tabıń.",
+        "uz": "(1 + x + x²)⁴ yoyilmasida x² ning koeffitsiyentini toping.",
+        "ru": "Найдите коэффициент при x² в разложении (1 + x + x²)⁴."
+      },
+      "correct": "10",
+      "wrong": [
+        "4",
+        "6",
+        "16"
+      ],
+      "solution": "6 + 4 = 10.",
+      "solutionSteps": [
+        {
+          "title": {
+            "kaa": "x² tıń payda bolıw jolların kóremiz.",
+            "uz": "x² ning hosil bo‘lish yo‘llarini ko‘ramiz.",
+            "ru": "Смотрим, как получается x²."
+          },
+          "reason": {
+            "kaa": "Tórt qawıstan eki x alınadı yamasa bir x² alınadı, qalǵanlarınan 1 alınadı.",
+            "uz": "To‘rtta qavsdan ikkita x olinadi yoki bitta x² olinadi, qolganlaridan 1 olinadi.",
+            "ru": "Из четырёх скобок берём либо два x, либо один x², из остальных — 1."
+          }
+        },
+        {
+          "title": {
+            "kaa": "Eki x ti tańlaw usılların sanaymız.",
+            "uz": "Ikkita x ni tanlash usullarini sanaymiz.",
+            "ru": "Считаем способы выбрать два x."
+          },
+          "calc": "(4 · 3)/2 = 6"
+        },
+        {
+          "title": {
+            "kaa": "Juwaptı tabamız.",
+            "uz": "Javobni topamiz.",
+            "ru": "Находим ответ."
+          },
+          "reason": {
+            "kaa": "Bir x² 4 qawıstıń qálegeninen alınadı.",
+            "uz": "Bitta x² 4 ta qavsning istalganidan olinadi.",
+            "ru": "Один x² можно взять из любой из 4 скобок."
+          },
+          "calc": "6 + 4 = 10"
+        }
+      ]
+    },
+    {
+      "id": "bin2-12",
+      "section": "binomial",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "hard",
+      "prompt": {
+        "kaa": "Nyuton binomın paydalanıp, 1,02⁵ ti 0,001 ge shekem dállikte esaplań.",
+        "uz": "Nyuton binomidan foydalanib, 1,02⁵ ni 0,001 gacha aniqlikda hisoblang.",
+        "ru": "С помощью бинома Ньютона вычислите 1,02⁵ с точностью до 0,001."
+      },
+      "correct": "1,104",
+      "wrong": [
+        "1,100",
+        "1,102",
+        "1,120"
+      ],
+      "solution": "1 + 5 · 0,02 + 10 · 0,02² = 1,104.",
+      "solutionSteps": [
+        {
+          "title": {
+            "kaa": "Sandı binom túrinde jazamız.",
+            "uz": "Sonni binom ko‘rinishida yozamiz.",
+            "ru": "Записываем число в виде бинома."
+          },
+          "calc": "1,02⁵ = (1 + 0,02)⁵"
+        },
+        {
+          "title": {
+            "kaa": "Dáslepki aǵzalardı esaplaymız.",
+            "uz": "Dastlabki hadlarni hisoblaymiz.",
+            "ru": "Вычисляем первые члены."
+          },
+          "calc": "1 + 5 · 0,02 + 10 · 0,02² = 1 + 0,1 + 0,004 = 1,104"
+        },
+        {
+          "title": {
+            "kaa": "Qalǵan aǵzalardı bahalaymız.",
+            "uz": "Qolgan hadlarni baholaymiz.",
+            "ru": "Оцениваем остальные члены."
+          },
+          "reason": {
+            "kaa": "Kelesi aǵza júdá kishi, nátiyjege tásir etpeydi.",
+            "uz": "Keyingi had juda kichik, natijaga ta’sir qilmaydi.",
+            "ru": "Следующий член очень мал и на результат не влияет."
+          },
+          "calc": "10 · 0,02³ = 0,00008"
+        }
+      ]
+    }
+  ]
+}
