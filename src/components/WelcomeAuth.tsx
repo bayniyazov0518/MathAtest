@@ -3,6 +3,7 @@ import { ArrowRight, BarChart3, BookOpenCheck, MessageSquare, Trophy } from 'luc
 import { BrandMark } from './BrandMark';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { useLanguage } from '../i18n/LanguageContext';
+import bannerUrl from '../assets/images/math_attestation_banner_1798461602254.jpg';
 
 interface WelcomeAuthProps {
   onSignIn: () => Promise<void>;
@@ -109,7 +110,7 @@ export function WelcomeAuth({ onSignIn, authError, signingIn }: WelcomeAuthProps
             <div className="h-full min-h-[280px] rounded-xl overflow-hidden border border-slate-200 bg-slate-900 relative">
               {!imgFailed ? (
                 <img
-                  src="/src/assets/images/math_attestation_banner_1798461602254.jpg"
+                  src={bannerUrl}
                   alt={t.welcome.bannerAlt}
                   referrerPolicy="no-referrer"
                   onError={() => setImgFailed(true)}
