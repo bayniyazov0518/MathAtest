@@ -3,17 +3,22 @@ import { ALL_TOPICS } from '../data/mathQuestionBank';
 import { useLanguage } from '../i18n/LanguageContext';
 import { QuestionManager } from './QuestionManager';
 import { TestManager } from './TestManager';
+import { AdminTools } from './AdminTools';
 
 interface MethodistPanelProps {
   profile: TeacherProfile;
   profiles: TeacherProfile[];
   customTests: CustomTest[];
+  isMainAdmin: boolean;
+  onResultsReset: () => Promise<void>;
 }
 
 export function MethodistPanel({
   profile,
   profiles,
   customTests,
+  isMainAdmin,
+  onResultsReset,
 }: MethodistPanelProps) {
   const { t } = useLanguage();
   const teachers = profiles.filter((p) => p.role === 'teacher');
@@ -91,6 +96,13 @@ export function MethodistPanel({
           </table>
         </div>
       </div>
+
+      <AdminTools
+        ownUid={profile.uid}
+        profiles={profiles}
+        isMainAdmin={isMainAdmin}
+        onResultsReset={onResultsReset}
+      />
     </div>
   );
 }

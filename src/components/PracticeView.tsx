@@ -121,7 +121,7 @@ export function PracticeView({
     setProgressFailed(false);
     try {
       const saved = await fetchPracticePasses(uid);
-      setPasses((prev) => [...prev, ...saved]);
+      setPasses([...loadPasses(uid), ...saved]);
       setSavedPasses(saved);
     } catch {
       setProgressFailed(true);

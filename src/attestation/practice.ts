@@ -153,13 +153,17 @@ export function loadPasses(uid: string): PracticePass[] {
   }
 }
 
+export function storePasses(uid: string, passes: PracticePass[]): void {
+  try {
+    storageFor(uid).setItem(storageKey(uid), JSON.stringify(passes));
+  } catch {
+    // Private mode or a full store: the pass still counts until the page is closed.
+  }
+}
+
 export function storePass(uid: string, pass: PracticePass): void {
   const others = loadPasses(uid).filter(
     (item) => item.section !== pass.section || item.stage !== pass.stage
   );
-  try {
-    storageFor(uid).setItem(storageKey(uid), JSON.stringify([...others, pass]));
-  } catch {
-    // Private mode or a full store: the pass still counts until the page is closed.
-  }
+  storePasses(uid, [...others, pass]);
 }
