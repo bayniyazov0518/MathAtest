@@ -26,8 +26,8 @@ import {
   nextStage,
   practiceOrder,
   progressOf,
+  savedNumber,
   storePass,
-  TIER_IDS,
   type PracticePass,
   type Stage,
 } from '../attestation/practice';
@@ -59,8 +59,8 @@ export function PracticeCard({ onOpen }: { onOpen: () => void }) {
   );
 }
 
-const stageTitle = (t: ReturnType<typeof useLanguage>['t'], section: SectionId, { tier, number }: Stage) =>
-  `${t.diagnostic.sections[section]}. ${t.practice.tiers[tier]}: ${t.practice.task(number)}`;
+const stageTitle = (t: ReturnType<typeof useLanguage>['t'], section: SectionId, number: number) =>
+  `${t.diagnostic.sections[section]}. ${t.practice.task(number)}`;
 
 /** The newest diagnostic result, including one that has not reached the database yet. */
 function latestDiagnostic(
@@ -135,17 +135,16 @@ export function PracticeView({
 
   // Send again whatever an earlier failed save left only in this browser.
   useEffect(() => {
-    if (!stages || !savedPasses) return;
+    if (!savedPasses) return;
     for (const pass of loadPasses(uid)) {
-      const stage = stages[pass.section]?.find((item) => item.stage === pass.stage);
       const isSaved = savedPasses.some(
         (item) => item.section === pass.section && item.stage === pass.stage
       );
-      if (stage && !isSaved) {
-        savePracticePass(profile, pass, stageTitle(t, pass.section, stage)).catch(() => undefined);
-      }
+      const number = pass.stage - savedNumber(0);
+      const title = number > 0 ? stageTitle(t, pass.section, number) : t.diagnostic.sections[pass.section];
+      if (!isSaved) savePracticePass(profile, pass, title).catch(() => undefined);
     }
-  }, [stages, savedPasses]);
+  }, [savedPasses]);
 
   const diagnostic = useMemo(
     () => banks && latestDiagnostic(uid, attempts, banks.diagnostic),
@@ -182,10 +181,10 @@ export function PracticeView({
 
   if (current) {
     const { section, stage } = current;
-    const next = nextStage(stages[section]!, progress, section, stage.stage);
+    const next = nextStage(stages[section]!, progress, section);
     return (
       <StageView
-        key={`${section}-${stage.stage}`}
+        key={`${section}-${stage.number}`}
         section={section}
         stage={stage}
         next={next}
@@ -193,7 +192,7 @@ export function PracticeView({
         onPassed={(pass) => {
           storePass(uid, pass);
           setPasses((prev) => [...prev, pass]);
-          return savePracticePass(profile, pass, stageTitle(t, section, stage));
+          return savePracticePass(profile, pass, stageTitle(t, section, stage.number));
         }}
         onNext={() => next && setCurrent({ section, stage: next })}
         onBack={() => setCurrent(null)}
@@ -205,8 +204,7 @@ export function PracticeView({
   const order = practiceOrder(diagnostic ?? null);
   const ready = order.filter((id) => stages[id]);
   const notReady = SECTION_IDS.filter((id) => !stages[id]);
-  const doneIn = (id: SectionId) =>
-    stages[id]!.filter((item) => isPassed(progress, id, item.stage)).length;
+  const doneIn = (id: SectionId) => progress[id] ?? 0;
   const start = diagnostic ? ready.find((id) => doneIn(id) < stages[id]!.length) : undefined;
 
   return (
@@ -270,30 +268,18 @@ export function PracticeView({
                 {p.sectionProgress(doneIn(id), stages[id]!.length)}
               </span>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-x-4 gap-y-5">
-              {TIER_IDS.map((tier) => {
-                const row = stages[id]!.filter((item) => item.tier === tier);
-                if (!row.length) return null;
-                return (
-                  <div key={tier}>
-                    <h3 className="text-xs font-semibold text-secondary mb-2">{p.tiers[tier]}</h3>
-                    <ol className="space-y-2">
-                      {row.map((item) => (
-                        <li key={item.stage}>
-                          <StageButton
-                            item={item}
-                            done={isPassed(progress, id, item.stage)}
-                            open={isStageOpen(progress, id, item)}
-                            opensAfter={stages[id]!.find(({ stage }) => stage === item.after)}
-                            onOpen={() => setCurrent({ section: id, stage: item })}
-                          />
-                        </li>
-                      ))}
-                    </ol>
-                  </div>
-                );
-              })}
-            </div>
+            <ol className="grid grid-cols-1 md:grid-cols-5 gap-2 md:gap-3">
+              {stages[id]!.map((item) => (
+                <li key={item.number}>
+                  <StageButton
+                    item={item}
+                    done={isPassed(progress, id, item.number)}
+                    open={isStageOpen(progress, id, item.number)}
+                    onOpen={() => setCurrent({ section: id, stage: item })}
+                  />
+                </li>
+              ))}
+            </ol>
           </section>
         ))}
       </div>
@@ -311,29 +297,22 @@ function StageButton({
   item,
   done,
   open,
-  opensAfter,
   onOpen,
 }: {
   item: Stage;
   done: boolean;
   open: boolean;
-  opensAfter: Stage | undefined;
   onOpen: () => void;
 }) {
   const { t } = useLanguage();
   const p = t.practice;
   const Icon = done ? Check : open ? Play : Lock;
-  const locked =
-    opensAfter &&
-    (opensAfter.tier === item.tier
-      ? p.locked(opensAfter.number)
-      : p.lockedByTier(p.tiers[opensAfter.tier], opensAfter.number));
   return (
     <button
       type="button"
       disabled={!open}
       onClick={onOpen}
-      className={`w-full text-left px-4 py-3 rounded-lg border transition-colors flex items-center gap-3.5 ${
+      className={`w-full h-full text-left px-4 py-3 rounded-lg border transition-colors flex items-center gap-3.5 ${
         done
           ? 'border-ok-line bg-ok-soft'
           : open
@@ -350,7 +329,7 @@ function StageButton({
           {p.task(item.number)}
         </span>
         <span className="block text-xs text-secondary mt-0.5">
-          {done ? p.done : open ? p.questions(item.questions.length) : locked}
+          {done ? p.done : open ? p.questions(item.questions.length) : p.locked(item.number - 1)}
         </span>
       </span>
     </button>
@@ -386,7 +365,7 @@ function StageView({
   const [saveFailed, setSaveFailed] = useState(false);
 
   const needed = neededToPass(questions.length);
-  const title = stageTitle(t, section, stage);
+  const title = stageTitle(t, section, stage.number);
 
   const save = (passed: PracticePass) => {
     setSaveFailed(false);
@@ -401,7 +380,7 @@ function StageView({
     if (result.correct < needed) return;
     const passed = {
       section,
-      stage: stage.stage,
+      stage: savedNumber(stage.number),
       ...result,
       durationSec: durationSec(finished),
       finishedAt: finished.finishedAt,
@@ -430,7 +409,7 @@ function StageView({
           <p className="text-sm text-secondary mt-1.5 leading-relaxed">
             {pass
               ? `${t.tests.correctAnswersLabel}: ${correct}/${questions.length}. ${
-                  next ? p.passedNext(p.tiers[next.tier], next.number) : p.passedLast
+                  next ? p.passedNext(next.number) : p.passedLast
                 }`
               : p.againText(correct, needed, questions.length)}
           </p>
