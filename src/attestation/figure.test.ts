@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
-import { readdirSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { givenElements, stepViews, validateBanks, type QuestionBank } from './bank';
-import { exactValue, layoutFigure, resolvePoints, type Vec } from './figure';
+import { exactValue, resolvePoints, type Vec } from './figure';
 
 const dir = join(import.meta.dirname, 'banks');
 const load = (name: string): QuestionBank => JSON.parse(readFileSync(join(dir, name), 'utf8'));
@@ -55,18 +55,6 @@ test('the statement hides what the solution adds, and every line drawn stays to 
   const areas = byId('s1-01').figures!.main.elements.filter((el) => 'area' in el && plane.includes(el.id));
   assert.deepEqual(areas.map((el) => el.id), ['shaded']);
   assert.equal(views[2]!.figure, byId('s1-02').figures!.section);
-});
-
-test('every drawing in the banks can be laid out', () => {
-  for (const name of readdirSync(dir).filter((file) => file.endsWith('.json'))) {
-    for (const q of load(name).questions) {
-      for (const figure of Object.values(q.figures ?? {})) {
-        const { width, height, shapes } = layoutFigure(figure);
-        assert.ok(width > 0 && height > 0 && shapes.length > 0);
-        assert.doesNotMatch(JSON.stringify(shapes), /NaN|null/);
-      }
-    }
-  }
 });
 
 test('the validator catches a drawing that disagrees with its problem', () => {

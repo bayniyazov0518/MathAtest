@@ -16,7 +16,7 @@ import {
   type DiagnosticSession,
   type SectionResults,
 } from '../attestation/diagnostic';
-import { loadBanks } from '../attestation/loadBanks';
+import { loadBanks, loadStarterBank } from '../attestation/loadBanks';
 import {
   buildStages,
   isStageOpen,
@@ -28,7 +28,6 @@ import {
   type PracticePass,
 } from '../attestation/practice';
 import { SECTION_IDS, type SectionId } from '../attestation/spec2026';
-import { getStarterPracticeBank } from '../data/mathQuestionBank';
 import { useLanguage } from '../i18n/LanguageContext';
 import { fetchPracticePasses, savePracticePass } from '../services/firestoreService';
 import { AnswerInput, CARD, DraftBadge, ReviewCard } from './DiagnosticView';
@@ -103,9 +102,9 @@ export function PracticeView({
 
   const load = useCallback(() => {
     setFailed(false);
-    Promise.all([loadBanks('practice'), loadBanks('diagnostic')]).then(
-      ([practice, diagnostic]) =>
-        setBanks({ practice: [getStarterPracticeBank(), ...practice], diagnostic }),
+    Promise.all([loadStarterBank(), loadBanks('practice'), loadBanks('diagnostic')]).then(
+      ([starter, practice, diagnostic]) =>
+        setBanks({ practice: [starter, ...practice], diagnostic }),
       () => setFailed(true)
     );
   }, []);

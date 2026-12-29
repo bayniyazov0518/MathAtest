@@ -84,6 +84,13 @@ export function bankUse(bank: QuestionBank): BankUse {
   return bank.use ?? 'diagnostic';
 }
 
+/** Worked solutions kept apart from their questions, by question id. */
+export type Solutions = Record<string, Pick<QuestionBase, 'solutionSteps' | 'figures'>>;
+
+export function withSolutions(bank: QuestionBank, solutions: Solutions): QuestionBank {
+  return { ...bank, questions: bank.questions.map((q) => ({ ...q, ...solutions[q.id] })) };
+}
+
 const LANGS: AppLanguage[] = ['kaa', 'uz', 'ru'];
 
 export function localize(text: Localized, lang: AppLanguage): string {
@@ -118,8 +125,9 @@ export function stepViews(q: BankQuestion): (StepView | null)[] {
     );
     const marked = step.mark ?? [];
     // Shading left over from earlier steps would look like the area the problem asks about.
+    const shaded = (el: Figure['elements'][number]) => 'area' in el || 'sector' in el || 'between' in el;
     const shown = figure.elements
-      .filter((el) => !later.has(el.id) && !('area' in el && added.has(el.id) && !marked.includes(el.id)))
+      .filter((el) => !later.has(el.id) && !(shaded(el) && added.has(el.id) && !marked.includes(el.id)))
       .map((el) => el.id);
     return { figure, shown, marked };
   });

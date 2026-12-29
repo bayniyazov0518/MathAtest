@@ -27,9 +27,23 @@ export type FigureElement = { id: string } & (
       /** Equal segments carry the same number of ticks. */
       ticks?: number;
       label?: Localized;
+      /** Puts the label on the inner side, where the outer one is taken. */
+      inside?: boolean;
     }
   | { area: string[] }
-  | { circle: string; radius: Coord; sphere?: boolean }
+  /**
+   * `sphere` adds an equator. `flat` lays the circle on a horizontal plane, as the base of a cone
+   * or a cylinder: its back half is hidden unless the circle is `seen` from above.
+   */
+  | { circle: string; radius: Coord; sphere?: boolean; flat?: boolean; seen?: boolean }
+  /** A shaded part of a disc, counterclockwise from the first point; the centre is in the middle. */
+  | { sector: [string, string, string] }
+  /** Coordinate axes from x0 to x1 and from y0 to y1, with the numbers to write on them. */
+  | { axes: [number, number, number, number]; xs?: number[]; ys?: number[] }
+  /** The graph of a polynomial, given by its coefficients from the free term up. */
+  | { curve: Coord[]; from: Coord; to: Coord }
+  /** The shaded area between two such graphs. */
+  | { between: [Coord[], Coord[]]; from: Coord; to: Coord }
   /** The vertex is the middle point. A right angle gets a square mark. */
   | { angle: [string, string, string]; label?: Localized }
   /** Dots with their names. */
@@ -43,6 +57,8 @@ export interface Figure {
   points: Record<string, PointDef>;
   /** Solids only: the turn around the vertical axis and the height of the eye, in degrees. */
   view?: { turn: number; tilt: number };
+  /** Graphs only: how much to stretch x and y, when equal units would make the drawing too tall. */
+  stretch?: [number, number];
   /** Direction of a point's name in degrees (0 right, 90 up), where the usual place is taken. */
   names?: Record<string, number>;
   elements: FigureElement[];
@@ -117,7 +133,22 @@ const pointNames = (el: FigureElement): string[] =>
   : 'area' in el ? el.area
   : 'angle' in el ? el.angle
   : 'points' in el ? el.points
-  : [el.circle];
+  : 'sector' in el ? el.sector
+  : 'circle' in el ? [el.circle]
+  : [];
+
+const polynomial = (coefficients: Coord[]) => (x: number) =>
+  coefficients.reduceRight<number>((sum, c) => sum * x + exactValue(c)!, 0);
+
+/** Points of a graph, close enough together to look smooth. */
+function graph(coefficients: Coord[], from: Coord, to: Coord): Vec[] {
+  const [a, b] = [exactValue(from)!, exactValue(to)!];
+  const f = polynomial(coefficients);
+  return Array.from({ length: 49 }, (_, i) => {
+    const x = a + ((b - a) * i) / 48;
+    return [x, f(x), 0];
+  });
+}
 
 const degrees = (p: Record<string, Vec>, [a, v, b]: [string, string, string]) =>
   (Math.acos(Math.min(1, Math.max(-1, dot(unit(sub(p[a], p[v])), unit(sub(p[b], p[v])))))) * 180) / Math.PI;
@@ -141,6 +172,8 @@ export function figureProblems(figure: Figure): string[] {
       continue;
     }
     if ('circle' in el && !((exactValue(el.radius) ?? 0) > 0)) problems.push(`${el.id}: bad radius`);
+    const numbers = 'curve' in el ? [...el.curve, el.from, el.to] : 'between' in el ? [...el.between.flat(), el.from, el.to] : [];
+    if (numbers.some((value) => exactValue(value) === null)) problems.push(`${el.id}: bad number`);
     if (!('label' in el) || !el.label) continue;
     const real =
       'line' in el ? size(sub(points[el.line[0]], points[el.line[el.line.length - 1]])) : degrees(points, el.angle);
@@ -184,8 +217,10 @@ export function layoutFigure(figure: Figure): Layout {
   const points = resolvePoints(figure);
   const turn = ((figure.view?.turn ?? 0) * Math.PI) / 180;
   const tilt = ((figure.view?.tilt ?? 90) * Math.PI) / 180;
+  const [stretchX, stretchY] = figure.stretch ?? [1, 1];
   // Seen from far away, so a sphere stays a circle with its true radius.
-  const project = ([x, y, z]: Vec): Flat => {
+  const project = ([px, py, z]: Vec): Flat => {
+    const [x, y] = [px * stretchX, py * stretchY];
     const right = x * Math.cos(turn) + y * Math.sin(turn);
     const depth = -x * Math.sin(turn) + y * Math.cos(turn);
     return [right, -(z * Math.cos(tilt) + depth * Math.sin(tilt))];
@@ -193,10 +228,16 @@ export function layoutFigure(figure: Figure): Layout {
 
   const bounds = Object.values(points).map(project);
   for (const el of figure.elements) {
+    if ('axes' in el) {
+      const [x0, x1, y0, y1] = el.axes;
+      bounds.push(project([x0, y0, 0]), project([x1, y1, 0]));
+    }
+    if ('curve' in el) bounds.push(...graph(el.curve, el.from, el.to).map(project));
     if (!('circle' in el)) continue;
     const [x, y] = project(points[el.circle]);
     const r = exactValue(el.radius)!;
-    bounds.push([x - r, y - r], [x + r, y + r]);
+    const ry = el.flat ? r * Math.sin(tilt) : r;
+    bounds.push([x - r, y - ry], [x + r, y + ry]);
   }
   const xs = bounds.map((b) => b[0]);
   const ys = bounds.map((b) => b[1]);
@@ -235,7 +276,7 @@ export function layoutFigure(figure: Figure): Layout {
       }
       if (el.label) {
         const outward: Flat = [-along[1], along[0]];
-        const away = outward[0] * (centre[0] - middle[0]) + outward[1] * (centre[1] - middle[1]) < 0 ? -1 : 1;
+        const away = outward[0] * (centre[0] - middle[0]) + outward[1] * (centre[1] - middle[1]) < 0 !== Boolean(el.inside) ? -1 : 1;
         // A wide label needs more room beside a steep line than above a level one.
         const gap = (6 + 9 * Math.abs(outward[1]) + halfWidth(el.label) * Math.abs(outward[0])) * away;
         shapes.push({
@@ -250,12 +291,50 @@ export function layoutFigure(figure: Figure): Layout {
       const r = exactValue(el.radius)! * scale;
       const arc = (ry: number, side: 0 | 1) =>
         `M${n(x - r)} ${n(y)}A${n(r)} ${n(ry)} 0 0 ${side} ${n(x + r)} ${n(y)}`;
-      shapes.push({ id, kind: 'path', d: arc(r, 0) + arc(r, 1) });
-      if (el.sphere) {
+      if (!el.flat) shapes.push({ id, kind: 'path', d: arc(r, 0) + arc(r, 1) });
+      if (el.flat || el.sphere) {
         const flat = r * Math.sin(tilt);
-        shapes.push({ id, kind: 'path', d: arc(flat, 0), thin: true });
-        shapes.push({ id, kind: 'path', d: arc(flat, 1), dashed: true, thin: true });
+        shapes.push({ id, kind: 'path', d: arc(flat, 0), thin: el.sphere });
+        shapes.push({ id, kind: 'path', d: arc(flat, 1), dashed: !el.seen, thin: el.sphere });
       }
+    } else if ('sector' in el) {
+      const [a, o, b] = el.sector.map((name) => points[name]);
+      const start = Math.atan2(a[1] - o[1], a[0] - o[0]);
+      const sweep = (Math.atan2(b[1] - o[1], b[0] - o[0]) - start + 2 * Math.PI) % (2 * Math.PI);
+      const r = size(sub(a, o));
+      const rim = Array.from({ length: 33 }, (_, i): Flat => {
+        const t = start + (sweep * i) / 32;
+        return place(add(o, [Math.cos(t), Math.sin(t), 0], r));
+      });
+      shapes.push({ id, kind: 'path', d: path([place(o), ...rim], true), filled: true });
+    } else if ('axes' in el) {
+      const [x0, x1, y0, y1] = el.axes;
+      const [w, e, s, t] = [place([x0, 0, 0]), place([x1, 0, 0]), place([0, y0, 0]), place([0, y1, 0])];
+      const line = (list: Flat[]) => shapes.push({ id, kind: 'path', d: path(list), thin: true });
+      const text = (x: number, y: number, value: string, name = false) =>
+        shapes.push({ id, kind: 'text', at: [x, y], text: value, name });
+      line([w, e]);
+      line([s, t]);
+      line([[e[0] - 7, e[1] - 4], e, [e[0] - 7, e[1] + 4]]);
+      line([[t[0] - 4, t[1] + 7], t, [t[0] + 4, t[1] + 7]]);
+      text(e[0] - 2, e[1] + 14, 'x', true);
+      text(t[0] - 13, t[1] + 4, 'y', true);
+      const written = (value: number) => String(value).replace('-', '−').replace('.', ',');
+      for (const x of el.xs ?? []) {
+        const [px, py] = place([x, 0, 0]);
+        line([[px, py - 3], [px, py + 3]]);
+        text(px, py + 14, written(x));
+      }
+      for (const y of el.ys ?? []) {
+        const [px, py] = place([0, y, 0]);
+        line([[px - 3, py], [px + 3, py]]);
+        text(px - 8 - 4.2 * written(y).length, py, written(y));
+      }
+    } else if ('curve' in el) {
+      shapes.push({ id, kind: 'path', d: path(graph(el.curve, el.from, el.to).map(place)) });
+    } else if ('between' in el) {
+      const [one, two] = el.between.map((c) => graph(c, el.from, el.to).map(place));
+      shapes.push({ id, kind: 'path', d: path([...one, ...two.reverse()], true), filled: true });
     } else if ('angle' in el) {
       const [a, v, b] = el.angle.map((name) => points[name]);
       const [u, w] = [unit(sub(a, v)), unit(sub(b, v))];
@@ -271,7 +350,7 @@ export function layoutFigure(figure: Figure): Layout {
           return add(add(v, u, radius * Math.cos(t)), across, radius * Math.sin(t));
         };
         shapes.push({ id, kind: 'path', d: path(Array.from({ length: 17 }, (_, i) => place(on(i / 16, r)))) });
-        if (el.label) shapes.push({ id, kind: 'text', at: place(on(0.5, Math.max(r + 17 / scale, 11 / scale / Math.sin((angle * Math.PI) / 360)))), text: el.label });
+        if (el.label) shapes.push({ id, kind: 'text', at: place(on(0.5, Math.max(r + 17 / scale, 16 / scale / Math.sin((angle * Math.PI) / 360)))), text: el.label });
       }
     } else {
       for (const name of el.points) {
@@ -279,11 +358,13 @@ export function layoutFigure(figure: Figure): Layout {
         const chosen = figure.names?.[name];
         const direction =
           chosen === undefined ? Math.atan2(y - middle[1], x - middle[0]) : (-chosen * Math.PI) / 180;
+        // A long name such as "11π/6" is centred farther away, so that it does not cover its point.
+        const reach = 15 + 4.2 * Math.max(0, name.length - 2) * Math.abs(Math.cos(direction));
         shapes.push({ id, kind: 'dot', at: [x, y] });
         shapes.push({
           id,
           kind: 'text',
-          at: [x + 15 * Math.cos(direction), y + 15 * Math.sin(direction)],
+          at: [x + reach * Math.cos(direction), y + reach * Math.sin(direction)],
           text: name,
           name: true,
         });

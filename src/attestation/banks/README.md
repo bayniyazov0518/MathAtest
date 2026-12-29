@@ -10,9 +10,12 @@ Bul papkadaǵı hár bir `.json` fayl bir bank. Jańa bank qosıw ushın jańa f
 - `solutionSteps` (májbúriy emes): qádemlep sheshim. Hár qádemde `title` (ne isleymiz), `reason` (teorema yamasa qaǵıyda), `calc` (esaplaw). Ol tek juwap berilgennen keyin kórinedi.
 - `figures` (májbúriy emes): sızılmalar, úlgi `sizilmali-1.json` da. `main` shárt penen birge kórinedi, basqaları (mısalı kesim) tek `figure` jazılǵan qádemde.
   - `points`: noqatlardıń esaptıń óz sanlarındaǵı koordinataları (`[0, 12]`, `"3√3"`) yamasa `mid` (orta), `foot` (perpendikulyar ultanı), `meet` (kesilisiw noqatı). Deneler ushın úsh koordinata hám `view`.
-  - `elements`: `line`, `area`, `circle` (shar ushın `sphere`), `angle`, `points`. Kórinbeytuǵın qırǵa `dashed` qoyıladı.
+  - `elements`: `line`, `area`, `circle` (shar ushın `sphere`), `sector`, `angle`, `points`. Kórinbeytuǵın qırǵa `dashed` qoyıladı, sızıq jazıwın ekinshi tárepke `inside` ótkeredi.
+  - Konus hám cilindr ultanı: `circle` ge `flat`, joqarǵı ultanına `seen` da qosıladı.
+  - Grafikler: `axes` (kósherler, `xs`, `ys` sanları), `curve` (kópaǵzalı koefficientleri, bos aǵzadan baslap), `between` (eki grafik arasındaǵı maydan). Biyik grafikti `stretch` qısadı.
   - Qádemdegi `add` jańa bólekti qosadı (oǵan shekem kórinbeydi), `mark` reń menen ajıratadı.
   - Test sızılmadaǵı uzınlıq hám múyesh jazıwların koordinatalar menen salıstıradı: sáykes kelmese, qáte shıǵadı.
+- Kod ishindegi dáslepki 35 sorawdıń sheshimleri `src/data/starterSolutions.json` da, soraw `id` si boyınsha.
 - `use`: `practice` bolsa, sorawlar izbe-iz tapsırmalarda shıǵadı; jazılmasa yamasa `diagnostic` bolsa, tek diagnostika testinde. Bir bólimge keminde 3 soraw kerek, basqıshlar (3–5 sorawdan, ańsattan qıyınǵa) ózi dúziledi.
 - `status` metodist tastıyıqlaǵansha `draft`, sońınan `approved`.
 

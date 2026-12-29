@@ -48,11 +48,14 @@ test('ordinary text is left alone', () => {
   }
 });
 
+/** Every text a teacher reads; drawings hold point names and coordinates, which are not typeset. */
 const strings = (value: unknown): string[] =>
   typeof value === 'string'
     ? [value]
     : value && typeof value === 'object'
-      ? Object.values(value).flatMap(strings)
+      ? Object.entries(value)
+          .filter(([key]) => !['figures', 'add', 'mark'].includes(key))
+          .flatMap(([, item]) => strings(item))
       : [];
 
 test('every formula in the question banks is recognised and typesets', () => {
@@ -60,7 +63,8 @@ test('every formula in the question banks is recognised and typesets', () => {
   const banks = readdirSync(dir)
     .filter((name) => name.endsWith('.json'))
     .map((name) => JSON.parse(readFileSync(join(dir, name), 'utf8')));
-  const texts = [...(['kaa', 'uz', 'ru'] as const).map(getMathQuestionBank), ...banks].flatMap(strings);
+  const starter = JSON.parse(readFileSync(join(dir, '../../data/starterSolutions.json'), 'utf8'));
+  const texts = [...(['kaa', 'uz', 'ru'] as const).map(getMathQuestionBank), starter, ...banks].flatMap(strings);
   assert.ok(texts.length > 1000);
   for (const text of texts) {
     for (const segment of parseMath(text)) {
