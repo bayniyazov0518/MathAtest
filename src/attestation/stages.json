@@ -1,0 +1,65 @@
+{
+  "numbers": [
+    { "tier": "basic", "questions": ["p1-001", "p1-002", "p1-003", "p1-004"] },
+    { "tier": "exam", "after": 1, "questions": ["p1-005", "p1-006", "p1-007", "p1-008"] },
+    { "tier": "exam", "after": 2, "questions": ["p1-009", "p1-010", "p1-011", "p1-012"] }
+  ],
+  "expressions": [
+    { "tier": "basic", "questions": ["tri-2", "p1-013", "p1-014", "tri-1"] },
+    { "tier": "exam", "after": 1, "questions": ["tri-6", "p1-015", "p1-016", "p1-017"] },
+    { "tier": "exam", "after": 2, "questions": ["p1-018", "tri-4", "p1-019", "p1-020"] }
+  ],
+  "progressions": [
+    { "tier": "basic", "questions": ["p1-021", "p1-022", "alg-5", "p1-023"] },
+    { "tier": "exam", "after": 1, "questions": ["p1-024", "p1-025", "p1-026", "p1-027"] }
+  ],
+  "equations": [
+    { "tier": "basic", "questions": ["alg-3", "p1-028", "p1-029", "alg-1"] },
+    { "tier": "exam", "after": 1, "questions": ["alg-2", "tri-3", "p1-030", "p1-031"] },
+    { "tier": "exam", "after": 2, "questions": ["p1-032", "alg-4", "alg-6", "p1-033"] }
+  ],
+  "combinatorics": [
+    { "tier": "basic", "questions": ["p1-034", "p1-035", "p1-036", "p1-037"] },
+    { "tier": "exam", "after": 1, "questions": ["p1-038", "p1-039", "p1-040", "p1-041"] }
+  ],
+  "probability": [
+    { "tier": "basic", "questions": ["p1-042", "p1-043", "p1-044", "p1-045"] },
+    { "tier": "exam", "after": 1, "questions": ["p1-046", "p1-047", "p1-048", "p1-049"] }
+  ],
+  "binomial": [
+    { "tier": "basic", "questions": ["p1-050", "p1-051", "p1-052", "p1-053"] },
+    { "tier": "exam", "after": 1, "questions": ["p1-054", "p1-055", "p1-056", "p1-057"] }
+  ],
+  "analysis": [
+    { "tier": "basic", "questions": ["ana-3", "p1-058", "ana-1", "ana-2"] },
+    { "tier": "exam", "after": 1, "questions": ["ana-5", "tri-5", "p1-059", "p1-060"] },
+    { "tier": "exam", "after": 2, "questions": ["p1-061", "ana-4", "ana-6", "p1-062"] }
+  ],
+  "planimetry": [
+    { "tier": "basic", "questions": ["geo-1", "geo-6", "p1-063", "p1-064"] },
+    { "tier": "exam", "after": 1, "questions": ["geo-2", "geo-3", "geo-5", "p1-065", "p1-066"] },
+    { "tier": "exam", "after": 2, "questions": ["p1-067", "p1-068", "p1-069", "s1-01"] },
+    { "tier": "basic", "after": 1, "questions": ["p2-001", "p2-002", "p2-003", "p2-004"] },
+    { "tier": "composite", "after": 3, "questions": ["p2-005", "p2-006", "p2-007", "p2-008"] },
+    { "tier": "composite", "after": 5, "questions": ["p2-009", "p2-010", "p2-011", "p2-012"] }
+  ],
+  "stereometry": [
+    { "tier": "basic", "questions": ["ste-4", "p1-070", "p1-071", "p1-072"] },
+    { "tier": "exam", "after": 1, "questions": ["ste-1", "ste-2", "ste-5", "p1-073", "p1-074"] },
+    { "tier": "exam", "after": 2, "questions": ["geo-4", "ste-3", "p1-075", "s1-02"] }
+  ],
+  "standards": [
+    { "tier": "basic", "questions": ["p1-076", "p1-077", "p1-078"] },
+    { "tier": "exam", "after": 1, "questions": ["p1-079", "p1-080", "p1-081", "p1-082"] },
+    { "tier": "exam", "after": 2, "questions": ["p1-083", "p1-084", "p1-085"] }
+  ],
+  "pedagogy": [
+    { "tier": "basic", "questions": ["met-1", "met-5", "p1-086", "p1-087"] },
+    { "tier": "exam", "after": 1, "questions": ["met-3", "p1-088", "p1-089"] },
+    { "tier": "exam", "after": 2, "questions": ["p1-090", "p1-091", "p1-092", "p1-093"] }
+  ],
+  "method": [
+    { "tier": "basic", "questions": ["p1-094", "met-2", "met-4", "p1-095"] },
+    { "tier": "exam", "after": 1, "questions": ["p1-096", "p1-097", "met-6", "p1-098"] }
+  ]
+}

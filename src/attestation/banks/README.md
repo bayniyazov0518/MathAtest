@@ -16,7 +16,9 @@ Bul papkadaǵı hár bir `.json` fayl bir bank. Jańa bank qosıw ushın jańa f
   - Qádemdegi `add` jańa bólekti qosadı (oǵan shekem kórinbeydi), `mark` reń menen ajıratadı.
   - Test sızılmadaǵı uzınlıq hám múyesh jazıwların koordinatalar menen salıstıradı: sáykes kelmese, qáte shıǵadı.
 - Kod ishindegi dáslepki 35 sorawdıń sheshimleri `src/data/starterSolutions.json` da, soraw `id` si boyınsha.
-- `use`: `practice` bolsa, sorawlar izbe-iz tapsırmalarda shıǵadı; jazılmasa yamasa `diagnostic` bolsa, tek diagnostika testinde. Bir bólimge keminde 3 soraw kerek, basqıshlar (3–5 sorawdan, ańsattan qıyınǵa) ózi dúziledi.
+- `use`: `practice` bolsa, sorawlar izbe-iz tapsırmalarda shıǵadı; jazılmasa yamasa `diagnostic` bolsa, tek diagnostika testinde.
+- Tapsırmalar `../stages.json` da dúziledi: hár basqıshta dáreje (`tier`: `basic` tiykarǵı, `exam` atestaciya dárejesi, `composite` quramalı), qaysı basqıshtan keyin ashılatuǵını (`after`) hám 3–5 sorawdıń `id` leri. Hár `practice` sorawı bir basqıshta turıwı kerek.
+- **Jańa basqıshtı bólim diziminiń tek aqırına qosıń.** Basqıshtıń dizimdegi ornı muǵallimniń saqlanǵan nátiyjesinde turadı, sonlıqtan saytqa shıqqan basqıshlardı almastırıwǵa yamasa ózgertiwge bolmaydı. Saytta ol óz dárejesiniń qatarında kórinedi.
 - `status` metodist tastıyıqlaǵansha `draft`, sońınan `approved`.
 
 Tekseriw: `bun test src`.
