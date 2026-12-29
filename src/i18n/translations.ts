@@ -386,6 +386,7 @@ export interface TranslationDictionary {
     explanationPlaceholder: string;
     addQBtn: string;
     bankHeading: (count: number) => string;
+    bankLoadError: string;
     totalQCount: (count: number) => string;
     errFillQuestion: string;
     errTitleLen: string;
@@ -912,6 +913,7 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationDictionary> = {
       explanationPlaceholder: 'Sheshimi (qısqasha túsindirme)',
       addQBtn: 'Sorawdı qosıw',
       bankHeading: (count) => `Tayar bazadan sorawlar tańlaw (${count} tańlandı)`,
+      bankLoadError: 'Bazanıń jańa bólimi júklenbedi. Internetti tekserip, betti qayta ashıń.',
       totalQCount: (count) => `Jámi test sorawları: ${count} / 30`,
       errFillQuestion: 'Jańa soraw teksti hám barlıq 4 juwap variantın toltırıń.',
       errTitleLen: 'Test atı keminde 3 hárip bolıwı kerek.',
@@ -1437,6 +1439,7 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationDictionary> = {
       explanationPlaceholder: 'Yechimi (qisqacha tushuntirish)',
       addQBtn: 'Savolni qo‘shish',
       bankHeading: (count) => `Tayyor bazadan savollar tanlash (${count} tanlandi)`,
+      bankLoadError: 'Bazaning yangi qismi yuklanmadi. Internetni tekshirib, sahifani qayta oching.',
       totalQCount: (count) => `Jami test savollari: ${count} / 30`,
       errFillQuestion: 'Yangi savol matni va barcha 4 ta javob variantini to‘ldiring.',
       errTitleLen: 'Test nomi kamida 3 ta harf bo‘lishi kerak.',
@@ -1962,6 +1965,7 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationDictionary> = {
       explanationPlaceholder: 'Решение (краткое пояснение)',
       addQBtn: 'Добавить вопрос',
       bankHeading: (count) => `Выбор вопросов из банка (${count} выбрано)`,
+      bankLoadError: 'Новая часть банка не загрузилась. Проверьте интернет и откройте страницу заново.',
       totalQCount: (count) => `Всего вопросов в тесте: ${count} / 30`,
       errFillQuestion: 'Заполните текст вопроса и все 4 варианта ответа.',
       errTitleLen: 'Название теста должно содержать минимум 3 символа.',

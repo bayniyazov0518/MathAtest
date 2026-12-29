@@ -1,0 +1,2539 @@
+{
+  "id": "test-bazasi-1",
+  "spec": "matematika-2026",
+  "title": {
+    "kaa": "Test bazası, 1-bólim",
+    "uz": "Test bazasi, 1-qism",
+    "ru": "База тестов, часть 1"
+  },
+  "use": "tests",
+  "status": "draft",
+  "questions": [
+    {
+      "id": "t1-n01",
+      "section": "numbers",
+      "level": "apply",
+      "difficulty": "medium",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "3⁴⁵ + 4⁴⁵ sanın 5 ke bólgendegi qaldıqtı tabıń.",
+        "uz": "3⁴⁵ + 4⁴⁵ sonini 5 ga bo‘lgandagi qoldiqni toping.",
+        "ru": "Найдите остаток от деления числа 3⁴⁵ + 4⁴⁵ на 5."
+      },
+      "correct": "2",
+      "wrong": [
+        "0",
+        "1",
+        "3"
+      ],
+      "solution": {
+        "kaa": "3 tiń dárejeleri 5 ke bólgende 3, 4, 2, 1 qaldıqların qaytalaydı: 45 = 4 · 11 + 1, qaldıq 3. 4 tiń taq dárejesinde qaldıq 4. 3 + 4 = 7, qaldıq 2.",
+        "uz": "3 ning darajalari 5 ga bo‘lganda 3, 4, 2, 1 qoldiqlarni takrorlaydi: 45 = 4 · 11 + 1, qoldiq 3. 4 ning toq darajasida qoldiq 4. 3 + 4 = 7, qoldiq 2.",
+        "ru": "Остатки степеней 3 при делении на 5 повторяются: 3, 4, 2, 1. 45 = 4 · 11 + 1, остаток 3. Нечётная степень 4 даёт остаток 4. 3 + 4 = 7, остаток 2."
+      }
+    },
+    {
+      "id": "t1-n02",
+      "section": "numbers",
+      "level": "apply",
+      "difficulty": "medium",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "1/(√2 + 1) + 1/(√3 + √2) + … + 1/(√64 + √63) ańlatpasınıń mánisin tabıń.",
+        "uz": "1/(√2 + 1) + 1/(√3 + √2) + … + 1/(√64 + √63) ifodaning qiymatini toping.",
+        "ru": "Найдите значение выражения 1/(√2 + 1) + 1/(√3 + √2) + … + 1/(√64 + √63)."
+      },
+      "correct": "7",
+      "wrong": [
+        "8",
+        "6",
+        "9"
+      ],
+      "solution": {
+        "kaa": "Hár bólshektiń bólimin irracionallıqtan qutqaramız: 1/(√3 + √2) = √3 − √2. Qosındıda aralıq aǵzalar qısqaradı: √64 − 1 = 7.",
+        "uz": "Har bir kasr maxrajini irratsionallikdan qutqaramiz: 1/(√3 + √2) = √3 − √2. Yig‘indida oraliq hadlar qisqaradi: √64 − 1 = 7.",
+        "ru": "Избавимся от иррациональности в знаменателях: 1/(√3 + √2) = √3 − √2. Промежуточные слагаемые сокращаются: √64 − 1 = 7."
+      }
+    },
+    {
+      "id": "t1-n03",
+      "section": "numbers",
+      "level": "apply",
+      "difficulty": "easy",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "Tovardıń bahası 20% arzanladı. Dáslepki bahaǵa qaytıw ushın jańa baha neshe procent qımbatlawı kerek?",
+        "uz": "Mahsulot narxi 20% arzonladi. Dastlabki narxga qaytishi uchun yangi narx necha foiz oshishi kerak?",
+        "ru": "Цена товара снизилась на 20%. На сколько процентов должна вырасти новая цена, чтобы вернуться к первоначальной?"
+      },
+      "correct": "25%",
+      "wrong": [
+        "20%",
+        "22%",
+        "30%"
+      ],
+      "solution": {
+        "kaa": "Dáslepki baha x bolsa, jańa baha 0,8x. x / (0,8x) = 1,25, yaǵnıy 25% qımbatlaw kerek.",
+        "uz": "Dastlabki narx x bo‘lsa, yangi narx 0,8x. x / (0,8x) = 1,25, ya’ni 25% oshishi kerak.",
+        "ru": "Если первоначальная цена x, то новая 0,8x. x / (0,8x) = 1,25, то есть нужен рост на 25%."
+      }
+    },
+    {
+      "id": "t1-n04",
+      "section": "numbers",
+      "level": "apply",
+      "difficulty": "medium",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "5/11 bólshegi onlıq bólshek túrinde jazıldı. Útirden keyingi 100-orında qaysı cifr turadı?",
+        "uz": "5/11 kasr o‘nli kasr ko‘rinishida yozildi. Verguldan keyingi 100-o‘rinda qaysi raqam turadi?",
+        "ru": "Дробь 5/11 записали в виде десятичной. Какая цифра стоит на 100-м месте после запятой?"
+      },
+      "correct": "5",
+      "wrong": [
+        "4",
+        "0",
+        "1"
+      ],
+      "solution": {
+        "kaa": "5/11 = 0,(45). Jup orınlarda 5 turadı, 100 — jup san.",
+        "uz": "5/11 = 0,(45). Juft o‘rinlarda 5 turadi, 100 — juft son.",
+        "ru": "5/11 = 0,(45). На чётных местах стоит 5, а 100 — чётное число."
+      }
+    },
+    {
+      "id": "t1-n05",
+      "section": "numbers",
+      "level": "apply",
+      "difficulty": "medium",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "2¹⁵ · 5¹² kóbeymesi neshe xanalı san?",
+        "uz": "2¹⁵ · 5¹² ko‘paytma necha xonali son?",
+        "ru": "Сколько цифр в записи числа 2¹⁵ · 5¹²?"
+      },
+      "correct": "13",
+      "wrong": [
+        "12",
+        "14",
+        "15"
+      ],
+      "solution": {
+        "kaa": "2¹⁵ · 5¹² = 2³ · 10¹² = 8 · 10¹². Bul 8 cifrı hám 12 nol, jámi 13 cifr.",
+        "uz": "2¹⁵ · 5¹² = 2³ · 10¹² = 8 · 10¹². Bu 8 raqami va 12 ta nol, jami 13 ta raqam.",
+        "ru": "2¹⁵ · 5¹² = 2³ · 10¹² = 8 · 10¹². Это цифра 8 и 12 нулей, всего 13 цифр."
+      }
+    },
+    {
+      "id": "t1-n06",
+      "section": "numbers",
+      "level": "apply",
+      "difficulty": "easy",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "Quramında 30% mıs bar 4 kg quyma hám 60% mıs bar 6 kg quyma birge eritildi. Jańa quymada neshe procent mıs bar?",
+        "uz": "Tarkibida 30% mis bo‘lgan 4 kg qotishma va 60% mis bo‘lgan 6 kg qotishma birga eritildi. Yangi qotishmada necha foiz mis bor?",
+        "ru": "Сплавили 4 kg сплава, содержащего 30% меди, и 6 kg сплава, содержащего 60% меди. Сколько процентов меди в новом сплаве?"
+      },
+      "correct": "48%",
+      "wrong": [
+        "45%",
+        "50%",
+        "46%"
+      ],
+      "solution": "(4 · 0,3 + 6 · 0,6) / 10 = 4,8/10 = 48%"
+    },
+    {
+      "id": "t1-n07",
+      "section": "numbers",
+      "level": "apply",
+      "difficulty": "easy",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "a : b = 2 : 3 hám b : c = 4 : 5 bolsa, a : c qatnasın tabıń.",
+        "uz": "a : b = 2 : 3 va b : c = 4 : 5 bo‘lsa, a : c nisbatni toping.",
+        "ru": "Найдите отношение a : c, если a : b = 2 : 3 и b : c = 4 : 5."
+      },
+      "correct": "8 : 15",
+      "wrong": [
+        "2 : 5",
+        "8 : 5",
+        "4 : 9"
+      ],
+      "solution": "a/c = (a/b) · (b/c) = (2/3) · (4/5) = 8/15"
+    },
+    {
+      "id": "t1-n08",
+      "section": "numbers",
+      "level": "apply",
+      "difficulty": "medium",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "n natural sanın 12 ge bólgende qaldıq 7 ge teń. 3n + 4 sanın 12 ge bólgendegi qaldıqtı tabıń.",
+        "uz": "n natural sonni 12 ga bo‘lganda qoldiq 7 ga teng. 3n + 4 sonini 12 ga bo‘lgandagi qoldiqni toping.",
+        "ru": "Натуральное число n при делении на 12 даёт остаток 7. Найдите остаток от деления числа 3n + 4 на 12."
+      },
+      "correct": "1",
+      "wrong": [
+        "4",
+        "7",
+        "11"
+      ],
+      "solution": "n = 12k + 7 ⇒ 3n + 4 = 36k + 25 = 12(3k + 2) + 1"
+    },
+    {
+      "id": "t1-n09",
+      "section": "numbers",
+      "level": "apply",
+      "difficulty": "medium",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "√(11 − 6√2) + √2 ańlatpasınıń mánisin tabıń.",
+        "uz": "√(11 − 6√2) + √2 ifodaning qiymatini toping.",
+        "ru": "Найдите значение выражения √(11 − 6√2) + √2."
+      },
+      "correct": "3",
+      "wrong": [
+        "3 − √2",
+        "9",
+        "2√2"
+      ],
+      "solution": "11 − 6√2 = (3 − √2)², 3 > √2 ⇒ √(11 − 6√2) = 3 − √2 ⇒ 3 − √2 + √2 = 3"
+    },
+    {
+      "id": "t1-n10",
+      "section": "numbers",
+      "level": "apply",
+      "difficulty": "medium",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "Uzınlıǵı 180 m bolǵan poezd 54 km/saat tezlik penen júrip, uzınlıǵı 420 m kópirden neshe sekundta tolıq ótedi?",
+        "uz": "Uzunligi 180 m bo‘lgan poyezd 54 km/soat tezlik bilan yurib, uzunligi 420 m ko‘prikdan necha sekundda to‘liq o‘tadi?",
+        "ru": "За сколько секунд поезд длиной 180 m, движущийся со скоростью 54 km/ч, полностью пройдёт мост длиной 420 m?"
+      },
+      "correct": "40",
+      "wrong": [
+        "28",
+        "12",
+        "45"
+      ],
+      "solution": {
+        "kaa": "54 km/saat = 15 m/s. Poezd óz uzınlıǵın da ótiwi kerek: 180 + 420 = 600 m. 600/15 = 40 sekund.",
+        "uz": "54 km/soat = 15 m/s. Poyezd o‘z uzunligini ham o‘tishi kerak: 180 + 420 = 600 m. 600/15 = 40 sekund.",
+        "ru": "54 km/ч = 15 m/s. Поезд должен пройти и собственную длину: 180 + 420 = 600 m. 600/15 = 40 секунд."
+      }
+    },
+    {
+      "id": "t1-e01",
+      "section": "expressions",
+      "level": "apply",
+      "difficulty": "easy",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "a − b = 3 hám ab = 4 bolsa, a² + b² ańlatpasınıń mánisin tabıń.",
+        "uz": "a − b = 3 va ab = 4 bo‘lsa, a² + b² ifodaning qiymatini toping.",
+        "ru": "Найдите значение выражения a² + b², если a − b = 3 и ab = 4."
+      },
+      "correct": "17",
+      "wrong": [
+        "1",
+        "25",
+        "13"
+      ],
+      "solution": "a² + b² = (a − b)² + 2ab = 9 + 8 = 17"
+    },
+    {
+      "id": "t1-e02",
+      "section": "expressions",
+      "level": "apply",
+      "difficulty": "medium",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "a/b = 4 bolsa, (a² + 2b²)/(ab) ańlatpasınıń mánisin tabıń.",
+        "uz": "a/b = 4 bo‘lsa, (a² + 2b²)/(ab) ifodaning qiymatini toping.",
+        "ru": "Найдите значение выражения (a² + 2b²)/(ab), если a/b = 4."
+      },
+      "correct": "4,5",
+      "wrong": [
+        "18",
+        "6",
+        "4,25"
+      ],
+      "solution": "(a² + 2b²)/(ab) = a/b + 2 · (b/a) = 4 + 2/4 = 4,5"
+    },
+    {
+      "id": "t1-e03",
+      "section": "expressions",
+      "level": "apply",
+      "difficulty": "medium",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "a > 0, b > 0, a ≠ b bolsa, (a − b)/(√a − √b) − √b ańlatpasın ápiwayılastırıń.",
+        "uz": "a > 0, b > 0, a ≠ b bo‘lsa, (a − b)/(√a − √b) − √b ifodani soddalashtiring.",
+        "ru": "Упростите выражение (a − b)/(√a − √b) − √b, если a > 0, b > 0, a ≠ b."
+      },
+      "correct": "√a",
+      "wrong": [
+        "√b",
+        "√a + √b",
+        "√a − √b"
+      ],
+      "solution": "a − b = (√a − √b)(√a + √b) ⇒ √a + √b − √b = √a"
+    },
+    {
+      "id": "t1-e04",
+      "section": "expressions",
+      "level": "apply",
+      "difficulty": "easy",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "∛4 · ∛16 − ∛(−27) ańlatpasınıń mánisin tabıń.",
+        "uz": "∛4 · ∛16 − ∛(−27) ifodaning qiymatini toping.",
+        "ru": "Найдите значение выражения ∛4 · ∛16 − ∛(−27)."
+      },
+      "correct": "7",
+      "wrong": [
+        "1",
+        "4",
+        "11"
+      ],
+      "solution": "∛4 · ∛16 = ∛64 = 4, ∛(−27) = −3 ⇒ 4 + 3 = 7"
+    },
+    {
+      "id": "t1-e05",
+      "section": "expressions",
+      "level": "apply",
+      "difficulty": "medium",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "log₂3 · log₃4 · log₄5 · … · log₃₁32 ańlatpasınıń mánisin tabıń.",
+        "uz": "log₂3 · log₃4 · log₄5 · … · log₃₁32 ifodaning qiymatini toping.",
+        "ru": "Найдите значение выражения log₂3 · log₃4 · log₄5 · … · log₃₁32."
+      },
+      "correct": "5",
+      "wrong": [
+        "4",
+        "6",
+        "16"
+      ],
+      "solution": {
+        "kaa": "Basqa tiykarǵa ótiw qaǵıydası boyınsha log₂3 · log₃4 = log₂4. Usılay dawam etsek, log₂32 = 5 qaladı.",
+        "uz": "Boshqa asosga o‘tish qoidasiga ko‘ra log₂3 · log₃4 = log₂4. Shunday davom etsak, log₂32 = 5 qoladi.",
+        "ru": "По формуле перехода к другому основанию log₂3 · log₃4 = log₂4. Продолжая так же, получим log₂32 = 5."
+      }
+    },
+    {
+      "id": "t1-e06",
+      "section": "expressions",
+      "level": "know",
+      "difficulty": "easy",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "$9^{\\log_3 4}$ ańlatpasınıń mánisin tabıń.",
+        "uz": "$9^{\\log_3 4}$ ifodaning qiymatini toping.",
+        "ru": "Найдите значение выражения $9^{\\log_3 4}$."
+      },
+      "correct": "16",
+      "wrong": [
+        "8",
+        "4",
+        "12"
+      ],
+      "solution": "$9^{\\log_3 4} = \\left(3^{\\log_3 4}\\right)^2 = 4^2 = 16$"
+    },
+    {
+      "id": "t1-e07",
+      "section": "expressions",
+      "level": "apply",
+      "difficulty": "medium",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "log₅2 = a hám log₅3 = b bolsa, log₅72 ni a hám b arqalı ańlatıń.",
+        "uz": "log₅2 = a va log₅3 = b bo‘lsa, log₅72 ni a va b orqali ifodalang.",
+        "ru": "Выразите log₅72 через a и b, если log₅2 = a и log₅3 = b."
+      },
+      "correct": "3a + 2b",
+      "wrong": [
+        "2a + 3b",
+        "6ab",
+        "a³ + b²"
+      ],
+      "solution": "72 = 2³ · 3² ⇒ log₅72 = 3log₅2 + 2log₅3 = 3a + 2b"
+    },
+    {
+      "id": "t1-e08",
+      "section": "expressions",
+      "level": "apply",
+      "difficulty": "medium",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "sin 75° + sin 15° ańlatpasınıń mánisin tabıń.",
+        "uz": "sin 75° + sin 15° ifodaning qiymatini toping.",
+        "ru": "Найдите значение выражения sin 75° + sin 15°."
+      },
+      "correct": "√6/2",
+      "wrong": [
+        "√2/2",
+        "√3/2",
+        "1"
+      ],
+      "solution": "sin 75° + sin 15° = 2sin 45° · cos 30° = 2 · (√2/2) · (√3/2) = √6/2"
+    },
+    {
+      "id": "t1-e09",
+      "section": "expressions",
+      "level": "apply",
+      "difficulty": "medium",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "sin α = 3/5 hám π/2 < α < π bolsa, tg α nı tabıń.",
+        "uz": "sin α = 3/5 va π/2 < α < π bo‘lsa, tg α ni toping.",
+        "ru": "Найдите tg α, если sin α = 3/5 и π/2 < α < π."
+      },
+      "correct": "−3/4",
+      "wrong": [
+        "3/4",
+        "−4/3",
+        "−4/5"
+      ],
+      "solution": {
+        "kaa": "Ekinshi sherekte kosinus teris: cos α = −√(1 − 9/25) = −4/5. tg α = (3/5) : (−4/5) = −3/4.",
+        "uz": "Ikkinchi chorakda kosinus manfiy: cos α = −√(1 − 9/25) = −4/5. tg α = (3/5) : (−4/5) = −3/4.",
+        "ru": "Во второй четверти косинус отрицателен: cos α = −√(1 − 9/25) = −4/5. tg α = (3/5) : (−4/5) = −3/4."
+      }
+    },
+    {
+      "id": "t1-e10",
+      "section": "expressions",
+      "level": "apply",
+      "difficulty": "medium",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "$\\frac{\\sin 3\\alpha}{\\sin \\alpha} - \\frac{\\cos 3\\alpha}{\\cos \\alpha}$ ańlatpasın ápiwayılastırıń.",
+        "uz": "$\\frac{\\sin 3\\alpha}{\\sin \\alpha} - \\frac{\\cos 3\\alpha}{\\cos \\alpha}$ ifodani soddalashtiring.",
+        "ru": "Упростите выражение $\\frac{\\sin 3\\alpha}{\\sin \\alpha} - \\frac{\\cos 3\\alpha}{\\cos \\alpha}$."
+      },
+      "correct": "2",
+      "wrong": [
+        "1",
+        "3",
+        "0"
+      ],
+      "solution": "$\\frac{\\sin 3\\alpha \\cos \\alpha - \\cos 3\\alpha \\sin \\alpha}{\\sin \\alpha \\cos \\alpha} = \\frac{\\sin 2\\alpha}{\\frac{1}{2}\\sin 2\\alpha} = 2$"
+    },
+    {
+      "id": "t1-e11",
+      "section": "expressions",
+      "level": "apply",
+      "difficulty": "easy",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "$\\frac{1 - \\cos 2\\alpha}{\\sin 2\\alpha}$ ańlatpasın ápiwayılastırıń.",
+        "uz": "$\\frac{1 - \\cos 2\\alpha}{\\sin 2\\alpha}$ ifodani soddalashtiring.",
+        "ru": "Упростите выражение $\\frac{1 - \\cos 2\\alpha}{\\sin 2\\alpha}$."
+      },
+      "correct": "tg α",
+      "wrong": [
+        "ctg α",
+        "sin α",
+        "2tg α"
+      ],
+      "solution": "$\\frac{2\\sin^2\\alpha}{2\\sin\\alpha\\cos\\alpha} = \\frac{\\sin\\alpha}{\\cos\\alpha} = \\operatorname{tg}\\alpha$"
+    },
+    {
+      "id": "t1-e12",
+      "section": "expressions",
+      "level": "reason",
+      "difficulty": "medium",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "tg 1° · tg 2° · tg 3° · … · tg 89° ańlatpasınıń mánisin tabıń.",
+        "uz": "tg 1° · tg 2° · tg 3° · … · tg 89° ifodaning qiymatini toping.",
+        "ru": "Найдите значение выражения tg 1° · tg 2° · tg 3° · … · tg 89°."
+      },
+      "correct": "1",
+      "wrong": [
+        "0",
+        "89",
+        "45"
+      ],
+      "solution": "tg(90° − α) = ctg α ⇒ tg 1° · tg 89° = 1, tg 2° · tg 88° = 1, …, tg 45° = 1"
+    },
+    {
+      "id": "t1-e13",
+      "section": "expressions",
+      "level": "apply",
+      "difficulty": "medium",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "arcsin(√3/2) + arccos(−1/2) ańlatpasınıń mánisin tabıń.",
+        "uz": "arcsin(√3/2) + arccos(−1/2) ifodaning qiymatini toping.",
+        "ru": "Найдите значение выражения arcsin(√3/2) + arccos(−1/2)."
+      },
+      "correct": "π",
+      "wrong": [
+        "2π/3",
+        "π/2",
+        "4π/3"
+      ],
+      "solution": "arcsin(√3/2) = π/3, arccos(−1/2) = π − π/3 = 2π/3 ⇒ π/3 + 2π/3 = π"
+    },
+    {
+      "id": "t1-e14",
+      "section": "expressions",
+      "level": "reason",
+      "difficulty": "hard",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "x² + x − 1 = 0 bolsa, x³ + 2x² + 5 ańlatpasınıń mánisin tabıń.",
+        "uz": "x² + x − 1 = 0 bo‘lsa, x³ + 2x² + 5 ifodaning qiymatini toping.",
+        "ru": "Найдите значение выражения x³ + 2x² + 5, если x² + x − 1 = 0."
+      },
+      "correct": "6",
+      "wrong": [
+        "5",
+        "4",
+        "7"
+      ],
+      "solution": "x² + x = 1 ⇒ x³ + 2x² = x(x² + x) + x² = x + x² = 1 ⇒ 1 + 5 = 6"
+    },
+    {
+      "id": "t1-e15",
+      "section": "expressions",
+      "level": "apply",
+      "difficulty": "medium",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "(2x − 1)³(x + 2)² kópaǵzalısınıń barlıq koefficientleriniń qosındısın tabıń.",
+        "uz": "(2x − 1)³(x + 2)² ko‘phadning barcha koeffitsiyentlari yig‘indisini toping.",
+        "ru": "Найдите сумму всех коэффициентов многочлена (2x − 1)³(x + 2)²."
+      },
+      "correct": "9",
+      "wrong": [
+        "27",
+        "8",
+        "1"
+      ],
+      "solution": {
+        "kaa": "Koefficientlerdiń qosındısı kópaǵzalınıń x = 1 degi mánisine teń: 1³ · 3² = 9.",
+        "uz": "Koeffitsiyentlar yig‘indisi ko‘phadning x = 1 dagi qiymatiga teng: 1³ · 3² = 9.",
+        "ru": "Сумма коэффициентов равна значению многочлена при x = 1: 1³ · 3² = 9."
+      }
+    },
+    {
+      "id": "t1-e16",
+      "section": "expressions",
+      "level": "apply",
+      "difficulty": "easy",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "2x² − 12x + 25 ańlatpasınıń eń kishi mánisin tabıń.",
+        "uz": "2x² − 12x + 25 ifodaning eng kichik qiymatini toping.",
+        "ru": "Найдите наименьшее значение выражения 2x² − 12x + 25."
+      },
+      "correct": "7",
+      "wrong": [
+        "25",
+        "3",
+        "−7"
+      ],
+      "solution": "2x² − 12x + 25 = 2(x − 3)² + 7 ≥ 7"
+    },
+    {
+      "id": "t1-p01",
+      "section": "progressions",
+      "level": "apply",
+      "difficulty": "easy",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "Arifmetikalıq progressiyada S₉ = 90. a₅ ti tabıń.",
+        "uz": "Arifmetik progressiyada S₉ = 90. a₅ ni toping.",
+        "ru": "В арифметической прогрессии S₉ = 90. Найдите a₅."
+      },
+      "correct": "10",
+      "wrong": [
+        "9",
+        "18",
+        "45"
+      ],
+      "solution": "S₉ = (a₁ + a₉)/2 · 9 = 9a₅ ⇒ a₅ = 90/9 = 10"
+    },
+    {
+      "id": "t1-p02",
+      "section": "progressions",
+      "level": "apply",
+      "difficulty": "easy",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "Arifmetikalıq progressiyada a₅ = 12 hám a₁₂ = 5. a₂₀ nı tabıń.",
+        "uz": "Arifmetik progressiyada a₅ = 12 va a₁₂ = 5. a₂₀ ni toping.",
+        "ru": "В арифметической прогрессии a₅ = 12 и a₁₂ = 5. Найдите a₂₀."
+      },
+      "correct": "−3",
+      "wrong": [
+        "−4",
+        "3",
+        "0"
+      ],
+      "solution": "7d = 5 − 12 = −7 ⇒ d = −1, a₂₀ = a₁₂ + 8d = 5 − 8 = −3"
+    },
+    {
+      "id": "t1-p03",
+      "section": "progressions",
+      "level": "apply",
+      "difficulty": "medium",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "Geometriyalıq progressiyada b₁ + b₂ = 12 hám b₃ + b₄ = 48. b₅ + b₆ nı tabıń.",
+        "uz": "Geometrik progressiyada b₁ + b₂ = 12 va b₃ + b₄ = 48. b₅ + b₆ ni toping.",
+        "ru": "В геометрической прогрессии b₁ + b₂ = 12 и b₃ + b₄ = 48. Найдите b₅ + b₆."
+      },
+      "correct": "192",
+      "wrong": [
+        "96",
+        "144",
+        "84"
+      ],
+      "solution": "b₃ + b₄ = q²(b₁ + b₂) ⇒ q² = 4, b₅ + b₆ = q²(b₃ + b₄) = 4 · 48 = 192"
+    },
+    {
+      "id": "t1-p04",
+      "section": "progressions",
+      "level": "apply",
+      "difficulty": "easy",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "1 − 1/3 + 1/9 − 1/27 + … sheksiz qosındısın tabıń.",
+        "uz": "1 − 1/3 + 1/9 − 1/27 + … cheksiz yig‘indini toping.",
+        "ru": "Найдите бесконечную сумму 1 − 1/3 + 1/9 − 1/27 + …"
+      },
+      "correct": "3/4",
+      "wrong": [
+        "3/2",
+        "2/3",
+        "1/4"
+      ],
+      "solution": "b₁ = 1, q = −1/3 ⇒ S = b₁/(1 − q) = 1 : (4/3) = 3/4"
+    },
+    {
+      "id": "t1-p05",
+      "section": "progressions",
+      "level": "apply",
+      "difficulty": "medium",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "Teatr zalınıń birinshi qatarında 20 orın bar, hár keyingi qatarda aldıńǵısınan 4 orın kóp. 15 qatarda jámi neshe orın bar?",
+        "uz": "Teatr zalining birinchi qatorida 20 ta o‘rin bor, har bir keyingi qatorda oldingisidan 4 ta ko‘p. 15 qatorda jami nechta o‘rin bor?",
+        "ru": "В первом ряду театрального зала 20 мест, в каждом следующем на 4 места больше. Сколько всего мест в 15 рядах?"
+      },
+      "correct": "720",
+      "wrong": [
+        "760",
+        "660",
+        "1440"
+      ],
+      "solution": "a₁₅ = 20 + 14 · 4 = 76, S₁₅ = (20 + 76)/2 · 15 = 720"
+    },
+    {
+      "id": "t1-p06",
+      "section": "progressions",
+      "level": "apply",
+      "difficulty": "medium",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "4 hám 40 sanlarınıń arasına bes san sonday qoyılǵan, jeti san arifmetikalıq progressiya dúzedi. Qoyılǵan bes sannıń qosındısın tabıń.",
+        "uz": "4 va 40 sonlari orasiga beshta son shunday qo‘yilganki, yettita son arifmetik progressiya tashkil etadi. Qo‘yilgan beshta sonning yig‘indisini toping.",
+        "ru": "Между числами 4 и 40 вставили пять чисел так, что все семь чисел образуют арифметическую прогрессию. Найдите сумму пяти вставленных чисел."
+      },
+      "correct": "110",
+      "wrong": [
+        "132",
+        "154",
+        "88"
+      ],
+      "solution": "S₇ = (4 + 40)/2 · 7 = 154, 154 − 4 − 40 = 110"
+    },
+    {
+      "id": "t1-p07",
+      "section": "progressions",
+      "level": "reason",
+      "difficulty": "hard",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "a₁ = 2 hám hár bir natural n ushın aₙ₊₁ = aₙ + 2n. a₁₀ dı tabıń.",
+        "uz": "a₁ = 2 va har bir natural n uchun aₙ₊₁ = aₙ + 2n. a₁₀ ni toping.",
+        "ru": "a₁ = 2 и aₙ₊₁ = aₙ + 2n для каждого натурального n. Найдите a₁₀."
+      },
+      "correct": "92",
+      "wrong": [
+        "110",
+        "90",
+        "72"
+      ],
+      "solution": "a₁₀ = 2 + 2(1 + 2 + … + 9) = 2 + 2 · 45 = 92"
+    },
+    {
+      "id": "t1-p08",
+      "section": "progressions",
+      "level": "apply",
+      "difficulty": "medium",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "Aǵzaları oń geometriyalıq progressiyanıń dáslepki bes aǵzasınıń kóbeymesi 243 ke teń. b₃ ti tabıń.",
+        "uz": "Hadlari musbat geometrik progressiyaning dastlabki beshta hadi ko‘paytmasi 243 ga teng. b₃ ni toping.",
+        "ru": "Произведение первых пяти членов геометрической прогрессии с положительными членами равно 243. Найдите b₃."
+      },
+      "correct": "3",
+      "wrong": [
+        "9",
+        "27",
+        "81"
+      ],
+      "solution": "b₁b₅ = b₂b₄ = b₃² ⇒ b₃⁵ = 243 = 3⁵ ⇒ b₃ = 3"
+    },
+    {
+      "id": "t1-q01",
+      "section": "equations",
+      "level": "apply",
+      "difficulty": "easy",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "2^(x + 2) + 2^x = 40 teńlemesin sheshiń.",
+        "uz": "2^(x + 2) + 2^x = 40 tenglamani yeching.",
+        "ru": "Решите уравнение 2^(x + 2) + 2^x = 40."
+      },
+      "correct": "3",
+      "wrong": [
+        "2",
+        "4",
+        "5"
+      ],
+      "solution": "4 · 2^x + 2^x = 5 · 2^x = 40 ⇒ 2^x = 8 ⇒ x = 3"
+    },
+    {
+      "id": "t1-q02",
+      "section": "equations",
+      "level": "apply",
+      "difficulty": "medium",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "9^x = 3^x + 6 teńlemesin sheshiń.",
+        "uz": "9^x = 3^x + 6 tenglamani yeching.",
+        "ru": "Решите уравнение 9^x = 3^x + 6."
+      },
+      "correct": "1",
+      "wrong": [
+        "2",
+        "0",
+        "log₃2"
+      ],
+      "solution": "t = 3^x > 0: t² − t − 6 = 0 ⇒ t = 3 ⇒ x = 1"
+    },
+    {
+      "id": "t1-q03",
+      "section": "equations",
+      "level": "apply",
+      "difficulty": "medium",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "log₂x + log₄x = 6 teńlemesin sheshiń.",
+        "uz": "log₂x + log₄x = 6 tenglamani yeching.",
+        "ru": "Решите уравнение log₂x + log₄x = 6."
+      },
+      "correct": "16",
+      "wrong": [
+        "8",
+        "64",
+        "4"
+      ],
+      "solution": "log₄x = (1/2) · log₂x ⇒ (3/2) · log₂x = 6 ⇒ log₂x = 4 ⇒ x = 16"
+    },
+    {
+      "id": "t1-q04",
+      "section": "equations",
+      "level": "apply",
+      "difficulty": "medium",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "log₃(x² − 1) = log₃(x + 5) teńlemesi korenleriniń qosındısın tabıń.",
+        "uz": "log₃(x² − 1) = log₃(x + 5) tenglama ildizlari yig‘indisini toping.",
+        "ru": "Найдите сумму корней уравнения log₃(x² − 1) = log₃(x + 5)."
+      },
+      "correct": "1",
+      "wrong": [
+        "3",
+        "−2",
+        "5"
+      ],
+      "solution": {
+        "kaa": "x² − 1 = x + 5 ⇒ x² − x − 6 = 0 ⇒ x₁ = 3, x₂ = −2. Ekewinde de logarifm astındaǵı ańlatpalar oń, sonlıqtan qosındı 1 ge teń.",
+        "uz": "x² − 1 = x + 5 ⇒ x² − x − 6 = 0 ⇒ x₁ = 3, x₂ = −2. Ikkalasida ham logarifm ostidagi ifodalar musbat, shuning uchun yig‘indi 1 ga teng.",
+        "ru": "x² − 1 = x + 5 ⇒ x² − x − 6 = 0 ⇒ x₁ = 3, x₂ = −2. При обоих значениях выражения под логарифмом положительны, поэтому сумма равна 1."
+      }
+    },
+    {
+      "id": "t1-q05",
+      "section": "equations",
+      "level": "apply",
+      "difficulty": "medium",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "(x − 1) · √(x² − 4) = 0 teńlemesiniń neshe koreni bar?",
+        "uz": "(x − 1) · √(x² − 4) = 0 tenglama nechta ildizga ega?",
+        "ru": "Сколько корней имеет уравнение (x − 1) · √(x² − 4) = 0?"
+      },
+      "correct": "2",
+      "wrong": [
+        "1",
+        "3",
+        "0"
+      ],
+      "solution": {
+        "kaa": "Anıqlanıw oblastı: x² ≥ 4. x = 1 bul oblastqa kirmeydi. Korenler: x = −2 hám x = 2.",
+        "uz": "Aniqlanish sohasi: x² ≥ 4. x = 1 bu sohaga kirmaydi. Ildizlar: x = −2 va x = 2.",
+        "ru": "Область определения: x² ≥ 4. Число x = 1 в неё не входит. Корни: x = −2 и x = 2."
+      }
+    },
+    {
+      "id": "t1-q06",
+      "section": "equations",
+      "level": "reason",
+      "difficulty": "medium",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "|x + 1| + |x − 4| = 5 teńlemesiniń neshe pútin sheshimi bar?",
+        "uz": "|x + 1| + |x − 4| = 5 tenglamaning nechta butun yechimi bor?",
+        "ru": "Сколько целых решений имеет уравнение |x + 1| + |x − 4| = 5?"
+      },
+      "correct": "6",
+      "wrong": [
+        "2",
+        "5",
+        "4"
+      ],
+      "solution": {
+        "kaa": "San kósherinde −1 hám 4 noqatları arasındaǵı aralıq 5 ke teń, sonlıqtan barlıq x ∈ [−1; 4] — sheshim. Pútin sanlar: −1, 0, 1, 2, 3, 4.",
+        "uz": "Sonlar o‘qida −1 va 4 nuqtalar orasidagi masofa 5 ga teng, shuning uchun barcha x ∈ [−1; 4] — yechim. Butun sonlar: −1, 0, 1, 2, 3, 4.",
+        "ru": "Расстояние между точками −1 и 4 на числовой оси равно 5, поэтому решения — все x ∈ [−1; 4]. Целые числа: −1, 0, 1, 2, 3, 4."
+      }
+    },
+    {
+      "id": "t1-q07",
+      "section": "equations",
+      "level": "apply",
+      "difficulty": "medium",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "|x² − 5| < 4 teńsizliginiń neshe pútin sheshimi bar?",
+        "uz": "|x² − 5| < 4 tengsizlikning nechta butun yechimi bor?",
+        "ru": "Сколько целых решений имеет неравенство |x² − 5| < 4?"
+      },
+      "correct": "2",
+      "wrong": [
+        "4",
+        "6",
+        "3"
+      ],
+      "solution": "−4 < x² − 5 < 4 ⇒ 1 < x² < 9 ⇒ x = −2; 2"
+    },
+    {
+      "id": "t1-q08",
+      "section": "equations",
+      "level": "apply",
+      "difficulty": "hard",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "(x + 1)(x + 2)(x + 3)(x + 4) = 24 teńlemesiniń haqıyqıy korenleriniń qosındısın tabıń.",
+        "uz": "(x + 1)(x + 2)(x + 3)(x + 4) = 24 tenglamaning haqiqiy ildizlari yig‘indisini toping.",
+        "ru": "Найдите сумму действительных корней уравнения (x + 1)(x + 2)(x + 3)(x + 4) = 24."
+      },
+      "correct": "−5",
+      "wrong": [
+        "−10",
+        "0",
+        "5"
+      ],
+      "solution": {
+        "kaa": "t = x² + 5x dep belgileymiz: (t + 4)(t + 6) = 24 ⇒ t² + 10t = 0. t = 0 bolsa, x = 0 yamasa x = −5. t = −10 bolsa, D < 0. Qosındı −5.",
+        "uz": "t = x² + 5x deb belgilaymiz: (t + 4)(t + 6) = 24 ⇒ t² + 10t = 0. t = 0 bo‘lsa, x = 0 yoki x = −5. t = −10 bo‘lsa, D < 0. Yig‘indi −5.",
+        "ru": "Пусть t = x² + 5x: (t + 4)(t + 6) = 24 ⇒ t² + 10t = 0. При t = 0 получаем x = 0 или x = −5. При t = −10 имеем D < 0. Сумма равна −5."
+      }
+    },
+    {
+      "id": "t1-q09",
+      "section": "equations",
+      "level": "apply",
+      "difficulty": "medium",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "(x − 1)²(x − 5)/(x + 2) ≤ 0 teńsizliginiń neshe pútin sheshimi bar?",
+        "uz": "(x − 1)²(x − 5)/(x + 2) ≤ 0 tengsizlikning nechta butun yechimi bor?",
+        "ru": "Сколько целых решений имеет неравенство (x − 1)²(x − 5)/(x + 2) ≤ 0?"
+      },
+      "correct": "7",
+      "wrong": [
+        "6",
+        "8",
+        "5"
+      ],
+      "solution": {
+        "kaa": "(x − 1)² ≥ 0 belgige tásir etpeydi, sheshim: x ∈ (−2; 5]. Pútin sanlar: −1, 0, 1, 2, 3, 4, 5.",
+        "uz": "(x − 1)² ≥ 0 ishoraga ta’sir qilmaydi, yechim: x ∈ (−2; 5]. Butun sonlar: −1, 0, 1, 2, 3, 4, 5.",
+        "ru": "Множитель (x − 1)² ≥ 0 не влияет на знак, решение: x ∈ (−2; 5]. Целые числа: −1, 0, 1, 2, 3, 4, 5."
+      }
+    },
+    {
+      "id": "t1-q10",
+      "section": "equations",
+      "level": "apply",
+      "difficulty": "easy",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "x⁴ − 13x² + 36 = 0 teńlemesiniń oń korenleriniń qosındısın tabıń.",
+        "uz": "x⁴ − 13x² + 36 = 0 tenglamaning musbat ildizlari yig‘indisini toping.",
+        "ru": "Найдите сумму положительных корней уравнения x⁴ − 13x² + 36 = 0."
+      },
+      "correct": "5",
+      "wrong": [
+        "13",
+        "0",
+        "6"
+      ],
+      "solution": "t = x²: t² − 13t + 36 = 0 ⇒ t = 4; 9 ⇒ x = ±2; ±3 ⇒ 2 + 3 = 5"
+    },
+    {
+      "id": "t1-q11",
+      "section": "equations",
+      "level": "apply",
+      "difficulty": "medium",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "xy = 12 hám x² + y² = 25 teńlemeler sistemasınıń neshe sheshimi bar?",
+        "uz": "xy = 12 va x² + y² = 25 tenglamalar sistemasining nechta yechimi bor?",
+        "ru": "Сколько решений имеет система уравнений xy = 12 и x² + y² = 25?"
+      },
+      "correct": "4",
+      "wrong": [
+        "2",
+        "1",
+        "3"
+      ],
+      "solution": "(x + y)² = 25 + 24 = 49, (x − y)² = 25 − 24 = 1 ⇒ (3; 4), (4; 3), (−3; −4), (−4; −3)"
+    },
+    {
+      "id": "t1-q12",
+      "section": "equations",
+      "level": "apply",
+      "difficulty": "easy",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "3x + 2y = 16 hám 5x − y = 5 bolsa, x + y qosındısın tabıń.",
+        "uz": "3x + 2y = 16 va 5x − y = 5 bo‘lsa, x + y yig‘indini toping.",
+        "ru": "Найдите x + y, если 3x + 2y = 16 и 5x − y = 5."
+      },
+      "correct": "7",
+      "wrong": [
+        "3",
+        "10",
+        "5"
+      ],
+      "solution": "y = 5x − 5 ⇒ 3x + 10x − 10 = 16 ⇒ x = 2, y = 5 ⇒ x + y = 7"
+    },
+    {
+      "id": "t1-q13",
+      "section": "equations",
+      "level": "apply",
+      "difficulty": "medium",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "tg x = √3 teńlemesiniń (0; 2π) aralıǵındaǵı korenleriniń qosındısın tabıń.",
+        "uz": "tg x = √3 tenglamaning (0; 2π) oraliqdagi ildizlari yig‘indisini toping.",
+        "ru": "Найдите сумму корней уравнения tg x = √3 на интервале (0; 2π)."
+      },
+      "correct": "5π/3",
+      "wrong": [
+        "π/3",
+        "4π/3",
+        "2π"
+      ],
+      "solution": "x = π/3 + πk ⇒ x₁ = π/3, x₂ = 4π/3 ⇒ x₁ + x₂ = 5π/3"
+    },
+    {
+      "id": "t1-q14",
+      "section": "equations",
+      "level": "apply",
+      "difficulty": "hard",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "cos 2x + 3sin x = 2 teńlemesiniń [0; 2π] kesindisinde neshe koreni bar?",
+        "uz": "cos 2x + 3sin x = 2 tenglamaning [0; 2π] kesmada nechta ildizi bor?",
+        "ru": "Сколько корней имеет уравнение cos 2x + 3sin x = 2 на отрезке [0; 2π]?"
+      },
+      "correct": "3",
+      "wrong": [
+        "2",
+        "4",
+        "1"
+      ],
+      "solution": "1 − 2sin²x + 3sin x = 2 ⇒ 2sin²x − 3sin x + 1 = 0 ⇒ sin x = 1; 1/2 ⇒ x = π/2; π/6; 5π/6"
+    },
+    {
+      "id": "t1-q15",
+      "section": "equations",
+      "level": "apply",
+      "difficulty": "easy",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "sin x > 1/2 teńsizligin [0; 2π] kesindisinde sheshiń.",
+        "uz": "sin x > 1/2 tengsizlikni [0; 2π] kesmada yeching.",
+        "ru": "Решите неравенство sin x > 1/2 на отрезке [0; 2π]."
+      },
+      "correct": "(π/6; 5π/6)",
+      "wrong": [
+        "(π/3; 2π/3)",
+        "(π/6; π/2)",
+        "(0; 5π/6)"
+      ],
+      "solution": {
+        "kaa": "sin x = 1/2 bolatuǵın noqatlar: π/6 hám 5π/6. Olardıń arasında sinus 1/2 den úlken.",
+        "uz": "sin x = 1/2 bo‘ladigan nuqtalar: π/6 va 5π/6. Ular orasida sinus 1/2 dan katta.",
+        "ru": "sin x = 1/2 в точках π/6 и 5π/6. Между ними синус больше 1/2."
+      }
+    },
+    {
+      "id": "t1-q16",
+      "section": "equations",
+      "level": "apply",
+      "difficulty": "medium",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "(1/2)^(x² − 3x) ≥ 1/16 teńsizliginiń neshe pútin sheshimi bar?",
+        "uz": "(1/2)^(x² − 3x) ≥ 1/16 tengsizlikning nechta butun yechimi bor?",
+        "ru": "Сколько целых решений имеет неравенство (1/2)^(x² − 3x) ≥ 1/16?"
+      },
+      "correct": "6",
+      "wrong": [
+        "4",
+        "5",
+        "7"
+      ],
+      "solution": {
+        "kaa": "1/16 = (1/2)⁴, tiykar 1 den kishi, sonlıqtan belgi ózgeredi: x² − 3x ≤ 4 ⇒ x ∈ [−1; 4]. Pútin sheshimler altaw.",
+        "uz": "1/16 = (1/2)⁴, asos 1 dan kichik, shuning uchun belgi o‘zgaradi: x² − 3x ≤ 4 ⇒ x ∈ [−1; 4]. Butun yechimlar oltita.",
+        "ru": "1/16 = (1/2)⁴, основание меньше 1, поэтому знак меняется: x² − 3x ≤ 4 ⇒ x ∈ [−1; 4]. Целых решений шесть."
+      }
+    },
+    {
+      "id": "t1-q17",
+      "section": "equations",
+      "level": "reason",
+      "difficulty": "medium",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "a nıń qanday mánisinde ax + 6 = 3x + 2a teńlemesiniń sheksiz kóp sheshimi bar?",
+        "uz": "a ning qanday qiymatida ax + 6 = 3x + 2a tenglama cheksiz ko‘p yechimga ega?",
+        "ru": "При каком значении a уравнение ax + 6 = 3x + 2a имеет бесконечно много решений?"
+      },
+      "correct": "3",
+      "wrong": [
+        "−3",
+        "2",
+        "6"
+      ],
+      "solution": "(a − 3)x = 2(a − 3) ⇒ a = 3: 0 · x = 0"
+    },
+    {
+      "id": "t1-q18",
+      "section": "equations",
+      "level": "apply",
+      "difficulty": "medium",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "x² − 4x + a = 0 teńlemesiniń bir koreni ekinshisinen 3 ese úlken. a nı tabıń.",
+        "uz": "x² − 4x + a = 0 tenglamaning bir ildizi ikkinchisidan 3 marta katta. a ni toping.",
+        "ru": "Один корень уравнения x² − 4x + a = 0 в 3 раза больше другого. Найдите a."
+      },
+      "correct": "3",
+      "wrong": [
+        "4",
+        "12",
+        "−3"
+      ],
+      "solution": "x₁ = 3x₂, x₁ + x₂ = 4 ⇒ x₂ = 1, x₁ = 3 ⇒ a = x₁x₂ = 3"
+    },
+    {
+      "id": "t1-q19",
+      "section": "equations",
+      "level": "apply",
+      "difficulty": "medium",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "Avtomobil 180 km joldı belgili tezlik penen ótti. Tezligi 15 km/saat artıq bolǵanda, ol 1 saat erte barar edi. Avtomobildiń tezligin tabıń.",
+        "uz": "Avtomobil 180 km yo‘lni ma’lum tezlik bilan bosib o‘tdi. Tezligi 15 km/soat ortiq bo‘lganda, u 1 soat erta yetib borar edi. Avtomobil tezligini toping.",
+        "ru": "Автомобиль проехал 180 km с постоянной скоростью. Если бы скорость была на 15 km/ч больше, он приехал бы на 1 час раньше. Найдите скорость автомобиля."
+      },
+      "correct": {
+        "kaa": "45 km/saat",
+        "uz": "45 km/soat",
+        "ru": "45 km/ч"
+      },
+      "wrong": [
+        {
+          "kaa": "60 km/saat",
+          "uz": "60 km/soat",
+          "ru": "60 km/ч"
+        },
+        {
+          "kaa": "40 km/saat",
+          "uz": "40 km/soat",
+          "ru": "40 km/ч"
+        },
+        {
+          "kaa": "50 km/saat",
+          "uz": "50 km/soat",
+          "ru": "50 km/ч"
+        }
+      ],
+      "solution": "180/v − 180/(v + 15) = 1 ⇒ v² + 15v − 2700 = 0 ⇒ v = 45"
+    },
+    {
+      "id": "t1-q20",
+      "section": "equations",
+      "level": "apply",
+      "difficulty": "hard",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "√(x + 6) > x teńsizligin sheshiń.",
+        "uz": "√(x + 6) > x tengsizlikni yeching.",
+        "ru": "Решите неравенство √(x + 6) > x."
+      },
+      "correct": "[−6; 3)",
+      "wrong": [
+        "(−2; 3)",
+        "[0; 3)",
+        "(−∞; 3)"
+      ],
+      "solution": {
+        "kaa": "Anıqlanıw oblastı: x ≥ −6. −6 ≤ x < 0 bolsa, teńsizlik hámme waqıtta orınlı. x ≥ 0 bolsa, x + 6 > x² ⇒ 0 ≤ x < 3. Juwap: [−6; 3).",
+        "uz": "Aniqlanish sohasi: x ≥ −6. −6 ≤ x < 0 bo‘lsa, tengsizlik doim o‘rinli. x ≥ 0 bo‘lsa, x + 6 > x² ⇒ 0 ≤ x < 3. Javob: [−6; 3).",
+        "ru": "Область определения: x ≥ −6. При −6 ≤ x < 0 неравенство верно всегда. При x ≥ 0: x + 6 > x² ⇒ 0 ≤ x < 3. Ответ: [−6; 3)."
+      }
+    },
+    {
+      "id": "t1-k01",
+      "section": "combinatorics",
+      "level": "apply",
+      "difficulty": "easy",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "8 túrli kitaptan 3 ewi tańlanıp, tekshege bir qatarǵa qoyıladı. Bunı neshe usıl menen islewge boladı?",
+        "uz": "8 xil kitobdan 3 tasi tanlanib, javonga bir qatorga qo‘yiladi. Buni necha usulda bajarish mumkin?",
+        "ru": "Из 8 разных книг выбирают 3 и ставят в ряд на полку. Сколькими способами это можно сделать?"
+      },
+      "correct": "336",
+      "wrong": [
+        "56",
+        "24",
+        "512"
+      ],
+      "solution": {
+        "kaa": "Tártip áhmiyetli: 8 · 7 · 6 = 336.",
+        "uz": "Tartib muhim: 8 · 7 · 6 = 336.",
+        "ru": "Порядок важен: 8 · 7 · 6 = 336."
+      }
+    },
+    {
+      "id": "t1-k02",
+      "section": "combinatorics",
+      "level": "apply",
+      "difficulty": "medium",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "Barlıq cifrları túrli bolǵan tórt xanalı natural sanlar neshew?",
+        "uz": "Barcha raqamlari turli bo‘lgan to‘rt xonali natural sonlar nechta?",
+        "ru": "Сколько существует четырёхзначных натуральных чисел, все цифры которых различны?"
+      },
+      "correct": "4536",
+      "wrong": [
+        "5040",
+        "9000",
+        "3024"
+      ],
+      "solution": {
+        "kaa": "Birinshi cifr 0 bola almaydı: 9 · 9 · 8 · 7 = 4536.",
+        "uz": "Birinchi raqam 0 bo‘la olmaydi: 9 · 9 · 8 · 7 = 4536.",
+        "ru": "Первая цифра не может быть 0: 9 · 9 · 8 · 7 = 4536."
+      }
+    },
+    {
+      "id": "t1-k03",
+      "section": "combinatorics",
+      "level": "reason",
+      "difficulty": "hard",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "1, 2, 3, 4, 5 cifrlarınıń hár biri bir márteden paydalanılıp, 4 ke bólinetuǵın neshe bes xanalı san dúziwge boladı?",
+        "uz": "1, 2, 3, 4, 5 raqamlarining har biridan bir martadan foydalanib, 4 ga bo‘linadigan nechta besh xonali son tuzish mumkin?",
+        "ru": "Сколько пятизначных чисел, делящихся на 4, можно составить из цифр 1, 2, 3, 4, 5, используя каждую ровно один раз?"
+      },
+      "correct": "24",
+      "wrong": [
+        "120",
+        "48",
+        "18"
+      ],
+      "solution": {
+        "kaa": "Aqırǵı eki cifr 4 ke bólinetuǵın san dúziwi kerek: 12, 24, 32, 52. Qalǵan úsh cifr 3! = 6 usıl menen qoyıladı: 4 · 6 = 24.",
+        "uz": "Oxirgi ikki raqam 4 ga bo‘linadigan son tashkil etishi kerak: 12, 24, 32, 52. Qolgan uchta raqam 3! = 6 usulda joylashadi: 4 · 6 = 24.",
+        "ru": "Две последние цифры должны образовать число, кратное 4: 12, 24, 32, 52. Остальные три цифры ставятся 3! = 6 способами: 4 · 6 = 24."
+      }
+    },
+    {
+      "id": "t1-k04",
+      "section": "combinatorics",
+      "level": "apply",
+      "difficulty": "easy",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "Tegislikte 10 noqat berilgen, olardıń hesh qanday úshewi bir tuwrıda jatpaydı. Usı noqatlar arqalı neshe túrli tuwrı ótkeriwge boladı?",
+        "uz": "Tekislikda 10 ta nuqta berilgan, ularning hech qanday uchtasi bir to‘g‘ri chiziqda yotmaydi. Shu nuqtalar orqali nechta turli to‘g‘ri chiziq o‘tkazish mumkin?",
+        "ru": "На плоскости даны 10 точек, никакие три из которых не лежат на одной прямой. Сколько различных прямых можно провести через эти точки?"
+      },
+      "correct": "45",
+      "wrong": [
+        "90",
+        "20",
+        "100"
+      ],
+      "solution": "$C_{10}^2 = \\frac{10 \\cdot 9}{2} = 45$"
+    },
+    {
+      "id": "t1-k05",
+      "section": "combinatorics",
+      "level": "apply",
+      "difficulty": "medium",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "Klassta 30 oqıwshı bar. 18 oqıwshı matematika, 15 oqıwshı fizika dógeregine qatnasadı, 5 oqıwshı hesh birine qatnaspaydı. Neshe oqıwshı eki dógerekke de qatnasadı?",
+        "uz": "Sinfda 30 nafar o‘quvchi bor. 18 nafari matematika, 15 nafari fizika to‘garagiga qatnashadi, 5 nafari hech biriga qatnashmaydi. Necha nafar o‘quvchi ikkala to‘garakka ham qatnashadi?",
+        "ru": "В классе 30 учеников. 18 ходят на кружок по математике, 15 — по физике, 5 не ходят ни на один. Сколько учеников ходят на оба кружка?"
+      },
+      "correct": "8",
+      "wrong": [
+        "3",
+        "10",
+        "5"
+      ],
+      "solution": {
+        "kaa": "Keminde bir dógerekke 30 − 5 = 25 oqıwshı qatnasadı. Ekewine de: 18 + 15 − 25 = 8.",
+        "uz": "Kamida bitta to‘garakka 30 − 5 = 25 nafar o‘quvchi qatnashadi. Ikkalasiga ham: 18 + 15 − 25 = 8.",
+        "ru": "Хотя бы на один кружок ходят 30 − 5 = 25 учеников. На оба: 18 + 15 − 25 = 8."
+      }
+    },
+    {
+      "id": "t1-k06",
+      "section": "combinatorics",
+      "level": "apply",
+      "difficulty": "medium",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "{1; 2; 3; 4; 5; 6} kópliginiń 1 sanın óz ishine alatuǵın úsh elementli úles kóplikleri neshew?",
+        "uz": "{1; 2; 3; 4; 5; 6} to‘plamning 1 sonini o‘z ichiga olgan uch elementli qism to‘plamlari nechta?",
+        "ru": "Сколько трёхэлементных подмножеств множества {1; 2; 3; 4; 5; 6} содержат число 1?"
+      },
+      "correct": "10",
+      "wrong": [
+        "20",
+        "15",
+        "6"
+      ],
+      "solution": {
+        "kaa": "1 sanı tańlanǵan, qalǵan 5 elementten 2 ewin tańlaymız: $C_5^2 = 10$.",
+        "uz": "1 soni tanlangan, qolgan 5 ta elementdan 2 tasini tanlaymiz: $C_5^2 = 10$.",
+        "ru": "Число 1 уже выбрано, из остальных 5 элементов выбираем 2: $C_5^2 = 10$."
+      }
+    },
+    {
+      "id": "t1-b01",
+      "section": "probability",
+      "level": "apply",
+      "difficulty": "medium",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "Oyın kubigi eki márte taslandı. Birinshi ochkonıń ekinshisinen úlken bolıw itimallıǵın tabıń.",
+        "uz": "O‘yin kubigi ikki marta tashlandi. Birinchi ochko ikkinchisidan katta bo‘lish ehtimolligini toping.",
+        "ru": "Игральный кубик бросили дважды. Найдите вероятность того, что в первый раз выпало больше очков, чем во второй."
+      },
+      "correct": "5/12",
+      "wrong": [
+        "1/2",
+        "7/12",
+        "1/3"
+      ],
+      "solution": {
+        "kaa": "36 jaǵdaydıń 6 ewinde ochkolar teń, qalǵan 30 ınıń yarımında birinshisi úlken: 15/36 = 5/12.",
+        "uz": "36 ta holatning 6 tasida ochkolar teng, qolgan 30 tasining yarmida birinchisi katta: 15/36 = 5/12.",
+        "ru": "В 6 из 36 случаев очки равны, в половине из остальных 30 первое больше: 15/36 = 5/12."
+      }
+    },
+    {
+      "id": "t1-b02",
+      "section": "probability",
+      "level": "apply",
+      "difficulty": "medium",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "Mergenniń nıshanaǵa tiygiziw itimallıǵı 0,6. Ol úsh márte attı. Keminde bir márte tiygiziw itimallıǵın tabıń.",
+        "uz": "Merganning nishonga tekkizish ehtimolligi 0,6. U uch marta o‘q uzdi. Kamida bir marta tekkizish ehtimolligini toping.",
+        "ru": "Вероятность попадания стрелка в мишень равна 0,6. Он сделал три выстрела. Найдите вероятность хотя бы одного попадания."
+      },
+      "correct": "0,936",
+      "wrong": [
+        "0,784",
+        "0,216",
+        "0,6"
+      ],
+      "solution": "1 − 0,4³ = 1 − 0,064 = 0,936"
+    },
+    {
+      "id": "t1-b03",
+      "section": "probability",
+      "level": "apply",
+      "difficulty": "easy",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "K, I, T, A, P háripleri jazılǵan bes kartochka tosınnan bir qatarǵa qoyıldı. KITAP sóziniń shıǵıw itimallıǵın tabıń.",
+        "uz": "K, I, T, A, P harflari yozilgan beshta kartochka tasodifiy ravishda bir qatorga qo‘yildi. KITAP so‘zi chiqish ehtimolligini toping.",
+        "ru": "Пять карточек с буквами K, I, T, A, P случайно выложили в ряд. Найдите вероятность того, что получится слово KITAP."
+      },
+      "correct": "1/120",
+      "wrong": [
+        "1/60",
+        "1/24",
+        "1/5"
+      ],
+      "solution": {
+        "kaa": "Bes túrli háripti 5! = 120 usıl menen qoyıwǵa boladı, tek birewi durıs.",
+        "uz": "Beshta turli harfni 5! = 120 usulda qo‘yish mumkin, faqat bittasi to‘g‘ri.",
+        "ru": "Пять разных букв можно выложить 5! = 120 способами, подходит только один."
+      }
+    },
+    {
+      "id": "t1-b04",
+      "section": "probability",
+      "level": "apply",
+      "difficulty": "medium",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "12 detaldıń 3 ewi jaramsız. Tosınnan bir waqıtta 2 detal alındı. Ekewiniń de jaramlı bolıw itimallıǵın tabıń.",
+        "uz": "12 ta detalning 3 tasi yaroqsiz. Tasodifiy ravishda bir vaqtda 2 ta detal olindi. Ikkalasi ham yaroqli bo‘lish ehtimolligini toping.",
+        "ru": "Из 12 деталей 3 бракованные. Наугад одновременно взяли 2 детали. Найдите вероятность того, что обе годные."
+      },
+      "correct": "6/11",
+      "wrong": [
+        "9/16",
+        "3/4",
+        "1/22"
+      ],
+      "solution": "(9/12) · (8/11) = 72/132 = 6/11"
+    },
+    {
+      "id": "t1-b05",
+      "section": "probability",
+      "level": "apply",
+      "difficulty": "medium",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "Altı sannıń orta arifmetikalıq mánisi 15. Bir san alıp taslanǵannan keyin qalǵan bes sannıń ortası 13 boldı. Alıp taslanǵan sandı tabıń.",
+        "uz": "Oltita sonning o‘rta arifmetigi 15. Bitta son olib tashlangach, qolgan beshta sonning o‘rtachasi 13 bo‘ldi. Olib tashlangan sonni toping.",
+        "ru": "Среднее арифметическое шести чисел равно 15. Когда одно число убрали, среднее оставшихся пяти стало равно 13. Найдите убранное число."
+      },
+      "correct": "25",
+      "wrong": [
+        "2",
+        "17",
+        "20"
+      ],
+      "solution": "6 · 15 − 5 · 13 = 90 − 65 = 25"
+    },
+    {
+      "id": "t1-b06",
+      "section": "probability",
+      "level": "apply",
+      "difficulty": "medium",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "Uzınlıǵı 12 sm bolǵan kesindiden tosınnan noqat alındı. Bul noqattan kesindiniń ortasına shekemgi aralıqtıń 2 sm den kishi bolıw itimallıǵın tabıń.",
+        "uz": "Uzunligi 12 sm bo‘lgan kesmadan tasodifiy nuqta olindi. Bu nuqtadan kesma o‘rtasigacha bo‘lgan masofa 2 sm dan kichik bo‘lish ehtimolligini toping.",
+        "ru": "На отрезке длиной 12 см случайно выбрали точку. Найдите вероятность того, что расстояние от неё до середины отрезка меньше 2 см."
+      },
+      "correct": "1/3",
+      "wrong": [
+        "1/6",
+        "1/2",
+        "2/3"
+      ],
+      "solution": {
+        "kaa": "Shártke sáykes noqatlar ortasınıń eki tárepinde 2 sm den, jámi 4 sm kesindi dúzedi: 4/12 = 1/3.",
+        "uz": "Shartga mos nuqtalar o‘rtaning ikki tomonida 2 sm dan, jami 4 sm kesma tashkil etadi: 4/12 = 1/3.",
+        "ru": "Подходящие точки лежат по 2 см в обе стороны от середины, всего 4 см: 4/12 = 1/3."
+      }
+    },
+    {
+      "id": "t1-b07",
+      "section": "probability",
+      "level": "reason",
+      "difficulty": "medium",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "10 lotereya biletiniń 2 ewi utıslı. Eki adam gezek penen bir biletten aldı. Ekinshi adamnıń utıslı bilet alıw itimallıǵın tabıń.",
+        "uz": "10 ta lotereya biletining 2 tasi yutuqli. Ikki kishi navbat bilan bittadan bilet oldi. Ikkinchi kishining yutuqli bilet olish ehtimolligini toping.",
+        "ru": "Из 10 лотерейных билетов 2 выигрышные. Два человека по очереди взяли по одному билету. Найдите вероятность того, что второй взял выигрышный билет."
+      },
+      "correct": "1/5",
+      "wrong": [
+        "1/9",
+        "2/9",
+        "1/10"
+      ],
+      "solution": "(2/10) · (1/9) + (8/10) · (2/9) = 18/90 = 1/5"
+    },
+    {
+      "id": "t1-b08",
+      "section": "probability",
+      "level": "apply",
+      "difficulty": "hard",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "A hám B — ǵárezsiz hádiyseler. P(A) = 0,5, al olardıń keminde birewiniń júz beriw itimallıǵı 0,8. P(B) nı tabıń.",
+        "uz": "A va B — bog‘liq bo‘lmagan hodisalar. P(A) = 0,5, ulardan kamida bittasining ro‘y berish ehtimolligi esa 0,8. P(B) ni toping.",
+        "ru": "A и B — независимые события. P(A) = 0,5, а вероятность того, что произойдёт хотя бы одно из них, равна 0,8. Найдите P(B)."
+      },
+      "correct": "0,6",
+      "wrong": [
+        "0,3",
+        "0,4",
+        "0,16"
+      ],
+      "solution": "(1 − 0,5) · (1 − P(B)) = 1 − 0,8 = 0,2 ⇒ 1 − P(B) = 0,4 ⇒ P(B) = 0,6"
+    },
+    {
+      "id": "t1-m01",
+      "section": "binomial",
+      "level": "apply",
+      "difficulty": "easy",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "(x + 1)⁹ jayılmasında x⁷ niń koefficientin tabıń.",
+        "uz": "(x + 1)⁹ yoyilmasida x⁷ ning koeffitsiyentini toping.",
+        "ru": "Найдите коэффициент при x⁷ в разложении (x + 1)⁹."
+      },
+      "correct": "36",
+      "wrong": [
+        "72",
+        "84",
+        "9"
+      ],
+      "solution": "$C_9^7 = C_9^2 = \\frac{9 \\cdot 8}{2} = 36$"
+    },
+    {
+      "id": "t1-m02",
+      "section": "binomial",
+      "level": "apply",
+      "difficulty": "medium",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "(1 − 2x)⁵ jayılmasında x³ tıń koefficientin tabıń.",
+        "uz": "(1 − 2x)⁵ yoyilmasida x³ ning koeffitsiyentini toping.",
+        "ru": "Найдите коэффициент при x³ в разложении (1 − 2x)⁵."
+      },
+      "correct": "−80",
+      "wrong": [
+        "80",
+        "−10",
+        "−40"
+      ],
+      "solution": "$C_5^3 \\cdot (-2)^3 = 10 \\cdot (-8) = -80$"
+    },
+    {
+      "id": "t1-m03",
+      "section": "binomial",
+      "level": "apply",
+      "difficulty": "hard",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "(1 + √3)⁴ + (1 − √3)⁴ ańlatpasınıń mánisin tabıń.",
+        "uz": "(1 + √3)⁴ + (1 − √3)⁴ ifodaning qiymatini toping.",
+        "ru": "Найдите значение выражения (1 + √3)⁴ + (1 − √3)⁴."
+      },
+      "correct": "56",
+      "wrong": [
+        "28",
+        "32",
+        "20"
+      ],
+      "solution": {
+        "kaa": "Nyuton binomı boyınsha √3 tıń taq dárejeleri qısqaradı: 2(1 + 6 · 3 + 9) = 56.",
+        "uz": "Nyuton binomiga ko‘ra √3 ning toq darajalari qisqaradi: 2(1 + 6 · 3 + 9) = 56.",
+        "ru": "По биному Ньютона нечётные степени √3 сокращаются: 2(1 + 6 · 3 + 9) = 56."
+      }
+    },
+    {
+      "id": "t1-m04",
+      "section": "binomial",
+      "level": "apply",
+      "difficulty": "medium",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "$C_n^1 + C_n^2 = 45$ bolsa, n di tabıń.",
+        "uz": "$C_n^1 + C_n^2 = 45$ bo‘lsa, n ni toping.",
+        "ru": "Найдите n, если $C_n^1 + C_n^2 = 45$."
+      },
+      "correct": "9",
+      "wrong": [
+        "10",
+        "8",
+        "45"
+      ],
+      "solution": "n + n(n − 1)/2 = n(n + 1)/2 = 45 ⇒ n(n + 1) = 90 ⇒ n = 9"
+    },
+    {
+      "id": "t1-a01",
+      "section": "analysis",
+      "level": "apply",
+      "difficulty": "easy",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "f(x) = x · ln x funkciyası ushın f′(e) ni tabıń.",
+        "uz": "f(x) = x · ln x funksiya uchun f′(e) ni toping.",
+        "ru": "Найдите f′(e) для функции f(x) = x · ln x."
+      },
+      "correct": "2",
+      "wrong": [
+        "1",
+        "e",
+        "0"
+      ],
+      "solution": "f′(x) = ln x + 1 ⇒ f′(e) = 1 + 1 = 2"
+    },
+    {
+      "id": "t1-a02",
+      "section": "analysis",
+      "level": "apply",
+      "difficulty": "easy",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "f(x) = (2x + 1)³ funkciyası ushın f′(1) di tabıń.",
+        "uz": "f(x) = (2x + 1)³ funksiya uchun f′(1) ni toping.",
+        "ru": "Найдите f′(1) для функции f(x) = (2x + 1)³."
+      },
+      "correct": "54",
+      "wrong": [
+        "27",
+        "18",
+        "9"
+      ],
+      "solution": "f′(x) = 3(2x + 1)² · 2 = 6(2x + 1)² ⇒ f′(1) = 6 · 9 = 54"
+    },
+    {
+      "id": "t1-a03",
+      "section": "analysis",
+      "level": "apply",
+      "difficulty": "medium",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "y = x² − 3x + 1 parabolasına abscissası x₀ = 2 bolǵan noqatta ótkerilgen urınbanıń teńlemesin tabıń.",
+        "uz": "y = x² − 3x + 1 parabolaga abssissasi x₀ = 2 bo‘lgan nuqtada o‘tkazilgan urinma tenglamasini toping.",
+        "ru": "Найдите уравнение касательной к параболе y = x² − 3x + 1 в точке с абсциссой x₀ = 2."
+      },
+      "correct": "y = x − 3",
+      "wrong": [
+        "y = x + 1",
+        "y = 2x − 5",
+        "y = −x + 1"
+      ],
+      "solution": "y(2) = −1, y′(x) = 2x − 3, y′(2) = 1 ⇒ y = −1 + 1 · (x − 2) = x − 3"
+    },
+    {
+      "id": "t1-a04",
+      "section": "analysis",
+      "level": "apply",
+      "difficulty": "medium",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "x → 3 bolǵanda (x² − 9)/(√(x + 1) − 2) ańlatpasınıń shegin tabıń.",
+        "uz": "x → 3 bo‘lganda (x² − 9)/(√(x + 1) − 2) ifodaning limitini toping.",
+        "ru": "Найдите предел выражения (x² − 9)/(√(x + 1) − 2) при x → 3."
+      },
+      "correct": "24",
+      "wrong": [
+        "6",
+        "12",
+        "0"
+      ],
+      "solution": {
+        "kaa": "Alımın hám bólimin √(x + 1) + 2 ge kóbeytemiz: bólimi x − 3 boladı. Shegi: (3 + 3)(2 + 2) = 24.",
+        "uz": "Surat va maxrajni √(x + 1) + 2 ga ko‘paytiramiz: maxraj x − 3 bo‘ladi. Limit: (3 + 3)(2 + 2) = 24.",
+        "ru": "Умножим числитель и знаменатель на √(x + 1) + 2: в знаменателе останется x − 3. Предел: (3 + 3)(2 + 2) = 24."
+      }
+    },
+    {
+      "id": "t1-a05",
+      "section": "analysis",
+      "level": "apply",
+      "difficulty": "medium",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "f(x) = x + 16/x funkciyasınıń [1; 8] kesindisindegi eń úlken mánisin tabıń.",
+        "uz": "f(x) = x + 16/x funksiyaning [1; 8] kesmadagi eng katta qiymatini toping.",
+        "ru": "Найдите наибольшее значение функции f(x) = x + 16/x на отрезке [1; 8]."
+      },
+      "correct": "17",
+      "wrong": [
+        "10",
+        "8",
+        "16"
+      ],
+      "solution": "f′(x) = 1 − 16/x² = 0 ⇒ x = 4; f(1) = 17, f(4) = 8, f(8) = 10"
+    },
+    {
+      "id": "t1-a06",
+      "section": "analysis",
+      "level": "apply",
+      "difficulty": "easy",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "∫₀¹ (3x² + 4x) dx integralın esaplań.",
+        "uz": "∫₀¹ (3x² + 4x) dx integralni hisoblang.",
+        "ru": "Вычислите интеграл ∫₀¹ (3x² + 4x) dx."
+      },
+      "correct": "3",
+      "wrong": [
+        "7",
+        "5",
+        "10"
+      ],
+      "solution": "F(x) = x³ + 2x² ⇒ F(1) − F(0) = 3"
+    },
+    {
+      "id": "t1-a07",
+      "section": "analysis",
+      "level": "apply",
+      "difficulty": "medium",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "∫₀³ |x − 1| dx integralın esaplań.",
+        "uz": "∫₀³ |x − 1| dx integralni hisoblang.",
+        "ru": "Вычислите интеграл ∫₀³ |x − 1| dx."
+      },
+      "correct": "2,5",
+      "wrong": [
+        "1,5",
+        "2",
+        "3"
+      ],
+      "solution": {
+        "kaa": "Integral grafik astındaǵı eki úshmúyeshliktiń maydanlarınıń qosındısına teń: (1 · 1)/2 + (2 · 2)/2 = 2,5.",
+        "uz": "Integral grafik ostidagi ikkita uchburchak yuzlari yig‘indisiga teng: (1 · 1)/2 + (2 · 2)/2 = 2,5.",
+        "ru": "Интеграл равен сумме площадей двух треугольников под графиком: (1 · 1)/2 + (2 · 2)/2 = 2,5."
+      }
+    },
+    {
+      "id": "t1-a08",
+      "section": "analysis",
+      "level": "apply",
+      "difficulty": "medium",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "$\\int_1^4 \\frac{dx}{\\sqrt{x}}$ integralın esaplań.",
+        "uz": "$\\int_1^4 \\frac{dx}{\\sqrt{x}}$ integralni hisoblang.",
+        "ru": "Вычислите интеграл $\\int_1^4 \\frac{dx}{\\sqrt{x}}$."
+      },
+      "correct": "2",
+      "wrong": [
+        "1",
+        "4",
+        "3/2"
+      ],
+      "solution": "F(x) = 2√x ⇒ F(4) − F(1) = 4 − 2 = 2"
+    },
+    {
+      "id": "t1-a09",
+      "section": "analysis",
+      "level": "apply",
+      "difficulty": "easy",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "y = x³ grafigi, x = 2 tuwrısı hám abscissa kósheri menen shegaralanǵan figuranıń maydanın tabıń.",
+        "uz": "y = x³ grafigi, x = 2 to‘g‘ri chiziq va abssissa o‘qi bilan chegaralangan figura yuzini toping.",
+        "ru": "Найдите площадь фигуры, ограниченной графиком y = x³, прямой x = 2 и осью абсцисс."
+      },
+      "correct": "4",
+      "wrong": [
+        "8",
+        "2",
+        "16"
+      ],
+      "solution": "∫₀² x³ dx = 2⁴/4 = 4"
+    },
+    {
+      "id": "t1-a10",
+      "section": "analysis",
+      "level": "apply",
+      "difficulty": "easy",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "f(x + 2) = x² + 3x bolsa, f(5) ti tabıń.",
+        "uz": "f(x + 2) = x² + 3x bo‘lsa, f(5) ni toping.",
+        "ru": "Найдите f(5), если f(x + 2) = x² + 3x."
+      },
+      "correct": "18",
+      "wrong": [
+        "40",
+        "10",
+        "28"
+      ],
+      "solution": "x + 2 = 5 ⇒ x = 3 ⇒ f(5) = 9 + 9 = 18"
+    },
+    {
+      "id": "t1-a11",
+      "section": "analysis",
+      "level": "apply",
+      "difficulty": "medium",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "g(x) funkciyası f(x) = (2x − 1)/(x + 3) funkciyasına keri funkciya. g(1) di tabıń.",
+        "uz": "g(x) funksiya f(x) = (2x − 1)/(x + 3) funksiyaga teskari funksiya. g(1) ni toping.",
+        "ru": "Функция g(x) обратна функции f(x) = (2x − 1)/(x + 3). Найдите g(1)."
+      },
+      "correct": "4",
+      "wrong": [
+        "1/4",
+        "−4",
+        "3"
+      ],
+      "solution": "f(x) = 1 ⇒ 2x − 1 = x + 3 ⇒ x = 4 ⇒ g(1) = 4"
+    },
+    {
+      "id": "t1-a12",
+      "section": "analysis",
+      "level": "apply",
+      "difficulty": "medium",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "y = sin 3x + cos 2x funkciyasınıń eń kishi oń dáwirin tabıń.",
+        "uz": "y = sin 3x + cos 2x funksiyaning eng kichik musbat davrini toping.",
+        "ru": "Найдите наименьший положительный период функции y = sin 3x + cos 2x."
+      },
+      "correct": "2π",
+      "wrong": [
+        "π",
+        "2π/3",
+        "6π"
+      ],
+      "solution": {
+        "kaa": "sin 3x tiń dáwiri 2π/3, cos 2x tiki π. Olardıń ulıwma eń kishi dáwiri 2π.",
+        "uz": "sin 3x ning davri 2π/3, cos 2x niki π. Ularning umumiy eng kichik davri 2π.",
+        "ru": "Период sin 3x равен 2π/3, период cos 2x равен π. Их наименьший общий период — 2π."
+      }
+    },
+    {
+      "id": "t1-a13",
+      "section": "analysis",
+      "level": "apply",
+      "difficulty": "easy",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "y = 3 − 2cos x funkciyasınıń mánisler oblastın tabıń.",
+        "uz": "y = 3 − 2cos x funksiyaning qiymatlar sohasini toping.",
+        "ru": "Найдите область значений функции y = 3 − 2cos x."
+      },
+      "correct": "[1; 5]",
+      "wrong": [
+        "[−5; −1]",
+        "[3; 5]",
+        "[1; 3]"
+      ],
+      "solution": "−1 ≤ cos x ≤ 1 ⇒ −2 ≤ −2cos x ≤ 2 ⇒ 1 ≤ 3 − 2cos x ≤ 5"
+    },
+    {
+      "id": "t1-a14",
+      "section": "analysis",
+      "level": "know",
+      "difficulty": "easy",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "Jup funkciyanı tabıń.",
+        "uz": "Juft funksiyani toping.",
+        "ru": "Укажите чётную функцию."
+      },
+      "correct": "y = x · sin x",
+      "wrong": [
+        "y = x + cos x",
+        "y = x³",
+        "y = x² · sin x"
+      ],
+      "solution": {
+        "kaa": "x ti −x ke almastırsaq, (−x) · sin(−x) = x · sin x, yaǵnıy funkciya ózgermeydi.",
+        "uz": "x ni −x ga almashtirsak, (−x) · sin(−x) = x · sin x, ya’ni funksiya o‘zgarmaydi.",
+        "ru": "При замене x на −x получаем (−x) · sin(−x) = x · sin x, то есть функция не меняется."
+      }
+    },
+    {
+      "id": "t1-g01",
+      "section": "planimetry",
+      "level": "apply",
+      "difficulty": "medium",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "Tárepleri 13 sm, 14 sm hám 15 sm bolǵan úshmúyeshliktiń maydanın tabıń.",
+        "uz": "Tomonlari 13 sm, 14 sm va 15 sm bo‘lgan uchburchak yuzini toping.",
+        "ru": "Найдите площадь треугольника со сторонами 13 см, 14 см и 15 см."
+      },
+      "correct": {
+        "kaa": "84 sm²",
+        "uz": "84 sm²",
+        "ru": "84 см²"
+      },
+      "wrong": [
+        {
+          "kaa": "90 sm²",
+          "uz": "90 sm²",
+          "ru": "90 см²"
+        },
+        {
+          "kaa": "42 sm²",
+          "uz": "42 sm²",
+          "ru": "42 см²"
+        },
+        {
+          "kaa": "168 sm²",
+          "uz": "168 sm²",
+          "ru": "168 см²"
+        }
+      ],
+      "solution": {
+        "kaa": "Geron formulası: p = 21, S = √(21 · 8 · 7 · 6) = √7056 = 84.",
+        "uz": "Geron formulasi: p = 21, S = √(21 · 8 · 7 · 6) = √7056 = 84.",
+        "ru": "Формула Герона: p = 21, S = √(21 · 8 · 7 · 6) = √7056 = 84."
+      }
+    },
+    {
+      "id": "t1-g02",
+      "section": "planimetry",
+      "level": "apply",
+      "difficulty": "medium",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "Tik múyeshli úshmúyeshliktiń gipotenuzasına ótkerilgen medianası 6,5 sm, bir kateti 5 sm. Ekinshi katetin tabıń.",
+        "uz": "To‘g‘ri burchakli uchburchakning gipotenuzasiga o‘tkazilgan medianasi 6,5 sm, bir kateti 5 sm. Ikkinchi katetini toping.",
+        "ru": "Медиана прямоугольного треугольника, проведённая к гипотенузе, равна 6,5 см, один из катетов 5 см. Найдите второй катет."
+      },
+      "correct": {
+        "kaa": "12 sm",
+        "uz": "12 sm",
+        "ru": "12 см"
+      },
+      "wrong": [
+        {
+          "kaa": "8 sm",
+          "uz": "8 sm",
+          "ru": "8 см"
+        },
+        {
+          "kaa": "10 sm",
+          "uz": "10 sm",
+          "ru": "10 см"
+        },
+        {
+          "kaa": "6 sm",
+          "uz": "6 sm",
+          "ru": "6 см"
+        }
+      ],
+      "solution": {
+        "kaa": "Gipotenuza medianadan eki ese úlken: c = 13. b = √(13² − 5²) = 12.",
+        "uz": "Gipotenuza medianadan ikki marta katta: c = 13. b = √(13² − 5²) = 12.",
+        "ru": "Гипотенуза вдвое больше медианы: c = 13. b = √(13² − 5²) = 12."
+      }
+    },
+    {
+      "id": "t1-g03",
+      "section": "planimetry",
+      "level": "apply",
+      "difficulty": "hard",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "Úshmúyeshliktiń eki tárepi 7 sm hám 9 sm, úshinshi tárepine ótkerilgen medianası 4 sm. Úshinshi tárepin tabıń.",
+        "uz": "Uchburchakning ikki tomoni 7 sm va 9 sm, uchinchi tomoniga o‘tkazilgan medianasi 4 sm. Uchinchi tomonini toping.",
+        "ru": "Две стороны треугольника равны 7 см и 9 см, медиана, проведённая к третьей стороне, равна 4 см. Найдите третью сторону."
+      },
+      "correct": {
+        "kaa": "14 sm",
+        "uz": "14 sm",
+        "ru": "14 см"
+      },
+      "wrong": [
+        {
+          "kaa": "12 sm",
+          "uz": "12 sm",
+          "ru": "12 см"
+        },
+        {
+          "kaa": "15 sm",
+          "uz": "15 sm",
+          "ru": "15 см"
+        },
+        {
+          "kaa": "10 sm",
+          "uz": "10 sm",
+          "ru": "10 см"
+        }
+      ],
+      "solution": "4m² = 2a² + 2b² − c² ⇒ c² = 2 · 49 + 2 · 81 − 4 · 16 = 196 ⇒ c = 14"
+    },
+    {
+      "id": "t1-g04",
+      "section": "planimetry",
+      "level": "apply",
+      "difficulty": "easy",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "Rombtıń diagonalları 10 sm hám 24 sm. Perimetrin tabıń.",
+        "uz": "Rombning diagonallari 10 sm va 24 sm. Perimetrini toping.",
+        "ru": "Диагонали ромба равны 10 см и 24 см. Найдите его периметр."
+      },
+      "correct": {
+        "kaa": "52 sm",
+        "uz": "52 sm",
+        "ru": "52 см"
+      },
+      "wrong": [
+        {
+          "kaa": "34 sm",
+          "uz": "34 sm",
+          "ru": "34 см"
+        },
+        {
+          "kaa": "68 sm",
+          "uz": "68 sm",
+          "ru": "68 см"
+        },
+        {
+          "kaa": "48 sm",
+          "uz": "48 sm",
+          "ru": "48 см"
+        }
+      ],
+      "solution": "a = √(5² + 12²) = 13 ⇒ P = 4 · 13 = 52"
+    },
+    {
+      "id": "t1-g05",
+      "section": "planimetry",
+      "level": "apply",
+      "difficulty": "medium",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "Trapeciyanıń tiykarları 5 sm hám 11 sm. Orta sızıǵı onı eki trapeciyaǵa bóledi. Olardıń maydanlarınıń qatnasın tabıń (kishisiniń úlkenine).",
+        "uz": "Trapetsiyaning asoslari 5 sm va 11 sm. O‘rta chizig‘i uni ikkita trapetsiyaga bo‘ladi. Ular yuzlarining nisbatini toping (kichigining kattasiga).",
+        "ru": "Основания трапеции равны 5 см и 11 см. Средняя линия делит её на две трапеции. Найдите отношение их площадей (меньшей к большей)."
+      },
+      "correct": "13 : 19",
+      "wrong": [
+        "5 : 11",
+        "8 : 11",
+        "5 : 8"
+      ],
+      "solution": {
+        "kaa": "Orta sızıq (5 + 11)/2 = 8. Eki bóliminiń biyiklikleri teń, sonlıqtan maydanlar qatnası (5 + 8) : (8 + 11) = 13 : 19.",
+        "uz": "O‘rta chiziq (5 + 11)/2 = 8. Ikki qismning balandliklari teng, shuning uchun yuzlar nisbati (5 + 8) : (8 + 11) = 13 : 19.",
+        "ru": "Средняя линия (5 + 11)/2 = 8. Высоты двух частей равны, поэтому отношение площадей (5 + 8) : (8 + 11) = 13 : 19."
+      }
+    },
+    {
+      "id": "t1-g06",
+      "section": "planimetry",
+      "level": "apply",
+      "difficulty": "medium",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "ABCD tórtmúyeshligi sheńberge ishley sızılǵan, ∠A : ∠B : ∠C = 2 : 3 : 4. ∠D nı tabıń.",
+        "uz": "ABCD to‘rtburchak aylanaga ichki chizilgan, ∠A : ∠B : ∠C = 2 : 3 : 4. ∠D ni toping.",
+        "ru": "Четырёхугольник ABCD вписан в окружность, ∠A : ∠B : ∠C = 2 : 3 : 4. Найдите ∠D."
+      },
+      "correct": "90°",
+      "wrong": [
+        "60°",
+        "120°",
+        "80°"
+      ],
+      "solution": {
+        "kaa": "Qarama-qarsı múyeshlerdiń qosındısı 180°: 2x + 4x = 180° ⇒ x = 30°. ∠B = 90°, ∠D = 180° − 90° = 90°.",
+        "uz": "Qarama-qarshi burchaklar yig‘indisi 180°: 2x + 4x = 180° ⇒ x = 30°. ∠B = 90°, ∠D = 180° − 90° = 90°.",
+        "ru": "Сумма противоположных углов равна 180°: 2x + 4x = 180° ⇒ x = 30°. ∠B = 90°, ∠D = 180° − 90° = 90°."
+      }
+    },
+    {
+      "id": "t1-g07",
+      "section": "planimetry",
+      "level": "apply",
+      "difficulty": "easy",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "Radiusı 13 sm bolǵan sheńberdiń orayınan xordaǵa shekemgi aralıq 5 sm. Xordanıń uzınlıǵın tabıń.",
+        "uz": "Radiusi 13 sm bo‘lgan aylananing markazidan vatargacha bo‘lgan masofa 5 sm. Vatar uzunligini toping.",
+        "ru": "Расстояние от центра окружности радиуса 13 см до хорды равно 5 см. Найдите длину хорды."
+      },
+      "correct": {
+        "kaa": "24 sm",
+        "uz": "24 sm",
+        "ru": "24 см"
+      },
+      "wrong": [
+        {
+          "kaa": "12 sm",
+          "uz": "12 sm",
+          "ru": "12 см"
+        },
+        {
+          "kaa": "18 sm",
+          "uz": "18 sm",
+          "ru": "18 см"
+        },
+        {
+          "kaa": "26 sm",
+          "uz": "26 sm",
+          "ru": "26 см"
+        }
+      ],
+      "solution": "2 · √(13² − 5²) = 2 · 12 = 24"
+    },
+    {
+      "id": "t1-g08",
+      "section": "planimetry",
+      "level": "apply",
+      "difficulty": "easy",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "Úshmúyeshliktiń bir tárepi 6√3 sm, onıń qarsısındaǵı múyesh 60°. Sırtlay sızılǵan sheńberdiń radiusın tabıń.",
+        "uz": "Uchburchakning bir tomoni 6√3 sm, uning qarshisidagi burchak 60°. Tashqi chizilgan aylana radiusini toping.",
+        "ru": "Сторона треугольника равна 6√3 см, противолежащий ей угол 60°. Найдите радиус описанной окружности."
+      },
+      "correct": {
+        "kaa": "6 sm",
+        "uz": "6 sm",
+        "ru": "6 см"
+      },
+      "wrong": [
+        {
+          "kaa": "12 sm",
+          "uz": "12 sm",
+          "ru": "12 см"
+        },
+        {
+          "kaa": "3 sm",
+          "uz": "3 sm",
+          "ru": "3 см"
+        },
+        {
+          "kaa": "6√3 sm",
+          "uz": "6√3 sm",
+          "ru": "6√3 см"
+        }
+      ],
+      "solution": "a/(sin 60°) = 2R ⇒ 2R = 6√3 : (√3/2) = 12 ⇒ R = 6"
+    },
+    {
+      "id": "t1-g09",
+      "section": "planimetry",
+      "level": "apply",
+      "difficulty": "medium",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "Bir noqattan radiusı 5 sm bolǵan sheńberge eki urınba ótkerilgen, olar arasındaǵı múyesh 60°. Usı noqattan sheńber orayına shekemgi aralıqtı tabıń.",
+        "uz": "Bir nuqtadan radiusi 5 sm bo‘lgan aylanaga ikkita urinma o‘tkazilgan, ular orasidagi burchak 60°. Shu nuqtadan aylana markazigacha bo‘lgan masofani toping.",
+        "ru": "Из одной точки к окружности радиуса 5 см проведены две касательные, угол между ними 60°. Найдите расстояние от этой точки до центра окружности."
+      },
+      "correct": {
+        "kaa": "10 sm",
+        "uz": "10 sm",
+        "ru": "10 см"
+      },
+      "wrong": [
+        {
+          "kaa": "5√3 sm",
+          "uz": "5√3 sm",
+          "ru": "5√3 см"
+        },
+        {
+          "kaa": "5 sm",
+          "uz": "5 sm",
+          "ru": "5 см"
+        },
+        {
+          "kaa": "15 sm",
+          "uz": "15 sm",
+          "ru": "15 см"
+        }
+      ],
+      "solution": {
+        "kaa": "Orayǵa ótkerilgen kesindi múyeshti teń ekige bóledi, radius urınbaǵa perpendikulyar: d = 5/(sin 30°) = 10.",
+        "uz": "Markazga o‘tkazilgan kesma burchakni teng ikkiga bo‘ladi, radius urinmaga perpendikulyar: d = 5/(sin 30°) = 10.",
+        "ru": "Отрезок к центру делит угол пополам, радиус перпендикулярен касательной: d = 5/(sin 30°) = 10."
+      }
+    },
+    {
+      "id": "t1-g10",
+      "section": "planimetry",
+      "level": "apply",
+      "difficulty": "easy",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "Durıs kópmúyeshliktiń sırtqı múyeshi 24°. Onıń neshe tárepi bar?",
+        "uz": "Muntazam ko‘pburchakning tashqi burchagi 24°. Uning nechta tomoni bor?",
+        "ru": "Внешний угол правильного многоугольника равен 24°. Сколько у него сторон?"
+      },
+      "correct": "15",
+      "wrong": [
+        "12",
+        "18",
+        "24"
+      ],
+      "solution": {
+        "kaa": "Sırtqı múyeshlerdiń qosındısı 360°: n = 360°/24° = 15.",
+        "uz": "Tashqi burchaklar yig‘indisi 360°: n = 360°/24° = 15.",
+        "ru": "Сумма внешних углов равна 360°: n = 360°/24° = 15."
+      }
+    },
+    {
+      "id": "t1-g11",
+      "section": "planimetry",
+      "level": "apply",
+      "difficulty": "medium",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "A(−2; 5) hám B(6; −1) noqatları berilgen. AB kesindisiniń ortasınan koordinatalar basına shekemgi aralıqtı tabıń.",
+        "uz": "A(−2; 5) va B(6; −1) nuqtalar berilgan. AB kesma o‘rtasidan koordinatalar boshigacha bo‘lgan masofani toping.",
+        "ru": "Даны точки A(−2; 5) и B(6; −1). Найдите расстояние от середины отрезка AB до начала координат."
+      },
+      "correct": "2√2",
+      "wrong": [
+        "4",
+        "2",
+        "√2"
+      ],
+      "solution": {
+        "kaa": "Ortası: ((−2 + 6)/2; (5 − 1)/2) = (2; 2). Aralıq: √(2² + 2²) = 2√2.",
+        "uz": "O‘rtasi: ((−2 + 6)/2; (5 − 1)/2) = (2; 2). Masofa: √(2² + 2²) = 2√2.",
+        "ru": "Середина: ((−2 + 6)/2; (5 − 1)/2) = (2; 2). Расстояние: √(2² + 2²) = 2√2."
+      }
+    },
+    {
+      "id": "t1-g12",
+      "section": "planimetry",
+      "level": "apply",
+      "difficulty": "medium",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "x² + y² − 6x + 8y = 0 teńlemesi menen berilgen sheńberdiń radiusın tabıń.",
+        "uz": "x² + y² − 6x + 8y = 0 tenglama bilan berilgan aylananing radiusini toping.",
+        "ru": "Найдите радиус окружности, заданной уравнением x² + y² − 6x + 8y = 0."
+      },
+      "correct": "5",
+      "wrong": [
+        "25",
+        "10",
+        "√7"
+      ],
+      "solution": "(x − 3)² + (y + 4)² = 9 + 16 = 25 ⇒ R = 5"
+    },
+    {
+      "id": "t1-g13",
+      "section": "planimetry",
+      "level": "reason",
+      "difficulty": "hard",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "Trapeciyanıń diagonalları onı tórt úshmúyeshlikke bóledi. Tiykarlarına irgeles úshmúyeshliklerdiń maydanları 4 sm² hám 9 sm². Trapeciyanıń maydanın tabıń.",
+        "uz": "Trapetsiyaning diagonallari uni to‘rtta uchburchakka bo‘ladi. Asoslariga yopishgan uchburchaklarning yuzlari 4 sm² va 9 sm². Trapetsiya yuzini toping.",
+        "ru": "Диагонали делят трапецию на четыре треугольника. Площади треугольников, прилежащих к основаниям, равны 4 см² и 9 см². Найдите площадь трапеции."
+      },
+      "correct": {
+        "kaa": "25 sm²",
+        "uz": "25 sm²",
+        "ru": "25 см²"
+      },
+      "wrong": [
+        {
+          "kaa": "13 sm²",
+          "uz": "13 sm²",
+          "ru": "13 см²"
+        },
+        {
+          "kaa": "26 sm²",
+          "uz": "26 sm²",
+          "ru": "26 см²"
+        },
+        {
+          "kaa": "19 sm²",
+          "uz": "19 sm²",
+          "ru": "19 см²"
+        }
+      ],
+      "solution": {
+        "kaa": "Tiykarlarǵa irgeles úshmúyeshlikler uqsas, uqsaslıq koefficienti 2 : 3. Qaptal úshmúyeshliklerdiń hár biriniń maydanı √(4 · 9) = 6. S = 4 + 9 + 6 + 6 = 25.",
+        "uz": "Asoslarga yopishgan uchburchaklar o‘xshash, o‘xshashlik koeffitsiyenti 2 : 3. Yon uchburchaklarning har birining yuzi √(4 · 9) = 6. S = 4 + 9 + 6 + 6 = 25.",
+        "ru": "Треугольники у оснований подобны с коэффициентом 2 : 3. Площадь каждого бокового треугольника √(4 · 9) = 6. S = 4 + 9 + 6 + 6 = 25."
+      }
+    },
+    {
+      "id": "t1-g14",
+      "section": "planimetry",
+      "level": "apply",
+      "difficulty": "medium",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "Tárepi 4 sm bolǵan kvadratqa ishley hám sırtlay sheńberler sızılǵan. Usı sheńberler arasındaǵı saqıynanıń maydanın tabıń.",
+        "uz": "Tomoni 4 sm bo‘lgan kvadratga ichki va tashqi aylanalar chizilgan. Shu aylanalar orasidagi halqaning yuzini toping.",
+        "ru": "Для квадрата со стороной 4 см построены вписанная и описанная окружности. Найдите площадь кольца между ними."
+      },
+      "correct": {
+        "kaa": "4π sm²",
+        "uz": "4π sm²",
+        "ru": "4π см²"
+      },
+      "wrong": [
+        {
+          "kaa": "8π sm²",
+          "uz": "8π sm²",
+          "ru": "8π см²"
+        },
+        {
+          "kaa": "16π sm²",
+          "uz": "16π sm²",
+          "ru": "16π см²"
+        },
+        {
+          "kaa": "2π sm²",
+          "uz": "2π sm²",
+          "ru": "2π см²"
+        }
+      ],
+      "solution": "r = 2, R = 2√2 ⇒ S = π(R² − r²) = π(8 − 4) = 4π"
+    },
+    {
+      "id": "t1-s01",
+      "section": "stereometry",
+      "level": "know",
+      "difficulty": "easy",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "Tiykar radiusı 3 sm, biyikligi 5 sm bolǵan cilindrdiń kólemin tabıń.",
+        "uz": "Asos radiusi 3 sm, balandligi 5 sm bo‘lgan silindr hajmini toping.",
+        "ru": "Найдите объём цилиндра с радиусом основания 3 см и высотой 5 см."
+      },
+      "correct": {
+        "kaa": "45π sm³",
+        "uz": "45π sm³",
+        "ru": "45π см³"
+      },
+      "wrong": [
+        {
+          "kaa": "30π sm³",
+          "uz": "30π sm³",
+          "ru": "30π см³"
+        },
+        {
+          "kaa": "15π sm³",
+          "uz": "15π sm³",
+          "ru": "15π см³"
+        },
+        {
+          "kaa": "48π sm³",
+          "uz": "48π sm³",
+          "ru": "48π см³"
+        }
+      ],
+      "solution": "V = πR²H = π · 9 · 5 = 45π"
+    },
+    {
+      "id": "t1-s02",
+      "section": "stereometry",
+      "level": "apply",
+      "difficulty": "medium",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "Konustıń kósher kesimi — tárepi 6 sm bolǵan teń tárepli úshmúyeshlik. Konustıń qaptal betiniń maydanın tabıń.",
+        "uz": "Konusning o‘q kesimi — tomoni 6 sm bo‘lgan teng tomonli uchburchak. Konusning yon sirti yuzini toping.",
+        "ru": "Осевое сечение конуса — равносторонний треугольник со стороной 6 см. Найдите площадь боковой поверхности конуса."
+      },
+      "correct": {
+        "kaa": "18π sm²",
+        "uz": "18π sm²",
+        "ru": "18π см²"
+      },
+      "wrong": [
+        {
+          "kaa": "27π sm²",
+          "uz": "27π sm²",
+          "ru": "27π см²"
+        },
+        {
+          "kaa": "36π sm²",
+          "uz": "36π sm²",
+          "ru": "36π см²"
+        },
+        {
+          "kaa": "9π sm²",
+          "uz": "9π sm²",
+          "ru": "9π см²"
+        }
+      ],
+      "solution": "R = 3, l = 6 ⇒ S = πRl = π · 3 · 6 = 18π"
+    },
+    {
+      "id": "t1-s03",
+      "section": "stereometry",
+      "level": "apply",
+      "difficulty": "easy",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "Eki shardıń kólemleriniń qatnası 8 : 27. Olardıń betleriniń maydanlarınıń qatnasın tabıń.",
+        "uz": "Ikki shar hajmlarining nisbati 8 : 27. Ular sirtlari yuzlarining nisbatini toping.",
+        "ru": "Объёмы двух шаров относятся как 8 : 27. Найдите отношение площадей их поверхностей."
+      },
+      "correct": "4 : 9",
+      "wrong": [
+        "2 : 3",
+        "8 : 27",
+        "16 : 81"
+      ],
+      "solution": {
+        "kaa": "Radiuslar qatnası ∛8 : ∛27 = 2 : 3, maydanlar qatnası 2² : 3² = 4 : 9.",
+        "uz": "Radiuslar nisbati ∛8 : ∛27 = 2 : 3, yuzlar nisbati 2² : 3² = 4 : 9.",
+        "ru": "Отношение радиусов ∛8 : ∛27 = 2 : 3, отношение площадей 2² : 3² = 4 : 9."
+      }
+    },
+    {
+      "id": "t1-s04",
+      "section": "stereometry",
+      "level": "apply",
+      "difficulty": "hard",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "Durıs úshmúyeshli piramidanıń tiykar tárepi 6 sm, qaptal qabırǵası 4 sm. Piramidanıń kólemin tabıń.",
+        "uz": "Muntazam uchburchakli piramidaning asos tomoni 6 sm, yon qirrasi 4 sm. Piramida hajmini toping.",
+        "ru": "Сторона основания правильной треугольной пирамиды равна 6 см, боковое ребро 4 см. Найдите объём пирамиды."
+      },
+      "correct": {
+        "kaa": "6√3 sm³",
+        "uz": "6√3 sm³",
+        "ru": "6√3 см³"
+      },
+      "wrong": [
+        {
+          "kaa": "18√3 sm³",
+          "uz": "18√3 sm³",
+          "ru": "18√3 см³"
+        },
+        {
+          "kaa": "12√3 sm³",
+          "uz": "12√3 sm³",
+          "ru": "12√3 см³"
+        },
+        {
+          "kaa": "9√3 sm³",
+          "uz": "9√3 sm³",
+          "ru": "9√3 см³"
+        }
+      ],
+      "solution": {
+        "kaa": "Tiykarǵa sırtlay sızılǵan sheńber radiusı R = 6/√3 = 2√3, biyiklik H = √(16 − 12) = 2. Tiykar maydanı 9√3. V = (9√3 · 2)/3 = 6√3.",
+        "uz": "Asosga tashqi chizilgan aylana radiusi R = 6/√3 = 2√3, balandlik H = √(16 − 12) = 2. Asos yuzi 9√3. V = (9√3 · 2)/3 = 6√3.",
+        "ru": "Радиус описанной около основания окружности R = 6/√3 = 2√3, высота H = √(16 − 12) = 2. Площадь основания 9√3. V = (9√3 · 2)/3 = 6√3."
+      }
+    },
+    {
+      "id": "t1-s05",
+      "section": "stereometry",
+      "level": "apply",
+      "difficulty": "medium",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "Tik múyeshli parallelepipedtiń úsh qońsı jaqlarınıń maydanları 6 sm², 10 sm² hám 15 sm². Kólemin tabıń.",
+        "uz": "To‘g‘ri burchakli parallelepipedning uchta qo‘shni yoqlari yuzlari 6 sm², 10 sm² va 15 sm². Hajmini toping.",
+        "ru": "Площади трёх смежных граней прямоугольного параллелепипеда равны 6 см², 10 см² и 15 см². Найдите его объём."
+      },
+      "correct": {
+        "kaa": "30 sm³",
+        "uz": "30 sm³",
+        "ru": "30 см³"
+      },
+      "wrong": [
+        {
+          "kaa": "31 sm³",
+          "uz": "31 sm³",
+          "ru": "31 см³"
+        },
+        {
+          "kaa": "60 sm³",
+          "uz": "60 sm³",
+          "ru": "60 см³"
+        },
+        {
+          "kaa": "900 sm³",
+          "uz": "900 sm³",
+          "ru": "900 см³"
+        }
+      ],
+      "solution": "ab = 6, bc = 10, ac = 15 ⇒ V² = (abc)² = 6 · 10 · 15 = 900 ⇒ V = 30"
+    },
+    {
+      "id": "t1-s06",
+      "section": "stereometry",
+      "level": "apply",
+      "difficulty": "easy",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "|a⃗| = 5, |b⃗| = 2 hám a⃗ · b⃗ = 5. a⃗ hám b⃗ vektorları arasındaǵı múyeshti tabıń.",
+        "uz": "|a⃗| = 5, |b⃗| = 2 va a⃗ · b⃗ = 5. a⃗ va b⃗ vektorlar orasidagi burchakni toping.",
+        "ru": "|a⃗| = 5, |b⃗| = 2 и a⃗ · b⃗ = 5. Найдите угол между векторами a⃗ и b⃗."
+      },
+      "correct": "60°",
+      "wrong": [
+        "30°",
+        "45°",
+        "120°"
+      ],
+      "solution": "cos φ = 5/(5 · 2) = 1/2 ⇒ φ = 60°"
+    },
+    {
+      "id": "t1-s07",
+      "section": "stereometry",
+      "level": "apply",
+      "difficulty": "easy",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "Noqattan tegislikke shekemgi aralıq 8 sm, usı noqattan tegislikke túsirilgen qıya 17 sm. Qıyanıń proekciyasın tabıń.",
+        "uz": "Nuqtadan tekislikkacha bo‘lgan masofa 8 sm, shu nuqtadan tekislikka tushirilgan og‘ma 17 sm. Og‘maning proyeksiyasini toping.",
+        "ru": "Расстояние от точки до плоскости равно 8 см, наклонная, проведённая из этой точки, равна 17 см. Найдите проекцию наклонной на плоскость."
+      },
+      "correct": {
+        "kaa": "15 sm",
+        "uz": "15 sm",
+        "ru": "15 см"
+      },
+      "wrong": [
+        {
+          "kaa": "9 sm",
+          "uz": "9 sm",
+          "ru": "9 см"
+        },
+        {
+          "kaa": "25 sm",
+          "uz": "25 sm",
+          "ru": "25 см"
+        },
+        {
+          "kaa": "12 sm",
+          "uz": "12 sm",
+          "ru": "12 см"
+        }
+      ],
+      "solution": "√(17² − 8²) = √225 = 15"
+    },
+    {
+      "id": "t1-s08",
+      "section": "stereometry",
+      "level": "apply",
+      "difficulty": "easy",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "Kubtıń kólemi 64 sm³. Onıń diagonalın tabıń.",
+        "uz": "Kubning hajmi 64 sm³. Uning diagonalini toping.",
+        "ru": "Объём куба равен 64 см³. Найдите его диагональ."
+      },
+      "correct": {
+        "kaa": "4√3 sm",
+        "uz": "4√3 sm",
+        "ru": "4√3 см"
+      },
+      "wrong": [
+        {
+          "kaa": "4√2 sm",
+          "uz": "4√2 sm",
+          "ru": "4√2 см"
+        },
+        {
+          "kaa": "8√3 sm",
+          "uz": "8√3 sm",
+          "ru": "8√3 см"
+        },
+        {
+          "kaa": "12 sm",
+          "uz": "12 sm",
+          "ru": "12 см"
+        }
+      ],
+      "solution": "a = ∛64 = 4 ⇒ d = a√3 = 4√3"
+    },
+    {
+      "id": "t1-s09",
+      "section": "stereometry",
+      "level": "apply",
+      "difficulty": "medium",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "Katetleri 3 sm hám 4 sm bolǵan tik múyeshli úshmúyeshlik úlken kateti átirapında aylandırıldı. Payda bolǵan deneniń kólemin tabıń.",
+        "uz": "Katetlari 3 sm va 4 sm bo‘lgan to‘g‘ri burchakli uchburchak katta kateti atrofida aylantirildi. Hosil bo‘lgan jism hajmini toping.",
+        "ru": "Прямоугольный треугольник с катетами 3 см и 4 см вращают вокруг большего катета. Найдите объём полученного тела."
+      },
+      "correct": {
+        "kaa": "12π sm³",
+        "uz": "12π sm³",
+        "ru": "12π см³"
+      },
+      "wrong": [
+        {
+          "kaa": "16π sm³",
+          "uz": "16π sm³",
+          "ru": "16π см³"
+        },
+        {
+          "kaa": "36π sm³",
+          "uz": "36π sm³",
+          "ru": "36π см³"
+        },
+        {
+          "kaa": "15π sm³",
+          "uz": "15π sm³",
+          "ru": "15π см³"
+        }
+      ],
+      "solution": {
+        "kaa": "Radiusı 3 sm, biyikligi 4 sm bolǵan konus payda boladı: V = (π · 9 · 4)/3 = 12π.",
+        "uz": "Radiusi 3 sm, balandligi 4 sm bo‘lgan konus hosil bo‘ladi: V = (π · 9 · 4)/3 = 12π.",
+        "ru": "Получается конус с радиусом 3 см и высотой 4 см: V = (π · 9 · 4)/3 = 12π."
+      }
+    },
+    {
+      "id": "t1-s10",
+      "section": "stereometry",
+      "level": "apply",
+      "difficulty": "medium",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "a⃗ = (2; m; −4) hám b⃗ = (1; 3; −2) vektorları kollinear. m di tabıń.",
+        "uz": "a⃗ = (2; m; −4) va b⃗ = (1; 3; −2) vektorlar kollinear. m ni toping.",
+        "ru": "Векторы a⃗ = (2; m; −4) и b⃗ = (1; 3; −2) коллинеарны. Найдите m."
+      },
+      "correct": "6",
+      "wrong": [
+        "−6",
+        "3/2",
+        "−10/3"
+      ],
+      "solution": "2/1 = m/3 = (−4)/(−2) = 2 ⇒ m = 6"
+    }
+  ]
+}

@@ -3,7 +3,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { getStarterPracticeBank } from '../data/mathQuestionBank';
-import { localize, validateBanks, withSolutions, type QuestionBank } from './bank';
+import { bankUse, localize, validateBanks, withSolutions, type QuestionBank } from './bank';
 import { layoutFigure } from './figure';
 
 const dir = join(import.meta.dirname, 'banks');
@@ -85,7 +85,9 @@ test('every numeric equality in the worked solutions holds', () => {
 test('every maths question has a worked solution, and all are valid together', () => {
   assert.deepEqual(validateBanks(banks), []);
   const pedagogical = ['standards', 'pedagogy', 'method'];
-  const without = questions.filter((q) => !q.solutionSteps && !pedagogical.includes(q.section));
+  // Tests made by the methodist keep only the short solution, so their bank needs no steps.
+  const stepped = banks.filter((bank) => bankUse(bank) !== 'tests').flatMap((bank) => bank.questions);
+  const without = stepped.filter((q) => !q.solutionSteps && !pedagogical.includes(q.section));
   assert.deepEqual(without.map((q) => q.id), []);
   const ids = new Set(questions.map((q) => q.id));
   for (const id of Object.keys(starterSolutions)) assert.ok(ids.has(id), `${id} has no question`);
