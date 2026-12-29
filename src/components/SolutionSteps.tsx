@@ -90,6 +90,16 @@ function FigureView({ figure, shown, marked = [] }: { figure: Figure; shown: str
   );
 }
 
+/** The drawing of a question in a test: all of it is given, nothing belongs to the solution. */
+export function TestFigure({ figure }: { figure?: Figure }) {
+  if (!figure) return null;
+  return (
+    <div className="flex justify-center mb-5">
+      <FigureView figure={figure} shown={figure.elements.map((el) => el.id)} />
+    </div>
+  );
+}
+
 /** The drawing given with a question; shows nothing that only the solution draws. */
 export function StatementFigure({ question }: { question: BankQuestion }) {
   const figure = question.figures?.[MAIN_FIGURE];

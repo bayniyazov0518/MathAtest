@@ -16,7 +16,7 @@ Bul papkadaǵı hár bir `.json` fayl bir bank. Jańa bank qosıw ushın jańa f
   - Qádemdegi `add` jańa bólekti qosadı (oǵan shekem kórinbeydi), `mark` reń menen ajıratadı.
   - Test sızılmadaǵı uzınlıq hám múyesh jazıwların koordinatalar menen salıstıradı: sáykes kelmese, qáte shıǵadı.
 - Kod ishindegi dáslepki 35 sorawdıń sheshimleri `src/data/starterSolutions.json` da, soraw `id` si boyınsha.
-- `use`: `practice` bolsa, sorawlar izbe-iz tapsırmalarda shıǵadı; jazılmasa yamasa `diagnostic` bolsa, tek diagnostika testinde; `tests` bolsa, metodist panelindegi «Tayar bazadan sorawlar tańlaw» diziminde óz bóliminde shıǵadı (tek Y1, sızılmasız).
+- `use`: `practice` bolsa, sorawlar izbe-iz tapsırmalarda shıǵadı; jazılmasa yamasa `diagnostic` bolsa, tek diagnostika testinde; `tests` bolsa, metodist panelindegi «Tayar bazadan sorawlar tańlaw» diziminde óz bóliminde shıǵadı (tek Y1; sızılma bolsa, tek `main`, `between` siz, sebebi Firestore ishpe-ish massivti saqlamaydı).
 - Tapsırmalar `../stages.json` da dúziledi: hár basqıshta dáreje (`tier`: `basic` tiykarǵı, `exam` atestaciya dárejesi, `composite` quramalı), qaysı basqıshtan keyin ashılatuǵını (`after`) hám 3–5 sorawdıń `id` leri. Hár `practice` sorawı bir basqıshta turıwı kerek.
 - **Jańa basqıshtı bólim diziminiń tek aqırına qosıń.** Basqıshtıń dizimdegi ornı muǵallimniń saqlanǵan nátiyjesinde turadı, sonlıqtan saytqa shıqqan basqıshlardı almastırıwǵa yamasa ózgertiwge bolmaydı. Saytta ol óz dárejesiniń qatarında kórinedi.
 - `status` metodist tastıyıqlaǵansha `draft`, sońınan `approved`.

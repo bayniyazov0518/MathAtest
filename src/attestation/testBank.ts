@@ -1,6 +1,6 @@
 import type { AppLanguage } from '../i18n/types';
 import type { MathQuestion } from '../types';
-import { localize, type QuestionBank } from './bank';
+import { localize, MAIN_FIGURE, type QuestionBank } from './bank';
 import { SECTION_TOPIC } from './diagnostic';
 import { SECTION_IDS, type SectionId } from './spec2026';
 
@@ -24,6 +24,7 @@ export function pickableQuestions(banks: QuestionBank[], lang: AppLanguage): Pic
       const correctIndex = answerPlace(q.id);
       const options = q.wrong.map((text) => localize(text, lang));
       options.splice(correctIndex, 0, localize(q.correct, lang));
+      const figure = q.figures?.[MAIN_FIGURE];
       return [
         {
           section: q.section,
@@ -35,6 +36,7 @@ export function pickableQuestions(banks: QuestionBank[], lang: AppLanguage): Pic
             options: options as MathQuestion['options'],
             correctIndex,
             explanation: localize(q.solution, lang),
+            ...(figure && { figure }),
           },
         },
       ];

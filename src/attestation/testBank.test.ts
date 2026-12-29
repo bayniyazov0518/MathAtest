@@ -5,11 +5,13 @@ import { test } from 'node:test';
 import { starterSection, getMathQuestionBank } from '../data/mathQuestionBank';
 import { parseMath } from '../utils/mathNotation';
 import { localize, type QuestionBank } from './bank';
+import { resolvePoints, type Vec } from './figure';
 import { pickableQuestions } from './testBank';
 
-const bank: QuestionBank = JSON.parse(
-  readFileSync(join(import.meta.dirname, 'banks/test-bazasi-1.json'), 'utf8')
-);
+const read = (name: string): QuestionBank =>
+  JSON.parse(readFileSync(join(import.meta.dirname, 'banks', name), 'utf8'));
+const bank = read('test-bazasi-1.json');
+const drawn = read('test-bazasi-2.json');
 const LANGS = ['kaa', 'uz', 'ru'] as const;
 const { PI, sqrt, sin, cos, tan, log, abs, hypot, cbrt, E } = Math;
 const range = (from: number, to: number) => Array.from({ length: to - from + 1 }, (_, i) => from + i);
@@ -150,6 +152,47 @@ function numeric(text: string): number | null {
   return ((m[1] ? -1 : 1) * Number(m[2] || 1) * sqrt(Number(m[3] ?? 1)) * constant) / Number(m[5] ?? 1);
 }
 
+type Points = Record<string, Vec>;
+const dist = (a: Vec, b: Vec) => hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+const area = (...p: Vec[]) =>
+  abs(sum(p.map((a, i) => a[0] * p[(i + 1) % p.length][1] - p[(i + 1) % p.length][0] * a[1]))) / 2;
+const heron = (a: Vec, b: Vec, c: Vec) => {
+  const [x, y, z] = [dist(a, b), dist(b, c), dist(c, a)];
+  const half = (x + y + z) / 2;
+  return sqrt(half * (half - x) * (half - y) * (half - z));
+};
+const angle = (a: Vec, v: Vec, b: Vec) =>
+  (Math.acos((dist(a, v) ** 2 + dist(b, v) ** 2 - dist(a, b) ** 2) / (2 * dist(a, v) * dist(b, v))) * 180) / PI;
+
+/** The answers to the questions with drawings, measured on the drawings themselves. */
+const MEASURED: Record<string, (p: Points) => number> = {
+  g01: (p) => dist(p.A, p.C),
+  g02: (p) => area(p.A, p.E, p.F),
+  g03: (p) => angle(p.A, p.D, p.C),
+  g04: (p) => PI * (dist(p.O, p.A) ** 2 - 6 ** 2),
+  g05: (p) => (area(p.B, p.M, p.N) * 48) / area(p.A, p.B, p.C, p.D),
+  g06: (p) => dist(p.C, p.H),
+  g07: (p) => area(p.A, p.C, p.E),
+  g08: (p) => area(p.A, p.B, p.C, p.D) - (PI * dist(p.A, p.B) ** 2) / 4,
+  g09: (p) => area(p.A, p.B, p.C, p.D),
+  g10: (p) => angle(p.A, p.D, p.C),
+  g11: (p) => (close(dist(p.A, p.M), 9) && close(dist(p.B, p.N), 12) ? area(p.A, p.B, p.C) : NaN),
+  g12: (p) => angle(p.A, p.K, p.B),
+  g13: (p) => (2 * area(p.O, p.A, p.B)) / dist(p.A, p.B),
+  // The circle touches the arc and both radii only if all three agree.
+  g14: (p) => (close(9 - dist(p.O, p.I), p.I[1]) && close(angle(p.A, p.O, p.I), 30) ? p.I[1] : NaN),
+  g15: (p) => dist(p.A, p.H),
+  g16: (p) => area(p.A, p.C, p.F),
+  s01: (p) => heron(p.B, p.D, p['C₁']),
+  s02: (p) => dist(p.A, p.B) * dist(p.B, p.C) * dist(p.A, p['A₁']),
+  s03: (p) => 4 * heron(p.S, p.C, p.D),
+  s04: (p) => (PI * dist(p.O, p.B) ** 2 * dist(p.S, p.O)) / 3,
+  s05: (p) => integrate((z) => PI * 9 - PI * ((3 * z) / 6) ** 2, 0, dist(p.O, p.S)),
+  a01: () => 5 ** 2 - 4 * 5 + 3,
+  a02: () => range(-9, 9).find((x) => (x - 0.1) ** 2 - (x - 0.1) - 6 > 0 && (x + 0.1) ** 2 - (x + 0.1) - 6 < 0)!,
+  a03: (p) => area(p.O, p.M, p.N),
+};
+
 /** Checked by substitution in the next tests. */
 const OTHER = ['n03', 'n06', 'n07', 'e03', 'e07', 'e11', 'q15', 'q20', 'a03', 'a13', 'a14', 'g05', 'g06', 's03', 's06'];
 const byId = new Map(bank.questions.map((q) => [q.id.replace('t1-', ''), q]));
@@ -172,6 +215,44 @@ test('numeric answers agree with an independent calculation, and no wrong option
       }
     }
   }
+});
+
+test('answers to the questions with drawings agree with the drawings', () => {
+  const ids = drawn.questions.map((q) => q.id.replace('t2-', ''));
+  assert.deepEqual(Object.keys(MEASURED).sort(), [...ids].sort());
+  for (const q of drawn.questions) {
+    assert.ok(q.type === 'Y1' && q.figures);
+    assert.deepEqual(Object.keys(q.figures), ['main'], q.id);
+    const id = q.id.replace('t2-', '');
+    const expected = MEASURED[id](resolvePoints(q.figures.main));
+    const value = (text: string) => {
+      const minus = /^\((\d+) − (\d+)π\)/.exec(text);
+      return minus ? Number(minus[1]) - Number(minus[2]) * PI : numeric(text.replace(/°$|^x = /g, ''));
+    };
+    for (const lang of LANGS) {
+      const right = value(localize(q.correct, lang));
+      assert.ok(right !== null && close(right, expected), `${q.id}: ${localize(q.correct, lang)} ≠ ${expected}`);
+      for (const wrong of q.wrong) {
+        const other = value(localize(wrong, lang));
+        assert.ok(other !== null && !close(other, expected), `${q.id}: ${localize(wrong, lang)}`);
+      }
+    }
+  }
+});
+
+test('questions can be saved in Firestore: no undefined and no list directly in a list', () => {
+  const check = (value: unknown, path: string, inList = false): void => {
+    assert.notEqual(value, undefined, path);
+    if (Array.isArray(value)) {
+      assert.ok(!inList, `${path}: a list in a list`);
+      value.forEach((item, i) => check(item, `${path}[${i}]`, true));
+    } else if (value && typeof value === 'object') {
+      for (const [key, item] of Object.entries(value)) check(item, `${path}.${key}`);
+    }
+  };
+  const items = pickableQuestions([bank, drawn], 'kaa');
+  assert.equal(items.filter((item) => item.question.figure).length, drawn.questions.length);
+  for (const { question } of items) check(question, question.id);
 });
 
 test('the other answers hold when values are substituted', () => {
@@ -231,7 +312,7 @@ test('the picker gets every question with its answer in the right place', () => 
 });
 
 test('formulas in the bank are recognised', () => {
-  for (const q of bank.questions) {
+  for (const q of [...bank.questions, ...drawn.questions]) {
     for (const lang of LANGS) {
       const left = parseMath(localize(q.prompt, lang) + '\n' + localize(q.solution, lang))
         .filter((segment) => segment.type === 'text')

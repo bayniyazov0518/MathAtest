@@ -16,6 +16,7 @@ import { ALL_TOPICS, getMathQuestionBank, starterSection } from '../data/mathQue
 import { createCustomTest, deleteCustomTest } from '../services/firestoreService';
 import { useLanguage } from '../i18n/LanguageContext';
 import { MathPreview, MathText } from './MathText';
+import { TestFigure } from './SolutionSteps';
 
 interface MethodistPanelProps {
   profile: TeacherProfile;
@@ -403,6 +404,11 @@ export function MethodistPanel({
                       </span>
                     )}
                     <span className="text-xs text-heading"><MathText>{q.prompt}</MathText></span>
+                    {q.figure && (
+                      <div className="mt-3 max-w-56">
+                        <TestFigure figure={q.figure} />
+                      </div>
+                    )}
                   </div>
                 </button>
               );
