@@ -503,6 +503,7 @@ export async function fetchUserAttempts(
       id: d.id,
       ...(d.data() as Omit<TestAttempt, 'id'>),
     })).filter((row) => row.testId !== PRACTICE_TEST_ID); // Passed stages are not test results.
+    for (const row of rows) row.testTitle = correctTerms(row.testTitle);
     rows.sort((a, b) => {
       const ta = a.createdAt?.toMillis?.() ?? 0;
       const tb = b.createdAt?.toMillis?.() ?? 0;
