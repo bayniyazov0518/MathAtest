@@ -77,6 +77,14 @@ export interface TranslationDictionary {
     footerLeft: string;
     footerRight: string;
   };
+  /** The mode for looking around without signing in. */
+  guest: {
+    lookAroundBtn: string;
+    name: string;
+    notice: string;
+    noticeDetail: string;
+    notSaved: string;
+  };
   dashboard: {
     methodistSub: string;
     teacherSub: string;
@@ -566,6 +574,13 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationDictionary> = {
       ],
       footerLeft: 'KAAAtest — MathKAA ekosisteması atestaciya moduli',
       footerRight: 'Qaraqalpaqstan matematika muǵallimleri ushın',
+    },
+    guest: {
+      lookAroundBtn: 'Kirmesten kórip shıǵıw',
+      name: 'Miyman',
+      notice: 'Siz kirmesten kórip atırsız: nátiyjeler saqlanbaydı.',
+      noticeDetail: 'Testler menen sheshimler ashıq. Bet jabılsa yamasa jańalansa, juwaplarıńız óshedi.',
+      notSaved: 'Siz kirmesten kórip atırsız, sonlıqtan nátiyje saqlanbadı.',
     },
     dashboard: {
       methodistSub: 'KAAAtest metodist basqarıwı · MathKAA ekosisteması',
@@ -1072,6 +1087,13 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationDictionary> = {
       footerLeft: 'KAAAtest — MathKAA ekotizimi attestatsiya moduli',
       footerRight: 'Matematika o‘qituvchilari uchun',
     },
+    guest: {
+      lookAroundBtn: 'Kirmasdan ko‘rib chiqish',
+      name: 'Mehmon',
+      notice: 'Siz kirmasdan ko‘ryapsiz: natijalar saqlanmaydi.',
+      noticeDetail: 'Testlar va yechimlar ochiq. Sahifa yopilsa yoki yangilansa, javoblaringiz o‘chadi.',
+      notSaved: 'Siz kirmasdan ko‘ryapsiz, shuning uchun natija saqlanmadi.',
+    },
     dashboard: {
       methodistSub: 'KAAAtest metodist boshqaruvi · MathKAA ekotizimi',
       teacherSub: 'KAAAtest o‘qituvchi shaxsiy kabineti',
@@ -1576,6 +1598,13 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationDictionary> = {
       ],
       footerLeft: 'KAAAtest — аттестационный модуль экосистемы MathKAA',
       footerRight: 'Для учителей математики',
+    },
+    guest: {
+      lookAroundBtn: 'Посмотреть без входа',
+      name: 'Гость',
+      notice: 'Вы смотрите без входа: результаты не сохраняются.',
+      noticeDetail: 'Тесты и решения открыты. Если закрыть или обновить страницу, ответы пропадут.',
+      notSaved: 'Вы смотрите без входа, поэтому результат не сохранён.',
     },
     dashboard: {
       methodistSub: 'Управление методиста KAAAtest · Экосистема MathKAA',

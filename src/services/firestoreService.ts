@@ -48,6 +48,7 @@ import {
   type PracticePass,
 } from '../attestation/practice';
 import { correctTerms } from '../utils/terminology';
+import { isGuest } from '../utils/guest';
 
 function makeSafeId(prefix: string): string {
   const rand = Math.random().toString(36).slice(2, 10);
@@ -156,8 +157,9 @@ export async function submitTestAttempt(params: {
   totalCount: number;
   durationSec: number;
   topicBreakdown: TopicStatsMap;
-}): Promise<TestAttempt> {
+}): Promise<void> {
   const { profile, test, correctCount, totalCount, durationSec, topicBreakdown } = params;
+  if (isGuest(profile.uid)) return;
   const attemptId = makeSafeId('att');
   const scorePercent = Math.round((correctCount / Math.max(1, totalCount)) * 100);
   const dayKey = getDayKey();
@@ -206,11 +208,6 @@ export async function submitTestAttempt(params: {
 
   try {
     await batch.commit();
-    return {
-      id: attemptId,
-      ...attemptPayload,
-      createdAt: undefined,
-    };
   } catch (error) {
     handleFirestoreError(error, OperationType.WRITE, `attempts/${attemptId}`);
   }
@@ -260,6 +257,7 @@ export async function savePracticePass(
 }
 
 export async function fetchPracticePasses(uid: string): Promise<PracticePass[]> {
+  if (isGuest(uid)) return [];
   try {
     const snap = await getDocs(
       query(
@@ -285,6 +283,7 @@ async function saveOnce(
     'testId' | 'testTitle' | 'cadence' | 'correctCount' | 'totalCount' | 'durationSec' | 'topicBreakdown'
   > & { finishedAt: number }
 ): Promise<void> {
+  if (isGuest(profile.uid)) return;
   const { finishedAt, ...rest } = data;
   const finished = new Date(finishedAt);
   const ref = doc(db, 'attempts', attemptId);

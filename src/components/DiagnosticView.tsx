@@ -48,6 +48,7 @@ import { SECTION_IDS, SPEC_2026 } from '../attestation/spec2026';
 import { useLanguage } from '../i18n/LanguageContext';
 import { saveDiagnosticAttempt } from '../services/firestoreService';
 import { formatDuration } from '../utils/dateUtils';
+import { isGuest } from '../utils/guest';
 import { IconTile } from './IconTile';
 import { MathText } from './MathText';
 import { SolutionSteps, StatementFigure } from './SolutionSteps';
@@ -149,7 +150,8 @@ interface DiagnosticViewProps {
   onSaved: () => Promise<void>;
   /** Opens the step-by-step tasks. */
   onPractice: () => void;
-  onAskInDiscussion: (topic: DiscussionTopic, title: string, body: string) => void;
+  /** Left out for a guest, who has no forum. */
+  onAskInDiscussion?: (topic: DiscussionTopic, title: string, body: string) => void;
 }
 
 export function DiagnosticView(props: DiagnosticViewProps) {
@@ -647,7 +649,13 @@ function Result({
         {seconds >= DIAGNOSTIC_DURATION_SEC && <p>{d.timeUp}</p>}
         {draft && <p>{d.draftNote}</p>}
         <p>
-          {session.saved ? `${d.saved} ${d.freeNote}` : saveFailed ? d.saveError : d.saving}
+          {isGuest(profile.uid)
+            ? t.guest.notSaved
+            : session.saved
+              ? `${d.saved} ${d.freeNote}`
+              : saveFailed
+                ? d.saveError
+                : d.saving}
           {saveFailed && !session.saved && (
             <button
               type="button"
@@ -738,14 +746,14 @@ function Result({
             question={q}
             order={session.orders[q.id]}
             answer={session.answers[q.id]}
-            onAsk={() => {
+            onAsk={onAskInDiscussion && (() => {
               const topic = SECTION_TOPIC[q.section];
               onAskInDiscussion(
                 topic,
                 `${d.sections[q.section]}: ${t.tests.discussionTopicSuffix}`,
                 t.tests.discussionBodyTemplate(d.title, promptText(q, lang), correctText(q, lang))
               );
-            }}
+            })}
           />
         ))}
       </div>
@@ -764,7 +772,7 @@ export function ReviewCard({
   question: BankQuestion;
   order: number[];
   answer: Answer | undefined;
-  onAsk: () => void;
+  onAsk?: () => void;
 }) {
   const { t, lang } = useLanguage();
   const d = t.diagnostic;
@@ -793,14 +801,16 @@ export function ReviewCard({
             )}
             {correct ? t.tests.correctTag : answered ? t.tests.wrongTag : d.blankTag}
           </span>
-          <button
-            type="button"
-            onClick={onAsk}
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-accent-ink hover:underline whitespace-nowrap"
-          >
-            <MessageSquarePlus className="w-3.5 h-3.5" />
-            {t.tests.askInDiscussionBtn}
-          </button>
+          {onAsk && (
+            <button
+              type="button"
+              onClick={onAsk}
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-accent-ink hover:underline whitespace-nowrap"
+            >
+              <MessageSquarePlus className="w-3.5 h-3.5" />
+              {t.tests.askInDiscussionBtn}
+            </button>
+          )}
         </div>
       </div>
 

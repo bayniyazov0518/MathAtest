@@ -2,6 +2,7 @@ import type { AppLanguage } from '../i18n/types';
 import type { AttemptBreakdown, MathTopic, TestAttempt, TopicMetric } from '../types';
 import { localize, type BankQuestion, type Localized, type QuestionBank } from './bank';
 import { SECTION_IDS, SPEC_2026, type SectionId } from './spec2026';
+import { storageFor } from '../utils/guest';
 
 export const DIAGNOSTIC_TEST_ID = 'diagnostika';
 export const DIAGNOSTIC_DURATION_SEC = SPEC_2026.durationMin * 60;
@@ -215,7 +216,7 @@ const storageKey = (uid: string) => `kaaatest-diagnostika-${uid}`;
 
 export function loadSession(uid: string): DiagnosticSession | null {
   try {
-    const saved = JSON.parse(localStorage.getItem(storageKey(uid)) ?? 'null');
+    const saved = JSON.parse(storageFor(uid).getItem(storageKey(uid)) ?? 'null');
     return saved?.attemptId && saved.startedAt && Array.isArray(saved.questionIds) ? saved : null;
   } catch {
     return null;
@@ -224,8 +225,8 @@ export function loadSession(uid: string): DiagnosticSession | null {
 
 export function storeSession(uid: string, session: DiagnosticSession | null): void {
   try {
-    if (session) localStorage.setItem(storageKey(uid), JSON.stringify(session));
-    else localStorage.removeItem(storageKey(uid));
+    if (session) storageFor(uid).setItem(storageKey(uid), JSON.stringify(session));
+    else storageFor(uid).removeItem(storageKey(uid));
   } catch {
     // Private mode or a full store: the test still works, it just cannot survive a reload.
   }
