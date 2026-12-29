@@ -83,6 +83,8 @@ export interface TranslationDictionary {
     title: string;
     desc: string;
     dateSoon: string;
+    dateLabel: string;
+    timeSoon: string;
     startLabel: string;
     timeZone: string;
     prepareBtn: string;
@@ -592,6 +594,8 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationDictionary> = {
       title: 'Aylıq matematika jarısı',
       desc: 'Hár aydıń juwmaǵında matematika muǵallimleri ushın jarıs ótkeriledi. Barlıq muǵallimlerdi qatnasıwǵa shaqıramız!',
       dateSoon: 'Sánesi hám waqtı usı jerde daǵazalanadı.',
+      dateLabel: 'Sánesi:',
+      timeSoon: 'Waqtı usı jerde daǵazalanadı.',
       startLabel: 'Baslanıwı:',
       timeZone: '(Tashkent waqtı)',
       prepareBtn: 'Jarısqa tayarlanıw',
@@ -1115,6 +1119,8 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationDictionary> = {
       title: 'Oylik matematika musobaqasi',
       desc: 'Har oy yakunida matematika o‘qituvchilari uchun musobaqa o‘tkaziladi. Barcha o‘qituvchilarni qatnashishga taklif qilamiz!',
       dateSoon: 'Sanasi va vaqti shu yerda e’lon qilinadi.',
+      dateLabel: 'Sanasi:',
+      timeSoon: 'Vaqti shu yerda e’lon qilinadi.',
       startLabel: 'Boshlanishi:',
       timeZone: '(Toshkent vaqti)',
       prepareBtn: 'Musobaqaga tayyorlanish',
@@ -1638,6 +1644,8 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationDictionary> = {
       title: 'Ежемесячное соревнование по математике',
       desc: 'В конце каждого месяца будет проходить соревнование для учителей математики. Приглашаем к участию всех учителей!',
       dateSoon: 'Дату и время объявим здесь.',
+      dateLabel: 'Дата:',
+      timeSoon: 'Время объявим здесь.',
       startLabel: 'Начало:',
       timeZone: '(по ташкентскому времени)',
       prepareBtn: 'Готовиться к соревнованию',

@@ -369,31 +369,41 @@
   }
   .mk-board { display: block; width: 100%; border: 1px solid var(--border-color); border-radius: 8px; }
 
-  /* Announcement of the monthly contest */
+  /* Announcement of the monthly contest: a medium card whose light goes on and off */
   .mk-contest {
+    position: relative;
     display: flex;
     align-items: center;
-    gap: 1.25rem;
-    padding: 1rem 1.35rem;
+    gap: 0.9rem;
+    width: fit-content;
+    max-width: 100%;
+    margin-inline: auto;
+    padding: 0.65rem 1rem;
     border: 1px solid var(--color-warn-line);
-    border-radius: 16px;
+    border-radius: 12px;
     background: linear-gradient(118deg, var(--amber-bg), var(--bg-surface) 70%);
     box-shadow: var(--mk-shadow-sm);
   }
-  .mk-contest-text { flex: 1; min-width: 0; }
-  .mk-contest-picture { width: 104px; flex-shrink: 0; }
+  .mk-contest::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    pointer-events: none;
+    box-shadow: 0 0 0 2px var(--mk-amber), 0 0 18px 3px color-mix(in srgb, var(--mk-amber) 55%, transparent);
+    animation: mk-contest-blink 1.8s ease-in-out infinite;
+  }
+  .mk-contest-text { max-width: 27rem; min-width: 0; }
+  .mk-contest-title { font-size: 1rem; font-weight: 800; line-height: 1.25; color: var(--text-heading); }
+  .mk-contest-picture { width: 60px; flex-shrink: 0; }
   .mk-contest-page { fill: var(--bg-surface); stroke: var(--border-strong); stroke-width: 1.5; }
   .mk-contest-head { fill: var(--accent-fill); }
   .mk-contest-ring { stroke: var(--border-strong); stroke-width: 4; stroke-linecap: round; }
   .mk-contest-day { fill: var(--border-color); }
-  .mk-contest-last {
-    fill: var(--mk-amber);
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: mk-contest-last 2.4s ease-in-out infinite;
-  }
-  @keyframes mk-contest-last {
-    50% { transform: scale(1.45); }
+  .mk-contest-last { fill: var(--mk-amber); animation: mk-contest-blink 1.8s ease-in-out infinite; }
+  @keyframes mk-contest-blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
   }
 
   .mk-stats-grid {
@@ -476,9 +486,9 @@
     .mk-header { gap: 0.35rem; padding: 0 0.6rem; }
     .mk-header .btn-sm { padding-inline: 0.6rem; font-size: 0.78rem; }
     .mk-hero { padding: 1rem; }
-    .mk-contest { flex-wrap: wrap; align-items: flex-start; gap: 0.9rem; padding: 1rem; }
-    .mk-contest-picture { width: 72px; }
-    .mk-contest .btn { width: 100%; }
+    .mk-contest { flex-wrap: wrap; justify-content: center; gap: 0.6rem 0.75rem; padding: 0.65rem 0.8rem; }
+    .mk-contest-text { flex: 1 1 calc(100% - 48px - 0.75rem); }
+    .mk-contest-picture { width: 48px; }
     .mk-tiles-grid, .mk-stats-grid { grid-template-columns: minmax(0, 1fr); }
     .lang-btn { padding: 0.25rem 0.45rem; font-size: 0.72rem; }
   }
