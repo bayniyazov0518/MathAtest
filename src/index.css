@@ -466,7 +466,10 @@
   font-size: 1.12em;
 }
 
-/* Keeps fractions on neighbouring lines apart. */
-.katex .base:has(.mfrac) {
+/* Keeps tall formulas on neighbouring lines apart. */
+.katex .katex-base {
+  margin-block: 0.1em;
+}
+.katex .katex-base:has(.mfrac) {
   margin-block: 0.3em;
 }
