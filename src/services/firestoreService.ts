@@ -502,6 +502,7 @@ export async function fetchUserAttempts(
       id: d.id,
       ...(d.data() as Omit<TestAttempt, 'id'>),
     })).filter((row) => row.testId !== PRACTICE_TEST_ID); // Passed stages are not test results.
+    for (const row of rows) row.testTitle = correctTerms(row.testTitle);
     rows.sort((a, b) => {
       const ta = a.createdAt?.toMillis?.() ?? 0;
       const tb = b.createdAt?.toMillis?.() ?? 0;
@@ -679,7 +680,7 @@ export async function seedStarterCohortData(adminProfile: TeacherProfile): Promi
       authorName: adminProfile.displayName.slice(0, 80),
       authorRole: 'methodist',
       title: 'Logarifmlik teńlemelerde anıqlanıw oblastın (ODZ) qáte jibermey tekseriw usılı',
-      body: 'Húrmetli muǵallimler! Dáslepki sınaqlarda kópshiligi log₂(x − 3) + log₂(x − 5) = 3 sıyaqlı teńlemelerde artıqsha korendi (x = 1) taslap ketiwdi umıtıp atır. Keliń, oqıwshılarǵa hám ózimizge qolaylı bolǵan tekseriw algoritmin birgelikte talqılayıq.',
+      body: 'Húrmetli muǵallimler! Dáslepki sınawlarda kópshiligi log₂(x − 3) + log₂(x − 5) = 3 sıyaqlı teńlemelerde artıqsha korendi (x = 1) taslap ketiwdi umıtıp atır. Keliń, oqıwshılarǵa hám ózimizge qolaylı bolǵan tekseriw algoritmin birgelikte talqılayıq.',
       topic: 'algebra',
       replyCount: 0,
       isPinned: true,
