@@ -11,6 +11,7 @@
 
 8. **Scheduled Tests Stay Closed**: A `/tests/{testId}` document with `opensAt` never carries its questions. They are in `/testQuestions/{testId}`, which non-admins can read only once `opensAt <= request.time`. Attempts for a scheduled test are accepted until five minutes after its closing.
 9. **Content Edits**: Only admins write `/contentEdits/{id}`, the changes to the app's own questions and tests. Anyone may read them, guests included, because those questions are public in the app itself.
+10. **Private Test Banks**: `/testBanks/{bankId}` holds the questions tests are made from, with their edits. Only admins read or write it. These questions must never be put in the repository or the app's files, which are public. A published test carries its own copies of the questions it uses.
 
 ## 2. The "Dirty Dozen" Adversarial Payloads (Must Return PERMISSION_DENIED)
 1. **Role Escalation on Create**: Teacher creates `/profiles/u1` with `role: "methodist"`.

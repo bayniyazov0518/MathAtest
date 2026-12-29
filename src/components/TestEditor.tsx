@@ -8,12 +8,11 @@ import type {
   TestCadence,
   TestTopicFilter,
 } from '../types';
-import type { QuestionBank } from '../attestation/bank';
 import { applyEdits, starterQuestions } from '../attestation/contentEdits';
 import { useContentEdits } from '../attestation/editsStore';
-import { loadTestBanks } from '../attestation/loadBanks';
 import { SECTION_IDS, type SectionId } from '../attestation/spec2026';
-import { pickableQuestions } from '../attestation/testBank';
+import { pickableQuestions, publishedQuestions } from '../attestation/testBank';
+import { useTestBanks } from '../attestation/testBanksStore';
 import { ALL_TOPICS, starterSection } from '../data/mathQuestionBank';
 import { useLanguage } from '../i18n/LanguageContext';
 import { isPermissionError, MAX_QUESTIONS, saveTest } from '../services/manageService';
@@ -37,17 +36,14 @@ export function TestEditor({ profile, editing, onSaved, onCancel }: TestEditorPr
   const { lang, t } = useLanguage();
   const m = t.manage;
   const edits = useContentEdits();
-  const [testBanks, setTestBanks] = useState<QuestionBank[]>([]);
-  const [bankFailed, setBankFailed] = useState(false);
-  useEffect(() => {
-    loadTestBanks().then(setTestBanks, () => setBankFailed(true));
-  }, []);
+  const stored = useTestBanks();
+  const testBanks = useMemo(() => applyEdits(stored.banks, stored.edits), [stored]);
   const bank = useMemo(() => {
     const items = [
       ...starterQuestions(lang, edits)
         .filter((question) => !edits[question.id]?.hidden)
         .map((question) => ({ section: starterSection(question.id), question })),
-      ...pickableQuestions(applyEdits(testBanks, edits), lang),
+      ...pickableQuestions(testBanks, lang),
     ];
     return SECTION_IDS.flatMap((section) => items.filter((item) => item.section === section));
   }, [lang, testBanks, edits]);
@@ -165,6 +161,7 @@ export function TestEditor({ profile, editing, onSaved, onCancel }: TestEditorPr
 
     setSaving(true);
     try {
+      const ready = publishedQuestions(testBanks);
       await saveTest(
         {
           title,
@@ -174,7 +171,7 @@ export function TestEditor({ profile, editing, onSaved, onCancel }: TestEditorPr
           durationMin,
           opensAt: opens,
           closesAt: closes,
-          questions,
+          questions: questions.map((q) => ready.get(q.id) ?? q),
         },
         profile.uid,
         editing?.isBuiltIn ? { id: editing.id } : { saved: editing ?? undefined }
@@ -464,7 +461,7 @@ export function TestEditor({ profile, editing, onSaved, onCancel }: TestEditorPr
             </button>
           ))}
         </div>
-        {bankFailed && <p className="text-xs text-bad mb-3">{t.methodist.bankLoadError}</p>}
+        {(stored.state === 'failed' || stored.state === 'denied') && <p className="text-xs text-bad mb-3">{t.methodist.bankLoadError}</p>}
         <div className="max-h-96 overflow-y-auto border border-line rounded-lg divide-y divide-line">
           {bank.filter((item) => bankSection === 'all' || item.section === bankSection).map(({ section, question: q }) => {
             const checked = questions.some((item) => item.id === q.id);

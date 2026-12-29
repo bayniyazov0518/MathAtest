@@ -2,8 +2,8 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { getBuiltInTests, getStarterPracticeBank } from '../data/mathQuestionBank';
 import { assembleTest } from './bank';
-import { applyEdits, builtInTests, editOf, isUsable, withEdit, type ContentEdits } from './contentEdits';
-import { pickableQuestions, readyQuestions, testInLanguage } from './testBank';
+import { applyEdits, builtInTests, editOf, isUsable, starterQuestions, withEdit, type ContentEdits } from './contentEdits';
+import { pickableQuestions, testInLanguage } from './testBank';
 
 const bank = getStarterPracticeBank();
 const [first, second] = bank.questions;
@@ -23,7 +23,7 @@ test('an edit shows everywhere in each language, and the answer stays right', ()
   assert.equal(after.prompt, 'C');
   assert.deepEqual(after.options, before.options);
   assert.equal(after.correctIndex, before.correctIndex);
-  assert.equal(readyQuestions([], 'uz', edits).get(first.id)!.prompt, 'B');
+  assert.equal(starterQuestions('uz', edits).find((q) => q.id === first.id)!.prompt, 'B');
 });
 
 test('a deleted question is given to no one, and a deleted test is gone', () => {

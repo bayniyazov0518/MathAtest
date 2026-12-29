@@ -1,6 +1,7 @@
 import type { Timestamp } from 'firebase/firestore';
 import type { Figure } from './attestation/figure';
 import type { SectionId } from './attestation/spec2026';
+import type { AppLanguage } from './i18n/types';
 
 export type MathTopic =
   | 'algebra'
@@ -57,6 +58,8 @@ export interface MathQuestion {
   explanation: string;
   /** The drawing of the statement. Left out, never undefined: Firestore refuses undefined. */
   figure?: Figure;
+  /** Set on a question of the test bank, so that a published test can be read in every language. */
+  texts?: Record<AppLanguage, Pick<MathQuestion, 'prompt' | 'options' | 'explanation'>>;
 }
 
 export interface CustomTest {

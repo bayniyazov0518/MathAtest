@@ -3,7 +3,6 @@ import { getBuiltInTests } from '../data/mathQuestionBank';
 import { TRANSLATIONS } from '../i18n/translations';
 import type { CustomTest, MathQuestion } from '../types';
 import { localize, MAIN_FIGURE, type QuestionBank } from './bank';
-import { starterQuestions, type ContentEdits } from './contentEdits';
 import { SECTION_TOPIC } from './diagnostic';
 import { SECTION_IDS, type SectionId } from './spec2026';
 
@@ -52,28 +51,31 @@ export function pickableQuestions(
 }
 
 /**
- * Every ready question by id, as the methodist's picker shows it in one language. Deleted ones
- * are included: a test published with them keeps them until the methodist takes them out.
+ * The questions of the test bank by id, as a test is published with them: teachers cannot read
+ * the bank, so each carries its texts in every language. Deleted ones are included: a test
+ * published with them keeps them until the methodist takes them out.
  */
-export function readyQuestions(
-  banks: QuestionBank[],
-  lang: AppLanguage,
-  edits: ContentEdits = {}
-): Map<string, MathQuestion> {
-  const questions = [
-    ...starterQuestions(lang, edits),
-    ...pickableQuestions(banks, lang, true).map((item) => item.question),
-  ];
-  return new Map(questions.map((q) => [q.id, q]));
+export function publishedQuestions(banks: QuestionBank[]): Map<string, MathQuestion> {
+  const inLang = (lang: AppLanguage) =>
+    new Map(pickableQuestions(banks, lang, true).map(({ question }) => [question.id, question]));
+  const [kaa, uz, ru] = [inLang('kaa'), inLang('uz'), inLang('ru')];
+  const texts = ({ prompt, options, explanation }: MathQuestion) => ({ prompt, options, explanation });
+  return new Map(
+    [...kaa].map(([id, q]) => [
+      id,
+      { ...q, texts: { kaa: texts(q), uz: texts(uz.get(id)!), ru: texts(ru.get(id)!) } },
+    ])
+  );
 }
 
 /**
  * A published test holds its questions in the language it was made in. Questions from the ready
  * bank are shown in the reader's language instead; those the methodist typed stay as they are.
+ * `starter` are the app's own first questions, which are public and need no copies in the test.
  */
 export function testInLanguage(
   test: CustomTest,
-  ready: Map<string, MathQuestion>,
+  starter: Map<string, MathQuestion>,
   lang: AppLanguage
 ): CustomTest {
   const isDefault = Object.values(TRANSLATIONS).some((t) => t.methodist.defaultDesc === test.description);
@@ -91,6 +93,6 @@ export function testInLanguage(
     ...test,
     title: untouched('title'),
     description: isDefault ? TRANSLATIONS[lang].methodist.defaultDesc : untouched('description'),
-    questions: test.questions.map((q) => ready.get(q.id) ?? q),
+    questions: test.questions.map((q) => starter.get(q.id) ?? { ...q, ...q.texts?.[lang] }),
   };
 }

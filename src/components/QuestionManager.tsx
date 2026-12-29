@@ -1,17 +1,21 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Pencil, RotateCcw } from 'lucide-react';
 import { bankUse, localize, type BankQuestion, type BankUse, type QuestionBank } from '../attestation/bank';
-import { applyEdits } from '../attestation/contentEdits';
+import { applyEdits, type ContentEdit } from '../attestation/contentEdits';
 import { useContentEdits } from '../attestation/editsStore';
 import { loadOriginalBanks } from '../attestation/loadBanks';
 import type { StagePlans } from '../attestation/practice';
 import { SECTION_IDS, type SectionId } from '../attestation/spec2026';
+import { publishedQuestions } from '../attestation/testBank';
+import { useTestBanks } from '../attestation/testBanksStore';
 import stagePlans from '../attestation/stages.json';
 import { useLanguage } from '../i18n/LanguageContext';
-import { isPermissionError, setHidden } from '../services/manageService';
+import { isPermissionError, saveContentEdit, setHidden } from '../services/manageService';
+import { refreshPublishedTests, saveBankEdits } from '../services/testBankService';
 import { ConfirmDelete } from './ConfirmDelete';
 import { MathText } from './MathText';
 import { QuestionEditor } from './QuestionEditor';
+import { TestBankImport } from './TestBankImport';
 
 const PLACES: BankUse[] = ['practice', 'diagnostic', 'tests'];
 const PAGE = 25;
@@ -21,8 +25,9 @@ const FIELD = 'mt-1.5 w-full px-3.5 py-2 text-sm font-normal border border-line-
 export function QuestionManager() {
   const { lang, t } = useLanguage();
   const m = t.manage;
-  const edits = useContentEdits();
-  const [original, setOriginal] = useState<QuestionBank[]>();
+  const publicEdits = useContentEdits();
+  const testBanks = useTestBanks();
+  const [files, setFiles] = useState<QuestionBank[]>();
   const [failed, setFailed] = useState(false);
   const [place, setPlace] = useState<BankUse>('practice');
   const [section, setSection] = useState<SectionId>(SECTION_IDS[0]);
@@ -34,11 +39,14 @@ export function QuestionManager() {
 
   const load = () => {
     setFailed(false);
-    loadOriginalBanks().then(setOriginal, () => setFailed(true));
+    loadOriginalBanks().then(setFiles, () => setFailed(true));
   };
   useEffect(load, []);
   useEffect(() => setLimit(PAGE), [place, section, search]);
 
+  const isTestBank = place === 'tests';
+  const original = isTestBank ? testBanks.banks : files;
+  const edits = isTestBank ? testBanks.edits : publicEdits;
   const questions = useMemo(
     () =>
       applyEdits(original ?? [], edits)
@@ -65,11 +73,32 @@ export function QuestionManager() {
       }))
     : [{ title: '', questions: found.slice(0, limit) }];
 
+  const bankOf = (q: BankQuestion) =>
+    testBanks.banks.find((bank) => bank.questions.some((item) => item.id === q.id))!;
+
+  // Texts and deletions of the test bank stay with the bank: `contentEdits` is open to everyone.
+  const hideInBanks = async (list: BankQuestion[], hidden: boolean) => {
+    for (const q of list) {
+      const question = edits[q.id]?.question;
+      const edit = hidden || question ? { hidden, ...(question && { question }) } : null;
+      await saveBankEdits(bankOf(q).id, { [q.id]: edit });
+    }
+  };
+
+  const saveEdit = async (q: BankQuestion, edit: ContentEdit | null) => {
+    if (!isTestBank) return saveContentEdit(q.id, edit);
+    const bank = bankOf(q);
+    await saveBankEdits(bank.id, { [q.id]: edit });
+    const only = { ...bank, questions: bank.questions.filter((item) => item.id === q.id) };
+    await refreshPublishedTests(publishedQuestions(applyEdits([only], edit ? { [q.id]: edit } : {})));
+  };
+
   const hide = async (list: BankQuestion[], hidden: boolean) => {
     setBusy(true);
     setError(null);
     try {
-      await setHidden(list.map((q) => q.id), hidden, edits);
+      if (isTestBank) await hideInBanks(list, hidden);
+      else await setHidden(list.map((q) => q.id), hidden, edits);
     } catch (err) {
       console.error(err);
       setError(isPermissionError(err) ? m.errPermission : m.errSave);
@@ -130,6 +159,7 @@ export function QuestionManager() {
           </label>
         </div>
         {place === 'diagnostic' && <p className="text-xs text-muted">{m.diagnosticHint}</p>}
+        {isTestBank && <TestBankImport stored={testBanks} files={files} />}
         {error && (
           <p role="alert" className="text-xs text-bad bg-bad-soft border border-bad-line rounded-lg px-3.5 py-2.5">
             {error}
@@ -137,7 +167,7 @@ export function QuestionManager() {
         )}
       </div>
 
-      {!original ? (
+      {isTestBank && testBanks.state !== 'ready' ? null : !original ? (
         <div className="px-6 py-8 text-sm text-muted text-center" role="status">
           {failed ? t.diagnostic.loadError : t.diagnostic.loading}{' '}
           {failed && (
@@ -176,6 +206,7 @@ export function QuestionManager() {
                         question={q}
                         original={originals.get(q.id)!}
                         changed={Boolean(edits[q.id]?.question)}
+                        onSave={(edit) => saveEdit(q, edit)}
                         onClose={() => setEditingId(null)}
                       />
                     </li>

@@ -57,6 +57,13 @@ export interface ManageTexts {
   showSteps: string;
   errQuestion: string;
   moreBtn: (left: number) => string;
+  bankPrivate: string;
+  bankDenied: string;
+  bankEmpty: string;
+  bankAddBtn: string;
+  bankAdding: string;
+  bankAdded: (count: number) => string;
+  bankFileError: string;
 }
 
 export const MANAGE_TEXTS: Record<'kaa' | 'uz' | 'ru', ManageTexts> = {
@@ -64,7 +71,7 @@ export const MANAGE_TEXTS: Record<'kaa' | 'uz' | 'ru', ManageTexts> = {
     opensAtLabel: 'Ashılatuǵın sáne hám waqıt',
     closesAtLabel: 'Jabılatuǵın sáne hám waqıt',
     scheduleHint: 'Tashkent waqtı. Bos qalsa, test birden ashıladı hám jabılmaydı. Ashılatuǵın waqıt qoyılsa, muǵallimler testti aldınnan kóredi, al sorawların tek sol waqıtta ala aladı.',
-    contestHint: 'Tayar bazadaǵı sorawlar saytta aldınnan ashıq turadı. Jarıs ushın óz sorawlarıńızdı jazǵan maqul.',
+    contestHint: 'Tayar bazadaǵı sorawlardıń bir bólegi saytta burın ashıq bolǵan. Jarıs ushın jańa sorawlar qosqan maqul.',
     errSchedule: 'Jabılatuǵın waqıt ashılatuǵın waqıttan keyin bolıwı kerek.',
     errClosed: 'Jabılatuǵın waqıt ótip ketken. Keyingi waqıttı qoyıń.',
     errPermission: 'Saqlanbadı: baza ruqsat bermedi. Firebase qaǵıydaların jańalaw kerek bolıwı múmkin.',
@@ -126,12 +133,19 @@ export const MANAGE_TEXTS: Record<'kaa' | 'uz' | 'ru', ManageTexts> = {
     showSteps: 'Qádemlep sheshimdi de kórsetiw (soraw mánisi ózgerse, belgini alıp taslań)',
     errQuestion: 'Barlıq tillerde barlıq maydanlardı toltırıń. Juwap variantları birdey bolmawı kerek.',
     moreBtn: (left) => `Jáne kórsetiw (${left})`,
+    bankPrivate: 'Bul bazanı tek adminler kóredi. Muǵallimler onnan tek járiyalanǵan testke kirgen sorawlardı kóredi.',
+    bankDenied: 'Baza ashılmadı: Firebase qaǵıydaların jańalaw kerek.',
+    bankEmpty: 'Baza ele bos. Sorawlar faylın júkleń.',
+    bankAddBtn: 'Fayldan soraw qosıw',
+    bankAdding: 'Júklenip atır...',
+    bankAdded: (count) => `Bazaǵa júklendi: ${count} soraw.`,
+    bankFileError: 'Bul fayl sáykes kelmeydi. Baza ushın tayarlanǵan .json fayldı tańlań.',
   },
   uz: {
     opensAtLabel: 'Ochiladigan sana va vaqt',
     closesAtLabel: 'Yopiladigan sana va vaqt',
     scheduleHint: 'Toshkent vaqti. Bo‘sh qolsa, test darhol ochiladi va yopilmaydi. Ochiladigan vaqt qo‘yilsa, o‘qituvchilar testni oldindan ko‘radi, savollarini esa faqat o‘sha vaqtda oladi.',
-    contestHint: 'Tayyor bazadagi savollar saytda oldindan ochiq turadi. Musobaqa uchun o‘z savollaringizni yozgan ma’qul.',
+    contestHint: 'Tayyor bazadagi savollarning bir qismi saytda ilgari ochiq bo‘lgan. Musobaqa uchun yangi savollar qo‘shgan ma’qul.',
     errSchedule: 'Yopiladigan vaqt ochiladigan vaqtdan keyin bo‘lishi kerak.',
     errClosed: 'Yopiladigan vaqt o‘tib ketgan. Keyingi vaqtni qo‘ying.',
     errPermission: 'Saqlanmadi: baza ruxsat bermadi. Firebase qoidalarini yangilash kerak bo‘lishi mumkin.',
@@ -193,12 +207,19 @@ export const MANAGE_TEXTS: Record<'kaa' | 'uz' | 'ru', ManageTexts> = {
     showSteps: 'Qadamma-qadam yechimni ham ko‘rsatish (savol mazmuni o‘zgarsa, belgini olib tashlang)',
     errQuestion: 'Barcha tillarda barcha maydonlarni to‘ldiring. Javob variantlari bir xil bo‘lmasligi kerak.',
     moreBtn: (left) => `Yana ko‘rsatish (${left})`,
+    bankPrivate: 'Bu bazani faqat adminlar ko‘radi. O‘qituvchilar undan faqat e’lon qilingan testga kirgan savollarni ko‘radi.',
+    bankDenied: 'Baza ochilmadi: Firebase qoidalarini yangilash kerak.',
+    bankEmpty: 'Baza hali bo‘sh. Savollar faylini yuklang.',
+    bankAddBtn: 'Fayldan savol qo‘shish',
+    bankAdding: 'Yuklanmoqda...',
+    bankAdded: (count) => `Bazaga yuklandi: ${count} ta savol.`,
+    bankFileError: 'Bu fayl mos kelmaydi. Baza uchun tayyorlangan .json faylni tanlang.',
   },
   ru: {
     opensAtLabel: 'Дата и время открытия',
     closesAtLabel: 'Дата и время закрытия',
     scheduleHint: 'По ташкентскому времени. Если оставить пустым, тест откроется сразу и не закроется. Если задать время открытия, учителя увидят тест заранее, а вопросы получат только в это время.',
-    contestHint: 'Вопросы готовой базы открыты на сайте заранее. Для соревнования лучше написать свои вопросы.',
+    contestHint: 'Часть вопросов готовой базы раньше была открыта на сайте. Для соревнования лучше добавить новые вопросы.',
     errSchedule: 'Время закрытия должно быть позже времени открытия.',
     errClosed: 'Время закрытия уже прошло. Укажите более позднее.',
     errPermission: 'Не сохранено: база не дала разрешения. Возможно, нужно обновить правила Firebase.',
@@ -260,5 +281,12 @@ export const MANAGE_TEXTS: Record<'kaa' | 'uz' | 'ru', ManageTexts> = {
     showSteps: 'Показывать и пошаговое решение (если смысл вопроса изменился, снимите отметку)',
     errQuestion: 'Заполните все поля на всех языках. Варианты ответа не должны совпадать.',
     moreBtn: (left) => `Показать ещё (${left})`,
+    bankPrivate: 'Эту базу видят только админы. Учителя видят из неё только вопросы опубликованных тестов.',
+    bankDenied: 'База не открылась: нужно обновить правила Firebase.',
+    bankEmpty: 'База пока пуста. Загрузите файл с вопросами.',
+    bankAddBtn: 'Добавить вопросы из файла',
+    bankAdding: 'Загрузка...',
+    bankAdded: (count) => `Загружено в базу вопросов: ${count}.`,
+    bankFileError: 'Этот файл не подходит. Выберите файл .json, подготовленный для базы.',
   },
 };
