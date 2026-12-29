@@ -23,9 +23,12 @@ import type {
 } from '../types';
 import { ALL_TOPICS } from '../data/mathQuestionBank';
 import { useLanguage } from '../i18n/LanguageContext';
+import { localize, type BankQuestion } from '../attestation/bank';
+import { loadStarterBank } from '../attestation/loadBanks';
 import { DiagnosticCard, DiagnosticView } from './DiagnosticView';
 import { PracticeCard, PracticeView } from './PracticeView';
 import { MathText } from './MathText';
+import { SolutionSteps } from './SolutionSteps';
 import { formatDuration, getReadinessStatus } from '../utils/dateUtils';
 import { submitTestAttempt } from '../services/firestoreService';
 
@@ -50,7 +53,7 @@ export function TestsView({
   onAttemptSaved,
   onAskInDiscussion,
 }: TestsViewProps) {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   const [cadenceFilter, setCadenceFilter] = useState<'all' | TestCadence>('all');
   const [topicFilter, setTopicFilter] = useState<TestTopicFilter>('all');
 
@@ -73,6 +76,12 @@ export function TestsView({
     answers: Record<number, number>;
     test: CustomTest;
   } | null>(null);
+  const [worked, setWorked] = useState<BankQuestion[]>([]);
+
+  // Worked solutions are needed only once a test is finished; without them the short ones remain.
+  useEffect(() => {
+    if (result) loadStarterBank().then((bank) => setWorked(bank.questions), () => undefined);
+  }, [result]);
 
   useEffect(() => {
     if (activeTest) {
@@ -278,6 +287,8 @@ export function TestsView({
           {result.test.questions.map((q, idx) => {
             const chosen = result.answers[idx];
             const isCorrect = chosen === q.correctIndex;
+            // A saved test keeps its own copy of a question, which may since have been edited.
+            const solution = worked.find((item) => item.id === q.id && localize(item.prompt, lang) === q.prompt);
             return (
               <div key={q.id + idx} className="bg-surface border border-line rounded-xl shadow-sm p-6">
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
@@ -345,6 +356,7 @@ export function TestsView({
                   <span className="font-semibold text-heading">{t.tests.solutionPrefix} </span>
                   <MathText>{q.explanation}</MathText>
                 </div>
+                {solution && <SolutionSteps question={solution} />}
               </div>
             );
           })}

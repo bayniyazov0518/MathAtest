@@ -1,0 +1,2427 @@
+{
+  "alg-1": {
+    "solutionSteps": [
+      {
+        "title": {
+          "kaa": "Anıqlanıw oblastın tabamız.",
+          "uz": "Aniqlanish sohasini topamiz.",
+          "ru": "Находим область определения."
+        },
+        "reason": {
+          "kaa": "Eki logarifm astındaǵı ańlatpa da oń bolıwı kerek.",
+          "uz": "Ikkala logarifm ostidagi ifoda ham musbat bo‘lishi kerak.",
+          "ru": "Выражения под обоими логарифмами должны быть положительными."
+        },
+        "calc": "x − 3 > 0, x − 5 > 0 ⇒ x > 5"
+      },
+      {
+        "title": {
+          "kaa": "Logarifmlerdi biriktiremiz.",
+          "uz": "Logarifmlarni birlashtiramiz.",
+          "ru": "Объединяем логарифмы."
+        },
+        "reason": {
+          "kaa": "Tiykarları birdey logarifmlerdiń qosındısı kóbeymeniń logarifmine teń.",
+          "uz": "Asoslari bir xil logarifmlar yig‘indisi ko‘paytmaning logarifmiga teng.",
+          "ru": "Сумма логарифмов с одним основанием равна логарифму произведения."
+        },
+        "calc": "log₂((x − 3)(x − 5)) = 3 ⇒ (x − 3)(x − 5) = 2³ = 8"
+      },
+      {
+        "title": {
+          "kaa": "Kvadrat teńlemeni sheshemiz.",
+          "uz": "Kvadrat tenglamani yechamiz.",
+          "ru": "Решаем квадратное уравнение."
+        },
+        "calc": "x² − 8x + 7 = 0 ⇒ x₁ = 1, x₂ = 7"
+      },
+      {
+        "title": {
+          "kaa": "Korenlerdi anıqlanıw oblastı menen salıstıramız.",
+          "uz": "Ildizlarni aniqlanish sohasi bilan solishtiramiz.",
+          "ru": "Сверяем корни с областью определения."
+        },
+        "reason": {
+          "kaa": "x = 1 kirmeydi, sebebi x > 5 bolıwı kerek. Tek x = 7 qaladı.",
+          "uz": "x = 1 kirmaydi, chunki x > 5 bo‘lishi kerak. Faqat x = 7 qoladi.",
+          "ru": "x = 1 не подходит, так как нужно x > 5. Остаётся x = 7."
+        },
+        "calc": "log₂4 + log₂2 = 2 + 1 = 3"
+      }
+    ]
+  },
+  "alg-2": {
+    "solutionSteps": [
+      {
+        "title": {
+          "kaa": "Viyet teoremasın qollanamız.",
+          "uz": "Viyet teoremasini qo‘llaymiz.",
+          "ru": "Применяем теорему Виета."
+        },
+        "calc": "x₁ + x₂ = 6, x₁ · x₂ = a"
+      },
+      {
+        "title": {
+          "kaa": "Kvadratlar qosındısın korenlerdiń qosındısı hám kóbeymesi arqalı jazamız.",
+          "uz": "Kvadratlar yig‘indisini ildizlar yig‘indisi va ko‘paytmasi orqali yozamiz.",
+          "ru": "Выражаем сумму квадратов через сумму и произведение корней."
+        },
+        "calc": "x₁² + x₂² = (x₁ + x₂)² − 2 · x₁ · x₂ = 36 − 2a"
+      },
+      {
+        "title": {
+          "kaa": "Teńlemeni sheshemiz.",
+          "uz": "Tenglamani yechamiz.",
+          "ru": "Решаем уравнение."
+        },
+        "calc": "36 − 2a = 26 ⇒ a = 5"
+      },
+      {
+        "title": {
+          "kaa": "Tekseremiz.",
+          "uz": "Tekshiramiz.",
+          "ru": "Проверяем."
+        },
+        "reason": {
+          "kaa": "Korenler haqıyqıy bolıwı kerek: korenleri 1 hám 5.",
+          "uz": "Ildizlar haqiqiy bo‘lishi kerak: ildizlari 1 va 5.",
+          "ru": "Корни должны быть действительными: это 1 и 5."
+        },
+        "calc": "D/4 = 9 − 5 = 4 > 0, 1² + 5² = 26"
+      }
+    ]
+  },
+  "alg-3": {
+    "solutionSteps": [
+      {
+        "title": {
+          "kaa": "Eki tárepti birdey tiykarǵa keltiremiz.",
+          "uz": "Ikki tomonni bir xil asosga keltiramiz.",
+          "ru": "Приводим обе части к одному основанию."
+        },
+        "calc": "27 = 3³ ⇒ 27^(x − 2) = 3^(3x − 6)"
+      },
+      {
+        "title": {
+          "kaa": "Kórsetkishlerdi teńlestiremiz.",
+          "uz": "Ko‘rsatkichlarni tenglashtiramiz.",
+          "ru": "Приравниваем показатели."
+        },
+        "reason": {
+          "kaa": "Kórsetkishli funkciya monoton, sonlıqtan tiykarları teń bolsa, kórsetkishleri de teń.",
+          "uz": "Ko‘rsatkichli funksiya monoton, shuning uchun asoslari teng bo‘lsa, ko‘rsatkichlari ham teng.",
+          "ru": "Показательная функция монотонна, поэтому при равных основаниях равны и показатели."
+        },
+        "calc": "2x − 1 = 3x − 6 ⇒ x = 5"
+      },
+      {
+        "title": {
+          "kaa": "Tekseremiz.",
+          "uz": "Tekshiramiz.",
+          "ru": "Проверяем."
+        },
+        "calc": "3^(2 · 5 − 1) = 3⁹, 27^(5 − 2) = 27³ = 3⁹"
+      }
+    ]
+  },
+  "alg-4": {
+    "solutionSteps": [
+      {
+        "title": {
+          "kaa": "Moduldi qos teńsizlik penen almastıramız.",
+          "uz": "Modulni qo‘sh tengsizlik bilan almashtiramiz.",
+          "ru": "Заменяем модуль двойным неравенством."
+        },
+        "reason": {
+          "kaa": "|t| ≤ 7 bolsa, −7 ≤ t ≤ 7.",
+          "uz": "|t| ≤ 7 bo‘lsa, −7 ≤ t ≤ 7.",
+          "ru": "Если |t| ≤ 7, то −7 ≤ t ≤ 7."
+        },
+        "calc": "−7 ≤ 2x − 5 ≤ 7"
+      },
+      {
+        "title": {
+          "kaa": "x ti tabamız.",
+          "uz": "x ni topamiz.",
+          "ru": "Находим x."
+        },
+        "reason": {
+          "kaa": "Hár bólekke 5 ti qosıp, 2 ge bólemiz.",
+          "uz": "Har bir qismga 5 ni qo‘shib, 2 ga bo‘lamiz.",
+          "ru": "Прибавляем 5 к каждой части и делим на 2."
+        },
+        "calc": "−2 ≤ 2x ≤ 12 ⇒ −1 ≤ x ≤ 6"
+      },
+      {
+        "title": {
+          "kaa": "Pútin sheshimlerdi qosamız.",
+          "uz": "Butun yechimlarni qo‘shamiz.",
+          "ru": "Складываем целые решения."
+        },
+        "calc": "−1 + 0 + 1 + 2 + 3 + 4 + 5 + 6 = 20"
+      }
+    ]
+  },
+  "alg-5": {
+    "solutionSteps": [
+      {
+        "title": {
+          "kaa": "Qosındı formulasın jazamız.",
+          "uz": "Yig‘indi formulasini yozamiz.",
+          "ru": "Записываем формулу суммы."
+        },
+        "calc": "S₁₀ = (2a₁ + 9d)/2 · 10"
+      },
+      {
+        "title": {
+          "kaa": "Mánislerdi qoyıp esaplaymız.",
+          "uz": "Qiymatlarni qo‘yib hisoblaymiz.",
+          "ru": "Подставляем значения и считаем."
+        },
+        "calc": "S₁₀ = (2 · 4 + 9 · 3)/2 · 10 = 35 · 5 = 175"
+      }
+    ]
+  },
+  "alg-6": {
+    "solutionSteps": [
+      {
+        "title": {
+          "kaa": "Oń táreptiń shártin jazamız.",
+          "uz": "O‘ng tomonning shartini yozamiz.",
+          "ru": "Записываем условие для правой части."
+        },
+        "reason": {
+          "kaa": "Kvadrat koren teris bolmaydı.",
+          "uz": "Kvadrat ildiz manfiy bo‘lmaydi.",
+          "ru": "Квадратный корень не бывает отрицательным."
+        },
+        "calc": "x + 1 ≥ 0 ⇒ x ≥ −1"
+      },
+      {
+        "title": {
+          "kaa": "Eki tárepti kvadratqa kóteremiz.",
+          "uz": "Ikki tomonni kvadratga ko‘taramiz.",
+          "ru": "Возводим обе части в квадрат."
+        },
+        "calc": "x + 7 = x² + 2x + 1 ⇒ x² + x − 6 = 0"
+      },
+      {
+        "title": {
+          "kaa": "Kvadrat teńlemeni sheshemiz.",
+          "uz": "Kvadrat tenglamani yechamiz.",
+          "ru": "Решаем квадратное уравнение."
+        },
+        "reason": {
+          "kaa": "x = −3 shártke sáykes emes, ol bóten koren.",
+          "uz": "x = −3 shartga mos emas, u chet ildiz.",
+          "ru": "x = −3 не удовлетворяет условию, это посторонний корень."
+        },
+        "calc": "x₁ = 2, x₂ = −3"
+      },
+      {
+        "title": {
+          "kaa": "Tekseremiz.",
+          "uz": "Tekshiramiz.",
+          "ru": "Проверяем."
+        },
+        "calc": "√(2 + 7) = √9 = 3, 2 + 1 = 3"
+      }
+    ]
+  },
+  "ana-1": {
+    "figures": {
+      "g": {
+        "alt": {
+          "kaa": "y = x³ − 3x² + 5 funkciyasınıń [−1; 3] kesindisindegi grafigi.",
+          "uz": "y = x³ − 3x² + 5 funksiyaning [−1; 3] kesmadagi grafigi.",
+          "ru": "График функции y = x³ − 3x² + 5 на отрезке [−1; 3]."
+        },
+        "points": {
+          "O": [
+            0,
+            0
+          ],
+          "1": [
+            0,
+            1
+          ],
+          "A": [
+            -1,
+            1
+          ],
+          "B": [
+            0,
+            5
+          ],
+          "C": [
+            2,
+            1
+          ],
+          "D": [
+            3,
+            5
+          ]
+        },
+        "names": {
+          "A": 150,
+          "B": 35,
+          "C": 270,
+          "D": 20,
+          "1": 315
+        },
+        "elements": [
+          {
+            "id": "axes",
+            "axes": [
+              -2,
+              4,
+              -1,
+              6.5
+            ],
+            "xs": [
+              -1,
+              2,
+              3
+            ]
+          },
+          {
+            "id": "one",
+            "points": [
+              "1"
+            ]
+          },
+          {
+            "id": "f",
+            "curve": [
+              5,
+              0,
+              -3,
+              1
+            ],
+            "from": -1,
+            "to": 3
+          },
+          {
+            "id": "low",
+            "line": [
+              "A",
+              "C"
+            ],
+            "dashed": true
+          },
+          {
+            "id": "pA,B,C,D",
+            "points": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ]
+          }
+        ]
+      }
+    },
+    "solutionSteps": [
+      {
+        "title": {
+          "kaa": "Kritik noqatlardı tabamız.",
+          "uz": "Kritik nuqtalarni topamiz.",
+          "ru": "Находим критические точки."
+        },
+        "calc": "f′(x) = 3x² − 6x = 3x(x − 2) = 0 ⇒ x₁ = 0, x₂ = 2"
+      },
+      {
+        "title": {
+          "kaa": "Kritik noqatlarda hám kesindiniń ushlarında mánislerdi esaplaymız.",
+          "uz": "Kritik nuqtalarda va kesmaning uchlarida qiymatlarni hisoblaymiz.",
+          "ru": "Считаем значения в критических точках и на концах отрезка."
+        },
+        "calc": "f(−1) = 1, f(0) = 5, f(2) = 1, f(3) = 5",
+        "figure": "g",
+        "mark": [
+          "axes",
+          "f",
+          "pA,B,C,D"
+        ]
+      },
+      {
+        "title": {
+          "kaa": "Eń kishisin tańlaymız.",
+          "uz": "Eng kichigini tanlaymiz.",
+          "ru": "Выбираем наименьшее."
+        },
+        "reason": {
+          "kaa": "Eń kishi mánis eki noqatta alınadı: x = −1 hám x = 2.",
+          "uz": "Eng kichik qiymat ikki nuqtada qabul qilinadi: x = −1 va x = 2.",
+          "ru": "Наименьшее значение достигается в двух точках: x = −1 и x = 2."
+        },
+        "calc": "1 < 5",
+        "figure": "g",
+        "add": [
+          "low"
+        ],
+        "mark": [
+          "low",
+          "pA,B,C,D"
+        ]
+      }
+    ]
+  },
+  "ana-2": {
+    "solutionSteps": [
+      {
+        "title": {
+          "kaa": "Dáslepki funkciyanı tabamız.",
+          "uz": "Boshlang‘ich funksiyani topamiz.",
+          "ru": "Находим первообразную."
+        },
+        "reason": {
+          "kaa": "xⁿ tiń dáslepki funkciyası: xⁿ⁺¹/(n + 1).",
+          "uz": "xⁿ ning boshlang‘ich funksiyasi: xⁿ⁺¹/(n + 1).",
+          "ru": "Первообразная для xⁿ: xⁿ⁺¹/(n + 1)."
+        },
+        "calc": "F(x) = x³ + x²"
+      },
+      {
+        "title": {
+          "kaa": "Nyuton-Leybnic formulasın qollanamız.",
+          "uz": "Nyuton-Leybnits formulasini qo‘llaymiz.",
+          "ru": "Применяем формулу Ньютона — Лейбница."
+        },
+        "calc": "F(2) − F(0) = (8 + 4) − 0 = 12"
+      }
+    ]
+  },
+  "ana-3": {
+    "solutionSteps": [
+      {
+        "title": {
+          "kaa": "Logarifmniń shártin jazamız.",
+          "uz": "Logarifmning shartini yozamiz.",
+          "ru": "Записываем условие для логарифма."
+        },
+        "reason": {
+          "kaa": "Logarifm tek oń sanlar ushın anıqlanǵan.",
+          "uz": "Logarifm faqat musbat sonlar uchun aniqlangan.",
+          "ru": "Логарифм определён только для положительных чисел."
+        },
+        "calc": "2x − 6 > 0"
+      },
+      {
+        "title": {
+          "kaa": "Teńsizlikti sheshemiz.",
+          "uz": "Tengsizlikni yechamiz.",
+          "ru": "Решаем неравенство."
+        },
+        "calc": "2x > 6 ⇒ x > 3 ⇒ x ∈ (3; +∞)"
+      }
+    ]
+  },
+  "ana-4": {
+    "figures": {
+      "g": {
+        "alt": {
+          "kaa": "y = x² − 4x + 5 parabolası hám oǵan (3; 2) noqatındaǵı urınba.",
+          "uz": "y = x² − 4x + 5 parabola va unga (3; 2) nuqtadagi urinma.",
+          "ru": "Парабола y = x² − 4x + 5 и касательная к ней в точке (3; 2)."
+        },
+        "points": {
+          "O": [
+            0,
+            0
+          ],
+          "A": [
+            3,
+            2
+          ]
+        },
+        "names": {
+          "A": 330
+        },
+        "elements": [
+          {
+            "id": "axes",
+            "axes": [
+              -0.8,
+              5.2,
+              -0.9,
+              5.8
+            ],
+            "xs": [
+              3
+            ],
+            "ys": [
+              2
+            ]
+          },
+          {
+            "id": "par",
+            "curve": [
+              5,
+              -4,
+              1
+            ],
+            "from": 0,
+            "to": 4
+          },
+          {
+            "id": "tan",
+            "curve": [
+              -4,
+              2
+            ],
+            "from": "8/5",
+            "to": "47/10"
+          },
+          {
+            "id": "pA",
+            "points": [
+              "A"
+            ]
+          }
+        ]
+      }
+    },
+    "solutionSteps": [
+      {
+        "title": {
+          "kaa": "Tuwındınıń geometriyalıq mánisin qollanamız.",
+          "uz": "Hosilaning geometrik ma’nosini qo‘llaymiz.",
+          "ru": "Используем геометрический смысл производной."
+        },
+        "reason": {
+          "kaa": "Urınbanıń múyeshlik koefficienti tuwındınıń usı noqattaǵı mánisine teń.",
+          "uz": "Urinmaning burchak koeffitsienti hosilaning shu nuqtadagi qiymatiga teng.",
+          "ru": "Угловой коэффициент касательной равен значению производной в этой точке."
+        },
+        "calc": "k = y′(x₀)",
+        "figure": "g",
+        "mark": [
+          "par",
+          "tan",
+          "pA",
+          "axes"
+        ]
+      },
+      {
+        "title": {
+          "kaa": "Tuwındını tabamız.",
+          "uz": "Hosilani topamiz.",
+          "ru": "Находим производную."
+        },
+        "calc": "y′(x) = 2x − 4"
+      },
+      {
+        "title": {
+          "kaa": "x₀ = 3 ti qoyamız.",
+          "uz": "x₀ = 3 ni qo‘yamiz.",
+          "ru": "Подставляем x₀ = 3."
+        },
+        "calc": "k = 2 · 3 − 4 = 2",
+        "figure": "g",
+        "mark": [
+          "tan",
+          "pA"
+        ]
+      }
+    ]
+  },
+  "ana-5": {
+    "solutionSteps": [
+      {
+        "title": {
+          "kaa": "Anıqsızlıqtı kóremiz.",
+          "uz": "Noaniqlikni ko‘ramiz.",
+          "ru": "Замечаем неопределённость."
+        },
+        "reason": {
+          "kaa": "x = 2 de alımı da, bólimi de 0 ge teń, sonlıqtan aldın bólshekti ápiwayılastıramız.",
+          "uz": "x = 2 da surat ham, maxraj ham 0 ga teng, shuning uchun avval kasrni soddalashtiramiz.",
+          "ru": "При x = 2 и числитель, и знаменатель равны 0, поэтому сначала упрощаем дробь."
+        },
+        "calc": "2² − 4 = 0, 2 − 2 = 0"
+      },
+      {
+        "title": {
+          "kaa": "Kóbeytiwshilerge ajıratıp, qısqartamız.",
+          "uz": "Ko‘paytuvchilarga ajratib, qisqartiramiz.",
+          "ru": "Раскладываем на множители и сокращаем."
+        },
+        "reason": {
+          "kaa": "Shekte x tek 2 ge jaqınlaydı, x ≠ 2, sonlıqtan qısqartıwǵa boladı.",
+          "uz": "Limitda x faqat 2 ga yaqinlashadi, x ≠ 2, shuning uchun qisqartirish mumkin.",
+          "ru": "В пределе x лишь приближается к 2, x ≠ 2, поэтому сокращать можно."
+        },
+        "calc": "(x − 2)(x + 2)/(x − 2) = x + 2"
+      },
+      {
+        "title": {
+          "kaa": "Shekti esaplaymız.",
+          "uz": "Limitni hisoblaymiz.",
+          "ru": "Вычисляем предел."
+        },
+        "calc": "$\\lim_{x \\to 2} (x + 2) = 4$"
+      }
+    ]
+  },
+  "ana-6": {
+    "solutionSteps": [
+      {
+        "title": {
+          "kaa": "Kóbeymeniń tuwındısı qaǵıydasın qollanamız.",
+          "uz": "Ko‘paytmaning hosilasi qoidasini qo‘llaymiz.",
+          "ru": "Применяем правило производной произведения."
+        },
+        "reason": {
+          "kaa": "(uv)′ = u′v + uv′, bul jerde u = e^(2x), u′ = 2e^(2x), v = x, v′ = 1.",
+          "uz": "(uv)′ = u′v + uv′, bu yerda u = e^(2x), u′ = 2e^(2x), v = x, v′ = 1.",
+          "ru": "(uv)′ = u′v + uv′, где u = e^(2x), u′ = 2e^(2x), v = x, v′ = 1."
+        },
+        "calc": "$y'(x) = 2x \\cdot e^{2x} + e^{2x} = e^{2x}(2x + 1)$"
+      },
+      {
+        "title": {
+          "kaa": "x = 0 di qoyamız.",
+          "uz": "x = 0 ni qo‘yamiz.",
+          "ru": "Подставляем x = 0."
+        },
+        "calc": "$y'(0) = e^0 \\cdot (0 + 1) = 1$"
+      }
+    ]
+  },
+  "geo-1": {
+    "figures": {
+      "g": {
+        "alt": {
+          "kaa": "ABC úshmúyeshligi: AB = 13 sm, AC = 14 sm, BC = 15 sm.",
+          "uz": "ABC uchburchak: AB = 13 sm, AC = 14 sm, BC = 15 sm.",
+          "ru": "Треугольник ABC: AB = 13 см, AC = 14 см, BC = 15 см."
+        },
+        "points": {
+          "A": [
+            0,
+            0
+          ],
+          "B": [
+            5,
+            12
+          ],
+          "C": [
+            14,
+            0
+          ],
+          "H": [
+            5,
+            0
+          ]
+        },
+        "names": {
+          "H": 270
+        },
+        "elements": [
+          {
+            "id": "aABC",
+            "area": [
+              "A",
+              "B",
+              "C"
+            ]
+          },
+          {
+            "id": "AB",
+            "line": [
+              "A",
+              "B"
+            ],
+            "label": {
+              "kaa": "13 sm",
+              "uz": "13 sm",
+              "ru": "13 см"
+            }
+          },
+          {
+            "id": "BC",
+            "line": [
+              "B",
+              "C"
+            ],
+            "label": {
+              "kaa": "15 sm",
+              "uz": "15 sm",
+              "ru": "15 см"
+            }
+          },
+          {
+            "id": "AC",
+            "line": [
+              "A",
+              "C"
+            ],
+            "label": {
+              "kaa": "14 sm",
+              "uz": "14 sm",
+              "ru": "14 см"
+            }
+          },
+          {
+            "id": "BH",
+            "line": [
+              "B",
+              "H"
+            ],
+            "dashed": true
+          },
+          {
+            "id": "^BHC",
+            "angle": [
+              "B",
+              "H",
+              "C"
+            ]
+          },
+          {
+            "id": "pABC",
+            "points": [
+              "A",
+              "B",
+              "C"
+            ]
+          },
+          {
+            "id": "pH",
+            "points": [
+              "H"
+            ]
+          }
+        ]
+      }
+    },
+    "solutionSteps": [
+      {
+        "title": {
+          "kaa": "Yarım perimetrdi tabamız.",
+          "uz": "Yarim perimetrni topamiz.",
+          "ru": "Находим полупериметр."
+        },
+        "calc": "p = (13 + 14 + 15)/2 = 21",
+        "figure": "g",
+        "mark": [
+          "AB",
+          "BC",
+          "AC"
+        ]
+      },
+      {
+        "title": {
+          "kaa": "Geron formulasın qollanamız.",
+          "uz": "Geron formulasini qo‘llaymiz.",
+          "ru": "Применяем формулу Герона."
+        },
+        "reason": {
+          "kaa": "S = √(p(p − a)(p − b)(p − c)).",
+          "uz": "S = √(p(p − a)(p − b)(p − c)).",
+          "ru": "S = √(p(p − a)(p − b)(p − c))."
+        },
+        "calc": "S = √(21 · 8 · 7 · 6) = √7056 = 84",
+        "figure": "g",
+        "add": [
+          "aABC"
+        ],
+        "mark": [
+          "aABC"
+        ]
+      },
+      {
+        "title": {
+          "kaa": "Biyiklik arqalı tekseremiz.",
+          "uz": "Balandlik orqali tekshiramiz.",
+          "ru": "Проверяем через высоту."
+        },
+        "reason": {
+          "kaa": "BH biyikligi AC nı 5 sm hám 9 sm ge bóledi.",
+          "uz": "BH balandlik AC ni 5 sm va 9 sm ga bo‘ladi.",
+          "ru": "Высота BH делит AC на 5 см и 9 см."
+        },
+        "calc": "BH = √(13² − 5²) = 12, S = 1/2 · 14 · 12 = 84",
+        "figure": "g",
+        "add": [
+          "BH",
+          "^BHC",
+          "pH"
+        ],
+        "mark": [
+          "BH",
+          "^BHC",
+          "pH"
+        ]
+      }
+    ]
+  },
+  "geo-2": {
+    "figures": {
+      "g": {
+        "alt": {
+          "kaa": "Radiusı 10 sm bolǵan sheńberge ishley sızılǵan ABC úshmúyeshligi, A múyeshi 60°.",
+          "uz": "Radiusi 10 sm bo‘lgan aylanaga ichki chizilgan ABC uchburchak, A burchagi 60°.",
+          "ru": "Треугольник ABC, вписанный в окружность радиуса 10 см, угол A равен 60°."
+        },
+        "points": {
+          "O": [
+            0,
+            0
+          ],
+          "A": [
+            -6,
+            8
+          ],
+          "B": [
+            "−5√3",
+            -5
+          ],
+          "C": [
+            "5√3",
+            -5
+          ]
+        },
+        "names": {
+          "O": 120
+        },
+        "elements": [
+          {
+            "id": "cO",
+            "circle": "O",
+            "radius": 10
+          },
+          {
+            "id": "AB",
+            "line": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "AC",
+            "line": [
+              "A",
+              "C"
+            ]
+          },
+          {
+            "id": "BC",
+            "line": [
+              "B",
+              "C"
+            ]
+          },
+          {
+            "id": "OB",
+            "line": [
+              "O",
+              "B"
+            ],
+            "dashed": true,
+            "label": {
+              "kaa": "10 sm",
+              "uz": "10 sm",
+              "ru": "10 см"
+            }
+          },
+          {
+            "id": "^BAC",
+            "angle": [
+              "B",
+              "A",
+              "C"
+            ],
+            "label": "60°"
+          },
+          {
+            "id": "pABC",
+            "points": [
+              "A",
+              "B",
+              "C"
+            ]
+          },
+          {
+            "id": "pO",
+            "points": [
+              "O"
+            ]
+          }
+        ]
+      }
+    },
+    "solutionSteps": [
+      {
+        "title": {
+          "kaa": "Sinuslar teoremasın qollanamız.",
+          "uz": "Sinuslar teoremasini qo‘llaymiz.",
+          "ru": "Применяем теорему синусов."
+        },
+        "reason": {
+          "kaa": "Sheńberge ishley sızılǵan úshmúyeshlikte táreptiń qarsı múyesh sinusına qatnası 2R ge teń.",
+          "uz": "Aylanaga ichki chizilgan uchburchakda tomonning qarshi burchak sinusiga nisbati 2R ga teng.",
+          "ru": "Для треугольника, вписанного в окружность, отношение стороны к синусу противолежащего угла равно 2R."
+        },
+        "calc": "BC/sin 60° = 2R",
+        "figure": "g",
+        "mark": [
+          "BC",
+          "^BAC"
+        ]
+      },
+      {
+        "title": {
+          "kaa": "Mánislerdi qoyıp esaplaymız.",
+          "uz": "Qiymatlarni qo‘yib hisoblaymiz.",
+          "ru": "Подставляем значения и считаем."
+        },
+        "calc": "BC = 2 · 10 · √3/2 = 10√3",
+        "figure": "g",
+        "mark": [
+          "BC",
+          "OB"
+        ]
+      }
+    ]
+  },
+  "geo-3": {
+    "figures": {
+      "g": {
+        "alt": {
+          "kaa": "Teń qaptallı ABCD trapeciyası: tiykarları 8 sm hám 18 sm, biyikligi 12 sm.",
+          "uz": "Teng yonli ABCD trapetsiya: asoslari 8 sm va 18 sm, balandligi 12 sm.",
+          "ru": "Равнобедренная трапеция ABCD: основания 8 см и 18 см, высота 12 см."
+        },
+        "points": {
+          "A": [
+            0,
+            0
+          ],
+          "B": [
+            5,
+            12
+          ],
+          "C": [
+            13,
+            12
+          ],
+          "D": [
+            18,
+            0
+          ],
+          "H": [
+            5,
+            0
+          ]
+        },
+        "names": {
+          "H": 270
+        },
+        "elements": [
+          {
+            "id": "AB",
+            "line": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "BC",
+            "line": [
+              "B",
+              "C"
+            ],
+            "label": {
+              "kaa": "8 sm",
+              "uz": "8 sm",
+              "ru": "8 см"
+            }
+          },
+          {
+            "id": "CD",
+            "line": [
+              "C",
+              "D"
+            ]
+          },
+          {
+            "id": "AD",
+            "line": [
+              "A",
+              "D"
+            ],
+            "label": {
+              "kaa": "18 sm",
+              "uz": "18 sm",
+              "ru": "18 см"
+            }
+          },
+          {
+            "id": "BH",
+            "line": [
+              "B",
+              "H"
+            ],
+            "dashed": true,
+            "inside": true,
+            "label": {
+              "kaa": "12 sm",
+              "uz": "12 sm",
+              "ru": "12 см"
+            }
+          },
+          {
+            "id": "AH",
+            "line": [
+              "A",
+              "H"
+            ]
+          },
+          {
+            "id": "^BHA",
+            "angle": [
+              "B",
+              "H",
+              "A"
+            ]
+          },
+          {
+            "id": "pABCD",
+            "points": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ]
+          },
+          {
+            "id": "pH",
+            "points": [
+              "H"
+            ]
+          }
+        ]
+      }
+    },
+    "solutionSteps": [
+      {
+        "title": {
+          "kaa": "Biyiklik túsirip, AH kesindisin tabamız.",
+          "uz": "Balandlik tushirib, AH kesmani topamiz.",
+          "ru": "Проводим высоту и находим отрезок AH."
+        },
+        "reason": {
+          "kaa": "Trapeciya teń qaptallı, sonlıqtan tiykarlar ayırması teń ekige bólinedi.",
+          "uz": "Trapetsiya teng yonli, shuning uchun asoslar ayirmasi teng ikkiga bo‘linadi.",
+          "ru": "Трапеция равнобедренная, поэтому разность оснований делится пополам."
+        },
+        "calc": "AH = (18 − 8)/2 = 5",
+        "figure": "g",
+        "add": [
+          "BH",
+          "AH",
+          "^BHA",
+          "pH"
+        ],
+        "mark": [
+          "BH",
+          "AH",
+          "^BHA",
+          "pH"
+        ]
+      },
+      {
+        "title": {
+          "kaa": "Qaptal tárepti tabamız.",
+          "uz": "Yon tomonni topamiz.",
+          "ru": "Находим боковую сторону."
+        },
+        "reason": {
+          "kaa": "Pifagor teoreması: gipotenuzanıń kvadratı katetler kvadratlarınıń qosındısına teń.",
+          "uz": "Pifagor teoremasi: gipotenuzaning kvadrati katetlar kvadratlarining yig‘indisiga teng.",
+          "ru": "Теорема Пифагора: квадрат гипотенузы равен сумме квадратов катетов."
+        },
+        "calc": "AB = √(12² + 5²) = √169 = 13",
+        "figure": "g",
+        "mark": [
+          "AB",
+          "BH",
+          "AH"
+        ]
+      }
+    ]
+  },
+  "geo-4": {
+    "figures": {
+      "g": {
+        "alt": {
+          "kaa": "O noqatınan shıqqan a⃗ = (3; −4) hám b⃗ = (8; 6) vektorları.",
+          "uz": "O nuqtadan chiqqan a⃗ = (3; −4) va b⃗ = (8; 6) vektorlar.",
+          "ru": "Векторы a⃗ = (3; −4) и b⃗ = (8; 6), отложенные от точки O."
+        },
+        "points": {
+          "O": [
+            0,
+            0
+          ],
+          "A": [
+            3,
+            -4
+          ],
+          "B": [
+            8,
+            6
+          ]
+        },
+        "elements": [
+          {
+            "id": "axes",
+            "axes": [
+              -2,
+              10,
+              -5.5,
+              7.5
+            ],
+            "xs": [
+              3,
+              8
+            ],
+            "ys": [
+              -4,
+              6
+            ]
+          },
+          {
+            "id": "OA",
+            "line": [
+              "O",
+              "A"
+            ]
+          },
+          {
+            "id": "OB",
+            "line": [
+              "O",
+              "B"
+            ]
+          },
+          {
+            "id": "^AOB",
+            "angle": [
+              "A",
+              "O",
+              "B"
+            ]
+          },
+          {
+            "id": "pA,B",
+            "points": [
+              "A",
+              "B"
+            ]
+          }
+        ]
+      }
+    },
+    "solutionSteps": [
+      {
+        "title": {
+          "kaa": "Skalyar kóbeymeni tabamız.",
+          "uz": "Skalyar ko‘paytmani topamiz.",
+          "ru": "Находим скалярное произведение."
+        },
+        "calc": "3 · 8 + (−4) · 6 = 24 − 24 = 0",
+        "figure": "g",
+        "mark": [
+          "axes",
+          "OA",
+          "OB"
+        ]
+      },
+      {
+        "title": {
+          "kaa": "Múyeshti anıqlaymız.",
+          "uz": "Burchakni aniqlaymiz.",
+          "ru": "Определяем угол."
+        },
+        "reason": {
+          "kaa": "Nol emes vektorlardıń skalyar kóbeymesi 0 ge teń bolsa, olar perpendikulyar.",
+          "uz": "Noldan farqli vektorlarning skalyar ko‘paytmasi 0 ga teng bo‘lsa, ular perpendikulyar.",
+          "ru": "Если скалярное произведение ненулевых векторов равно 0, они перпендикулярны."
+        },
+        "calc": "cos φ = 0 ⇒ φ = 90°",
+        "figure": "g",
+        "add": [
+          "^AOB"
+        ],
+        "mark": [
+          "^AOB"
+        ]
+      }
+    ]
+  },
+  "geo-5": {
+    "figures": {
+      "g": {
+        "alt": {
+          "kaa": "Diagonalları 10 sm hám 24 sm bolǵan ABCD rombı.",
+          "uz": "Diagonallari 10 sm va 24 sm bo‘lgan ABCD romb.",
+          "ru": "Ромб ABCD с диагоналями 10 см и 24 см."
+        },
+        "points": {
+          "A": [
+            -12,
+            0
+          ],
+          "B": [
+            0,
+            5
+          ],
+          "C": [
+            12,
+            0
+          ],
+          "D": [
+            0,
+            -5
+          ],
+          "O": [
+            0,
+            0
+          ]
+        },
+        "names": {
+          "O": 315
+        },
+        "elements": [
+          {
+            "id": "aAOB",
+            "area": [
+              "A",
+              "O",
+              "B"
+            ]
+          },
+          {
+            "id": "ABCD",
+            "line": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "closed": true
+          },
+          {
+            "id": "AB",
+            "line": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "OA",
+            "line": [
+              "O",
+              "A"
+            ],
+            "label": {
+              "kaa": "12 sm",
+              "uz": "12 sm",
+              "ru": "12 см"
+            }
+          },
+          {
+            "id": "OB",
+            "line": [
+              "O",
+              "B"
+            ],
+            "label": {
+              "kaa": "5 sm",
+              "uz": "5 sm",
+              "ru": "5 см"
+            }
+          },
+          {
+            "id": "OC",
+            "line": [
+              "O",
+              "C"
+            ]
+          },
+          {
+            "id": "OD",
+            "line": [
+              "O",
+              "D"
+            ]
+          },
+          {
+            "id": "^AOB",
+            "angle": [
+              "A",
+              "O",
+              "B"
+            ]
+          },
+          {
+            "id": "pABCD",
+            "points": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ]
+          },
+          {
+            "id": "pO",
+            "points": [
+              "O"
+            ]
+          }
+        ]
+      }
+    },
+    "solutionSteps": [
+      {
+        "title": {
+          "kaa": "Diagonallardıń qásiyetin qollanamız.",
+          "uz": "Diagonallarning xossasini qo‘llaymiz.",
+          "ru": "Используем свойство диагоналей."
+        },
+        "reason": {
+          "kaa": "Rombtıń diagonalları perpendikulyar hám kesilisiw noqatında teń ekige bólinedi.",
+          "uz": "Rombning diagonallari perpendikulyar va kesishish nuqtasida teng ikkiga bo‘linadi.",
+          "ru": "Диагонали ромба перпендикулярны и точкой пересечения делятся пополам."
+        },
+        "calc": "OA = 24/2 = 12, OB = 10/2 = 5",
+        "figure": "g",
+        "mark": [
+          "OA",
+          "OB",
+          "^AOB"
+        ]
+      },
+      {
+        "title": {
+          "kaa": "Tárepin tabamız.",
+          "uz": "Tomonini topamiz.",
+          "ru": "Находим сторону."
+        },
+        "reason": {
+          "kaa": "Pifagor teoreması: gipotenuzanıń kvadratı katetler kvadratlarınıń qosındısına teń.",
+          "uz": "Pifagor teoremasi: gipotenuzaning kvadrati katetlar kvadratlarining yig‘indisiga teng.",
+          "ru": "Теорема Пифагора: квадрат гипотенузы равен сумме квадратов катетов."
+        },
+        "calc": "AB = √(12² + 5²) = √169 = 13",
+        "figure": "g",
+        "add": [
+          "aAOB"
+        ],
+        "mark": [
+          "aAOB",
+          "AB"
+        ]
+      },
+      {
+        "title": {
+          "kaa": "Perimetrdi tabamız.",
+          "uz": "Perimetrni topamiz.",
+          "ru": "Находим периметр."
+        },
+        "calc": "P = 4 · 13 = 52",
+        "figure": "g",
+        "mark": [
+          "ABCD"
+        ]
+      }
+    ]
+  },
+  "geo-6": {
+    "figures": {
+      "g": {
+        "alt": {
+          "kaa": "C múyeshi tuwrı bolǵan ABC úshmúyeshligi, CM medianası 7,5 sm.",
+          "uz": "C burchagi to‘g‘ri bo‘lgan ABC uchburchak, CM mediana 7,5 sm.",
+          "ru": "Треугольник ABC с прямым углом C, медиана CM равна 7,5 см."
+        },
+        "points": {
+          "A": [
+            "−15/2",
+            0
+          ],
+          "B": [
+            "15/2",
+            0
+          ],
+          "M": [
+            0,
+            0
+          ],
+          "C": [
+            -2.1,
+            7.2
+          ]
+        },
+        "names": {
+          "M": 270
+        },
+        "elements": [
+          {
+            "id": "cM",
+            "circle": "M",
+            "radius": 7.5
+          },
+          {
+            "id": "AC",
+            "line": [
+              "A",
+              "C"
+            ]
+          },
+          {
+            "id": "CB",
+            "line": [
+              "C",
+              "B"
+            ]
+          },
+          {
+            "id": "AM",
+            "line": [
+              "A",
+              "M"
+            ],
+            "ticks": 1
+          },
+          {
+            "id": "MB",
+            "line": [
+              "M",
+              "B"
+            ],
+            "ticks": 1
+          },
+          {
+            "id": "CM",
+            "line": [
+              "C",
+              "M"
+            ],
+            "label": {
+              "kaa": "7,5 sm",
+              "uz": "7,5 sm",
+              "ru": "7,5 см"
+            }
+          },
+          {
+            "id": "^ACB",
+            "angle": [
+              "A",
+              "C",
+              "B"
+            ]
+          },
+          {
+            "id": "pABC",
+            "points": [
+              "A",
+              "B",
+              "C"
+            ]
+          },
+          {
+            "id": "pM",
+            "points": [
+              "M"
+            ]
+          }
+        ]
+      }
+    },
+    "solutionSteps": [
+      {
+        "title": {
+          "kaa": "Mediananıń qásiyetin qollanamız.",
+          "uz": "Mediananing xossasini qo‘llaymiz.",
+          "ru": "Используем свойство медианы."
+        },
+        "reason": {
+          "kaa": "Tik múyeshli úshmúyeshlik diametri gipotenuza bolǵan sheńberge ishley sızıladı. Mediana — usı sheńberdiń radiusı.",
+          "uz": "To‘g‘ri burchakli uchburchak diametri gipotenuza bo‘lgan aylanaga ichki chiziladi. Mediana — shu aylananing radiusi.",
+          "ru": "Прямоугольный треугольник вписан в окружность, диаметр которой — гипотенуза. Медиана — радиус этой окружности."
+        },
+        "calc": "CM = AM = MB",
+        "figure": "g",
+        "add": [
+          "cM"
+        ],
+        "mark": [
+          "cM",
+          "CM",
+          "AM",
+          "MB"
+        ]
+      },
+      {
+        "title": {
+          "kaa": "Gipotenuzanı tabamız.",
+          "uz": "Gipotenuzani topamiz.",
+          "ru": "Находим гипотенузу."
+        },
+        "calc": "AB = 2 · 7,5 = 15",
+        "figure": "g",
+        "mark": [
+          "AM",
+          "MB"
+        ]
+      }
+    ]
+  },
+  "ste-1": {
+    "figures": {
+      "g": {
+        "alt": {
+          "kaa": "Qabırǵası a bolǵan ABCDA₁B₁C₁D₁ kubı.",
+          "uz": "Qirrasi a bo‘lgan ABCDA₁B₁C₁D₁ kub.",
+          "ru": "Куб ABCDA₁B₁C₁D₁ с ребром a."
+        },
+        "points": {
+          "A": [
+            "−5/2",
+            "5/2",
+            0
+          ],
+          "A₁": [
+            "−5/2",
+            "5/2",
+            5
+          ],
+          "B": [
+            "−5/2",
+            "−5/2",
+            0
+          ],
+          "B₁": [
+            "−5/2",
+            "−5/2",
+            5
+          ],
+          "C": [
+            "5/2",
+            "−5/2",
+            0
+          ],
+          "C₁": [
+            "5/2",
+            "−5/2",
+            5
+          ],
+          "D": [
+            "5/2",
+            "5/2",
+            0
+          ],
+          "D₁": [
+            "5/2",
+            "5/2",
+            5
+          ]
+        },
+        "view": {
+          "turn": 28,
+          "tilt": 20
+        },
+        "names": {
+          "A": 45,
+          "C₁": 90,
+          "A₁": 110
+        },
+        "elements": [
+          {
+            "id": "aBCC₁B₁",
+            "area": [
+              "B",
+              "C",
+              "C₁",
+              "B₁"
+            ]
+          },
+          {
+            "id": "BA",
+            "line": [
+              "B",
+              "A"
+            ],
+            "dashed": true
+          },
+          {
+            "id": "AD",
+            "line": [
+              "A",
+              "D"
+            ],
+            "dashed": true
+          },
+          {
+            "id": "AA₁",
+            "line": [
+              "A",
+              "A₁"
+            ],
+            "dashed": true
+          },
+          {
+            "id": "BC",
+            "line": [
+              "B",
+              "C"
+            ],
+            "label": "a"
+          },
+          {
+            "id": "CD",
+            "line": [
+              "C",
+              "D"
+            ]
+          },
+          {
+            "id": "BB₁",
+            "line": [
+              "B",
+              "B₁"
+            ]
+          },
+          {
+            "id": "CC₁",
+            "line": [
+              "C",
+              "C₁"
+            ]
+          },
+          {
+            "id": "DD₁",
+            "line": [
+              "D",
+              "D₁"
+            ]
+          },
+          {
+            "id": "A₁B₁C₁D₁",
+            "line": [
+              "A₁",
+              "B₁",
+              "C₁",
+              "D₁"
+            ],
+            "closed": true
+          },
+          {
+            "id": "pA,B,C,D,A₁,B₁,C₁,D₁",
+            "points": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "A₁",
+              "B₁",
+              "C₁",
+              "D₁"
+            ]
+          }
+        ]
+      }
+    },
+    "solutionSteps": [
+      {
+        "title": {
+          "kaa": "Kubtıń qabırǵasın tabamız.",
+          "uz": "Kubning qirrasini topamiz.",
+          "ru": "Находим ребро куба."
+        },
+        "reason": {
+          "kaa": "Kubtıń 6 birdey jaǵı bar, hár biriniń maydanı a².",
+          "uz": "Kubning 6 ta bir xil yog‘i bor, har birining yuzi a².",
+          "ru": "У куба 6 одинаковых граней, площадь каждой равна a²."
+        },
+        "calc": "6a² = 150 ⇒ a² = 25 ⇒ a = 5",
+        "figure": "g",
+        "add": [
+          "aBCC₁B₁"
+        ],
+        "mark": [
+          "aBCC₁B₁",
+          "BC"
+        ]
+      },
+      {
+        "title": {
+          "kaa": "Kólemdi tabamız.",
+          "uz": "Hajmni topamiz.",
+          "ru": "Находим объём."
+        },
+        "calc": "V = a³ = 5³ = 125",
+        "figure": "g",
+        "mark": [
+          "BC",
+          "CD",
+          "BB₁"
+        ]
+      }
+    ]
+  },
+  "ste-2": {
+    "figures": {
+      "g": {
+        "alt": {
+          "kaa": "Konus: radiusı 6 sm, biyikligi 8 sm.",
+          "uz": "Konus: radiusi 6 sm, balandligi 8 sm.",
+          "ru": "Конус: радиус 6 см, высота 8 см."
+        },
+        "points": {
+          "O": [
+            0,
+            0,
+            0
+          ],
+          "S": [
+            0,
+            0,
+            8
+          ],
+          "A": [
+            -6,
+            0,
+            0
+          ],
+          "B": [
+            6,
+            0,
+            0
+          ]
+        },
+        "view": {
+          "turn": 0,
+          "tilt": 14
+        },
+        "names": {
+          "O": 250,
+          "S": 90
+        },
+        "elements": [
+          {
+            "id": "aSOB",
+            "area": [
+              "S",
+              "O",
+              "B"
+            ]
+          },
+          {
+            "id": "fO",
+            "circle": "O",
+            "radius": 6,
+            "flat": true
+          },
+          {
+            "id": "SA",
+            "line": [
+              "S",
+              "A"
+            ]
+          },
+          {
+            "id": "SB",
+            "line": [
+              "S",
+              "B"
+            ]
+          },
+          {
+            "id": "SO",
+            "line": [
+              "S",
+              "O"
+            ],
+            "dashed": true,
+            "label": {
+              "kaa": "8 sm",
+              "uz": "8 sm",
+              "ru": "8 см"
+            }
+          },
+          {
+            "id": "OB",
+            "line": [
+              "O",
+              "B"
+            ],
+            "dashed": true,
+            "label": {
+              "kaa": "6 sm",
+              "uz": "6 sm",
+              "ru": "6 см"
+            }
+          },
+          {
+            "id": "pS",
+            "points": [
+              "S"
+            ]
+          },
+          {
+            "id": "pO",
+            "points": [
+              "O"
+            ]
+          },
+          {
+            "id": "pB",
+            "points": [
+              "B"
+            ]
+          }
+        ]
+      }
+    },
+    "solutionSteps": [
+      {
+        "title": {
+          "kaa": "Jasawshını tabamız.",
+          "uz": "Yasovchini topamiz.",
+          "ru": "Находим образующую."
+        },
+        "reason": {
+          "kaa": "SOB úshmúyeshligi tik múyeshli: SO ⊥ OB.",
+          "uz": "SOB uchburchak to‘g‘ri burchakli: SO ⊥ OB.",
+          "ru": "Треугольник SOB прямоугольный: SO ⊥ OB."
+        },
+        "calc": "l = √(6² + 8²) = √100 = 10",
+        "figure": "g",
+        "add": [
+          "aSOB"
+        ],
+        "mark": [
+          "aSOB",
+          "SO",
+          "OB",
+          "SB"
+        ]
+      },
+      {
+        "title": {
+          "kaa": "Qaptal betiniń maydanın tabamız.",
+          "uz": "Yon sirtining yuzini topamiz.",
+          "ru": "Находим площадь боковой поверхности."
+        },
+        "reason": {
+          "kaa": "Qaptal bettiń jayılması — radiusı l bolǵan sektor, doǵası 2πR.",
+          "uz": "Yon sirtning yoyilmasi — radiusi l bo‘lgan sektor, yoyi 2πR.",
+          "ru": "Развёртка боковой поверхности — сектор радиуса l с дугой 2πR."
+        },
+        "calc": "S = π · R · l = π · 6 · 10 = 60π",
+        "figure": "g",
+        "mark": [
+          "SB",
+          "fO"
+        ]
+      }
+    ]
+  },
+  "ste-3": {
+    "figures": {
+      "g": {
+        "alt": {
+          "kaa": "Durıs tórtmúyeshli piramida SABCD: tiykar tárepi 6 sm, biyikligi SO = 4 sm.",
+          "uz": "Muntazam to‘rtburchakli piramida SABCD: asos tomoni 6 sm, balandligi SO = 4 sm.",
+          "ru": "Правильная четырёхугольная пирамида SABCD: сторона основания 6 см, высота SO = 4 см."
+        },
+        "points": {
+          "A": [
+            -3,
+            3,
+            0
+          ],
+          "B": [
+            -3,
+            -3,
+            0
+          ],
+          "C": [
+            3,
+            -3,
+            0
+          ],
+          "D": [
+            3,
+            3,
+            0
+          ],
+          "S": [
+            0,
+            0,
+            4
+          ],
+          "O": [
+            0,
+            0,
+            0
+          ]
+        },
+        "view": {
+          "turn": 28,
+          "tilt": 20
+        },
+        "names": {
+          "S": 90,
+          "A": 135,
+          "O": 250
+        },
+        "elements": [
+          {
+            "id": "aABCD",
+            "area": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ]
+          },
+          {
+            "id": "BA",
+            "line": [
+              "B",
+              "A"
+            ],
+            "dashed": true
+          },
+          {
+            "id": "AD",
+            "line": [
+              "A",
+              "D"
+            ],
+            "dashed": true
+          },
+          {
+            "id": "SA",
+            "line": [
+              "S",
+              "A"
+            ],
+            "dashed": true
+          },
+          {
+            "id": "BC",
+            "line": [
+              "B",
+              "C"
+            ],
+            "label": {
+              "kaa": "6 sm",
+              "uz": "6 sm",
+              "ru": "6 см"
+            }
+          },
+          {
+            "id": "CD",
+            "line": [
+              "C",
+              "D"
+            ]
+          },
+          {
+            "id": "SB",
+            "line": [
+              "S",
+              "B"
+            ]
+          },
+          {
+            "id": "SC",
+            "line": [
+              "S",
+              "C"
+            ]
+          },
+          {
+            "id": "SD",
+            "line": [
+              "S",
+              "D"
+            ]
+          },
+          {
+            "id": "SO",
+            "line": [
+              "S",
+              "O"
+            ],
+            "dashed": true
+          },
+          {
+            "id": "pABCDS",
+            "points": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "S"
+            ]
+          },
+          {
+            "id": "pO",
+            "points": [
+              "O"
+            ]
+          }
+        ]
+      }
+    },
+    "solutionSteps": [
+      {
+        "title": {
+          "kaa": "Tiykarınıń maydanın tabamız.",
+          "uz": "Asosining yuzini topamiz.",
+          "ru": "Находим площадь основания."
+        },
+        "reason": {
+          "kaa": "Tiykarı — kvadrat.",
+          "uz": "Asosi — kvadrat.",
+          "ru": "Основание — квадрат."
+        },
+        "calc": "6² = 36",
+        "figure": "g",
+        "add": [
+          "aABCD"
+        ],
+        "mark": [
+          "aABCD"
+        ]
+      },
+      {
+        "title": {
+          "kaa": "Kólemdi tabamız.",
+          "uz": "Hajmni topamiz.",
+          "ru": "Находим объём."
+        },
+        "reason": {
+          "kaa": "Piramidanıń kólemi tiykarınıń maydanı menen biyikliginiń kóbeymesiniń úshten birine teń.",
+          "uz": "Piramidaning hajmi asosining yuzi bilan balandligi ko‘paytmasining uchdan biriga teng.",
+          "ru": "Объём пирамиды равен трети произведения площади основания на высоту."
+        },
+        "calc": "V = 1/3 · 36 · 4 = 48",
+        "figure": "g",
+        "mark": [
+          "SO",
+          "aABCD"
+        ]
+      }
+    ]
+  },
+  "ste-4": {
+    "solutionSteps": [
+      {
+        "title": {
+          "kaa": "Shar kóleminiń formulasın jazamız.",
+          "uz": "Shar hajmining formulasini yozamiz.",
+          "ru": "Записываем формулу объёма шара."
+        },
+        "calc": "V = 4/3 · π · R³"
+      },
+      {
+        "title": {
+          "kaa": "Radiustı 2R ge almastıramız.",
+          "uz": "Radiusni 2R ga almashtiramiz.",
+          "ru": "Заменяем радиус на 2R."
+        },
+        "reason": {
+          "kaa": "Radius 2 ese artsa, kólem 2³ ese artadı.",
+          "uz": "Radius 2 marta oshsa, hajm 2³ marta oshadi.",
+          "ru": "При увеличении радиуса в 2 раза объём растёт в 2³ раз."
+        },
+        "calc": "(2R)³ = 2³ · R³ = 8R³"
+      }
+    ]
+  },
+  "ste-5": {
+    "figures": {
+      "g": {
+        "alt": {
+          "kaa": "Cilindr: tiykar radiusı 4 sm, biyikligi 5 sm.",
+          "uz": "Silindr: asos radiusi 4 sm, balandligi 5 sm.",
+          "ru": "Цилиндр: радиус основания 4 см, высота 5 см."
+        },
+        "points": {
+          "O": [
+            0,
+            0,
+            0
+          ],
+          "P": [
+            0,
+            0,
+            5
+          ],
+          "A": [
+            -4,
+            0,
+            0
+          ],
+          "D": [
+            4,
+            0,
+            0
+          ],
+          "B": [
+            -4,
+            0,
+            5
+          ],
+          "C": [
+            4,
+            0,
+            5
+          ]
+        },
+        "view": {
+          "turn": 0,
+          "tilt": 16
+        },
+        "names": {
+          "O": 150
+        },
+        "elements": [
+          {
+            "id": "fO",
+            "circle": "O",
+            "radius": 4,
+            "flat": true
+          },
+          {
+            "id": "FP",
+            "circle": "P",
+            "radius": 4,
+            "flat": true,
+            "seen": true
+          },
+          {
+            "id": "AB",
+            "line": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "CD",
+            "line": [
+              "C",
+              "D"
+            ],
+            "label": {
+              "kaa": "5 sm",
+              "uz": "5 sm",
+              "ru": "5 см"
+            }
+          },
+          {
+            "id": "OD",
+            "line": [
+              "O",
+              "D"
+            ],
+            "dashed": true,
+            "label": {
+              "kaa": "4 sm",
+              "uz": "4 sm",
+              "ru": "4 см"
+            }
+          },
+          {
+            "id": "pO",
+            "points": [
+              "O"
+            ]
+          },
+          {
+            "id": "pD",
+            "points": [
+              "D"
+            ]
+          }
+        ]
+      }
+    },
+    "solutionSteps": [
+      {
+        "title": {
+          "kaa": "Tiykarınıń maydanın tabamız.",
+          "uz": "Asosining yuzini topamiz.",
+          "ru": "Находим площадь основания."
+        },
+        "reason": {
+          "kaa": "Tiykarı — dóńgelek.",
+          "uz": "Asosi — doira.",
+          "ru": "Основание — круг."
+        },
+        "calc": "π · 4² = 16π",
+        "figure": "g",
+        "mark": [
+          "fO",
+          "OD"
+        ]
+      },
+      {
+        "title": {
+          "kaa": "Kólemdi tabamız.",
+          "uz": "Hajmni topamiz.",
+          "ru": "Находим объём."
+        },
+        "calc": "V = 16π · 5 = 80π",
+        "figure": "g",
+        "mark": [
+          "CD"
+        ]
+      }
+    ]
+  },
+  "tri-1": {
+    "solutionSteps": [
+      {
+        "title": {
+          "kaa": "Tiykarǵı teńlikti qollanamız.",
+          "uz": "Asosiy ayniyatni qo‘llaymiz.",
+          "ru": "Применяем основное тождество."
+        },
+        "calc": "cos²α = 1 − sin²α = 1 − 9/25 = 16/25"
+      },
+      {
+        "title": {
+          "kaa": "Belgisin anıqlaymız.",
+          "uz": "Ishorasini aniqlaymiz.",
+          "ru": "Определяем знак."
+        },
+        "reason": {
+          "kaa": "α ∈ (π/2; π) — II sherek, bul jerde kosinus teris.",
+          "uz": "α ∈ (π/2; π) — II chorak, bu yerda kosinus manfiy.",
+          "ru": "α ∈ (π/2; π) — II четверть, косинус здесь отрицателен."
+        },
+        "calc": "cos α = −√(16/25) = −4/5"
+      }
+    ]
+  },
+  "tri-2": {
+    "solutionSteps": [
+      {
+        "title": {
+          "kaa": "Tiykarǵı teńlikti qollanamız.",
+          "uz": "Asosiy ayniyatni qo‘llaymiz.",
+          "ru": "Применяем основное тождество."
+        },
+        "reason": {
+          "kaa": "Ol qálegen múyesh ushın orınlı.",
+          "uz": "U istalgan burchak uchun o‘rinli.",
+          "ru": "Оно верно для любого угла."
+        },
+        "calc": "sin²15° + cos²15° = 1"
+      },
+      {
+        "title": {
+          "kaa": "Tangensti qosamız.",
+          "uz": "Tangensni qo‘shamiz.",
+          "ru": "Прибавляем тангенс."
+        },
+        "calc": "tg 45° = 1, 1 + 1 = 2"
+      }
+    ]
+  },
+  "tri-3": {
+    "figures": {
+      "unit": {
+        "alt": {
+          "kaa": "Birlik sheńber: π/6 hám 11π/6 noqatları.",
+          "uz": "Birlik aylana: π/6 va 11π/6 nuqtalar.",
+          "ru": "Единичная окружность: точки π/6 и 11π/6."
+        },
+        "points": {
+          "O": [
+            0,
+            0
+          ],
+          "π/6": [
+            "√3/2",
+            "1/2"
+          ],
+          "11π/6": [
+            "√3/2",
+            "−1/2"
+          ]
+        },
+        "names": {
+          "π/6": 35,
+          "11π/6": 320
+        },
+        "elements": [
+          {
+            "id": "axes",
+            "axes": [
+              -1.35,
+              1.45,
+              -1.3,
+              1.35
+            ]
+          },
+          {
+            "id": "cO",
+            "circle": "O",
+            "radius": 1
+          },
+          {
+            "id": "level",
+            "line": [
+              "π/6",
+              "11π/6"
+            ],
+            "dashed": true
+          },
+          {
+            "id": "two",
+            "points": [
+              "π/6",
+              "11π/6"
+            ]
+          }
+        ]
+      }
+    },
+    "solutionSteps": [
+      {
+        "title": {
+          "kaa": "Kosinustı tabamız.",
+          "uz": "Kosinusni topamiz.",
+          "ru": "Находим косинус."
+        },
+        "calc": "2 · cos x = √3 ⇒ cos x = √3/2"
+      },
+      {
+        "title": {
+          "kaa": "Korenlerdi sheńberde tabamız.",
+          "uz": "Ildizlarni aylanada topamiz.",
+          "ru": "Находим корни на окружности."
+        },
+        "reason": {
+          "kaa": "Kosinus — noqattıń abscissası. x = √3/2 tuwrısı sheńberdi eki noqatta kesedi, demek [0; 2π] de 2 koren bar.",
+          "uz": "Kosinus — nuqtaning abssissasi. x = √3/2 to‘g‘ri chiziq aylanani ikki nuqtada kesadi, demak [0; 2π] da 2 ta ildiz bor.",
+          "ru": "Косинус — абсцисса точки. Прямая x = √3/2 пересекает окружность в двух точках, значит на [0; 2π] два корня."
+        },
+        "calc": "x₁ = π/6, x₂ = 2π − π/6 = 11π/6",
+        "figure": "unit",
+        "add": [
+          "level",
+          "two"
+        ],
+        "mark": [
+          "level",
+          "two"
+        ]
+      }
+    ]
+  },
+  "tri-4": {
+    "solutionSteps": [
+      {
+        "title": {
+          "kaa": "Qos múyesh formulaların qollanamız.",
+          "uz": "Ikkilangan burchak formulalarini qo‘llaymiz.",
+          "ru": "Применяем формулы двойного угла."
+        },
+        "reason": {
+          "kaa": "cos 2α = 2cos²α − 1.",
+          "uz": "cos 2α = 2cos²α − 1.",
+          "ru": "cos 2α = 2cos²α − 1."
+        },
+        "calc": "sin 2α = 2 · sin α · cos α, 1 + cos 2α = 2cos²α"
+      },
+      {
+        "title": {
+          "kaa": "Qısqartamız.",
+          "uz": "Qisqartiramiz.",
+          "ru": "Сокращаем."
+        },
+        "reason": {
+          "kaa": "cos α ≠ 0.",
+          "uz": "cos α ≠ 0.",
+          "ru": "cos α ≠ 0."
+        },
+        "calc": "$\\frac{2\\sin\\alpha\\cos\\alpha}{2\\cos^2\\alpha} = \\frac{\\sin\\alpha}{\\cos\\alpha} = \\mathrm{tg}\\,\\alpha$"
+      }
+    ]
+  },
+  "tri-5": {
+    "solutionSteps": [
+      {
+        "title": {
+          "kaa": "Sinustıń mánisler oblastın jazamız.",
+          "uz": "Sinusning qiymatlar sohasini yozamiz.",
+          "ru": "Записываем множество значений синуса."
+        },
+        "reason": {
+          "kaa": "Argumenttiń 2x bolıwı mánisler oblastın ózgertpeydi.",
+          "uz": "Argumentning 2x bo‘lishi qiymatlar sohasini o‘zgartirmaydi.",
+          "ru": "Аргумент 2x не меняет множества значений."
+        },
+        "calc": "−1 ≤ sin 2x ≤ 1"
+      },
+      {
+        "title": {
+          "kaa": "3 ke kóbeytemiz.",
+          "uz": "3 ga ko‘paytiramiz.",
+          "ru": "Умножаем на 3."
+        },
+        "calc": "−3 ≤ 3 · sin 2x ≤ 3"
+      },
+      {
+        "title": {
+          "kaa": "1 di ayıramız.",
+          "uz": "1 ni ayiramiz.",
+          "ru": "Вычитаем 1."
+        },
+        "calc": "−4 ≤ y ≤ 2"
+      }
+    ]
+  },
+  "tri-6": {
+    "solutionSteps": [
+      {
+        "title": {
+          "kaa": "Hár bir mánisti tabamız.",
+          "uz": "Har bir qiymatni topamiz.",
+          "ru": "Находим каждое значение."
+        },
+        "reason": {
+          "kaa": "arcsin ushın múyesh [−π/2; π/2] de, arccos ushın [0; π] de alınadı.",
+          "uz": "arcsin uchun burchak [−π/2; π/2] da, arccos uchun [0; π] da olinadi.",
+          "ru": "Для arcsin угол берётся из [−π/2; π/2], для arccos — из [0; π]."
+        },
+        "calc": "arcsin(1/2) = π/6, arccos(1/2) = π/3"
+      },
+      {
+        "title": {
+          "kaa": "Qosamız.",
+          "uz": "Qo‘shamiz.",
+          "ru": "Складываем."
+        },
+        "reason": {
+          "kaa": "Ulıwma jaǵdayda da arcsin x + arccos x = π/2.",
+          "uz": "Umumiy holda ham arcsin x + arccos x = π/2.",
+          "ru": "И в общем случае arcsin x + arccos x = π/2."
+        },
+        "calc": "π/6 + π/3 = π/2"
+      }
+    ]
+  }
+}

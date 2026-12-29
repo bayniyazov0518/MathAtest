@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, ArrowRight, Check, ListChecks, Lock, Play, RotateCcw } from 'lucide-react';
 import type { DiscussionTopic, TeacherProfile, TestAttempt } from '../types';
-import { localize, type BankQuestion, type QuestionBank } from '../attestation/bank';
+import { localize, promptText, type BankQuestion, type QuestionBank } from '../attestation/bank';
 import {
   correctText,
   createSession,
@@ -16,7 +16,7 @@ import {
   type DiagnosticSession,
   type SectionResults,
 } from '../attestation/diagnostic';
-import { loadBanks } from '../attestation/loadBanks';
+import { loadBanks, loadStarterBank } from '../attestation/loadBanks';
 import {
   buildStages,
   isStageOpen,
@@ -28,12 +28,12 @@ import {
   type PracticePass,
 } from '../attestation/practice';
 import { SECTION_IDS, type SectionId } from '../attestation/spec2026';
-import { getStarterPracticeBank } from '../data/mathQuestionBank';
 import { useLanguage } from '../i18n/LanguageContext';
 import { fetchPracticePasses, savePracticePass } from '../services/firestoreService';
 import { AnswerInput, CARD, DraftBadge, ReviewCard } from './DiagnosticView';
 import { IconTile } from './IconTile';
 import { MathText } from './MathText';
+import { StatementFigure } from './SolutionSteps';
 
 /** The entry on the tests page. */
 export function PracticeCard({ onOpen }: { onOpen: () => void }) {
@@ -102,9 +102,9 @@ export function PracticeView({
 
   const load = useCallback(() => {
     setFailed(false);
-    Promise.all([loadBanks('practice'), loadBanks('diagnostic')]).then(
-      ([practice, diagnostic]) =>
-        setBanks({ practice: [getStarterPracticeBank(), ...practice], diagnostic }),
+    Promise.all([loadStarterBank(), loadBanks('practice'), loadBanks('diagnostic')]).then(
+      ([starter, practice, diagnostic]) =>
+        setBanks({ practice: [starter, ...practice], diagnostic }),
       () => setFailed(true)
     );
   }, []);
@@ -427,7 +427,7 @@ function StageView({
                 onAskInDiscussion(
                   SECTION_TOPIC[section],
                   `${t.diagnostic.sections[section]}: ${t.tests.discussionTopicSuffix}`,
-                  t.tests.discussionBodyTemplate(title, localize(q.prompt, lang), correctText(q, lang))
+                  t.tests.discussionBodyTemplate(title, promptText(q, lang), correctText(q, lang))
                 )
               }
             />
@@ -485,6 +485,7 @@ function StageView({
         <h2 className="text-lg font-extrabold text-heading leading-relaxed mb-6">
           <MathText>{localize(q.prompt, lang)}</MathText>
         </h2>
+        <StatementFigure question={q} />
         <AnswerInput
           key={q.id}
           question={q}

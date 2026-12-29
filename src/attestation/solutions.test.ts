@@ -1,0 +1,102 @@
+import assert from 'node:assert/strict';
+import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { test } from 'node:test';
+import { getStarterPracticeBank } from '../data/mathQuestionBank';
+import { localize, validateBanks, withSolutions, type QuestionBank } from './bank';
+import { layoutFigure } from './figure';
+
+const dir = join(import.meta.dirname, 'banks');
+const read = (path: string) => JSON.parse(readFileSync(path, 'utf8'));
+const starterSolutions = read(join(dir, '../../data/starterSolutions.json'));
+const banks: QuestionBank[] = [
+  withSolutions(getStarterPracticeBank(), starterSolutions),
+  ...readdirSync(dir).filter((name) => name.endsWith('.json')).map((name) => read(join(dir, name))),
+];
+const questions = banks.flatMap((bank) => bank.questions);
+
+/** Value of an expression that holds only numbers, or null when it has letters in it. */
+function valueOf(text: string): number | null {
+  const superscripts = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+  let s = text
+    .replace(/(\d+)!/g, (_, n) => String(Array.from({ length: Number(n) }, (_x, i) => i + 1).reduce((a, b) => a * b, 1)))
+    .replace(/(\d+)%/g, '($1/100)')
+    .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, (run) => `**${[...run].map((ch) => superscripts.indexOf(ch)).join('')}`)
+    .replace(/\^\(/g, '**(')
+    .replace(/(\d),(\d)/g, '$1.$2')
+    .replace(/log₂(\d+)/g, 'Math.log2($1)')
+    .replace(/log₃(\d+)/g, '(Math.log($1)/Math.log(3))')
+    .replace(/arcsin\(/g, 'Math.asin(')
+    .replace(/arccos\(/g, 'Math.acos(')
+    .replace(/(sin|cos|tg) (\d+)°/g, (_, f, n) => `Math.${f === 'tg' ? 'tan' : f}(${n}*Math.PI/180)`)
+    .replace(/(cos|sin) π/g, 'Math.$1(Math.PI)')
+    .replace(/(cos|sin) 0/g, 'Math.$1(0)')
+    .replace(/√(\d+)/g, 'Math.sqrt($1)')
+    .replace(/√\(/g, 'Math.sqrt(')
+    .replace(/π/g, 'Math.PI')
+    .replace(/−/g, '-')
+    .replace(/·/g, '*')
+    .replace(/ : /g, '/')
+    .replace(/([\d)])(?=Math|\()/g, '$1*')
+    .replace(/(Math\.\w+)\*\(/g, '$1(')
+    .replace(/log2\*\(/g, 'log2(');
+  if (/[^\d+\-*/(). ]/.test(s.replace(/Math\.(sqrt|log2?|asin|acos|sin|cos|tan|PI)/g, ''))) return null;
+  // JavaScript has no value for −3**2; the banks always bracket a negative base.
+  s = s.replace(/(^|[(+\-*/ ])-(\d+)\*\*/g, '$1-1*$2**');
+  try {
+    const value: unknown = new Function(`return ${s}`)();
+    return typeof value === 'number' ? value : null;
+  } catch {
+    return null;
+  }
+}
+
+test('the checker itself computes correctly', () => {
+  for (const [text, expected] of [
+    ['3 · √3/3', Math.sqrt(3)], ['1/3 · 25π · 5√3', (125 * Math.sqrt(3) * Math.PI) / 3], ['2³ − 3²', -1],
+    ['27^(2/3)', 9], ['√(6² − (2√3)²)', Math.sqrt(24)], ['1,2 · 0,8', 0.96], ['7!/2!', 2520], ['19/12 · 24/19', 2],
+  ] as const) {
+    assert.ok(Math.abs(valueOf(text)! - expected) < 1e-9, `${text} gave ${valueOf(text)}`);
+  }
+  assert.equal(valueOf('2x + 1'), null);
+});
+
+test('every numeric equality in the worked solutions holds', () => {
+  let checked = 0;
+  for (const q of questions) {
+    for (const step of q.solutionSteps ?? []) {
+      if (!step.calc) continue;
+      for (const lang of ['kaa', 'uz', 'ru'] as const) {
+        const calc = localize(step.calc, lang);
+        if (calc.includes('$')) continue;
+        for (const part of calc.split(/ ⇒ |, |: (?=x²)/)) {
+          const values = part.split(' = ').map(valueOf).filter((v) => v !== null);
+          for (let i = 1; i < values.length; i += 1) {
+            checked += 1;
+            assert.ok(Math.abs(values[i] - values[0]) < 1e-9 * Math.max(1, Math.abs(values[0])), `${q.id}: ${part}`);
+          }
+        }
+      }
+    }
+  }
+  assert.ok(checked > 400, `only ${checked} checked`);
+});
+
+test('every maths question has a worked solution, and all are valid together', () => {
+  assert.deepEqual(validateBanks(banks), []);
+  const pedagogical = ['standards', 'pedagogy', 'method'];
+  const without = questions.filter((q) => !q.solutionSteps && !pedagogical.includes(q.section));
+  assert.deepEqual(without.map((q) => q.id), []);
+  const ids = new Set(questions.map((q) => q.id));
+  for (const id of Object.keys(starterSolutions)) assert.ok(ids.has(id), `${id} has no question`);
+});
+
+test('every drawing can be laid out', () => {
+  for (const q of questions) {
+    for (const figure of Object.values(q.figures ?? {})) {
+      const { width, height, shapes } = layoutFigure(figure);
+      assert.ok(width > 0 && height > 0 && shapes.length > 0, q.id);
+      assert.doesNotMatch(JSON.stringify(shapes), /NaN|null/, q.id);
+    }
+  }
+});
