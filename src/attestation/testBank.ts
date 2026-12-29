@@ -1,8 +1,9 @@
 import type { AppLanguage } from '../i18n/types';
-import { getMathQuestionBank } from '../data/mathQuestionBank';
+import { getBuiltInTests } from '../data/mathQuestionBank';
 import { TRANSLATIONS } from '../i18n/translations';
 import type { CustomTest, MathQuestion } from '../types';
 import { localize, MAIN_FIGURE, type QuestionBank } from './bank';
+import { starterQuestions, type ContentEdits } from './contentEdits';
 import { SECTION_TOPIC } from './diagnostic';
 import { SECTION_IDS, type SectionId } from './spec2026';
 
@@ -18,11 +19,15 @@ function answerPlace(id: string): number {
 }
 
 /** The one-answer questions of the banks, in the order of the specification's sections. */
-export function pickableQuestions(banks: QuestionBank[], lang: AppLanguage): PickableQuestion[] {
+export function pickableQuestions(
+  banks: QuestionBank[],
+  lang: AppLanguage,
+  withHidden = false
+): PickableQuestion[] {
   const items = banks
     .flatMap((bank) => bank.questions)
     .flatMap((q): PickableQuestion[] => {
-      if (q.type !== 'Y1') return [];
+      if (q.type !== 'Y1' || (q.hidden && !withHidden)) return [];
       const correctIndex = answerPlace(q.id);
       const options = q.wrong.map((text) => localize(text, lang));
       options.splice(correctIndex, 0, localize(q.correct, lang));
@@ -46,11 +51,18 @@ export function pickableQuestions(banks: QuestionBank[], lang: AppLanguage): Pic
   return SECTION_IDS.flatMap((section) => items.filter((item) => item.section === section));
 }
 
-/** Every ready question by id, as the methodist's picker shows it in one language. */
-export function readyQuestions(banks: QuestionBank[], lang: AppLanguage): Map<string, MathQuestion> {
+/**
+ * Every ready question by id, as the methodist's picker shows it in one language. Deleted ones
+ * are included: a test published with them keeps them until the methodist takes them out.
+ */
+export function readyQuestions(
+  banks: QuestionBank[],
+  lang: AppLanguage,
+  edits: ContentEdits = {}
+): Map<string, MathQuestion> {
   const questions = [
-    ...getMathQuestionBank(lang),
-    ...pickableQuestions(banks, lang).map((item) => item.question),
+    ...starterQuestions(lang, edits),
+    ...pickableQuestions(banks, lang, true).map((item) => item.question),
   ];
   return new Map(questions.map((q) => [q.id, q]));
 }
@@ -65,9 +77,20 @@ export function testInLanguage(
   lang: AppLanguage
 ): CustomTest {
   const isDefault = Object.values(TRANSLATIONS).some((t) => t.methodist.defaultDesc === test.description);
+  // One of the app's own tests changed by an admin: a title or description left alone is still
+  // known in every language.
+  const own = test.id.startsWith('builtin-')
+    ? (['kaa', 'uz', 'ru'] as const).flatMap(
+        (code) => getBuiltInTests(code).find((item) => item.id === test.id) ?? []
+      )
+    : [];
+  const now = own[['kaa', 'uz', 'ru'].indexOf(lang)];
+  const untouched = (field: 'title' | 'description') =>
+    own.some((item) => item[field] === test[field]) ? now[field] : test[field];
   return {
     ...test,
-    description: isDefault ? TRANSLATIONS[lang].methodist.defaultDesc : test.description,
+    title: untouched('title'),
+    description: isDefault ? TRANSLATIONS[lang].methodist.defaultDesc : untouched('description'),
     questions: test.questions.map((q) => ready.get(q.id) ?? q),
   };
 }

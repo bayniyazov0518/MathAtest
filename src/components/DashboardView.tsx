@@ -27,6 +27,7 @@ import type { AppSection, CustomTest, MathTopic, TeacherProfile, TestAttempt } f
 import { ALL_TOPICS } from '../data/mathQuestionBank';
 import { ContestBanner } from './ContestBanner';
 import { IconTile } from './IconTile';
+import { questionCountOf } from '../utils/schedule';
 import { useLanguage } from '../i18n/LanguageContext';
 import {
   formatShortDay,
@@ -44,6 +45,8 @@ interface DashboardViewProps {
   canSeedDemo: boolean;
   seedingDemo: boolean;
   onSeedDemo: () => Promise<void>;
+  /** The start of the next scheduled contest, if there is one. */
+  contestStartsAt?: string;
   onStartTest: (test: CustomTest) => void;
   onNavigate: (section: AppSection) => void;
   onEditProfile: () => void;
@@ -67,6 +70,7 @@ export function DashboardView({
   canSeedDemo,
   seedingDemo,
   onSeedDemo,
+  contestStartsAt,
   onStartTest,
   onNavigate,
   onEditProfile,
@@ -202,7 +206,7 @@ export function DashboardView({
         )}
       </div>
 
-      <ContestBanner onPrepare={isMethodist ? undefined : () => onNavigate('tests')} />
+      <ContestBanner startsAt={contestStartsAt} onPrepare={isMethodist ? undefined : () => onNavigate('tests')} />
 
       {/* Optional one-time starter data seeder for Methodist */}
       {isMethodist && canSeedDemo && (
@@ -567,12 +571,7 @@ export function DashboardView({
             >
               <div>
                 <p className="text-xs text-muted">
-                  {item.cadence === 'daily'
-                    ? t.cadence.dailyLong
-                    : item.cadence === 'weekly'
-                      ? t.cadence.weeklyLong
-                      : t.cadence.fullLong}{' '}
-                  · {item.questions.length} {t.dashboard.questionsUnit} · {item.durationMin}{' '}
+                  {t.cadence[`${item.cadence}Long`]} · {questionCountOf(item)} {t.dashboard.questionsUnit} · {item.durationMin}{' '}
                   {t.dashboard.minUnit}
                 </p>
                 <h3 className="text-sm font-extrabold text-heading mt-1.5">{item.title}</h3>

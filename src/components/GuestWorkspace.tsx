@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'react';
 import { BookOpenCheck, Eye, LayoutDashboard } from 'lucide-react';
 import type { CustomTest } from '../types';
-import { getBuiltInTests } from '../data/mathQuestionBank';
+import { builtInTests } from '../attestation/contentEdits';
+import { useContentEdits } from '../attestation/editsStore';
 import { useLanguage } from '../i18n/LanguageContext';
 import { guestProfile } from '../utils/guest';
 import { AppShell } from './AppShell';
@@ -18,7 +19,8 @@ interface GuestWorkspaceProps {
 export function GuestWorkspace({ onSignIn, onExit, authError, signingIn }: GuestWorkspaceProps) {
   const { t, lang } = useLanguage();
   const [activeTest, setActiveTest] = useState<CustomTest | null>(null);
-  const tests = useMemo(() => getBuiltInTests(lang), [lang]);
+  const edits = useContentEdits();
+  const tests = useMemo(() => builtInTests(lang, edits), [lang, edits]);
   const profile = useMemo(() => guestProfile(t.guest.name), [t]);
 
   return (

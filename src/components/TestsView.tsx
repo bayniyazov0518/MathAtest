@@ -5,6 +5,7 @@ import {
   CheckCircle2,
   Clock,
   Flag,
+  Lock,
   MessageSquarePlus,
   Play,
   RotateCcw,
@@ -28,7 +29,9 @@ import { loadStarterBank } from '../attestation/loadBanks';
 import { DiagnosticCard, DiagnosticView } from './DiagnosticView';
 import { PracticeCard, PracticeView } from './PracticeView';
 import { MathText } from './MathText';
+import { ScheduleNote } from './ScheduleNote';
 import { SolutionSteps, TestFigure } from './SolutionSteps';
+import { deadlineOf, phaseOf, POINTS_FACTOR, questionCountOf } from '../utils/schedule';
 import { formatDuration, getReadinessStatus } from '../utils/dateUtils';
 import { isGuest } from '../utils/guest';
 import { submitTestAttempt } from '../services/firestoreService';
@@ -39,6 +42,8 @@ interface TestsViewProps {
   attempts: TestAttempt[];
   /** The test as it was chosen; choosing one, even the same again, starts it from the beginning. */
   activeTest: CustomTest | null;
+  /** Why the chosen test did not start. */
+  startError?: 'upcoming' | 'closed' | 'load' | null;
   onSelectTest: (test: CustomTest | null) => void;
   onAttemptSaved: () => Promise<void>;
   /** Left out for a guest, who has no forum. */
@@ -52,6 +57,7 @@ export function TestsView({
   tests,
   attempts,
   activeTest: chosenTest,
+  startError,
   onSelectTest,
   onAttemptSaved,
   onAskInDiscussion,
@@ -59,7 +65,14 @@ export function TestsView({
   const { t, lang } = useLanguage();
   const guest = isGuest(profile.uid);
   // The current version from the list, so a change of language reaches a test under way.
-  const current = (test: CustomTest) => tests.find((item) => item.id === test.id) ?? test;
+  // A test changed by the methodist meanwhile stays as it was started.
+  const current = (test: CustomTest) => {
+    const listed = tests.find((item) => item.id === test.id);
+    const same =
+      listed?.questions.length === test.questions.length &&
+      listed.questions.every((q, i) => q.id === test.questions[i].id);
+    return listed && same ? { ...listed, durationMin: test.durationMin } : test;
+  };
   const activeTest = chosenTest && current(chosenTest);
   const [cadenceFilter, setCadenceFilter] = useState<'all' | TestCadence>('all');
   const [topicFilter, setTopicFilter] = useState<TestTopicFilter>('all');
@@ -73,6 +86,8 @@ export function TestsView({
   const [flagged, setFlagged] = useState<Record<number, boolean>>({});
   const [secondsLeft, setSecondsLeft] = useState(0);
   const [startedAtMs, setStartedAtMs] = useState(0);
+  const [deadline, setDeadline] = useState<{ test: CustomTest; at: number } | null>(null);
+  const [submitFailed, setSubmitFailed] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [result, setResult] = useState<{
     scorePercent: number;
@@ -97,20 +112,31 @@ export function TestsView({
       setCurrentIdx(0);
       setAnswers({});
       setFlagged({});
-      setSecondsLeft(chosenTest.durationMin * 60);
-      setStartedAtMs(Date.now());
+      const startedAt = Date.now();
+      const at = deadlineOf(chosenTest, startedAt);
+      setSecondsLeft(Math.ceil((at - startedAt) / 1000));
+      setStartedAtMs(startedAt);
+      setDeadline({ test: chosenTest, at });
+      setSubmitFailed(false);
       setResult(null);
     }
   }, [chosenTest]);
 
   useEffect(() => {
-    if (!activeTest || result) return;
-    if (secondsLeft <= 0) return;
-    const timer = window.setInterval(() => {
-      setSecondsLeft((prev) => (prev > 0 ? prev - 1 : 0));
-    }, 1000);
+    if (!deadline || result) return;
+    // Measured against the clock, because browsers slow timers down in background tabs.
+    const timer = window.setInterval(
+      () => setSecondsLeft(Math.max(0, Math.ceil((deadline.at - Date.now()) / 1000))),
+      1000
+    );
     return () => window.clearInterval(timer);
-  }, [activeTest, result, secondsLeft]);
+  }, [deadline, result]);
+
+  // A scheduled test ends by itself, so that its closing time is the same for everyone.
+  useEffect(() => {
+    if (secondsLeft > 0 || result || !chosenTest || deadline?.test !== chosenTest) return;
+    if (chosenTest.opensAt || chosenTest.closesAt) void handleSubmitTest();
+  }, [secondsLeft, deadline, chosenTest]);
 
   const filteredTests = useMemo(() => {
     return tests.filter((item) => {
@@ -123,6 +149,7 @@ export function TestsView({
   const handleSubmitTest = async () => {
     if (!activeTest || submitting) return;
     setSubmitting(true);
+    setSubmitFailed(false);
     try {
       let correctCount = 0;
       const breakdown: TopicStatsMap = {};
@@ -159,6 +186,8 @@ export function TestsView({
         test: activeTest,
       });
       await onAttemptSaved();
+    } catch {
+      setSubmitFailed(true);
     } finally {
       setSubmitting(false);
     }
@@ -250,7 +279,7 @@ export function TestsView({
                 +
                 {Math.round(
                   result.scorePercent *
-                    (resultTest.cadence === 'full' ? 2 : resultTest.cadence === 'weekly' ? 1.5 : 1)
+                    POINTS_FACTOR[resultTest.cadence]
                 )}
               </p>
               <p className="text-xs text-muted mt-1.5">{t.tests.ratingAddedDesc}</p>
@@ -428,6 +457,12 @@ export function TestsView({
           </div>
         </div>
 
+        {submitFailed && (
+          <p role="alert" className="p-3.5 bg-bad-soft border border-bad-line rounded-lg text-sm text-bad">
+            {t.manage.submitError}
+          </p>
+        )}
+
         <div className="bg-surface border border-line rounded-xl shadow-sm p-4">
           <div className="flex flex-wrap gap-2">
             {activeTest.questions.map((item, idx) => {
@@ -599,6 +634,12 @@ export function TestsView({
         <p className="text-sm text-secondary mt-1">{t.tests.subtitle}</p>
       </div>
 
+      {startError && (
+        <p role="alert" className="p-3.5 bg-bad-soft border border-bad-line rounded-lg text-sm text-bad">
+          {t.manage.startErrors[startError]}
+        </p>
+      )}
+
       <DiagnosticCard
         uid={profile.uid}
         attempts={attempts}
@@ -613,6 +654,7 @@ export function TestsView({
               ['all', t.cadence.all],
               ['daily', t.cadence.daily],
               ['weekly', t.cadence.weekly],
+              ['monthly', t.cadence.monthly],
               ['full', t.cadence.full],
             ] as const
           ).map(([key, label]) => (
@@ -656,12 +698,7 @@ export function TestsView({
               <div>
                 <div className="flex items-center justify-between gap-2 text-xs text-muted">
                   <span>
-                    {item.cadence === 'daily'
-                      ? t.cadence.daily
-                      : item.cadence === 'weekly'
-                        ? t.cadence.weekly
-                        : t.cadence.full}{' '}
-                    · {item.isBuiltIn ? t.tests.builtInSource : t.tests.methodistSource}
+                    {t.cadence[item.cadence]} · {item.isBuiltIn ? t.tests.builtInSource : t.tests.methodistSource}
                   </span>
                   <span className="tabular-nums">
                     {item.durationMin} {t.dashboard.minUnit}
@@ -669,20 +706,32 @@ export function TestsView({
                 </div>
                 <h2 className="text-base font-extrabold text-heading mt-2">{item.title}</h2>
                 <p className="text-sm text-secondary mt-1.5 leading-relaxed">{item.description}</p>
+                <ScheduleNote test={item} />
               </div>
 
               <div className="pt-4 border-t border-line flex items-center justify-between gap-3">
                 <span className="text-xs tabular-nums text-muted">
-                  {item.questions.length} {t.dashboard.questionsUnit} ·{' '}
+                  {questionCountOf(item)} {t.dashboard.questionsUnit} ·{' '}
                   {item.topic === 'all' ? t.tests.mixedTopic : t.topicsShort[item.topic]}
                 </span>
                 <button
                   type="button"
+                  disabled={phaseOf(item) !== 'open'}
                   onClick={() => onSelectTest(item)}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-accent hover:bg-accent-hover rounded-lg transition-colors whitespace-nowrap shrink-0"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-accent hover:bg-accent-hover disabled:bg-subtle disabled:text-secondary rounded-lg transition-colors whitespace-nowrap shrink-0"
                 >
-                  <Play className="w-3.5 h-3.5" />
-                  {t.tests.startBtn}
+                  {phaseOf(item) === 'open' ? (
+                    <Play className="w-3.5 h-3.5" />
+                  ) : (
+                    <Lock className="w-3.5 h-3.5" />
+                  )}
+                  {
+                    {
+                      open: t.tests.startBtn,
+                      upcoming: t.manage.upcomingBtn,
+                      closed: t.manage.closedBtn,
+                    }[phaseOf(item)]
+                  }
                 </button>
               </div>
             </div>

@@ -1,3 +1,5 @@
+import { inTashkent } from '../utils/schedule';
+
 /**
  * The monthly contest. This is the only place to change its date:
  *
@@ -30,18 +32,6 @@ export function contestStart(startsAt: string | null, now: Date = new Date()): C
   const start = new Date(dayOnly ? `${startsAt}T00:00+05:00` : startsAt);
   if (Number.isNaN(start.getTime())) throw new Error(`Contest date is not valid: ${startsAt}`);
   if (now.getTime() >= start.getTime() + DAY_MS) return null;
-  const parts = new Intl.DateTimeFormat('en-GB', {
-    timeZone: 'Asia/Tashkent',
-    day: '2-digit',
-    month: '2-digit',
-    year: 'numeric',
-    hour: '2-digit',
-    minute: '2-digit',
-    hourCycle: 'h23',
-  }).formatToParts(start);
-  const get = (type: string) => parts.find((p) => p.type === type)?.value ?? '';
-  return {
-    date: `${get('day')}.${get('month')}.${get('year')}`,
-    time: dayOnly ? null : `${get('hour')}:${get('minute')}`,
-  };
+  const { date, time } = inTashkent(start);
+  return { date, time: dayOnly ? null : time };
 }

@@ -28,11 +28,13 @@ import type {
   CustomTest,
   DiscussionThread,
   DiscussionTopic,
+  MathQuestion,
   TeacherProfile,
   TestAttempt,
 } from './types';
 import { useTestsInLanguage } from './attestation/useTestsInLanguage';
-import { getBuiltInTests } from './data/mathQuestionBank';
+import { builtInTests } from './attestation/contentEdits';
+import { useContentEdits } from './attestation/editsStore';
 import {
   checkSeedStatus,
   correctStarterDiscussion,
@@ -42,6 +44,9 @@ import {
   seedStarterCohortData,
   updateOwnProfileDetails,
 } from './services/firestoreService';
+import { fetchTestQuestions, isPermissionError } from './services/manageService';
+import { phaseOf } from './utils/schedule';
+import { useNow } from './utils/useNow';
 import { correctProfile, correctQuestionTerms } from './utils/terminology';
 import { LanguageProvider, useLanguage } from './i18n/LanguageContext';
 import { ErrorBoundary } from './components/ErrorBoundary';
@@ -81,12 +86,23 @@ function KAAAtestWorkspace({
   const [profile, setProfile] = useState<TeacherProfile | null>(null);
   const [profiles, setProfiles] = useState<TeacherProfile[]>([]);
   const [publishedTests, setPublishedTests] = useState<CustomTest[]>([]);
-  const customTests = useTestsInLanguage(publishedTests, lang);
+  /** Questions of the scheduled tests opened so far; the tests themselves come without them. */
+  const [openedQuestions, setOpenedQuestions] = useState<Record<string, MathQuestion[]>>({});
+  const testsWithQuestions = useMemo(
+    () =>
+      publishedTests.map((test) =>
+        test.opensAt && openedQuestions[test.id] ? { ...test, questions: openedQuestions[test.id] } : test
+      ),
+    [publishedTests, openedQuestions]
+  );
+  const customTests = useTestsInLanguage(testsWithQuestions, lang);
+  const contentEdits = useContentEdits();
   const [attempts, setAttempts] = useState<TestAttempt[]>([]);
   const [discussions, setDiscussions] = useState<DiscussionThread[]>([]);
 
   const [section, setSection] = useState<AppSection>('dashboard');
   const [activeTest, setActiveTest] = useState<CustomTest | null>(null);
+  const [startError, setStartError] = useState<'upcoming' | 'closed' | 'load' | null>(null);
   const [showProfileModal, setShowProfileModal] = useState(false);
   const [canSeedDemo, setCanSeedDemo] = useState(false);
   const [seedingDemo, setSeedingDemo] = useState(false);
@@ -102,8 +118,16 @@ function KAAAtestWorkspace({
   );
 
   const allTests = useMemo(() => {
-    return [...customTests, ...getBuiltInTests(lang)];
-  }, [customTests, lang]);
+    const changed = new Set(customTests.map((test) => test.id));
+    return [...customTests, ...builtInTests(lang, contentEdits).filter((test) => !changed.has(test.id))];
+  }, [customTests, lang, contentEdits]);
+
+  const now = useNow(customTests.some((test) => test.opensAt || test.closesAt));
+  const openTests = allTests.filter((test) => phaseOf(test, now) === 'open');
+  const nextContest = customTests
+    .filter((test) => test.cadence === 'monthly' && phaseOf(test, now) === 'upcoming')
+    .map((test) => test.opensAt!.toMillis())
+    .sort((a, b) => a - b)[0];
 
   const authError =
     authErrorKey === 'load'
@@ -120,6 +144,7 @@ function KAAAtestWorkspace({
         setProfile(null);
         setProfiles([]);
         setPublishedTests([]);
+        setOpenedQuestions({});
         setAttempts([]);
         setDiscussions([]);
         setAuthReady(true);
@@ -259,9 +284,37 @@ function KAAAtestWorkspace({
     }
   };
 
+  const openTest = async (test: CustomTest | null) => {
+    setStartError(null);
+    if (!test) {
+      setActiveTest(null);
+      return;
+    }
+    const phase = phaseOf(test);
+    if (phase !== 'open') {
+      setActiveTest(null);
+      setStartError(phase);
+      return;
+    }
+    if (!test.opensAt) {
+      setActiveTest(test);
+      return;
+    }
+    try {
+      const questions = await fetchTestQuestions(test.id);
+      setOpenedQuestions((prev) => ({ ...prev, [test.id]: questions }));
+      setActiveTest({ ...test, questions });
+    } catch (error) {
+      console.error('Scheduled test was not opened', error);
+      setActiveTest(null);
+      // The rules go by the server's clock, which may be a little behind this one.
+      setStartError(isPermissionError(error) ? 'upcoming' : 'load');
+    }
+  };
+
   const handleStartTestFromAnywhere = (test: CustomTest) => {
-    setActiveTest(test);
     setSection('tests');
+    void openTest(test);
   };
 
   const handleAskInDiscussion = (topic: DiscussionTopic, title: string, body: string) => {
@@ -322,7 +375,7 @@ function KAAAtestWorkspace({
     },
   }));
 
-  const quickDailyTest = allTests.find((item) => item.cadence === 'daily') || allTests[0];
+  const quickDailyTest = openTests.find((item) => item.cadence === 'daily') || openTests[0];
   const isEmbedded = mode === 'embedded';
 
   return (
@@ -381,7 +434,8 @@ function KAAAtestWorkspace({
           profile={profile}
           profiles={profiles}
           attempts={attempts}
-          tests={allTests}
+          tests={openTests}
+          contestStartsAt={nextContest ? new Date(nextContest).toISOString() : undefined}
           isMethodist={isMethodist}
           canSeedDemo={canSeedDemo}
           seedingDemo={seedingDemo}
@@ -398,7 +452,8 @@ function KAAAtestWorkspace({
           tests={allTests}
           attempts={attempts}
           activeTest={activeTest}
-          onSelectTest={setActiveTest}
+          startError={startError}
+          onSelectTest={openTest}
           onAttemptSaved={reloadAttempts}
           onAskInDiscussion={handleAskInDiscussion}
         />

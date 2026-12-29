@@ -12,7 +12,7 @@ export type MathTopic =
 
 export type TestTopicFilter = 'all' | MathTopic;
 export type DiscussionTopic = MathTopic | 'general';
-export type TestCadence = 'daily' | 'weekly' | 'full';
+export type TestCadence = 'daily' | 'weekly' | 'monthly' | 'full';
 export type UserRole = 'teacher' | 'methodist';
 
 export interface TopicMetric {
@@ -66,7 +66,12 @@ export interface CustomTest {
   topic: TestTopicFilter;
   cadence: TestCadence;
   durationMin: number;
+  /** Empty while a scheduled test is not started: its questions are kept apart until it opens. */
   questions: MathQuestion[];
+  /** Set on a scheduled test, in place of its questions. */
+  questionCount?: number;
+  opensAt?: Timestamp;
+  closesAt?: Timestamp;
   authorId: string;
   cohortGroup: 'math-25';
   createdAt?: Timestamp;

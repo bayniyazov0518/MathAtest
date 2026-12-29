@@ -17,7 +17,9 @@ const PASS_SHARE = 0.7;
 export type StagePlans = Partial<Record<SectionId, string[][]>>;
 
 export interface Stage {
-  /** Place in the section, counted from 1. */
+  /** Place in the plan, counted from 1. Results are saved by it, so it never changes. */
+  place: number;
+  /** The number shown. It differs from the place once an admin has deleted an earlier task. */
   number: number;
   questions: BankQuestion[];
 }
@@ -49,7 +51,7 @@ export function neededToPass(total: number): number {
   return Math.round(total * PASS_SHARE);
 }
 
-/** Fills the planned tasks with their questions. */
+/** Fills the planned tasks with their questions; a task with none left is gone. */
 export function buildStages(
   banks: QuestionBank[],
   plans: StagePlans = stagePlans
@@ -57,21 +59,20 @@ export function buildStages(
   const byId = new Map(banks.flatMap((bank) => bank.questions).map((q) => [q.id, q]));
   const result: SectionStages = {};
   for (const section of SECTION_IDS) {
-    const stages = plans[section]?.map((ids, i) => ({
-      number: i + 1,
-      questions: ids.flatMap((id) => byId.get(id) ?? []),
-    }));
+    const stages = plans[section]
+      ?.map((ids, i) => ({
+        place: i + 1,
+        questions: ids.flatMap((id) => byId.get(id) ?? []).filter((q) => !q.hidden),
+      }))
+      .filter(({ questions }) => questions.length > 0)
+      .map((stage, i) => ({ ...stage, number: i + 1 }));
     if (stages?.length) result[section] = stages;
   }
   return result;
 }
 
-export function isPassed(progress: PracticeProgress, section: SectionId, number: number): boolean {
-  return number <= (progress[section] ?? 0);
-}
-
-export function isStageOpen(progress: PracticeProgress, section: SectionId, number: number): boolean {
-  return number <= (progress[section] ?? 0) + 1;
+export function isPassed(progress: PracticeProgress, section: SectionId, stage: Stage): boolean {
+  return stage.place <= (progress[section] ?? 0);
 }
 
 /** The task to do now; undefined when all are passed. */
@@ -80,7 +81,17 @@ export function nextStage(
   progress: PracticeProgress,
   section: SectionId
 ): Stage | undefined {
-  return stages.find(({ number }) => !isPassed(progress, section, number));
+  return stages.find((stage) => !isPassed(progress, section, stage));
+}
+
+/** Passed tasks stay open; of the others only the first one is. */
+export function isStageOpen(
+  stages: Stage[],
+  progress: PracticeProgress,
+  section: SectionId,
+  stage: Stage
+): boolean {
+  return isPassed(progress, section, stage) || nextStage(stages, progress, section) === stage;
 }
 
 /**

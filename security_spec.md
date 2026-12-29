@@ -9,6 +9,9 @@
 6. **Strict Schema & Bounds**: Every string field enforces `.size()` limits, every ID validates against `^[a-zA-Z0-9_\-]+$`, and every `create` / `update` uses strict `hasAll` / `hasOnly` / `affectedKeys().hasOnly(...)` allowlists.
 7. **No Blanket List Reads**: Every `allow list` rule evaluates `resource.data` (e.g., `cohortGroup == 'math-25'` or `uid == request.auth.uid`) rather than delegating filtering to the client.
 
+8. **Scheduled Tests Stay Closed**: A `/tests/{testId}` document with `opensAt` never carries its questions. They are in `/testQuestions/{testId}`, which non-admins can read only once `opensAt <= request.time`. Attempts for a scheduled test are accepted until five minutes after its closing.
+9. **Content Edits**: Only admins write `/contentEdits/{id}`, the changes to the app's own questions and tests. Anyone may read them, guests included, because those questions are public in the app itself.
+
 ## 2. The "Dirty Dozen" Adversarial Payloads (Must Return PERMISSION_DENIED)
 1. **Role Escalation on Create**: Teacher creates `/profiles/u1` with `role: "methodist"`.
 2. **Role Escalation on Update**: Teacher updates `/profiles/u1` changing `role` to `"methodist"`.
