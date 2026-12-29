@@ -157,8 +157,8 @@ export function AnalyticsView({
     <div className="space-y-6">
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900 tracking-tight">{t.analytics.title}</h1>
-          <p className="text-sm text-slate-600 mt-1">{t.analytics.subtitle}</p>
+          <h1 className="text-[1.68rem] leading-tight font-extrabold text-heading tracking-tight">{t.analytics.title}</h1>
+          <p className="text-sm text-secondary mt-1">{t.analytics.subtitle}</p>
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
@@ -167,7 +167,7 @@ export function AnalyticsView({
               value={selectedTeacherId}
               onChange={(e) => setSelectedTeacherId(e.target.value)}
               aria-label={t.analytics.selectTeacherAria}
-              className="px-3.5 py-2 text-sm bg-white border border-slate-200 rounded-lg text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#0B3D91]/30 focus:border-[#0B3D91]"
+              className="px-3.5 py-2 text-sm bg-surface border border-line rounded-lg text-heading focus:outline-none focus:ring-2 focus:ring-accent-soft focus:border-accent"
             >
               <option value="cohort">{t.analytics.allTeachersOption}</option>
               {profiles.map((p) => (
@@ -181,7 +181,7 @@ export function AnalyticsView({
             type="button"
             onClick={exportCsv}
             disabled={filteredAttempts.length === 0}
-            className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 disabled:opacity-40 rounded-lg transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold text-secondary bg-surface border border-line hover:bg-page disabled:opacity-40 rounded-lg transition-colors whitespace-nowrap shrink-0"
           >
             <Download className="w-4 h-4" />
             {t.analytics.exportCsvBtn}
@@ -191,47 +191,47 @@ export function AnalyticsView({
 
       {/* KPI Summary */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-white border border-slate-200 rounded-xl p-5">
-          <p className="text-xs text-slate-500">{t.analytics.kpiCompleted}</p>
-          <p className="font-mono tabular-nums text-2xl font-semibold text-slate-900 mt-1">
+        <div className="bg-surface border border-line rounded-xl shadow-sm p-5">
+          <p className="text-xs text-muted">{t.analytics.kpiCompleted}</p>
+          <p className="tabular-nums text-[1.68rem] leading-tight font-extrabold text-accent-ink mt-1">
             {summary.count}
           </p>
         </div>
-        <div className="bg-white border border-slate-200 rounded-xl p-5">
-          <p className="text-xs text-slate-500">{t.analytics.kpiAvg}</p>
-          <p className="font-mono tabular-nums text-2xl font-semibold text-slate-900 mt-1">
+        <div className="bg-surface border border-line rounded-xl shadow-sm p-5">
+          <p className="text-xs text-muted">{t.analytics.kpiAvg}</p>
+          <p className="tabular-nums text-[1.68rem] leading-tight font-extrabold text-accent-ink mt-1">
             {summary.avg}%
           </p>
         </div>
-        <div className="bg-white border border-slate-200 rounded-xl p-5">
-          <p className="text-xs text-slate-500">{t.analytics.kpiPassed70}</p>
-          <p className="font-mono tabular-nums text-2xl font-semibold text-emerald-700 mt-1">
+        <div className="bg-surface border border-line rounded-xl shadow-sm p-5">
+          <p className="text-xs text-muted">{t.analytics.kpiPassed70}</p>
+          <p className="tabular-nums text-[1.68rem] leading-tight font-extrabold text-ok mt-1">
             {summary.passCount}
           </p>
         </div>
-        <div className="bg-white border border-slate-200 rounded-xl p-5">
-          <p className="text-xs text-slate-500">{t.analytics.kpiAvgTime}</p>
-          <p className="font-mono tabular-nums text-2xl font-semibold text-slate-900 mt-1">
+        <div className="bg-surface border border-line rounded-xl shadow-sm p-5">
+          <p className="text-xs text-muted">{t.analytics.kpiAvgTime}</p>
+          <p className="tabular-nums text-[1.68rem] leading-tight font-extrabold text-accent-ink mt-1">
             {formatDuration(summary.avgSec)}
           </p>
         </div>
       </div>
 
       {/* Interactive Chart Card */}
-      <div className="bg-white border border-slate-200 rounded-xl p-6">
+      <div className="bg-surface border border-line rounded-xl shadow-sm p-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
           <div>
-            <h2 className="text-base font-semibold text-slate-900">
+            <h2 className="text-base font-extrabold text-heading">
               {periodMode === 'daily'
                 ? t.analytics.chartDailyTitle
                 : periodMode === 'weekly'
                   ? t.analytics.chartWeeklyTitle
                   : t.analytics.chartTopicsTitle}
             </h2>
-            <p className="text-xs text-slate-500 mt-0.5">{t.analytics.chartSubtitle}</p>
+            <p className="text-xs text-muted mt-0.5">{t.analytics.chartSubtitle}</p>
           </div>
 
-          <div className="inline-flex items-center gap-1 p-1 bg-slate-100 rounded-lg self-start">
+          <div className="inline-flex flex-wrap items-center gap-1 p-[3px] bg-subtle border border-line rounded-[10px] self-start">
             {(
               [
                 ['daily', t.analytics.tabDaily],
@@ -243,10 +243,10 @@ export function AnalyticsView({
                 key={k}
                 type="button"
                 onClick={() => setPeriodMode(k)}
-                className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
+                className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap ${
                   periodMode === k
-                    ? 'bg-white text-slate-900 shadow-sm'
-                    : 'text-slate-600 hover:text-slate-900'
+                    ? 'bg-accent text-white shadow-sm'
+                    : 'text-secondary hover:text-heading'
                 }`}
               >
                 {lbl}
@@ -259,15 +259,15 @@ export function AnalyticsView({
           {periodMode === 'topics' ? (
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={topicSeries} margin={{ top: 10, right: 16, left: -12, bottom: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" vertical={false} />
-                <XAxis dataKey="topic" tick={{ fontSize: 12, fill: '#475569' }} axisLine={false} tickLine={false} />
-                <YAxis domain={[0, 100]} tick={{ fontSize: 12, fill: '#64748B' }} axisLine={false} tickLine={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="var(--border-color)" vertical={false} />
+                <XAxis dataKey="topic" tick={{ fontSize: 12, fill: 'var(--text-secondary)' }} axisLine={false} tickLine={false} />
+                <YAxis domain={[0, 100]} tick={{ fontSize: 12, fill: 'var(--text-muted)' }} axisLine={false} tickLine={false} />
                 <Tooltip
                   formatter={(value: unknown) => [`${value ?? 0}%`, t.analytics.tooltipMastery]}
-                  contentStyle={{ borderRadius: '8px', border: '1px solid #E2E8F0', fontSize: '12px' }}
+                  contentStyle={{ borderRadius: '8px', border: '1px solid var(--border-color)', background: 'var(--bg-surface)', color: 'var(--text-main)', fontSize: '12px' }}
                 />
-                <ReferenceLine y={70} stroke="#059669" strokeDasharray="4 4" />
-                <Bar dataKey="percent" fill="#0B3D91" radius={[6, 6, 0, 0]} maxBarSize={48} />
+                <ReferenceLine y={70} stroke="var(--teal-ink)" strokeDasharray="4 4" />
+                <Bar dataKey="percent" fill="var(--accent-fill)" radius={[6, 6, 0, 0]} maxBarSize={48} />
               </BarChart>
             </ResponsiveContainer>
           ) : (
@@ -276,21 +276,21 @@ export function AnalyticsView({
                 data={periodMode === 'daily' ? dailySeries : weeklySeries}
                 margin={{ top: 10, right: 16, left: -12, bottom: 0 }}
               >
-                <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" vertical={false} />
-                <XAxis dataKey="label" tick={{ fontSize: 12, fill: '#64748B' }} axisLine={false} tickLine={false} />
-                <YAxis domain={[0, 100]} tick={{ fontSize: 12, fill: '#64748B' }} axisLine={false} tickLine={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="var(--border-color)" vertical={false} />
+                <XAxis dataKey="label" tick={{ fontSize: 12, fill: 'var(--text-muted)' }} axisLine={false} tickLine={false} />
+                <YAxis domain={[0, 100]} tick={{ fontSize: 12, fill: 'var(--text-muted)' }} axisLine={false} tickLine={false} />
                 <Tooltip
                   formatter={(value: unknown) => [`${value ?? 0}%`, t.dashboard.tooltipAvgScore]}
-                  contentStyle={{ borderRadius: '8px', border: '1px solid #E2E8F0', fontSize: '12px' }}
+                  contentStyle={{ borderRadius: '8px', border: '1px solid var(--border-color)', background: 'var(--bg-surface)', color: 'var(--text-main)', fontSize: '12px' }}
                 />
-                <ReferenceLine y={70} stroke="#059669" strokeDasharray="4 4" />
+                <ReferenceLine y={70} stroke="var(--teal-ink)" strokeDasharray="4 4" />
                 <Line
                   type="monotone"
                   dataKey="score"
                   connectNulls
-                  stroke="#0B3D91"
+                  stroke="var(--accent-fill)"
                   strokeWidth={2.5}
-                  dot={{ r: 4, fill: '#0B3D91' }}
+                  dot={{ r: 4, fill: 'var(--accent-fill)' }}
                 />
               </LineChart>
             </ResponsiveContainer>
@@ -299,19 +299,19 @@ export function AnalyticsView({
       </div>
 
       {/* Attempt History Ledger Table */}
-      <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
-        <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
-          <h2 className="text-sm font-semibold text-slate-900">
+      <div className="bg-surface border border-line rounded-xl shadow-sm overflow-hidden">
+        <div className="px-6 py-4 border-b border-line flex items-center justify-between">
+          <h2 className="text-sm font-extrabold text-heading">
             {t.analytics.ledgerTitle} ({filteredAttempts.length})
           </h2>
-          <span className="text-xs text-slate-500">{t.analytics.ledgerSub}</span>
+          <span className="text-xs text-muted">{t.analytics.ledgerSub}</span>
         </div>
 
         {filteredAttempts.length > 0 ? (
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-slate-200 bg-slate-50/70 text-xs font-medium text-slate-500">
+                <tr className="border-b border-line bg-page text-xs font-medium text-muted">
                   <th className="py-2.5 px-5">{t.analytics.colDate}</th>
                   {isMethodist && <th className="py-2.5 px-4">{t.analytics.colTeacher}</th>}
                   <th className="py-2.5 px-4">{t.analytics.colTest}</th>
@@ -321,46 +321,46 @@ export function AnalyticsView({
                   <th className="py-2.5 px-5 text-right">{t.analytics.colResult}</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 text-sm">
+              <tbody className="divide-y divide-line text-sm">
                 {filteredAttempts.slice(0, 40).map((att) => {
                   const status = getReadinessStatus(att.scorePercent, t.readiness);
                   return (
-                    <tr key={att.id} className="hover:bg-slate-50/80 transition-colors">
-                      <td className="py-2.5 px-5 font-mono tabular-nums text-xs text-slate-600 whitespace-nowrap">
+                    <tr key={att.id} className="hover:bg-page transition-colors">
+                      <td className="py-2.5 px-5 tabular-nums text-xs text-secondary whitespace-nowrap">
                         {formatTimestamp(att.createdAt, t.discussions.nowLabel)}
                       </td>
                       {isMethodist && (
-                        <td className="py-2.5 px-4 font-medium text-slate-900 whitespace-nowrap">
+                        <td className="py-2.5 px-4 font-medium text-heading whitespace-nowrap">
                           {att.displayName}
                         </td>
                       )}
-                      <td className="py-2.5 px-4 text-slate-800 max-w-xs truncate">
+                      <td className="py-2.5 px-4 text-heading max-w-xs truncate">
                         {att.testTitle}
                       </td>
-                      <td className="py-2.5 px-4 text-xs text-slate-500 whitespace-nowrap">
+                      <td className="py-2.5 px-4 text-xs text-muted whitespace-nowrap">
                         {att.cadence === 'daily'
                           ? t.cadence.daily
                           : att.cadence === 'weekly'
                             ? t.cadence.weekly
                             : t.cadence.full}
                       </td>
-                      <td className="py-2.5 px-4 font-mono tabular-nums text-xs text-slate-700 text-right whitespace-nowrap">
+                      <td className="py-2.5 px-4 tabular-nums text-xs text-secondary text-right whitespace-nowrap">
                         {att.correctCount}/{att.totalCount}
                       </td>
-                      <td className="py-2.5 px-4 font-mono tabular-nums text-xs text-slate-600 text-right whitespace-nowrap">
+                      <td className="py-2.5 px-4 tabular-nums text-xs text-secondary text-right whitespace-nowrap">
                         {formatDuration(att.durationSec)}
                       </td>
                       <td className="py-2.5 px-5 text-right whitespace-nowrap">
-                        <span className="font-mono tabular-nums font-semibold text-slate-900 mr-2">
+                        <span className="tabular-nums font-semibold text-heading mr-2">
                           {att.scorePercent}%
                         </span>
                         <span
                           className={`text-xs font-medium ${
                             status.tone === 'emerald'
-                              ? 'text-emerald-700'
+                              ? 'text-ok'
                               : status.tone === 'amber'
-                                ? 'text-amber-700'
-                                : 'text-red-700'
+                                ? 'text-warn'
+                                : 'text-bad'
                           }`}
                         >
                           {status.shortLabel}
@@ -373,7 +373,7 @@ export function AnalyticsView({
             </table>
           </div>
         ) : (
-          <div className="p-10 text-center text-sm text-slate-500">{t.analytics.emptyLedger}</div>
+          <div className="p-10 text-center text-sm text-muted">{t.analytics.emptyLedger}</div>
         )}
       </div>
     </div>

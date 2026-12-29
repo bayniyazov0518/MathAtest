@@ -1,32 +1,27 @@
-interface BrandMarkProps {
-  compact?: boolean;
+import logoUrl from '../assets/images/mathkaa-logo.svg';
+
+/** "KAA" in MathKAA's three brand colours, followed by the module name. */
+export function KaaWord({ suffix }: { suffix: string }) {
+  return (
+    <>
+      <span className="kaa-k">K</span>
+      <span className="kaa-a1">A</span>
+      <span className="kaa-a2">A</span>
+      {suffix}
+    </>
+  );
 }
 
-export function BrandMark({ compact = false }: BrandMarkProps) {
+export function BrandMark({ slogan }: { slogan: string }) {
   return (
-    <span className="inline-flex items-center gap-2.5 whitespace-nowrap shrink-0">
-      <svg
-        width="26"
-        height="26"
-        viewBox="0 0 28 28"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        aria-hidden="true"
-        className="shrink-0"
-      >
-        <rect width="28" height="28" rx="7" fill="var(--mathkaa-primary)" />
-        <path
-          d="M8.5 8.5H19.5L13.6 14L19.5 19.5H8.5"
-          stroke="#FFFFFF"
-          strokeWidth="2.2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        <circle cx="20.5" cy="8.5" r="1.7" fill="#EAB308" />
-      </svg>
-      <span className="text-lg font-bold tracking-tight text-slate-900 font-[var(--font-display)]">
-        {compact ? 'KAAAtest' : 'KAAAtest'}
-      </span>
-    </span>
+    <div>
+      <div className="mk-brand-link">
+        <img src={logoUrl} alt="MathKAA" className="mk-brand-logo-img" />
+        <span className="mk-brand-wordmark mk-hide-collapsed">
+          <KaaWord suffix="Atest" />
+        </span>
+      </div>
+      <p className="mk-brand-slogan mk-hide-collapsed">{slogan}</p>
+    </div>
   );
 }

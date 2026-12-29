@@ -12,13 +12,20 @@ import {
 import {
   AlertCircle,
   ArrowRight,
+  BookOpenCheck,
   CheckCircle2,
   Database,
+  Lightbulb,
   Play,
+  Target,
   TrendingUp,
+  Trophy,
+  Users,
+  type LucideIcon,
 } from 'lucide-react';
 import type { AppSection, CustomTest, MathTopic, TeacherProfile, TestAttempt } from '../types';
 import { ALL_TOPICS } from '../data/mathQuestionBank';
+import { IconTile } from './IconTile';
 import { useLanguage } from '../i18n/LanguageContext';
 import {
   formatShortDay,
@@ -39,6 +46,15 @@ interface DashboardViewProps {
   onStartTest: (test: CustomTest) => void;
   onNavigate: (section: AppSection) => void;
   onEditProfile: () => void;
+}
+
+function KpiLabel({ icon, color, text }: { icon: LucideIcon; color: string; text: string }) {
+  return (
+    <div className="flex items-center gap-2.5">
+      <IconTile icon={icon} color={color} small />
+      <p className="text-[0.82rem] font-medium text-secondary">{text}</p>
+    </div>
+  );
 }
 
 export function DashboardView({
@@ -163,13 +179,13 @@ export function DashboardView({
       {/* Greeting + Profile completion notice */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
-          <p className="text-xs font-medium text-slate-500">
+          <p className="text-xs font-medium text-muted">
             {isMethodist ? t.dashboard.methodistSub : t.dashboard.teacherSub}
           </p>
-          <h1 className="text-2xl font-bold text-slate-900 tracking-tight mt-1">
+          <h1 className="text-[1.68rem] leading-tight font-extrabold text-heading tracking-tight mt-1">
             {t.dashboard.hello}, {profile.displayName}
           </h1>
-          <p className="text-sm text-slate-600 mt-1">
+          <p className="text-sm text-secondary mt-1">
             {isMethodist ? t.dashboard.methodistDesc : t.dashboard.teacherDesc}
           </p>
         </div>
@@ -178,7 +194,7 @@ export function DashboardView({
           <button
             type="button"
             onClick={onEditProfile}
-            className="text-sm font-medium text-[#0B3D91] hover:underline self-start md:self-auto whitespace-nowrap shrink-0"
+            className="text-sm font-medium text-accent-ink hover:underline self-start md:self-auto whitespace-nowrap shrink-0"
           >
             {t.dashboard.addSchoolLink}
           </button>
@@ -187,16 +203,16 @@ export function DashboardView({
 
       {/* Optional one-time starter data seeder for Methodist */}
       {isMethodist && canSeedDemo && (
-        <div className="bg-white border border-slate-200 rounded-xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="bg-surface border border-line rounded-xl shadow-sm p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h2 className="text-sm font-semibold text-slate-900">{t.dashboard.seedTitle}</h2>
-            <p className="text-sm text-slate-600 mt-0.5">{t.dashboard.seedDesc}</p>
+            <h2 className="text-sm font-extrabold text-heading">{t.dashboard.seedTitle}</h2>
+            <p className="text-sm text-secondary mt-0.5">{t.dashboard.seedDesc}</p>
           </div>
           <button
             type="button"
             onClick={onSeedDemo}
             disabled={seedingDemo}
-            className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-[#0B3D91] hover:bg-[#082E6E] disabled:opacity-60 rounded-lg transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold text-white bg-accent hover:bg-accent-hover disabled:opacity-60 rounded-lg transition-colors whitespace-nowrap shrink-0"
           >
             <Database className="w-4 h-4" />
             {seedingDemo ? t.dashboard.seedingBtn : t.dashboard.seedBtn}
@@ -208,17 +224,17 @@ export function DashboardView({
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {isMethodist ? (
           <>
-            <div className="bg-white border border-slate-200 rounded-xl p-5">
-              <p className="text-xs font-medium text-slate-500">{t.dashboard.kpiTeachers}</p>
+            <div className="bg-surface border border-line rounded-xl shadow-sm p-5">
+              <KpiLabel icon={Users} color="#2563EB" text={t.dashboard.kpiTeachers} />
               <div className="mt-2 flex items-baseline gap-1.5">
-                <span className="font-mono tabular-nums text-2xl font-semibold text-slate-900">
+                <span className="tabular-nums text-[1.68rem] leading-tight font-extrabold text-accent-ink">
                   {cohortStats.activeCount}
                 </span>
-                <span className="text-xs text-slate-400">{t.dashboard.unlimitedTag}</span>
+                <span className="text-xs text-muted">{t.dashboard.unlimitedTag}</span>
               </div>
-              <p className="text-xs text-slate-500 mt-2">
+              <p className="text-xs text-muted mt-2">
                 {t.dashboard.readyLabel}{' '}
-                <span className="font-mono tabular-nums text-emerald-700 font-medium">
+                <span className="tabular-nums text-ok font-medium">
                   {cohortStats.readyCount}
                 </span>{' '}
                 (
@@ -229,41 +245,41 @@ export function DashboardView({
               </p>
             </div>
 
-            <div className="bg-white border border-slate-200 rounded-xl p-5">
-              <p className="text-xs font-medium text-slate-500">{t.dashboard.kpiAvgCohort}</p>
+            <div className="bg-surface border border-line rounded-xl shadow-sm p-5">
+              <KpiLabel icon={Target} color="#0D9488" text={t.dashboard.kpiAvgCohort} />
               <div className="mt-2 flex items-baseline gap-2">
-                <span className="font-mono tabular-nums text-2xl font-semibold text-slate-900">
+                <span className="tabular-nums text-[1.68rem] leading-tight font-extrabold text-accent-ink">
                   {cohortStats.avgCohort}%
                 </span>
-                <span className="text-xs text-slate-500">{t.dashboard.threshold70}</span>
+                <span className="text-xs text-muted">{t.dashboard.threshold70}</span>
               </div>
-              <p className="text-xs text-slate-500 mt-2">
+              <p className="text-xs text-muted mt-2">
                 {cohortStats.avgCohort >= 70
                   ? t.dashboard.targetReached
                   : `${t.dashboard.targetRemaining} ${Math.max(0, 70 - cohortStats.avgCohort)}%`}
               </p>
             </div>
 
-            <div className="bg-white border border-slate-200 rounded-xl p-5">
-              <p className="text-xs font-medium text-slate-500">{t.dashboard.kpiTodayTests}</p>
+            <div className="bg-surface border border-line rounded-xl shadow-sm p-5">
+              <KpiLabel icon={BookOpenCheck} color="#EA580C" text={t.dashboard.kpiTodayTests} />
               <div className="mt-2 flex items-baseline gap-2">
-                <span className="font-mono tabular-nums text-2xl font-semibold text-slate-900">
+                <span className="tabular-nums text-[1.68rem] leading-tight font-extrabold text-accent-ink">
                   {cohortStats.todayTests}
                 </span>
-                <span className="text-xs text-slate-500">{t.dashboard.todayTag}</span>
+                <span className="text-xs text-muted">{t.dashboard.todayTag}</span>
               </div>
-              <p className="text-xs text-slate-500 mt-2">
+              <p className="text-xs text-muted mt-2">
                 {t.dashboard.totalDbResults}{' '}
-                <span className="font-mono tabular-nums">{attempts.length}</span>
+                <span className="tabular-nums">{attempts.length}</span>
               </p>
             </div>
 
-            <div className="bg-white border border-slate-200 rounded-xl p-5">
-              <p className="text-xs font-medium text-slate-500">{t.dashboard.kpiWeakestCohort}</p>
-              <div className="mt-2 text-lg font-semibold text-slate-900 truncate">
+            <div className="bg-surface border border-line rounded-xl shadow-sm p-5">
+              <KpiLabel icon={Lightbulb} color="#8B5CF6" text={t.dashboard.kpiWeakestCohort} />
+              <div className="mt-2 text-lg font-semibold text-heading truncate">
                 {t.topicsShort[cohortStats.weakestCohortTopic]}
               </div>
-              <p className="text-xs text-red-700 mt-2 flex items-center gap-1">
+              <p className="text-xs text-bad mt-2 flex items-center gap-1">
                 <AlertCircle className="w-3.5 h-3.5 shrink-0" />
                 {cohortStats.weakestCohortPct !== null
                   ? `${t.dashboard.avgAccuracy} ${cohortStats.weakestCohortPct}%`
@@ -273,71 +289,71 @@ export function DashboardView({
           </>
         ) : (
           <>
-            <div className="bg-white border border-slate-200 rounded-xl p-5">
-              <p className="text-xs font-medium text-slate-500">{t.dashboard.kpiMyAvg}</p>
+            <div className="bg-surface border border-line rounded-xl shadow-sm p-5">
+              <KpiLabel icon={Target} color="#2563EB" text={t.dashboard.kpiMyAvg} />
               <div className="mt-2 flex items-baseline gap-2">
-                <span className="font-mono tabular-nums text-2xl font-semibold text-slate-900">
+                <span className="tabular-nums text-[1.68rem] leading-tight font-extrabold text-accent-ink">
                   {profile.avgScore}%
                 </span>
-                <span className="text-xs text-slate-500">
+                <span className="text-xs text-muted">
                   {t.dashboard.bestScore} {profile.bestScore}%
                 </span>
               </div>
               <p
                 className={`text-xs mt-2 font-medium ${
                   personalStatus.tone === 'emerald'
-                    ? 'text-emerald-700'
+                    ? 'text-ok'
                     : personalStatus.tone === 'amber'
-                      ? 'text-amber-700'
-                      : 'text-red-700'
+                      ? 'text-warn'
+                      : 'text-bad'
                 }`}
               >
                 {personalStatus.label}
               </p>
             </div>
 
-            <div className="bg-white border border-slate-200 rounded-xl p-5">
-              <p className="text-xs font-medium text-slate-500">{t.dashboard.kpiMyRank}</p>
+            <div className="bg-surface border border-line rounded-xl shadow-sm p-5">
+              <KpiLabel icon={Trophy} color="#F59E0B" text={t.dashboard.kpiMyRank} />
               <div className="mt-2 flex items-baseline gap-1.5">
-                <span className="font-mono tabular-nums text-2xl font-semibold text-slate-900">
+                <span className="tabular-nums text-[1.68rem] leading-tight font-extrabold text-accent-ink">
                   #{personalRank}
                 </span>
-                <span className="font-mono tabular-nums text-sm text-slate-400">
+                <span className="tabular-nums text-sm text-muted">
                   / {Math.max(profiles.length, 1)}
                 </span>
               </div>
-              <p className="text-xs text-slate-500 mt-2">
+              <p className="text-xs text-muted mt-2">
                 {t.dashboard.weeklyPoints}{' '}
-                <span className="font-mono tabular-nums font-medium text-slate-800">
+                <span className="tabular-nums font-medium text-heading">
                   {profile.weeklyPoints}
                 </span>
               </p>
             </div>
 
-            <div className="bg-white border border-slate-200 rounded-xl p-5">
-              <p className="text-xs font-medium text-slate-500">{t.dashboard.kpiTestsDone}</p>
+            <div className="bg-surface border border-line rounded-xl shadow-sm p-5">
+              <KpiLabel icon={BookOpenCheck} color="#0D9488" text={t.dashboard.kpiTestsDone} />
               <div className="mt-2 flex items-baseline gap-2">
-                <span className="font-mono tabular-nums text-2xl font-semibold text-slate-900">
+                <span className="tabular-nums text-[1.68rem] leading-tight font-extrabold text-accent-ink">
                   {profile.testsCompleted}
                 </span>
-                <span className="text-xs text-slate-500">{t.dashboard.testsUnit}</span>
+                <span className="text-xs text-muted">{t.dashboard.testsUnit}</span>
               </div>
-              <p className="text-xs text-slate-500 mt-2">
+              <p className="text-xs text-muted mt-2">
                 {t.dashboard.streakDays}{' '}
-                <span className="font-mono tabular-nums">{profile.streakDays}</span>{' '}
+                <span className="tabular-nums">{profile.streakDays}</span>{' '}
                 {t.dashboard.daysUnit}
               </p>
             </div>
 
-            <div className="bg-white border border-slate-200 rounded-xl p-5">
-              <p className="text-xs font-medium text-slate-500">{t.dashboard.kpiWeakTopic}</p>
-              <div className="mt-2 text-lg font-semibold text-slate-900 truncate">
+            <div className="bg-surface border border-line rounded-xl shadow-sm p-5">
+              <KpiLabel icon={Lightbulb} color="#8B5CF6" text={t.dashboard.kpiWeakTopic} />
+              <div className="mt-2 text-lg font-semibold text-heading truncate">
                 {t.topicsShort[profile.weakestTopic as MathTopic] || t.topicsShort.algebra}
               </div>
               <button
                 type="button"
                 onClick={() => onNavigate('tests')}
-                className="text-xs text-[#0B3D91] font-medium hover:underline mt-2 inline-flex items-center gap-1"
+                className="text-xs text-accent-ink font-medium hover:underline mt-2 inline-flex items-center gap-1"
               >
                 {t.dashboard.practiceTopicLink}
                 <ArrowRight className="w-3 h-3" />
@@ -349,18 +365,18 @@ export function DashboardView({
 
       {/* Main 2-Column Workspace Row */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-        <div className="lg:col-span-7 bg-white border border-slate-200 rounded-xl p-6 flex flex-col">
+        <div className="lg:col-span-7 bg-surface border border-line rounded-xl shadow-sm p-6 flex flex-col">
           <div className="flex items-center justify-between gap-4 mb-5">
             <div>
-              <h2 className="text-base font-semibold text-slate-900">{t.dashboard.trendTitle}</h2>
-              <p className="text-xs text-slate-500 mt-0.5">
+              <h2 className="text-base font-extrabold text-heading">{t.dashboard.trendTitle}</h2>
+              <p className="text-xs text-muted mt-0.5">
                 {isMethodist ? t.dashboard.trendSubMethodist : t.dashboard.trendSubTeacher}
               </p>
             </div>
             <button
               type="button"
               onClick={() => onNavigate('analytics')}
-              className="text-xs font-medium text-[#0B3D91] hover:underline whitespace-nowrap shrink-0"
+              className="text-xs font-medium text-accent-ink hover:underline whitespace-nowrap shrink-0"
             >
               {t.dashboard.fullAnalyticsLink}
             </button>
@@ -372,29 +388,29 @@ export function DashboardView({
                 <AreaChart data={sevenDayData} margin={{ top: 10, right: 12, left: -16, bottom: 0 }}>
                   <defs>
                     <linearGradient id="scoreFill" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#0B3D91" stopOpacity={0.18} />
-                      <stop offset="95%" stopColor="#0B3D91" stopOpacity={0} />
+                      <stop offset="5%" stopColor="var(--accent-fill)" stopOpacity={0.18} />
+                      <stop offset="95%" stopColor="var(--accent-fill)" stopOpacity={0} />
                     </linearGradient>
                   </defs>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" vertical={false} />
-                  <XAxis dataKey="day" tick={{ fontSize: 12, fill: '#64748B' }} axisLine={false} tickLine={false} />
-                  <YAxis domain={[0, 100]} tick={{ fontSize: 12, fill: '#64748B' }} axisLine={false} tickLine={false} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="var(--border-color)" vertical={false} />
+                  <XAxis dataKey="day" tick={{ fontSize: 12, fill: 'var(--text-muted)' }} axisLine={false} tickLine={false} />
+                  <YAxis domain={[0, 100]} tick={{ fontSize: 12, fill: 'var(--text-muted)' }} axisLine={false} tickLine={false} />
                   <Tooltip
                     formatter={(value: unknown) => [`${value ?? 0}%`, t.dashboard.tooltipAvgScore]}
                     contentStyle={{
                       borderRadius: '8px',
-                      border: '1px solid #E2E8F0',
+                      border: '1px solid var(--border-color)', background: 'var(--bg-surface)', color: 'var(--text-main)',
                       fontSize: '12px',
                     }}
                   />
                   <ReferenceLine
                     y={70}
-                    stroke="#059669"
+                    stroke="var(--teal-ink)"
                     strokeDasharray="4 4"
                     label={{
                       value: t.dashboard.thresholdLine,
                       position: 'insideTopRight',
-                      fill: '#059669',
+                      fill: 'var(--teal-ink)',
                       fontSize: 11,
                     }}
                   />
@@ -402,22 +418,22 @@ export function DashboardView({
                     type="monotone"
                     dataKey="score"
                     connectNulls
-                    stroke="#0B3D91"
+                    stroke="var(--accent-fill)"
                     strokeWidth={2.5}
                     fill="url(#scoreFill)"
-                    dot={{ r: 4, fill: '#0B3D91', strokeWidth: 0 }}
+                    dot={{ r: 4, fill: 'var(--accent-fill)', strokeWidth: 0 }}
                   />
                 </AreaChart>
               </ResponsiveContainer>
             ) : (
-              <div className="h-full flex flex-col items-center justify-center text-center px-6 border border-dashed border-slate-200 rounded-lg">
-                <TrendingUp className="w-6 h-6 text-slate-400 mb-2" />
-                <p className="text-sm font-medium text-slate-700">{t.dashboard.noDailyTitle}</p>
-                <p className="text-xs text-slate-500 mt-1 max-w-xs">{t.dashboard.noDailyDesc}</p>
+              <div className="h-full flex flex-col items-center justify-center text-center px-6 border border-dashed border-line rounded-lg">
+                <TrendingUp className="w-6 h-6 text-muted mb-2" />
+                <p className="text-sm font-medium text-secondary">{t.dashboard.noDailyTitle}</p>
+                <p className="text-xs text-muted mt-1 max-w-xs">{t.dashboard.noDailyDesc}</p>
                 <button
                   type="button"
                   onClick={() => onNavigate('tests')}
-                  className="mt-4 px-4 py-2 text-xs font-medium text-white bg-[#0B3D91] hover:bg-[#082E6E] rounded-lg transition-colors whitespace-nowrap"
+                  className="mt-4 px-4 py-2 text-xs font-semibold text-white bg-accent hover:bg-accent-hover rounded-lg transition-colors whitespace-nowrap"
                 >
                   {t.dashboard.startFirstTestBtn}
                 </button>
@@ -426,47 +442,47 @@ export function DashboardView({
           </div>
         </div>
 
-        <div className="lg:col-span-5 bg-white border border-slate-200 rounded-xl p-6 flex flex-col">
+        <div className="lg:col-span-5 bg-surface border border-line rounded-xl shadow-sm p-6 flex flex-col">
           {isMethodist ? (
             <>
               <div className="flex items-center justify-between gap-2 mb-4">
                 <div>
-                  <h2 className="text-base font-semibold text-slate-900">
+                  <h2 className="text-base font-extrabold text-heading">
                     {t.dashboard.attentionTitle}
                   </h2>
-                  <p className="text-xs text-slate-500 mt-0.5">{t.dashboard.attentionDesc}</p>
+                  <p className="text-xs text-muted mt-0.5">{t.dashboard.attentionDesc}</p>
                 </div>
                 <button
                   type="button"
                   onClick={() => onNavigate('leaderboard')}
-                  className="text-xs font-medium text-[#0B3D91] hover:underline whitespace-nowrap shrink-0"
+                  className="text-xs font-medium text-accent-ink hover:underline whitespace-nowrap shrink-0"
                 >
                   {t.dashboard.leaderboardLink}
                 </button>
               </div>
 
               {cohortStats.lowScoreTeachers.length > 0 ? (
-                <div className="divide-y divide-slate-100 flex-1">
+                <div className="divide-y divide-line flex-1">
                   {cohortStats.lowScoreTeachers.map((item) => {
                     const status = getReadinessStatus(item.avgScore, t.readiness);
                     return (
                       <div key={item.uid} className="py-3 flex items-center justify-between gap-3">
                         <div className="min-w-0">
-                          <p className="text-sm font-medium text-slate-900 truncate">
+                          <p className="text-sm font-medium text-heading truncate">
                             {item.displayName}
                           </p>
-                          <p className="text-xs text-slate-500 truncate">
+                          <p className="text-xs text-muted truncate">
                             {item.school || t.dashboard.noSchool} · {t.dashboard.weakShort}{' '}
                             {t.topicsShort[item.weakestTopic as MathTopic] || item.weakestTopic}
                           </p>
                         </div>
                         <div className="text-right shrink-0">
-                          <div className="font-mono tabular-nums text-sm font-semibold text-slate-900">
+                          <div className="tabular-nums text-sm font-semibold text-heading">
                             {item.avgScore}%
                           </div>
                           <div
                             className={`text-[11px] font-medium ${
-                              status.tone === 'crimson' ? 'text-red-700' : 'text-amber-700'
+                              status.tone === 'crimson' ? 'text-bad' : 'text-warn'
                             }`}
                           >
                             {status.shortLabel}
@@ -478,23 +494,23 @@ export function DashboardView({
                 </div>
               ) : (
                 <div className="flex-1 flex flex-col items-center justify-center text-center py-8">
-                  <CheckCircle2 className="w-6 h-6 text-emerald-600 mb-2" />
-                  <p className="text-sm font-medium text-slate-800">
+                  <CheckCircle2 className="w-6 h-6 text-ok mb-2" />
+                  <p className="text-sm font-medium text-heading">
                     {teacherProfiles.length === 0
                       ? t.dashboard.noTeachersYet
                       : t.dashboard.allAbove65}
                   </p>
-                  <p className="text-xs text-slate-500 mt-1">{t.dashboard.teachersJoinHint}</p>
+                  <p className="text-xs text-muted mt-1">{t.dashboard.teachersJoinHint}</p>
                 </div>
               )}
             </>
           ) : (
             <>
               <div className="mb-4">
-                <h2 className="text-base font-semibold text-slate-900">
+                <h2 className="text-base font-extrabold text-heading">
                   {t.dashboard.topicMasteryTitle}
                 </h2>
-                <p className="text-xs text-slate-500 mt-0.5">{t.dashboard.topicMasteryDesc}</p>
+                <p className="text-xs text-muted mt-0.5">{t.dashboard.topicMasteryDesc}</p>
               </div>
               <div className="space-y-3.5 flex-1">
                 {ALL_TOPICS.map((topic) => {
@@ -502,19 +518,19 @@ export function DashboardView({
                   const pct =
                     stat && stat.total > 0 ? Math.round((stat.correct / stat.total) * 100) : 0;
                   const barColor =
-                    pct >= 70 ? 'bg-emerald-600' : pct >= 50 ? 'bg-amber-500' : 'bg-red-600';
+                    pct >= 70 ? 'bg-ok-fill' : pct >= 50 ? 'bg-warn-fill' : 'bg-bad-fill';
                   return (
                     <div key={topic}>
                       <div className="flex items-center justify-between text-xs mb-1">
-                        <span className="font-medium text-slate-700">{t.topics[topic]}</span>
-                        <span className="font-mono tabular-nums text-slate-600">
+                        <span className="font-medium text-secondary">{t.topics[topic]}</span>
+                        <span className="tabular-nums text-secondary">
                           {stat && stat.total > 0 ? `${pct}% (${stat.correct}/${stat.total})` : '—'}
                         </span>
                       </div>
-                      <div className="h-2 bg-slate-100 rounded-full overflow-hidden">
+                      <div className="h-2 bg-subtle rounded-full overflow-hidden">
                         <div
                           className={`h-full rounded-full transition-all ${
-                            stat && stat.total > 0 ? barColor : 'bg-slate-200'
+                            stat && stat.total > 0 ? barColor : 'bg-line'
                           }`}
                           style={{ width: `${stat && stat.total > 0 ? pct : 0}%` }}
                         />
@@ -531,11 +547,11 @@ export function DashboardView({
       {/* Quick Start Tests */}
       <div>
         <div className="flex items-center justify-between mb-4">
-          <h2 className="text-base font-semibold text-slate-900">{t.dashboard.recommendedTitle}</h2>
+          <h2 className="text-base font-extrabold text-heading">{t.dashboard.recommendedTitle}</h2>
           <button
             type="button"
             onClick={() => onNavigate('tests')}
-            className="text-xs font-medium text-[#0B3D91] hover:underline whitespace-nowrap"
+            className="text-xs font-medium text-accent-ink hover:underline whitespace-nowrap"
           >
             {t.dashboard.allTestsLink} ({tests.length}) →
           </button>
@@ -544,10 +560,10 @@ export function DashboardView({
           {recommendedTests.map((item) => (
             <div
               key={item.id}
-              className="bg-white border border-slate-200 rounded-xl p-5 flex flex-col justify-between gap-4"
+              className="bg-surface border border-line rounded-xl shadow-sm p-5 flex flex-col justify-between gap-4"
             >
               <div>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-muted">
                   {item.cadence === 'daily'
                     ? t.cadence.dailyLong
                     : item.cadence === 'weekly'
@@ -556,13 +572,13 @@ export function DashboardView({
                   · {item.questions.length} {t.dashboard.questionsUnit} · {item.durationMin}{' '}
                   {t.dashboard.minUnit}
                 </p>
-                <h3 className="text-sm font-semibold text-slate-900 mt-1.5">{item.title}</h3>
-                <p className="text-xs text-slate-600 mt-1 line-clamp-2">{item.description}</p>
+                <h3 className="text-sm font-extrabold text-heading mt-1.5">{item.title}</h3>
+                <p className="text-xs text-secondary mt-1 line-clamp-2">{item.description}</p>
               </div>
               <button
                 type="button"
                 onClick={() => onStartTest(item)}
-                className="inline-flex items-center justify-center gap-2 px-4 py-2 text-xs font-medium text-white bg-[#0B3D91] hover:bg-[#082E6E] rounded-lg transition-colors whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-accent hover:bg-accent-hover rounded-lg transition-colors whitespace-nowrap"
               >
                 <Play className="w-3.5 h-3.5" />
                 {t.dashboard.startTestBtn}

@@ -129,8 +129,8 @@ export function getReadinessStatus(
     };
   }
   return {
-    label: labels?.lowFull ?? 'Tómen — qosımsha tayarlıq kerek',
-    shortLabel: labels?.lowShort ?? 'Kómek kerek',
+    label: labels?.lowFull ?? 'Qosımsha tayarlıq usınıladı',
+    shortLabel: labels?.lowShort ?? 'Tayarlıqta',
     tone: 'crimson',
   };
 }

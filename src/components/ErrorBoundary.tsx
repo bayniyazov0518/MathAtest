@@ -52,19 +52,19 @@ export class ErrorBoundary extends React.Component<
       }
 
       return (
-        <div className="min-h-screen bg-[#F7F9FC] flex items-center justify-center p-6">
-          <div className="max-w-lg w-full bg-white border border-slate-200 rounded-xl p-8">
-            <div className="flex items-center gap-3 text-red-700 mb-3">
+        <div className="min-h-screen bg-page flex items-center justify-center p-6">
+          <div className="max-w-lg w-full bg-surface border border-line rounded-xl shadow-sm p-8">
+            <div className="flex items-center gap-3 text-bad mb-3">
               <AlertTriangle className="w-5 h-5 shrink-0" />
-              <h1 className="text-lg font-semibold text-slate-900">{eb.title}</h1>
+              <h1 className="text-lg font-extrabold text-heading">{eb.title}</h1>
             </div>
-            <p className="text-sm text-slate-600 leading-relaxed mb-6 break-words">
+            <p className="text-sm text-secondary leading-relaxed mb-6 break-words">
               {displayMsg}
             </p>
             <button
               type="button"
               onClick={() => window.location.reload()}
-              className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-[#0B3D91] hover:bg-[#082E6E] rounded-lg transition-colors whitespace-nowrap"
+              className="inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold text-white bg-accent hover:bg-accent-hover rounded-lg transition-colors whitespace-nowrap"
             >
               <RotateCcw className="w-4 h-4" />
               {eb.reloadBtn}

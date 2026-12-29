@@ -61,53 +61,53 @@ export function LeaderboardView({ profiles, currentUid }: LeaderboardViewProps) 
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-slate-900 tracking-tight">
+        <h1 className="text-[1.68rem] leading-tight font-extrabold text-heading tracking-tight">
           {t.leaderboard.title(profiles.length)}
         </h1>
-        <p className="text-sm text-slate-600 mt-1">{t.leaderboard.subtitle}</p>
+        <p className="text-sm text-secondary mt-1">{t.leaderboard.subtitle}</p>
       </div>
 
       {/* Cohort Readiness Summary */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="bg-white border border-slate-200 rounded-xl p-5 flex items-center justify-between">
+        <div className="bg-surface border border-line rounded-xl shadow-sm p-5 flex items-center justify-between">
           <div>
-            <p className="text-xs text-slate-500">{t.leaderboard.cardReady}</p>
-            <p className="font-mono tabular-nums text-2xl font-semibold text-emerald-700 mt-1">
+            <p className="text-xs text-muted">{t.leaderboard.cardReady}</p>
+            <p className="tabular-nums text-[1.68rem] leading-tight font-extrabold text-ok mt-1">
               {distribution.ready}{' '}
-              <span className="text-sm text-slate-400">
+              <span className="text-sm text-muted">
                 / {distribution.total}
               </span>
             </p>
           </div>
-          <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
+          <CheckCircle2 className="w-5 h-5 text-ok shrink-0" />
         </div>
 
-        <div className="bg-white border border-slate-200 rounded-xl p-5 flex items-center justify-between">
+        <div className="bg-surface border border-line rounded-xl shadow-sm p-5 flex items-center justify-between">
           <div>
-            <p className="text-xs text-slate-500">{t.leaderboard.cardMid}</p>
-            <p className="font-mono tabular-nums text-2xl font-semibold text-amber-700 mt-1">
+            <p className="text-xs text-muted">{t.leaderboard.cardMid}</p>
+            <p className="tabular-nums text-[1.68rem] leading-tight font-extrabold text-warn mt-1">
               {distribution.mid}{' '}
-              <span className="text-sm text-slate-400">{t.leaderboard.teacherUnit}</span>
+              <span className="text-sm text-muted">{t.leaderboard.teacherUnit}</span>
             </p>
           </div>
-          <Clock className="w-5 h-5 text-amber-600 shrink-0" />
+          <Clock className="w-5 h-5 text-warn shrink-0" />
         </div>
 
-        <div className="bg-white border border-slate-200 rounded-xl p-5 flex items-center justify-between">
+        <div className="bg-surface border border-line rounded-xl shadow-sm p-5 flex items-center justify-between">
           <div>
-            <p className="text-xs text-slate-500">{t.leaderboard.cardLow}</p>
-            <p className="font-mono tabular-nums text-2xl font-semibold text-red-700 mt-1">
+            <p className="text-xs text-muted">{t.leaderboard.cardLow}</p>
+            <p className="tabular-nums text-[1.68rem] leading-tight font-extrabold text-bad mt-1">
               {distribution.low}{' '}
-              <span className="text-sm text-slate-400">{t.leaderboard.teacherUnit}</span>
+              <span className="text-sm text-muted">{t.leaderboard.teacherUnit}</span>
             </p>
           </div>
-          <AlertCircle className="w-5 h-5 text-red-600 shrink-0" />
+          <AlertCircle className="w-5 h-5 text-bad shrink-0" />
         </div>
       </div>
 
       {/* Filter & Sort Controls */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-        <div className="inline-flex items-center gap-1 p-1 bg-slate-100 rounded-lg self-start">
+        <div className="inline-flex flex-wrap items-center gap-1 p-[3px] bg-subtle border border-line rounded-[10px] self-start">
           {(
             [
               ['weeklyPoints', t.leaderboard.sortWeekly],
@@ -119,10 +119,10 @@ export function LeaderboardView({ profiles, currentUid }: LeaderboardViewProps) 
               key={key}
               type="button"
               onClick={() => setSortBy(key)}
-              className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
+              className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap ${
                 sortBy === key
-                  ? 'bg-white text-slate-900 shadow-sm'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-accent text-white shadow-sm'
+                  : 'text-secondary hover:text-heading'
               }`}
             >
               {label}
@@ -139,7 +139,7 @@ export function LeaderboardView({ profiles, currentUid }: LeaderboardViewProps) 
                 setVisibleCount(PAGE_SIZE);
               }}
               aria-label={t.leaderboard.filterSchoolAria}
-              className="px-3 py-2 text-sm bg-white border border-slate-200 rounded-lg text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#0B3D91]/30 focus:border-[#0B3D91]"
+              className="px-3 py-2 text-sm bg-surface border border-line rounded-lg text-secondary focus:outline-none focus:ring-2 focus:ring-accent-soft focus:border-accent"
             >
               <option value="all">{t.leaderboard.allSchools(schools.length)}</option>
               {schools.map((s) => (
@@ -151,7 +151,7 @@ export function LeaderboardView({ profiles, currentUid }: LeaderboardViewProps) 
           )}
 
           <div className="relative w-full sm:w-64">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-muted absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={search}
@@ -160,18 +160,18 @@ export function LeaderboardView({ profiles, currentUid }: LeaderboardViewProps) 
                 setVisibleCount(PAGE_SIZE);
               }}
               placeholder={t.leaderboard.searchPlaceholder}
-              className="w-full pl-9 pr-3.5 py-2 text-sm bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0B3D91]/30 focus:border-[#0B3D91]"
+              className="w-full pl-9 pr-3.5 py-2 text-sm bg-surface border border-line rounded-lg focus:outline-none focus:ring-2 focus:ring-accent-soft focus:border-accent"
             />
           </div>
         </div>
       </div>
 
       {/* Leaderboard Table */}
-      <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
+      <div className="bg-surface border border-line rounded-xl shadow-sm overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-slate-200 bg-slate-50/70 text-xs font-medium text-slate-500">
+              <tr className="border-b border-line bg-page text-xs font-medium text-muted">
                 <th className="py-3 px-5 w-16">{t.leaderboard.colRank}</th>
                 <th className="py-3 px-4">{t.leaderboard.colTeacher}</th>
                 <th className="py-3 px-4">{t.leaderboard.colWeakest}</th>
@@ -181,7 +181,7 @@ export function LeaderboardView({ profiles, currentUid }: LeaderboardViewProps) 
                 <th className="py-3 px-5 text-right">{t.leaderboard.colStatus}</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 text-sm">
+            <tbody className="divide-y divide-line text-sm">
               {visibleRows.map((item, idx) => {
                 const isMe = item.uid === currentUid;
                 const status = getReadinessStatus(item.avgScore, t.readiness);
@@ -189,50 +189,50 @@ export function LeaderboardView({ profiles, currentUid }: LeaderboardViewProps) 
                   <tr
                     key={item.uid}
                     className={`transition-colors ${
-                      isMe ? 'bg-[#0B3D91]/[0.04]' : 'hover:bg-slate-50/80'
+                      isMe ? 'bg-accent-soft' : 'hover:bg-page'
                     }`}
                   >
-                    <td className="py-3 px-5 font-mono tabular-nums font-semibold text-slate-700">
+                    <td className="py-3 px-5 tabular-nums font-semibold text-secondary">
                       #{idx + 1}
                     </td>
                     <td className="py-3 px-4">
-                      <div className="font-medium text-slate-900">
+                      <div className="font-medium text-heading">
                         {item.displayName}
                         {isMe && (
-                          <span className="ml-2 text-xs font-normal text-[#0B3D91]">
+                          <span className="ml-2 text-xs font-normal text-accent-ink">
                             {t.leaderboard.youTag}
                           </span>
                         )}
                         {item.role === 'methodist' && (
-                          <span className="ml-2 text-xs font-normal text-slate-500">
+                          <span className="ml-2 text-xs font-normal text-muted">
                             {t.leaderboard.methodistTag}
                           </span>
                         )}
                       </div>
-                      <div className="text-xs text-slate-500">
+                      <div className="text-xs text-muted">
                         {item.school || t.dashboard.noSchool}
                       </div>
                     </td>
-                    <td className="py-3 px-4 text-xs text-slate-600 whitespace-nowrap">
+                    <td className="py-3 px-4 text-xs text-secondary whitespace-nowrap">
                       {t.topicsShort[item.weakestTopic as MathTopic] || item.weakestTopic}
                     </td>
-                    <td className="py-3 px-4 font-mono tabular-nums text-slate-700 text-right">
+                    <td className="py-3 px-4 tabular-nums text-secondary text-right">
                       {item.testsCompleted}
                     </td>
-                    <td className="py-3 px-4 font-mono tabular-nums font-semibold text-slate-900 text-right">
+                    <td className="py-3 px-4 tabular-nums font-semibold text-heading text-right">
                       {item.avgScore}%
                     </td>
-                    <td className="py-3 px-4 font-mono tabular-nums font-semibold text-[#0B3D91] text-right">
+                    <td className="py-3 px-4 tabular-nums font-semibold text-accent-ink text-right">
                       {item.weeklyPoints}
                     </td>
                     <td className="py-3 px-5 text-right whitespace-nowrap">
                       <span
                         className={`inline-flex items-center gap-1.5 text-xs font-medium ${
                           status.tone === 'emerald'
-                            ? 'text-emerald-700'
+                            ? 'text-ok'
                             : status.tone === 'amber'
-                              ? 'text-amber-700'
-                              : 'text-red-700'
+                              ? 'text-warn'
+                              : 'text-bad'
                         }`}
                       >
                         {status.tone === 'emerald' ? (
@@ -250,7 +250,7 @@ export function LeaderboardView({ profiles, currentUid }: LeaderboardViewProps) 
               })}
               {visibleRows.length === 0 && (
                 <tr>
-                  <td colSpan={7} className="py-10 text-center text-sm text-slate-500">
+                  <td colSpan={7} className="py-10 text-center text-sm text-muted">
                     {t.leaderboard.noResults}
                   </td>
                 </tr>
@@ -260,14 +260,14 @@ export function LeaderboardView({ profiles, currentUid }: LeaderboardViewProps) 
         </div>
 
         {ranked.length > visibleCount && (
-          <div className="px-6 py-3.5 border-t border-slate-200 bg-slate-50/50 flex items-center justify-between">
-            <span className="text-xs text-slate-500 font-mono tabular-nums">
+          <div className="px-6 py-3.5 border-t border-line bg-page flex items-center justify-between">
+            <span className="text-xs text-muted tabular-nums">
               {t.leaderboard.showingCount(visibleRows.length, ranked.length)}
             </span>
             <button
               type="button"
               onClick={() => setVisibleCount((c) => c + PAGE_SIZE)}
-              className="text-xs font-medium text-[#0B3D91] hover:underline whitespace-nowrap"
+              className="text-xs font-medium text-accent-ink hover:underline whitespace-nowrap"
             >
               {t.leaderboard.loadMore(Math.min(PAGE_SIZE, ranked.length - visibleCount))}
             </button>
