@@ -118,7 +118,7 @@ export function AppShell({
           <div className="mk-header-crumb mk-desktop-only">
             <KaaWord suffix="Atest" /> <small>· {crumb}</small>
           </div>
-          <div className="ml-auto flex items-center gap-2 shrink-0">
+          <div className="ml-auto flex items-center gap-1.5 sm:gap-2 shrink-0">
             {action}
             <LanguageSwitcher />
             <ThemeToggle />

@@ -32,7 +32,6 @@
   --danger: #dc2626;
   --danger-ink: #b91c1c;
   --danger-bg: #fef2f2;
-  --board-surface: #10213e;
 
   --sidebar-w: 244px;
   --sidebar-collapsed-w: 72px;
@@ -368,7 +367,7 @@
     background: var(--bg-surface);
     box-shadow: var(--mk-shadow-sm);
   }
-  .mk-board { display: block; width: 100%; border-radius: 8px; background: var(--board-surface); }
+  .mk-board { display: block; width: 100%; border: 1px solid var(--border-color); border-radius: 8px; }
 
   .mk-stats-grid {
     display: grid;
@@ -447,6 +446,8 @@
   }
 
   @media (max-width: 560px) {
+    .mk-header { gap: 0.35rem; padding: 0 0.6rem; }
+    .mk-header .btn-sm { padding-inline: 0.6rem; font-size: 0.78rem; }
     .mk-hero { padding: 1rem; }
     .mk-tiles-grid, .mk-stats-grid { grid-template-columns: minmax(0, 1fr); }
     .lang-btn { padding: 0.25rem 0.45rem; font-size: 0.72rem; }
