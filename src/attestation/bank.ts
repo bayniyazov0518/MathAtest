@@ -109,17 +109,6 @@ export function validateBanks(banks: QuestionBank[]): string[] {
   return problems;
 }
 
-function countLevels(questions: BankQuestion[]): Record<CognitiveLevel, number> {
-  const counts = { know: 0, apply: 0, reason: 0 };
-  for (const q of questions) counts[q.level] += 1;
-  return counts;
-}
-
-function levelDistance(questions: BankQuestion[]): number {
-  const counts = countLevels(questions);
-  return LEVEL_IDS.reduce((sum, l) => sum + Math.abs(counts[l] - SPEC_2026.levels[l]), 0);
-}
-
 export interface Assembly {
   /** In exam order: section by section, as in the specification. */
   questions: BankQuestion[];
@@ -128,9 +117,32 @@ export interface Assembly {
   levels: Record<CognitiveLevel, number>;
 }
 
+type LevelCounts = Record<CognitiveLevel, number>;
+
+function shuffled<T>(items: T[], random: () => number): T[] {
+  const result = [...items];
+  for (let i = result.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(random() * (i + 1));
+    [result[i], result[j]] = [result[j], result[i]];
+  }
+  return result;
+}
+
+/** Every way to take `need` questions given how many of each level are available. */
+function levelMixes(available: LevelCounts, need: number): LevelCounts[] {
+  const mixes: LevelCounts[] = [];
+  for (let know = 0; know <= Math.min(available.know, need); know += 1) {
+    for (let reason = 0; reason <= Math.min(available.reason, need - know); reason += 1) {
+      const apply = need - know - reason;
+      if (apply <= available.apply) mixes.push({ know, apply, reason });
+    }
+  }
+  return mixes;
+}
+
 /**
  * Builds one test from any number of banks. Section counts always follow the
- * specification; cognitive levels are brought as close to it as the banks allow.
+ * specification; cognitive levels are as close to it as the banks allow.
  */
 export function assembleTest(
   banks: QuestionBank[],
@@ -138,38 +150,48 @@ export function assembleTest(
 ): Assembly {
   const random = options.random ?? Math.random;
   const missing: Assembly['missing'] = {};
-  const chosen: BankQuestion[] = [];
-  const spare: BankQuestion[] = [];
+  const pool = shuffled(
+    banks.flatMap((bank) => bank.questions).filter((q) => !options.exclude?.has(q.id)),
+    random
+  );
 
-  const pool = banks
-    .flatMap((bank) => bank.questions)
-    .filter((q) => !options.exclude?.has(q.id));
-  for (let i = pool.length - 1; i > 0; i -= 1) {
-    const j = Math.floor(random() * (i + 1));
-    [pool[i], pool[j]] = [pool[j], pool[i]];
-  }
-
+  // Section by section, keep one plan for each reachable total of cognitive levels.
+  // Choosing greedily instead can get stuck short of the exact distribution.
+  let plans = new Map<string, { totals: LevelCounts; mixes: LevelCounts[] }>([
+    ['', { totals: { know: 0, apply: 0, reason: 0 }, mixes: [] }],
+  ]);
   for (const section of SECTION_IDS) {
-    const need = SPEC_2026.sections[section];
-    const candidates = pool.filter((q) => q.section === section);
-    chosen.push(...candidates.slice(0, need));
-    spare.push(...candidates.slice(need));
-    if (candidates.length < need) missing[section] = need - candidates.length;
-  }
+    const available: LevelCounts = { know: 0, apply: 0, reason: 0 };
+    for (const q of pool) if (q.section === section) available[q.level] += 1;
+    const total = available.know + available.apply + available.reason;
+    const need = Math.min(SPEC_2026.sections[section], total);
+    if (need < SPEC_2026.sections[section]) missing[section] = SPEC_2026.sections[section] - need;
 
-  // Swap within a section while that brings the cognitive levels closer.
-  for (let improved = true; improved; ) {
-    improved = false;
-    for (let i = 0; i < chosen.length; i += 1) {
-      for (let j = 0; j < spare.length; j += 1) {
-        if (spare[j].section !== chosen[i].section || spare[j].level === chosen[i].level) continue;
-        const before = levelDistance(chosen);
-        [chosen[i], spare[j]] = [spare[j], chosen[i]];
-        if (levelDistance(chosen) < before) improved = true;
-        else [chosen[i], spare[j]] = [spare[j], chosen[i]];
+    const mixes = levelMixes(available, need);
+    const next: typeof plans = new Map();
+    for (const plan of shuffled([...plans.values()], random)) {
+      for (const mix of shuffled(mixes, random)) {
+        const totals: LevelCounts = {
+          know: plan.totals.know + mix.know,
+          apply: plan.totals.apply + mix.apply,
+          reason: plan.totals.reason + mix.reason,
+        };
+        const key = `${totals.know}/${totals.reason}`;
+        if (!next.has(key)) next.set(key, { totals, mixes: [...plan.mixes, mix] });
       }
     }
+    plans = next;
   }
 
-  return { questions: chosen, missing, levels: countLevels(chosen) };
+  const distance = (counts: LevelCounts) =>
+    LEVEL_IDS.reduce((sum, level) => sum + Math.abs(counts[level] - SPEC_2026.levels[level]), 0);
+  const best = [...plans.values()].reduce((a, b) =>
+    distance(b.totals) < distance(a.totals) ? b : a
+  );
+
+  const questions = SECTION_IDS.flatMap((section, index) => {
+    const left = { ...best.mixes[index] };
+    return pool.filter((q) => q.section === section && left[q.level]-- > 0);
+  });
+  return { questions, missing, levels: best.totals };
 }

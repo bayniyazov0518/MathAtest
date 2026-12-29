@@ -50,7 +50,7 @@ test('a second bank extends the pool without breaking the structure', () => {
     q.id = `second-${q.id}`;
     if (q.section === 'pedagogy') q.level = 'apply';
   });
-  for (let run = 0; run < 20; run += 1) {
+  for (let run = 0; run < 200; run += 1) {
     const { questions, missing, levels } = assembleTest([diagnostic, second]);
     assert.deepEqual(missing, {});
     assert.deepEqual(levels, SPEC_2026.levels);
