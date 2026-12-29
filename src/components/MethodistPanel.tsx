@@ -11,6 +11,7 @@ import type {
 import { ALL_TOPICS, getMathQuestionBank } from '../data/mathQuestionBank';
 import { createCustomTest, deleteCustomTest } from '../services/firestoreService';
 import { useLanguage } from '../i18n/LanguageContext';
+import { MathPreview, MathText } from './MathText';
 
 interface MethodistPanelProps {
   profile: TeacherProfile;
@@ -311,6 +312,16 @@ export function MethodistPanel({
               {t.methodist.addQBtn}
             </button>
           </div>
+          <MathPreview
+            label={t.discussions.formulaPreview}
+            text={[
+              qPrompt,
+              ...[qOpt0, qOpt1, qOpt2, qOpt3].map((opt, i) => opt && `${'ABCD'[i]}) ${opt}`),
+              qExplanation,
+            ]
+              .filter(Boolean)
+              .join('\n')}
+          />
         </div>
 
         {/* Select from Question Bank */}
@@ -348,7 +359,9 @@ export function MethodistPanel({
                     <span className="text-[11px] font-medium text-slate-500 mr-2">
                       {t.topicsShort[q.topic]}
                     </span>
-                    <span className="text-xs text-slate-800">{q.prompt}</span>
+                    <span className="text-xs text-slate-800">
+                      <MathText>{q.prompt}</MathText>
+                    </span>
                   </div>
                 </button>
               );

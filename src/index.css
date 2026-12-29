@@ -31,3 +31,13 @@
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
+
+/* KaTeX sets formulas 21% larger than the text, which is too much next to DM Sans. */
+.katex {
+  font-size: 1.12em;
+}
+
+/* Keeps fractions on neighbouring lines apart. */
+.katex .base:has(.mfrac) {
+  margin-block: 0.3em;
+}

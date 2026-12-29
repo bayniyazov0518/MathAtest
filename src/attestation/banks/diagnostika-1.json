@@ -368,9 +368,9 @@
         "35"
       ],
       "solution": {
-        "kaa": "Barlıǵı C(7, 3) = 35. Ekewi birge bolǵan jaǵdaylar: 5. 35 − 5 = 30.",
-        "uz": "Jami C(7, 3) = 35. Ikkalasi birga bo‘lgan holatlar: 5. 35 − 5 = 30.",
-        "ru": "Всего C(7, 3) = 35. Случаев, когда оба вместе: 5. 35 − 5 = 30."
+        "kaa": "Barlıǵı $C_7^3 = 35$. Ekewi birge bolǵan jaǵdaylar: 5. 35 − 5 = 30.",
+        "uz": "Jami $C_7^3 = 35$. Ikkalasi birga bo‘lgan holatlar: 5. 35 − 5 = 30.",
+        "ru": "Всего $C_7^3 = 35$. Случаев, когда оба вместе: 5. 35 − 5 = 30."
       }
     },
     {
@@ -413,7 +413,7 @@
         "20",
         "30"
       ],
-      "solution": "Tₖ₊₁ = C(6, k) · x¹²⁻³ᵏ. 12 − 3k = 0 ⇒ k = 4 ⇒ C(6, 4) = 15."
+      "solution": "$T_{k+1} = C_6^k \\cdot x^{12-3k}$. $12 - 3k = 0 \\Rightarrow k = 4 \\Rightarrow C_6^4 = 15$."
     },
     {
       "id": "d1-18",

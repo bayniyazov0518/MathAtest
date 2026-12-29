@@ -23,6 +23,7 @@ import type {
 } from '../types';
 import { ALL_TOPICS } from '../data/mathQuestionBank';
 import { useLanguage } from '../i18n/LanguageContext';
+import { MathText } from './MathText';
 import { formatDuration, getReadinessStatus } from '../utils/dateUtils';
 import { submitTestAttempt } from '../services/firestoreService';
 
@@ -307,7 +308,7 @@ export function TestsView({
                 </div>
 
                 <p className="text-sm font-medium text-slate-900 mb-4 leading-relaxed">
-                  {q.prompt}
+                  <MathText>{q.prompt}</MathText>
                 </p>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-4">
@@ -324,7 +325,7 @@ export function TestsView({
                         <span className="font-mono text-xs mr-2 opacity-75">
                           {OPTION_LETTERS[oIdx]}.
                         </span>
-                        {opt}
+                        <MathText>{opt}</MathText>
                       </div>
                     );
                   })}
@@ -332,7 +333,7 @@ export function TestsView({
 
                 <div className="bg-slate-50 border border-slate-200 rounded-lg px-4 py-3 text-xs text-slate-700 leading-relaxed">
                   <span className="font-semibold text-slate-900">{t.tests.solutionPrefix} </span>
-                  {q.explanation}
+                  <MathText>{q.explanation}</MathText>
                 </div>
               </div>
             );
@@ -447,7 +448,7 @@ export function TestsView({
             </div>
 
             <h2 className="text-lg font-semibold text-slate-900 leading-relaxed mb-6">
-              {q.prompt}
+              <MathText>{q.prompt}</MathText>
             </h2>
 
             <div className="space-y-3">
@@ -473,7 +474,9 @@ export function TestsView({
                     >
                       {OPTION_LETTERS[oIdx]}
                     </span>
-                    <span className="text-sm leading-relaxed">{opt}</span>
+                    <span className="text-sm leading-relaxed">
+                      <MathText>{opt}</MathText>
+                    </span>
                   </button>
                 );
               })}

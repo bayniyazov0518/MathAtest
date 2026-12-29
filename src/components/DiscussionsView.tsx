@@ -27,6 +27,7 @@ import {
 } from '../services/firestoreService';
 import { formatTimestamp } from '../utils/dateUtils';
 import { useLanguage } from '../i18n/LanguageContext';
+import { MathPreview, MathText } from './MathText';
 
 interface DiscussionsViewProps {
   profile: TeacherProfile;
@@ -265,6 +266,7 @@ export function DiscussionsView({
               placeholder={t.discussions.bodyPlaceholder}
               className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0B3D91]/30 focus:border-[#0B3D91]"
             />
+            <MathPreview label={t.discussions.formulaPreview} text={body} />
           </div>
 
           {formError && (
@@ -370,7 +372,7 @@ export function DiscussionsView({
                     </div>
                   </div>
                   <h3 className="text-sm font-semibold text-slate-900 line-clamp-2">
-                    {item.title}
+                    <MathText>{item.title}</MathText>
                   </h3>
                   <div className="mt-2 flex items-center justify-between text-xs text-slate-500">
                     <span>{formatTimestamp(item.updatedAt, t.discussions.nowLabel)}</span>
@@ -446,7 +448,9 @@ export function DiscussionsView({
                   </div>
                 </div>
 
-                <h2 className="text-lg font-bold text-slate-900">{activeThread.title}</h2>
+                <h2 className="text-lg font-bold text-slate-900">
+                  <MathText>{activeThread.title}</MathText>
+                </h2>
                 {activeThread.isResolved && (
                   <p className="mt-1.5 inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700">
                     <CheckCircle2 className="w-3.5 h-3.5" />
@@ -455,7 +459,7 @@ export function DiscussionsView({
                 )}
 
                 <p className="mt-4 text-sm text-slate-700 leading-relaxed whitespace-pre-wrap">
-                  {activeThread.body}
+                  <MathText>{activeThread.body}</MathText>
                 </p>
               </div>
 
@@ -516,7 +520,7 @@ export function DiscussionsView({
                           </div>
                         </div>
                         <p className="text-sm text-slate-700 leading-relaxed whitespace-pre-wrap">
-                          {rep.body}
+                          <MathText>{rep.body}</MathText>
                         </p>
                       </div>
                     ))}
@@ -557,6 +561,7 @@ export function DiscussionsView({
                       {t.discussions.sendBtn}
                     </button>
                   </div>
+                  <MathPreview label={t.discussions.formulaPreview} text={replyText} />
                 </form>
               </div>
             </div>
