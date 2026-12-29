@@ -6,6 +6,9 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
+    // Relative URLs, so one build works under /MathAtest/ on github.io and at the
+    // root of a custom (sub)domain.
+    base: './',
     plugins: [
       react(),
       tailwindcss(),

@@ -56,7 +56,7 @@ const TRILINGUAL_BANK: TrilingualQuestion[] = [
     correctIndex: 0,
     text: {
       kaa: {
-        prompt: 'log₂(x − 3) + log₂(x − 5) = 3 teńlemeniń haqıyqıy túbirlerin tabıń.',
+        prompt: 'log₂(x − 3) + log₂(x − 5) = 3 teńlemeniń haqıyqıy korenlerin tabıń.',
         options: ['x = 7', 'x = 1 hám x = 7', 'x = 6', 'x = 8'],
         explanation: 'Anıqlanıw tarawı: x > 5. (x − 3)(x − 5) = 8 ⇒ x² − 8x + 7 = 0 ⇒ x₁ = 1 (kirmeydi), x₂ = 7.',
       },
@@ -79,7 +79,7 @@ const TRILINGUAL_BANK: TrilingualQuestion[] = [
     correctIndex: 0,
     text: {
       kaa: {
-        prompt: 'x² − 6x + a = 0 teńlemeniń túbirleri x₁² + x₂² = 26 shártin qanaatlandırsa, a mánisin tabıń.',
+        prompt: 'x² − 6x + a = 0 teńlemeniń korenleri x₁² + x₂² = 26 shártin qanaatlandırsa, a mánisin tabıń.',
         options: ['a = 5', 'a = 4', 'a = 6', 'a = 10'],
         explanation: 'Viyet teoreması: x₁ + x₂ = 6, x₁·x₂ = a. 36 − 2a = 26 ⇒ a = 5.',
       },
@@ -171,7 +171,7 @@ const TRILINGUAL_BANK: TrilingualQuestion[] = [
     correctIndex: 1,
     text: {
       kaa: {
-        prompt: '√(x + 7) = x + 1 irracional teńlemeniń túbirin tabıń.',
+        prompt: '√(x + 7) = x + 1 irracional teńlemeniń korenin tabıń.',
         options: ['x = −3 hám x = 2', 'x = 2', 'x = 3', 'x = 1'],
         explanation: 'x ≥ −1. x + 7 = x² + 2x + 1 ⇒ x² + x − 6 = 0 ⇒ x₁ = 2, x₂ = −3 (jaramsız). Juwap: x = 2.',
       },
@@ -639,9 +639,9 @@ const TRILINGUAL_BANK: TrilingualQuestion[] = [
     correctIndex: 1,
     text: {
       kaa: {
-        prompt: '2cos x − √3 = 0 teńlemeniń [0; 2π] kesindisindegi túbirleriniń sanı neshew?',
+        prompt: '2cos x − √3 = 0 teńlemeniń [0; 2π] kesindisindegi korenleriniń sanı neshew?',
         options: ['1', '2', '3', '4'],
-        explanation: 'cos x = √3/2 ⇒ x₁ = π/6 hám x₂ = 11π/6. Jámi 2 túbir.',
+        explanation: 'cos x = √3/2 ⇒ x₁ = π/6 hám x₂ = 11π/6. Jámi 2 koren.',
       },
       uz: {
         prompt: '2cos x − √3 = 0 tenglamaning [0; 2π] kesmadagi ildizlari soni nechta?',
