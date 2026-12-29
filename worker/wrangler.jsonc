@@ -1,0 +1,16 @@
+{
+  "name": "kaaatest-ai",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-20",
+  "workers_dev": true,
+  "observability": { "enabled": true },
+  "vars": {
+    "GEMINI_MODELS": "gemini-3.8-flash,gemini-3.6-flash,gemini-3.5-flash-lite",
+    "FIREBASE_PROJECT_ID": "lively-comfort-14flp",
+    "ALLOWED_ORIGINS": "https://bayniyazov0518.github.io",
+    "TEACHER_DAILY_LIMIT": "40",
+    "SITE_DAILY_LIMIT": "600"
+  },
+  // database_id is filled in once the database exists.
+  "d1_databases": [{ "binding": "DB", "database_name": "kaaatest-ai", "database_id": "" }]
+}
