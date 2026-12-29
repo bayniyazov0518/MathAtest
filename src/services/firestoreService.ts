@@ -585,7 +585,7 @@ export async function seedStarterCohortData(adminProfile: TeacherProfile): Promi
       authorName: adminProfile.displayName.slice(0, 80),
       authorRole: 'methodist',
       title: 'Stereometriya: Konus hám piramida esaplarında eń kóp ushırasatuǵın 5 atestaciya sorawı',
-      body: 'Háptelik analiz boyınsha stereometriya bólimi toparımızda eń ázzi noqatlardan biri bolıp tur. Usı temada sizdi eń kóp qıynaytuǵın esaplardı jazıp qaldırıń — erteńgi kúnlik sabaqta birgelikte sheshemiz.',
+      body: 'Háptelik analiz boyınsha stereometriya bólimin birge bekkemlewimiz kerek. Usı temada sizdi eń kóp qıynaytuǵın esaplardı jazıp qaldırıń — erteńgi kúnlik sabaqta birgelikte sheshemiz.',
       topic: 'stereometry',
       replyCount: 0,
       isPinned: false,

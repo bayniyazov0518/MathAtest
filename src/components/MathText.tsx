@@ -52,8 +52,8 @@ export function MathText({ children }: { children: string }) {
 export function MathPreview({ label, text }: { label: string; text: string }) {
   if (!hasMath(text)) return null;
   return (
-    <div className="mt-2 px-3.5 py-2.5 text-sm text-slate-800 leading-relaxed whitespace-pre-wrap bg-slate-50 border border-slate-200 rounded-lg">
-      <span className="block text-xs text-slate-500 mb-1">{label}</span>
+    <div className="mt-2 px-3.5 py-2.5 text-sm text-secondary leading-relaxed whitespace-pre-wrap bg-page border border-line rounded-lg">
+      <span className="block text-xs text-muted mb-1">{label}</span>
       <MathText>{text}</MathText>
     </div>
   );

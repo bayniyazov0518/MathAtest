@@ -7,13 +7,12 @@ import {
   BookOpenCheck,
   LayoutDashboard,
   LogOut,
-  Menu,
   MessageSquare,
   Play,
   Settings2,
   Trophy,
   UserPen,
-  X,
+  type LucideIcon,
 } from 'lucide-react';
 import {
   auth,
@@ -43,8 +42,7 @@ import {
 } from './services/firestoreService';
 import { LanguageProvider, useLanguage } from './i18n/LanguageContext';
 import { ErrorBoundary } from './components/ErrorBoundary';
-import { BrandMark } from './components/BrandMark';
-import { LanguageSwitcher } from './components/LanguageSwitcher';
+import { AppShell } from './components/AppShell';
 import { WelcomeAuth } from './components/WelcomeAuth';
 import { DashboardView } from './components/DashboardView';
 import { TestsView } from './components/TestsView';
@@ -53,6 +51,15 @@ import { LeaderboardView } from './components/LeaderboardView';
 import { DiscussionsView } from './components/DiscussionsView';
 import { MethodistPanel } from './components/MethodistPanel';
 import { ProfileModal } from './components/ProfileModal';
+
+const NAV_STYLE: Record<AppSection, { icon: LucideIcon; color: string }> = {
+  dashboard: { icon: LayoutDashboard, color: '#2563EB' },
+  tests: { icon: BookOpenCheck, color: '#EA580C' },
+  analytics: { icon: BarChart3, color: '#0D9488' },
+  leaderboard: { icon: Trophy, color: '#F59E0B' },
+  discussions: { icon: MessageSquare, color: '#8B5CF6' },
+  methodist: { icon: Settings2, color: '#0284C7' },
+};
 
 function KAAAtestWorkspace({
   mode = MATHKAA_MODULE_MANIFEST.defaultMode,
@@ -73,7 +80,6 @@ function KAAAtestWorkspace({
 
   const [section, setSection] = useState<AppSection>('dashboard');
   const [activeTest, setActiveTest] = useState<CustomTest | null>(null);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [showProfileModal, setShowProfileModal] = useState(false);
   const [canSeedDemo, setCanSeedDemo] = useState(false);
   const [seedingDemo, setSeedingDemo] = useState(false);
@@ -252,7 +258,6 @@ function KAAAtestWorkspace({
   const handleStartTestFromAnywhere = (test: CustomTest) => {
     setActiveTest(test);
     setSection('tests');
-    setMobileMenuOpen(false);
   };
 
   const handleAskInDiscussion = (topic: DiscussionTopic, title: string, body: string) => {
@@ -263,10 +268,10 @@ function KAAAtestWorkspace({
 
   if (!authReady) {
     return (
-      <div className="min-h-screen bg-[#F7F9FC] flex items-center justify-center">
+      <div className="min-h-screen bg-page flex items-center justify-center">
         <div className="text-center">
-          <div className="w-8 h-8 border-2 border-[#0B3D91] border-t-transparent rounded-full animate-spin mx-auto" />
-          <p className="text-sm text-slate-500 mt-3">{t.meta.loading}</p>
+          <div className="w-8 h-8 border-2 border-accent border-t-transparent rounded-full animate-spin mx-auto" />
+          <p className="text-sm text-muted mt-3">{t.meta.loading}</p>
         </div>
       </div>
     );
@@ -282,73 +287,60 @@ function KAAAtestWorkspace({
     );
   }
 
-  const navItems: { id: AppSection; label: string; icon: typeof LayoutDashboard }[] = [
-    { id: 'dashboard', label: t.nav.dashboard, icon: LayoutDashboard },
-    { id: 'tests', label: t.nav.tests, icon: BookOpenCheck },
-    { id: 'analytics', label: t.nav.analytics, icon: BarChart3 },
-    { id: 'leaderboard', label: t.nav.leaderboard, icon: Trophy },
-    { id: 'discussions', label: t.nav.discussions, icon: MessageSquare },
+  const navIds: AppSection[] = [
+    'dashboard',
+    'tests',
+    'analytics',
+    'leaderboard',
+    'discussions',
+    ...(isMethodist ? (['methodist'] as const) : []),
   ];
-
-  if (isMethodist) {
-    navItems.push({ id: 'methodist', label: t.nav.methodist, icon: Settings2 });
-  }
+  const navItems = navIds.map((id) => ({
+    id,
+    label: t.nav[id],
+    sub: t.navSub[id],
+    ...NAV_STYLE[id],
+    active: section === id,
+    onSelect: () => {
+      setSection(id);
+      if (id !== 'tests') setActiveTest(null);
+    },
+  }));
 
   const quickDailyTest = allTests.find((item) => item.cadence === 'daily') || allTests[0];
   const isEmbedded = mode === 'embedded';
 
   return (
-    <div className="min-h-screen bg-[#F7F9FC] flex">
-      {/* Desktop Sidebar */}
-      <aside className="hidden lg:flex lg:flex-col w-64 bg-white border-r border-slate-200 shrink-0 sticky top-0 h-screen">
-        <div className="h-16 px-6 flex items-center justify-between border-b border-slate-200">
-          <BrandMark />
-        </div>
-
-        <nav className="flex-1 px-3 py-5 space-y-1">
-          {isEmbedded && onReturnToParent && (
-            <button
-              type="button"
-              onClick={onReturnToParent}
-              className="w-full flex items-center gap-2.5 px-3.5 py-2 mb-3 text-xs font-medium text-slate-500 hover:text-slate-900 hover:bg-slate-100 rounded-lg transition-colors whitespace-nowrap"
-            >
-              <ArrowLeft className="w-3.5 h-3.5 shrink-0" />
-              <span>{t.shell.returnToMathKAA}</span>
-            </button>
-          )}
-
-          {navItems.map((item) => {
-            const Icon = item.icon;
-            const active = section === item.id;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => {
-                  setSection(item.id);
-                  if (item.id !== 'tests') setActiveTest(null);
-                }}
-                className={`w-full flex items-center gap-3 px-3.5 py-2.5 text-sm font-medium rounded-lg transition-colors whitespace-nowrap ${
-                  active
-                    ? 'bg-[#0B3D91]/10 text-[#0B3D91]'
-                    : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
-                }`}
-              >
-                <Icon className="w-4 h-4 shrink-0" />
-                <span>{item.label}</span>
-              </button>
-            );
-          })}
-        </nav>
-
-        <div className="px-4 pb-3">
-          <LanguageSwitcher fullWidth />
-        </div>
-
-        <div className="p-4 border-t border-slate-200 space-y-3">
-          <div className="min-w-0">
-            <p className="text-sm font-semibold text-slate-900 truncate">{profile.displayName}</p>
-            <p className="text-xs text-slate-500 truncate">
+    <AppShell
+      navItems={navItems}
+      crumb={t.nav[section]}
+      action={
+        <button
+          type="button"
+          onClick={() => {
+            if (quickDailyTest) handleStartTestFromAnywhere(quickDailyTest);
+          }}
+          aria-label={t.shell.quickDailyTestBtn}
+          className="btn btn-sm btn-primary"
+        >
+          <Play className="w-3.5 h-3.5" />
+          <span className="hidden sm:inline">{t.shell.quickDailyTestBtn}</span>
+        </button>
+      }
+      navTop={
+        isEmbedded &&
+        onReturnToParent && (
+          <button type="button" onClick={onReturnToParent} className="mk-nav-item">
+            <ArrowLeft aria-hidden="true" />
+            <span className="mk-hide-collapsed">{t.shell.returnToMathKAA}</span>
+          </button>
+        )
+      }
+      sidebarFooter={
+        <div className="mt-4 pt-3 px-1 border-t border-line space-y-2.5">
+          <div>
+            <p className="text-sm font-bold text-heading truncate">{profile.displayName}</p>
+            <p className="text-xs text-muted truncate">
               {isMethodist ? t.shell.methodistRole : profile.school || t.shell.teacherRole}
             </p>
           </div>
@@ -356,195 +348,78 @@ function KAAAtestWorkspace({
             <button
               type="button"
               onClick={() => setShowProfileModal(true)}
-              className="flex-1 inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors whitespace-nowrap"
+              className="btn btn-sm btn-outline flex-1"
             >
               <UserPen className="w-3.5 h-3.5" />
               {t.shell.profileBtn}
             </button>
-            <button
-              type="button"
-              onClick={handleSignOut}
-              className="inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-slate-600 hover:text-red-700 hover:bg-red-50 rounded-lg transition-colors whitespace-nowrap"
-              title={t.shell.signOutBtn}
-            >
+            <button type="button" onClick={handleSignOut} className="btn btn-sm btn-outline">
               <LogOut className="w-3.5 h-3.5" />
               {t.shell.signOutBtn}
             </button>
           </div>
-          <p className="text-[11px] text-slate-400 pt-1">
-            {t.shell.ecosystemLabel} · {isEmbedded ? t.shell.modeEmbedded : t.shell.modeStandalone}
-          </p>
         </div>
-      </aside>
-
-      {/* Mobile Drawer */}
-      {mobileMenuOpen && (
-        <div className="fixed inset-0 z-50 lg:hidden flex">
-          <div
-            className="fixed inset-0 bg-slate-900/40"
-            onClick={() => setMobileMenuOpen(false)}
-          />
-          <aside className="relative w-64 max-w-[80vw] bg-white h-full flex flex-col border-r border-slate-200 z-10">
-            <div className="h-14 px-5 flex items-center justify-between border-b border-slate-200">
-              <BrandMark compact />
-              <button
-                type="button"
-                onClick={() => setMobileMenuOpen(false)}
-                aria-label={t.shell.closeMenuAria}
-                className="p-1.5 text-slate-500 hover:text-slate-900"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-            <nav className="flex-1 p-3 space-y-1">
-              {navItems.map((item) => {
-                const Icon = item.icon;
-                const active = section === item.id;
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => {
-                      setSection(item.id);
-                      if (item.id !== 'tests') setActiveTest(null);
-                      setMobileMenuOpen(false);
-                    }}
-                    className={`w-full flex items-center gap-3 px-3.5 py-2.5 text-sm font-medium rounded-lg transition-colors whitespace-nowrap ${
-                      active
-                        ? 'bg-[#0B3D91]/10 text-[#0B3D91]'
-                        : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
-                    }`}
-                  >
-                    <Icon className="w-4 h-4 shrink-0" />
-                    <span>{item.label}</span>
-                  </button>
-                );
-              })}
-            </nav>
-            <div className="px-4 pb-3">
-              <LanguageSwitcher fullWidth />
-            </div>
-            <div className="p-4 border-t border-slate-200 flex items-center justify-between gap-2">
-              <button
-                type="button"
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  setShowProfileModal(true);
-                }}
-                className="text-xs font-medium text-slate-700 hover:underline truncate"
-              >
-                {t.shell.profileBtn} ({profile.displayName})
-              </button>
-              <button
-                type="button"
-                onClick={handleSignOut}
-                className="text-xs font-medium text-red-700 hover:underline shrink-0"
-              >
-                {t.shell.signOutBtn}
-              </button>
-            </div>
-          </aside>
-        </div>
+      }
+    >
+      {section === 'dashboard' && (
+        <DashboardView
+          profile={profile}
+          profiles={profiles}
+          attempts={attempts}
+          tests={allTests}
+          isMethodist={isMethodist}
+          canSeedDemo={canSeedDemo}
+          seedingDemo={seedingDemo}
+          onSeedDemo={handleSeedDemo}
+          onStartTest={handleStartTestFromAnywhere}
+          onNavigate={(next) => setSection(next)}
+          onEditProfile={() => setShowProfileModal(true)}
+        />
       )}
 
-      {/* Main Content Shell */}
-      <div className="flex-1 min-w-0 flex flex-col">
-        {/* Contextual Workspace Top Bar */}
-        <header className="h-14 lg:h-16 bg-white border-b border-slate-200 px-4 lg:px-8 flex items-center justify-between gap-4 sticky top-0 z-30">
-          <div className="flex items-center gap-3 min-w-0">
-            <button
-              type="button"
-              onClick={() => setMobileMenuOpen(true)}
-              aria-label={t.shell.openMenuAria}
-              className="lg:hidden p-1.5 text-slate-600 hover:text-slate-900 rounded-lg"
-            >
-              <Menu className="w-5 h-5" />
-            </button>
-            <div className="flex items-center gap-2 text-sm min-w-0">
-              <span className="text-slate-400 hidden sm:inline whitespace-nowrap">MathKAA</span>
-              <span className="text-slate-300 hidden sm:inline">/</span>
-              <span className="text-slate-500 hidden md:inline whitespace-nowrap">KAAAtest</span>
-              <span className="text-slate-300 hidden md:inline">/</span>
-              <span className="font-semibold text-slate-900 truncate">
-                {t.nav[section]}
-              </span>
-            </div>
-          </div>
+      {section === 'tests' && (
+        <TestsView
+          profile={profile}
+          tests={allTests}
+          activeTest={resolvedActiveTest}
+          onSelectTest={setActiveTest}
+          onAttemptSaved={async () => {
+            await reloadAttempts();
+          }}
+          onAskInDiscussion={handleAskInDiscussion}
+        />
+      )}
 
-          <button
-            type="button"
-            onClick={() => {
-              if (quickDailyTest) handleStartTestFromAnywhere(quickDailyTest);
-            }}
-            className="inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-medium text-white bg-[#0B3D91] hover:bg-[#082E6E] rounded-lg transition-colors whitespace-nowrap shrink-0"
-          >
-            <Play className="w-3.5 h-3.5" />
-            {t.shell.quickDailyTestBtn}
-          </button>
-        </header>
+      {section === 'analytics' && (
+        <AnalyticsView
+          profile={profile}
+          profiles={profiles}
+          attempts={attempts}
+          isMethodist={isMethodist}
+        />
+      )}
 
-        <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-8">
-          {section === 'dashboard' && (
-            <DashboardView
-              profile={profile}
-              profiles={profiles}
-              attempts={attempts}
-              tests={allTests}
-              isMethodist={isMethodist}
-              canSeedDemo={canSeedDemo}
-              seedingDemo={seedingDemo}
-              onSeedDemo={handleSeedDemo}
-              onStartTest={handleStartTestFromAnywhere}
-              onNavigate={(next) => setSection(next)}
-              onEditProfile={() => setShowProfileModal(true)}
-            />
-          )}
+      {section === 'leaderboard' && (
+        <LeaderboardView profiles={profiles} currentUid={profile.uid} />
+      )}
 
-          {section === 'tests' && (
-            <TestsView
-              profile={profile}
-              tests={allTests}
-              activeTest={resolvedActiveTest}
-              onSelectTest={setActiveTest}
-              onAttemptSaved={async () => {
-                await reloadAttempts();
-              }}
-              onAskInDiscussion={handleAskInDiscussion}
-            />
-          )}
+      {section === 'discussions' && (
+        <DiscussionsView
+          profile={profile}
+          discussions={discussions}
+          isMethodist={isMethodist}
+          prefillDraft={discussionPrefill}
+          onClearPrefill={() => setDiscussionPrefill(null)}
+        />
+      )}
 
-          {section === 'analytics' && (
-            <AnalyticsView
-              profile={profile}
-              profiles={profiles}
-              attempts={attempts}
-              isMethodist={isMethodist}
-            />
-          )}
-
-          {section === 'leaderboard' && (
-            <LeaderboardView profiles={profiles} currentUid={profile.uid} />
-          )}
-
-          {section === 'discussions' && (
-            <DiscussionsView
-              profile={profile}
-              discussions={discussions}
-              isMethodist={isMethodist}
-              prefillDraft={discussionPrefill}
-              onClearPrefill={() => setDiscussionPrefill(null)}
-            />
-          )}
-
-          {section === 'methodist' && isMethodist && (
-            <MethodistPanel
-              profile={profile}
-              profiles={profiles}
-              customTests={customTests}
-            />
-          )}
-        </main>
-      </div>
+      {section === 'methodist' && isMethodist && (
+        <MethodistPanel
+          profile={profile}
+          profiles={profiles}
+          customTests={customTests}
+        />
+      )}
 
       {showProfileModal && (
         <ProfileModal
@@ -555,7 +430,7 @@ function KAAAtestWorkspace({
           }}
         />
       )}
-    </div>
+    </AppShell>
   );
 }
 

@@ -132,23 +132,23 @@ export function MethodistPanel({
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-2xl font-bold text-slate-900 tracking-tight">{t.methodist.title}</h1>
-        <p className="text-sm text-slate-600 mt-1">{t.methodist.subtitle}</p>
+        <h1 className="text-[1.68rem] leading-tight font-extrabold text-heading tracking-tight">{t.methodist.title}</h1>
+        <p className="text-sm text-secondary mt-1">{t.methodist.subtitle}</p>
       </div>
 
       {/* Create Custom Test Form */}
       <form
         onSubmit={handlePublishTest}
-        className="bg-white border border-slate-200 rounded-xl p-6 space-y-6"
+        className="bg-surface border border-line rounded-xl shadow-sm p-6 space-y-6"
       >
         <div>
-          <h2 className="text-base font-semibold text-slate-900">{t.methodist.builderTitle}</h2>
-          <p className="text-xs text-slate-500 mt-0.5">{t.methodist.builderDesc}</p>
+          <h2 className="text-base font-extrabold text-heading">{t.methodist.builderTitle}</h2>
+          <p className="text-xs text-muted mt-0.5">{t.methodist.builderDesc}</p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
           <div className="lg:col-span-2">
-            <label className="block text-xs font-medium text-slate-700 mb-1.5">
+            <label className="block text-xs font-medium text-secondary mb-1.5">
               {t.methodist.testTitleLabel}
             </label>
             <input
@@ -158,18 +158,18 @@ export function MethodistPanel({
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder={t.methodist.testTitlePlaceholder}
-              className="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0B3D91]/30 focus:border-[#0B3D91]"
+              className="w-full px-3.5 py-2 text-sm border border-line-strong rounded-lg focus:outline-none focus:ring-2 focus:ring-accent-soft focus:border-accent"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-slate-700 mb-1.5">
+            <label className="block text-xs font-medium text-secondary mb-1.5">
               {t.methodist.typeLabel}
             </label>
             <select
               value={cadence}
               onChange={(e) => setCadence(e.target.value as TestCadence)}
-              className="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-lg bg-white"
+              className="w-full px-3.5 py-2 text-sm border border-line-strong rounded-lg bg-surface"
             >
               <option value="daily">{t.cadence.dailyLong}</option>
               <option value="weekly">{t.cadence.weeklyLong}</option>
@@ -178,7 +178,7 @@ export function MethodistPanel({
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-slate-700 mb-1.5">
+            <label className="block text-xs font-medium text-secondary mb-1.5">
               {t.methodist.durationLabel}
             </label>
             <input
@@ -187,14 +187,14 @@ export function MethodistPanel({
               max={180}
               value={durationMin}
               onChange={(e) => setDurationMin(Number(e.target.value) || 15)}
-              className="w-full px-3.5 py-2 text-sm font-mono border border-slate-300 rounded-lg"
+              className="w-full px-3.5 py-2 text-sm border border-line-strong rounded-lg"
             />
           </div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div className="md:col-span-2">
-            <label className="block text-xs font-medium text-slate-700 mb-1.5">
+            <label className="block text-xs font-medium text-secondary mb-1.5">
               {t.methodist.descLabel}
             </label>
             <input
@@ -203,18 +203,18 @@ export function MethodistPanel({
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder={t.methodist.descPlaceholder}
-              className="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-lg"
+              className="w-full px-3.5 py-2 text-sm border border-line-strong rounded-lg"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-slate-700 mb-1.5">
+            <label className="block text-xs font-medium text-secondary mb-1.5">
               {t.methodist.mainTopicLabel}
             </label>
             <select
               value={topic}
               onChange={(e) => setTopic(e.target.value as TestTopicFilter)}
-              className="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-lg bg-white"
+              className="w-full px-3.5 py-2 text-sm border border-line-strong rounded-lg bg-surface"
             >
               <option value="all">{t.methodist.mixedOption}</option>
               {ALL_TOPICS.map((topicKey) => (
@@ -227,8 +227,8 @@ export function MethodistPanel({
         </div>
 
         {/* Add Custom Question Inline */}
-        <div className="pt-5 border-t border-slate-200 space-y-3">
-          <h3 className="text-sm font-semibold text-slate-900">
+        <div className="pt-5 border-t border-line space-y-3">
+          <h3 className="text-sm font-extrabold text-heading">
             {t.methodist.customQHeading(customQuestions.length)}
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
@@ -238,13 +238,13 @@ export function MethodistPanel({
                 value={qPrompt}
                 onChange={(e) => setQPrompt(e.target.value)}
                 placeholder={t.methodist.qPromptPlaceholder}
-                className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg"
+                className="w-full px-3 py-2 text-sm border border-line-strong rounded-lg"
               />
             </div>
             <select
               value={qTopic}
               onChange={(e) => setQTopic(e.target.value as MathTopic)}
-              className="px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white"
+              className="px-3 py-2 text-sm border border-line-strong rounded-lg bg-surface"
             >
               {ALL_TOPICS.map((topicKey) => (
                 <option key={topicKey} value={topicKey}>
@@ -260,28 +260,28 @@ export function MethodistPanel({
               value={qOpt0}
               onChange={(e) => setQOpt0(e.target.value)}
               placeholder={t.methodist.optPlaceholders[0]}
-              className="px-3 py-1.5 text-sm border border-slate-300 rounded-lg"
+              className="px-3 py-1.5 text-sm border border-line-strong rounded-lg"
             />
             <input
               type="text"
               value={qOpt1}
               onChange={(e) => setQOpt1(e.target.value)}
               placeholder={t.methodist.optPlaceholders[1]}
-              className="px-3 py-1.5 text-sm border border-slate-300 rounded-lg"
+              className="px-3 py-1.5 text-sm border border-line-strong rounded-lg"
             />
             <input
               type="text"
               value={qOpt2}
               onChange={(e) => setQOpt2(e.target.value)}
               placeholder={t.methodist.optPlaceholders[2]}
-              className="px-3 py-1.5 text-sm border border-slate-300 rounded-lg"
+              className="px-3 py-1.5 text-sm border border-line-strong rounded-lg"
             />
             <input
               type="text"
               value={qOpt3}
               onChange={(e) => setQOpt3(e.target.value)}
               placeholder={t.methodist.optPlaceholders[3]}
-              className="px-3 py-1.5 text-sm border border-slate-300 rounded-lg"
+              className="px-3 py-1.5 text-sm border border-line-strong rounded-lg"
             />
           </div>
 
@@ -289,7 +289,7 @@ export function MethodistPanel({
             <select
               value={qCorrect}
               onChange={(e) => setQCorrect(Number(e.target.value))}
-              className="px-3 py-1.5 text-sm border border-slate-300 rounded-lg bg-white"
+              className="px-3 py-1.5 text-sm border border-line-strong rounded-lg bg-surface"
             >
               <option value={0}>{t.methodist.correctLabels[0]}</option>
               <option value={1}>{t.methodist.correctLabels[1]}</option>
@@ -301,12 +301,12 @@ export function MethodistPanel({
               value={qExplanation}
               onChange={(e) => setQExplanation(e.target.value)}
               placeholder={t.methodist.explanationPlaceholder}
-              className="flex-1 px-3 py-1.5 text-sm border border-slate-300 rounded-lg"
+              className="flex-1 min-w-0 px-3 py-1.5 text-sm border border-line-strong rounded-lg"
             />
             <button
               type="button"
               onClick={handleAddCustomQuestion}
-              className="inline-flex items-center justify-center gap-1.5 px-4 py-1.5 text-xs font-medium text-slate-800 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors whitespace-nowrap shrink-0"
+              className="inline-flex items-center justify-center gap-1.5 px-4 py-1.5 text-xs font-semibold text-heading bg-subtle hover:bg-line rounded-lg transition-colors whitespace-nowrap shrink-0"
             >
               <Plus className="w-3.5 h-3.5" />
               {t.methodist.addQBtn}
@@ -325,16 +325,16 @@ export function MethodistPanel({
         </div>
 
         {/* Select from Question Bank */}
-        <div className="pt-5 border-t border-slate-200">
+        <div className="pt-5 border-t border-line">
           <div className="flex items-center justify-between mb-3">
-            <h3 className="text-sm font-semibold text-slate-900">
+            <h3 className="text-sm font-extrabold text-heading">
               {t.methodist.bankHeading(selectedBankIds.length)}
             </h3>
-            <span className="text-xs text-slate-500 font-mono tabular-nums">
+            <span className="text-xs text-muted tabular-nums">
               {t.methodist.totalQCount(customQuestions.length + selectedBankIds.length)}
             </span>
           </div>
-          <div className="max-h-60 overflow-y-auto border border-slate-200 rounded-lg divide-y divide-slate-100">
+          <div className="max-h-60 overflow-y-auto border border-line rounded-lg divide-y divide-line">
             {bank.map((q) => {
               const checked = selectedBankIds.includes(q.id);
               return (
@@ -343,25 +343,23 @@ export function MethodistPanel({
                   type="button"
                   onClick={() => toggleBankQuestion(q.id)}
                   className={`w-full text-left px-4 py-2.5 flex items-start gap-3 transition-colors ${
-                    checked ? 'bg-[#0B3D91]/[0.05]' : 'hover:bg-slate-50'
+                    checked ? 'bg-accent-soft' : 'hover:bg-page'
                   }`}
                 >
                   <span
                     className={`mt-0.5 w-4 h-4 rounded border flex items-center justify-center shrink-0 ${
                       checked
-                        ? 'bg-[#0B3D91] border-[#0B3D91] text-white'
-                        : 'border-slate-300 bg-white'
+                        ? 'bg-accent border-accent text-white'
+                        : 'border-line-strong bg-surface'
                     }`}
                   >
                     {checked && <Check className="w-3 h-3" />}
                   </span>
                   <div className="min-w-0">
-                    <span className="text-[11px] font-medium text-slate-500 mr-2">
+                    <span className="text-[11px] font-medium text-muted mr-2">
                       {t.topicsShort[q.topic]}
                     </span>
-                    <span className="text-xs text-slate-800">
-                      <MathText>{q.prompt}</MathText>
-                    </span>
+                    <span className="text-xs text-heading"><MathText>{q.prompt}</MathText></span>
                   </div>
                 </button>
               );
@@ -370,12 +368,12 @@ export function MethodistPanel({
         </div>
 
         {errorMsg && (
-          <p className="text-xs text-red-700 bg-red-50 border border-red-200 rounded-lg px-3.5 py-2.5">
+          <p className="text-xs text-bad bg-bad-soft border border-bad-line rounded-lg px-3.5 py-2.5">
             {errorMsg}
           </p>
         )}
         {statusMsg && (
-          <p className="text-xs text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-lg px-3.5 py-2.5">
+          <p className="text-xs text-ok bg-ok-soft border border-ok-line rounded-lg px-3.5 py-2.5">
             {statusMsg}
           </p>
         )}
@@ -384,7 +382,7 @@ export function MethodistPanel({
           <button
             type="submit"
             disabled={saving}
-            className="px-5 py-2.5 text-sm font-medium text-white bg-[#0B3D91] hover:bg-[#082E6E] disabled:opacity-60 rounded-lg transition-colors whitespace-nowrap"
+            className="px-5 py-2.5 text-sm font-semibold text-white bg-accent hover:bg-accent-hover disabled:opacity-60 rounded-lg transition-colors whitespace-nowrap"
           >
             {saving ? t.methodist.publishingBtn : t.methodist.publishTestBtn}
           </button>
@@ -392,22 +390,22 @@ export function MethodistPanel({
       </form>
 
       {/* Published Custom Tests List */}
-      <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
-        <div className="px-6 py-4 border-b border-slate-200">
-          <h2 className="text-sm font-semibold text-slate-900">
+      <div className="bg-surface border border-line rounded-xl shadow-sm overflow-hidden">
+        <div className="px-6 py-4 border-b border-line">
+          <h2 className="text-sm font-extrabold text-heading">
             {t.methodist.publishedTestsTitle(customTests.length)}
           </h2>
         </div>
         {customTests.length > 0 ? (
-          <div className="divide-y divide-slate-100">
+          <div className="divide-y divide-line">
             {customTests.map((ct) => (
               <div
                 key={ct.id}
-                className="px-6 py-3.5 flex items-center justify-between gap-4 hover:bg-slate-50/70"
+                className="px-6 py-3.5 flex items-center justify-between gap-4 hover:bg-page"
               >
                 <div className="min-w-0">
-                  <p className="text-sm font-medium text-slate-900 truncate">{ct.title}</p>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-sm font-medium text-heading truncate">{ct.title}</p>
+                  <p className="text-xs text-muted">
                     {ct.cadence === 'daily'
                       ? t.cadence.daily
                       : ct.cadence === 'weekly'
@@ -420,7 +418,7 @@ export function MethodistPanel({
                 <button
                   type="button"
                   onClick={() => deleteCustomTest(ct.id)}
-                  className="inline-flex items-center gap-1.5 text-xs font-medium text-red-700 hover:underline whitespace-nowrap shrink-0"
+                  className="inline-flex items-center gap-1.5 text-xs font-medium text-bad hover:underline whitespace-nowrap shrink-0"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
                   {t.discussions.deleteBtn}
@@ -429,24 +427,24 @@ export function MethodistPanel({
             ))}
           </div>
         ) : (
-          <p className="px-6 py-8 text-sm text-slate-500 text-center">
+          <p className="px-6 py-8 text-sm text-muted text-center">
             {t.methodist.noPublishedTests}
           </p>
         )}
       </div>
 
       {/* Cohort Topic Mastery Matrix */}
-      <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
-        <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
-          <h2 className="text-sm font-semibold text-slate-900">
+      <div className="bg-surface border border-line rounded-xl shadow-sm overflow-hidden">
+        <div className="px-6 py-4 border-b border-line flex items-center justify-between">
+          <h2 className="text-sm font-extrabold text-heading">
             {t.methodist.matrixTitle(teachers.length)}
           </h2>
-          <span className="text-xs text-slate-500">{t.methodist.matrixSub}</span>
+          <span className="text-xs text-muted">{t.methodist.matrixSub}</span>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-slate-200 bg-slate-50/70 text-xs font-medium text-slate-500">
+              <tr className="border-b border-line bg-page text-xs font-medium text-muted">
                 <th className="py-2.5 px-5">{t.methodist.colTeacher}</th>
                 {ALL_TOPICS.map((topicKey) => (
                   <th key={topicKey} className="py-2.5 px-3 text-right">
@@ -456,10 +454,10 @@ export function MethodistPanel({
                 <th className="py-2.5 px-5 text-right">{t.methodist.colAvg}</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 text-xs">
+            <tbody className="divide-y divide-line text-xs">
               {teachers.map((p) => (
-                <tr key={p.uid} className="hover:bg-slate-50/70">
-                  <td className="py-2.5 px-5 font-medium text-slate-900 whitespace-nowrap">
+                <tr key={p.uid} className="hover:bg-page">
+                  <td className="py-2.5 px-5 font-medium text-heading whitespace-nowrap">
                     {p.displayName}
                   </td>
                   {ALL_TOPICS.map((topicKey) => {
@@ -468,28 +466,28 @@ export function MethodistPanel({
                     return (
                       <td
                         key={topicKey}
-                        className={`py-2.5 px-3 font-mono tabular-nums text-right ${
+                        className={`py-2.5 px-3 tabular-nums text-right ${
                           pct === null
-                            ? 'text-slate-300'
+                            ? 'text-muted'
                             : pct >= 70
-                              ? 'text-emerald-700 font-medium'
+                              ? 'text-ok font-medium'
                               : pct >= 50
-                                ? 'text-amber-700'
-                                : 'text-red-700 font-semibold'
+                                ? 'text-warn'
+                                : 'text-bad font-semibold'
                         }`}
                       >
                         {pct !== null ? `${pct}%` : '—'}
                       </td>
                     );
                   })}
-                  <td className="py-2.5 px-5 font-mono tabular-nums font-semibold text-slate-900 text-right">
+                  <td className="py-2.5 px-5 tabular-nums font-semibold text-heading text-right">
                     {p.avgScore}%
                   </td>
                 </tr>
               ))}
               {teachers.length === 0 && (
                 <tr>
-                  <td colSpan={8} className="py-8 text-center text-sm text-slate-500">
+                  <td colSpan={8} className="py-8 text-center text-sm text-muted">
                     {t.methodist.emptyMatrix}
                   </td>
                 </tr>
