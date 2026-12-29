@@ -30,6 +30,7 @@ import {
 import { SECTION_IDS, type SectionId } from '../attestation/spec2026';
 import { useLanguage } from '../i18n/LanguageContext';
 import { fetchPracticePasses, savePracticePass } from '../services/firestoreService';
+import { isGuest } from '../utils/guest';
 import { AnswerInput, CARD, DraftBadge, ReviewCard } from './DiagnosticView';
 import { IconTile } from './IconTile';
 import { MathText } from './MathText';
@@ -61,7 +62,8 @@ function latestDiagnostic(
   banks: QuestionBank[]
 ): SectionResults | null {
   const session = loadSession(uid);
-  if (session?.finishedAt && !session.saved) {
+  // A guest's result is never in `attempts`, so it is always read from the sitting itself.
+  if (session?.finishedAt && (!session.saved || isGuest(uid))) {
     const questions = sessionQuestions(session, banks);
     if (questions) return gradeSections(questions, session.answers);
   }
@@ -77,7 +79,7 @@ interface PracticeViewProps {
   attempts: TestAttempt[];
   onClose: () => void;
   onOpenDiagnostic: () => void;
-  onAskInDiscussion: (topic: DiscussionTopic, title: string, body: string) => void;
+  onAskInDiscussion?: (topic: DiscussionTopic, title: string, body: string) => void;
 }
 
 export function PracticeView({
@@ -423,12 +425,12 @@ function StageView({
               question={q}
               order={session.orders[q.id]}
               answer={session.answers[q.id]}
-              onAsk={() =>
+              onAsk={onAskInDiscussion && (() =>
                 onAskInDiscussion(
                   SECTION_TOPIC[section],
                   `${t.diagnostic.sections[section]}: ${t.tests.discussionTopicSuffix}`,
                   t.tests.discussionBodyTemplate(title, promptText(q, lang), correctText(q, lang))
-                )
+                ))
               }
             />
           ))}

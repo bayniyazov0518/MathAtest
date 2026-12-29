@@ -2,6 +2,7 @@ import type { AttemptBreakdown, TestAttempt } from '../types';
 import type { BankQuestion, QuestionBank } from './bank';
 import { SECTION_TOPIC, studyOrder, type SectionResults } from './diagnostic';
 import { SECTION_IDS, type SectionId } from './spec2026';
+import { storageFor } from '../utils/guest';
 
 /**
  * Practice tasks: each section is a row of stages, and passing one opens the next.
@@ -100,7 +101,7 @@ const storageKey = (uid: string) => `kaaatest-tapsirmalar-${uid}`;
 /** Passed stages are also kept in the browser, so a failed save does not close them. */
 export function loadPasses(uid: string): PracticePass[] {
   try {
-    const saved = JSON.parse(localStorage.getItem(storageKey(uid)) ?? '[]');
+    const saved = JSON.parse(storageFor(uid).getItem(storageKey(uid)) ?? '[]');
     return Array.isArray(saved)
       ? saved.filter((item) => SECTION_IDS.includes(item?.section) && item.stage >= 1)
       : [];
@@ -114,7 +115,7 @@ export function storePass(uid: string, pass: PracticePass): void {
     (item) => item.section !== pass.section || item.stage !== pass.stage
   );
   try {
-    localStorage.setItem(storageKey(uid), JSON.stringify([...others, pass]));
+    storageFor(uid).setItem(storageKey(uid), JSON.stringify([...others, pass]));
   } catch {
     // Private mode or a full store: the pass still counts until the page is closed.
   }

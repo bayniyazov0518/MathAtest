@@ -23,6 +23,8 @@ interface AppShellProps {
   action: ReactNode;
   navTop?: ReactNode;
   sidebarFooter?: ReactNode;
+  /** Shown last in the page footer. */
+  footerExtra?: ReactNode;
   children: ReactNode;
 }
 
@@ -33,6 +35,7 @@ export function AppShell({
   action,
   navTop,
   sidebarFooter,
+  footerExtra,
   children,
 }: AppShellProps) {
   const { t } = useLanguage();
@@ -130,6 +133,7 @@ export function AppShell({
         <footer className="mk-footer">
           <span>{t.welcome.footerLeft}</span>
           <span>{t.welcome.footerRight}</span>
+          {footerExtra}
         </footer>
       </div>
     </div>

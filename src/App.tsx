@@ -46,6 +46,7 @@ import { LanguageProvider, useLanguage } from './i18n/LanguageContext';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { AppShell } from './components/AppShell';
 import { WelcomeAuth } from './components/WelcomeAuth';
+import { GuestWorkspace } from './components/GuestWorkspace';
 import { DashboardView } from './components/DashboardView';
 import { TestsView } from './components/TestsView';
 import { AnalyticsView } from './components/AnalyticsView';
@@ -73,6 +74,8 @@ function KAAAtestWorkspace({
   const [authReady, setAuthReady] = useState(false);
   const [signingIn, setSigningIn] = useState(false);
   const [authErrorKey, setAuthErrorKey] = useState<'load' | 'signin' | null>(null);
+
+  const [lookingAround, setLookingAround] = useState(false);
 
   const [profile, setProfile] = useState<TeacherProfile | null>(null);
   const [profiles, setProfiles] = useState<TeacherProfile[]>([]);
@@ -129,6 +132,7 @@ function KAAAtestWorkspace({
       try {
         const ensured = await ensureUserProfile(nextUser);
         setProfile(ensured);
+        setLookingAround(false);
       } catch (err) {
         console.error('Failed to ensure profile:', err);
         setAuthErrorKey('load');
@@ -281,9 +285,20 @@ function KAAAtestWorkspace({
   }
 
   if (!user || !profile) {
-    return (
+    return lookingAround ? (
+      <GuestWorkspace
+        onSignIn={handleSignIn}
+        onExit={() => setLookingAround(false)}
+        authError={authError}
+        signingIn={signingIn}
+      />
+    ) : (
       <WelcomeAuth
         onSignIn={handleSignIn}
+        onLookAround={() => {
+          setLookingAround(true);
+          window.scrollTo({ top: 0 });
+        }}
         authError={authError}
         signingIn={signingIn}
       />

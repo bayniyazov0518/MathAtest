@@ -30,6 +30,7 @@ import { PracticeCard, PracticeView } from './PracticeView';
 import { MathText } from './MathText';
 import { SolutionSteps } from './SolutionSteps';
 import { formatDuration, getReadinessStatus } from '../utils/dateUtils';
+import { isGuest } from '../utils/guest';
 import { submitTestAttempt } from '../services/firestoreService';
 
 interface TestsViewProps {
@@ -39,7 +40,8 @@ interface TestsViewProps {
   activeTest: CustomTest | null;
   onSelectTest: (test: CustomTest | null) => void;
   onAttemptSaved: () => Promise<void>;
-  onAskInDiscussion: (topic: DiscussionTopic, title: string, body: string) => void;
+  /** Left out for a guest, who has no forum. */
+  onAskInDiscussion?: (topic: DiscussionTopic, title: string, body: string) => void;
 }
 
 const OPTION_LETTERS = ['A', 'B', 'C', 'D'];
@@ -54,6 +56,7 @@ export function TestsView({
   onAskInDiscussion,
 }: TestsViewProps) {
   const { t, lang } = useLanguage();
+  const guest = isGuest(profile.uid);
   const [cadenceFilter, setCadenceFilter] = useState<'all' | TestCadence>('all');
   const [topicFilter, setTopicFilter] = useState<TestTopicFilter>('all');
 
@@ -168,6 +171,7 @@ export function TestsView({
               {t.tests.reviewCompleted} · {result.test.title}
             </p>
             <h1 className="text-2xl font-extrabold text-heading mt-1">{t.tests.reviewTitle}</h1>
+            {guest && <p className="text-sm text-secondary mt-1">{t.guest.notSaved}</p>}
           </div>
           <div className="flex flex-wrap items-center gap-3">
             <button
@@ -195,7 +199,7 @@ export function TestsView({
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
+        <div className={`grid grid-cols-1 gap-4 ${guest ? 'sm:grid-cols-3' : 'sm:grid-cols-4'}`}>
           <div className="bg-surface border border-line rounded-xl shadow-sm p-5">
             <p className="text-xs text-muted">{t.tests.totalScoreLabel}</p>
             <p className="tabular-nums text-[1.68rem] leading-tight font-extrabold text-accent-ink mt-1">
@@ -234,17 +238,19 @@ export function TestsView({
             </p>
           </div>
 
-          <div className="bg-surface border border-line rounded-xl shadow-sm p-5">
-            <p className="text-xs text-muted">{t.tests.ratingPointsLabel}</p>
-            <p className="tabular-nums text-[1.68rem] leading-tight font-extrabold text-accent-ink mt-1">
-              +
-              {Math.round(
-                result.scorePercent *
-                  (result.test.cadence === 'full' ? 2 : result.test.cadence === 'weekly' ? 1.5 : 1)
-              )}
-            </p>
-            <p className="text-xs text-muted mt-1.5">{t.tests.ratingAddedDesc}</p>
-          </div>
+          {!guest && (
+            <div className="bg-surface border border-line rounded-xl shadow-sm p-5">
+              <p className="text-xs text-muted">{t.tests.ratingPointsLabel}</p>
+              <p className="tabular-nums text-[1.68rem] leading-tight font-extrabold text-accent-ink mt-1">
+                +
+                {Math.round(
+                  result.scorePercent *
+                    (result.test.cadence === 'full' ? 2 : result.test.cadence === 'weekly' ? 1.5 : 1)
+                )}
+              </p>
+              <p className="text-xs text-muted mt-1.5">{t.tests.ratingAddedDesc}</p>
+            </div>
+          )}
         </div>
 
         <div className="bg-surface border border-line rounded-xl shadow-sm p-6">
@@ -307,24 +313,26 @@ export function TestsView({
                         {t.tests.wrongTag}
                       </span>
                     )}
-                    <button
-                      type="button"
-                      onClick={() =>
-                        onAskInDiscussion(
-                          q.topic,
-                          `${t.topicsShort[q.topic]}: ${t.tests.discussionTopicSuffix}`,
-                          t.tests.discussionBodyTemplate(
-                            result.test.title,
-                            q.prompt,
-                            q.options[q.correctIndex]
+                    {onAskInDiscussion && (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          onAskInDiscussion(
+                            q.topic,
+                            `${t.topicsShort[q.topic]}: ${t.tests.discussionTopicSuffix}`,
+                            t.tests.discussionBodyTemplate(
+                              result.test.title,
+                              q.prompt,
+                              q.options[q.correctIndex]
+                            )
                           )
-                        )
-                      }
-                      className="inline-flex items-center gap-1.5 text-xs font-medium text-accent-ink hover:underline whitespace-nowrap"
-                    >
-                      <MessageSquarePlus className="w-3.5 h-3.5" />
-                      {t.tests.askInDiscussionBtn}
-                    </button>
+                        }
+                        className="inline-flex items-center gap-1.5 text-xs font-medium text-accent-ink hover:underline whitespace-nowrap"
+                      >
+                        <MessageSquarePlus className="w-3.5 h-3.5" />
+                        {t.tests.askInDiscussionBtn}
+                      </button>
+                    )}
                   </div>
                 </div>
 

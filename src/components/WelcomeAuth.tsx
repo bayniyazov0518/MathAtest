@@ -18,6 +18,7 @@ import { useLanguage } from '../i18n/LanguageContext';
 
 interface WelcomeAuthProps {
   onSignIn: () => Promise<void>;
+  onLookAround: () => void;
   authError: string | null;
   signingIn: boolean;
 }
@@ -29,7 +30,7 @@ const FEATURE_TILES = [
   { icon: MessageSquare, color: '#8B5CF6' },
 ];
 
-export function WelcomeAuth({ onSignIn, authError, signingIn }: WelcomeAuthProps) {
+export function WelcomeAuth({ onSignIn, onLookAround, authError, signingIn }: WelcomeAuthProps) {
   const { t } = useLanguage();
 
   const goTo = (id: string) => () => document.getElementById(id)?.scrollIntoView();
@@ -50,6 +51,11 @@ export function WelcomeAuth({ onSignIn, authError, signingIn }: WelcomeAuthProps
     <AppShell
       navItems={navItems}
       crumb={t.nav.dashboard}
+      footerExtra={
+        <button type="button" onClick={onLookAround} className="py-1 hover:underline">
+          {t.guest.lookAroundBtn}
+        </button>
+      }
       action={
         <button
           type="button"
