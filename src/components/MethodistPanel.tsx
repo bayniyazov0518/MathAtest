@@ -15,6 +15,7 @@ import { pickableQuestions } from '../attestation/testBank';
 import { ALL_TOPICS, getMathQuestionBank, starterSection } from '../data/mathQuestionBank';
 import { createCustomTest, deleteCustomTest } from '../services/firestoreService';
 import { useLanguage } from '../i18n/LanguageContext';
+import { AdminTools } from './AdminTools';
 import { MathPreview, MathText } from './MathText';
 import { TestFigure } from './SolutionSteps';
 
@@ -22,12 +23,16 @@ interface MethodistPanelProps {
   profile: TeacherProfile;
   profiles: TeacherProfile[];
   customTests: CustomTest[];
+  isMainAdmin: boolean;
+  onResultsReset: () => Promise<void>;
 }
 
 export function MethodistPanel({
   profile,
   profiles,
   customTests,
+  isMainAdmin,
+  onResultsReset,
 }: MethodistPanelProps) {
   const { lang, t } = useLanguage();
   const [testBanks, setTestBanks] = useState<QuestionBank[]>([]);
@@ -545,6 +550,13 @@ export function MethodistPanel({
           </table>
         </div>
       </div>
+
+      <AdminTools
+        ownUid={profile.uid}
+        profiles={profiles}
+        isMainAdmin={isMainAdmin}
+        onResultsReset={onResultsReset}
+      />
     </div>
   );
 }

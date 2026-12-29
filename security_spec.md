@@ -2,7 +2,7 @@
 
 ## 1. Data Invariants
 1. **PII Isolation**: User emails live exclusively in `/userPrivate/{userId}` and can only be read or written by the matching authenticated user (`request.auth.uid == userId`) or a verified Methodist admin. Public leaderboard documents in `/profiles/{userId}` never contain email, phone, or address fields.
-2. **Prevent Self-Assigned Roles**: Non-admin users can only create `/profiles/{userId}` with `role == 'teacher'` and can never mutate `role` during updates. Only verified Methodist admins can hold `role == 'methodist'` or manage `/tests` and `/admins`.
+2. **Prevent Self-Assigned Roles**: Non-admin users can only create `/profiles/{userId}` with `role == 'teacher'` and can never mutate `role` during updates. Only verified Methodist admins can manage `/tests`; only the main admin (the owner's email) can manage `/admins` or change a `role`, so an added admin cannot add others.
 3. **Immutable Historical Attempts**: Documents in `/attempts/{attemptId}` belong to `uid == request.auth.uid`, require `createdAt == request.time`, and cannot be modified after creation (`allow update: if false`).
 4. **Master Gate & Atomicity on Replies**: A reply under `/discussions/{discussionId}/replies/{replyId}` can only be created if the parent discussion exists with `cohortGroup == 'math-25'`, `incoming().discussionId == discussionId`, and the same batch atomically increments the parent's `replyCount` by exactly 1 (`getAfter`).
 5. **Verified Users Only**: All client writes require `request.auth != null && request.auth.token.email_verified == true`.

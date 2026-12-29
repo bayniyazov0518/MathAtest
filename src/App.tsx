@@ -42,6 +42,8 @@ import {
   seedStarterCohortData,
   updateOwnProfileDetails,
 } from './services/firestoreService';
+import { watchReset } from './services/adminService';
+import { forgetResultsBefore } from './utils/resetResults';
 import { correctProfile, correctQuestionTerms } from './utils/terminology';
 import { LanguageProvider, useLanguage } from './i18n/LanguageContext';
 import { ErrorBoundary } from './components/ErrorBoundary';
@@ -87,6 +89,7 @@ function KAAAtestWorkspace({
 
   const [section, setSection] = useState<AppSection>('dashboard');
   const [activeTest, setActiveTest] = useState<CustomTest | null>(null);
+  const [resetCount, setResetCount] = useState(0);
   const [showProfileModal, setShowProfileModal] = useState(false);
   const [canSeedDemo, setCanSeedDemo] = useState(false);
   const [seedingDemo, setSeedingDemo] = useState(false);
@@ -152,6 +155,15 @@ function KAAAtestWorkspace({
   useEffect(() => {
     if (!authReady || !uid) return;
     reloadAttempts();
+  }, [authReady, uid, reloadAttempts]);
+
+  // An admin reset this person's results: drop the browser's copy and read the lists again.
+  useEffect(() => {
+    if (!authReady || !uid) return;
+    return watchReset(uid, (at) => {
+      if (forgetResultsBefore(uid, at)) setResetCount((count) => count + 1);
+      reloadAttempts();
+    });
   }, [authReady, uid, reloadAttempts]);
 
   useEffect(() => {
@@ -394,6 +406,7 @@ function KAAAtestWorkspace({
 
       {section === 'tests' && (
         <TestsView
+          key={resetCount}
           profile={profile}
           tests={allTests}
           attempts={attempts}
@@ -432,6 +445,8 @@ function KAAAtestWorkspace({
           profile={profile}
           profiles={profiles}
           customTests={customTests}
+          isMainAdmin={isMethodistEmail(user)}
+          onResultsReset={reloadAttempts}
         />
       )}
 

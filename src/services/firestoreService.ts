@@ -49,6 +49,7 @@ import {
 } from '../attestation/practice';
 import { correctProfile, correctTerms, METHODIST_SCHOOL } from '../utils/terminology';
 import { isGuest } from '../utils/guest';
+import { forgetResultsBefore, RESET_TEST_ID, resetTimeOf } from '../utils/resetResults';
 
 function makeSafeId(prefix: string): string {
   const rand = Math.random().toString(36).slice(2, 10);
@@ -263,12 +264,15 @@ export async function fetchPracticePasses(uid: string): Promise<PracticePass[]> 
       query(
         collection(db, 'attempts'),
         where('uid', '==', uid),
-        where('testId', '==', PRACTICE_TEST_ID),
+        where('testId', 'in', [PRACTICE_TEST_ID, RESET_TEST_ID]),
         limit(500)
       )
     );
-    return snap.docs
-      .map((d) => passOf(d.data() as TestAttempt))
+    const rows = snap.docs.map((d) => d.data() as TestAttempt);
+    // Before the caller compares with the browser's copy, or it would save old passes again.
+    forgetResultsBefore(uid, resetTimeOf(rows));
+    return rows
+      .map(passOf)
       .filter((pass): pass is PracticePass => pass !== null);
   } catch (error) {
     handleFirestoreError(error, OperationType.LIST, 'attempts');
@@ -501,7 +505,7 @@ export async function fetchUserAttempts(
     const rows = snap.docs.map((d) => ({
       id: d.id,
       ...(d.data() as Omit<TestAttempt, 'id'>),
-    })).filter((row) => row.testId !== PRACTICE_TEST_ID); // Passed stages are not test results.
+    })).filter((row) => row.testId !== PRACTICE_TEST_ID && row.testId !== RESET_TEST_ID); // Not test results.
     for (const row of rows) row.testTitle = correctTerms(row.testTitle);
     rows.sort((a, b) => {
       const ta = a.createdAt?.toMillis?.() ?? 0;
