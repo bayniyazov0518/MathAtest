@@ -1,0 +1,1458 @@
+{
+  "id": "standart-pedagogika-2",
+  "spec": "matematika-2026",
+  "title": {
+    "kaa": "Kásiplik standart hám pedagogika 2",
+    "uz": "Kasb standarti va pedagogika 2",
+    "ru": "Профессиональный стандарт и педагогика 2"
+  },
+  "use": "practice",
+  "status": "draft",
+  "questions": [
+    {
+      "id": "sta2-01",
+      "section": "standards",
+      "type": "Y1",
+      "level": "know",
+      "difficulty": "easy",
+      "prompt": {
+        "kaa": "Muǵallim sherektiń temaların háptelerge bólip, hár sabaqtan kútiletuǵın nátiyjeni aldınnan belgileydi. Bul jumıs kásiplik standarttıń qaysı miynet wazıypasına kiredi?",
+        "uz": "O‘qituvchi chorak mavzularini haftalarga bo‘lib, har bir darsdan kutiladigan natijani oldindan belgilaydi. Bu ish kasb standartining qaysi mehnat vazifasiga kiradi?",
+        "ru": "Учитель распределяет темы четверти по неделям и заранее определяет ожидаемый результат каждого урока. К какой трудовой функции профессионального стандарта относится эта работа?"
+      },
+      "correct": {
+        "kaa": "Oqıw procesin jobalaw",
+        "uz": "O‘quv jarayonini rejalashtirish",
+        "ru": "Планирование учебного процесса"
+      },
+      "wrong": [
+        {
+          "kaa": "Ózlestiriwdi bahalaw hám keri baylanıs beriw",
+          "uz": "O‘zlashtirishni baholash va qayta aloqani taqdim etish",
+          "ru": "Оценивание усвоения и обратная связь"
+        },
+        {
+          "kaa": "Qáwipsiz rawajlandırıwshı oqıw ortalıǵın jaratıw",
+          "uz": "Xavfsiz rivojlantiruvchi ta’lim muhitini yaratish va ta’minlash",
+          "ru": "Создание безопасной развивающей образовательной среды"
+        },
+        {
+          "kaa": "Ózin-ózi rawajlandırıw hám kásiplik ósiw",
+          "uz": "O‘z-o‘zini rivojlantirish va kasbiy o‘sish",
+          "ru": "Саморазвитие и профессиональный рост"
+        }
+      ],
+      "solution": {
+        "kaa": "Nátiyjeni, waqıttı hám mazmundı sabaqtan aldın belgilew — jobalaw.",
+        "uz": "Natija, vaqt va mazmunni darsdan oldin belgilash — rejalashtirish.",
+        "ru": "Определение результата, времени и содержания до урока — это планирование."
+      }
+    },
+    {
+      "id": "sta2-02",
+      "section": "standards",
+      "type": "Y1",
+      "level": "know",
+      "difficulty": "easy",
+      "prompt": {
+        "kaa": "Muǵallim geometriyanı oqıtıw boyınsha jańa metodikalıq kitaptı oqıp, seminarǵa qatnastı hám óziniń sabaqların qaysı tárepten jaqsılawı kerekligin jazıp shıqtı. Bul jumıs kásiplik standarttıń qaysı miynet wazıypasına kiredi?",
+        "uz": "O‘qituvchi geometriya o‘qitish bo‘yicha yangi metodik kitobni o‘qib, seminarda qatnashdi va o‘z darslarini qaysi jihatdan yaxshilashi kerakligini yozib chiqdi. Bu ish kasb standartining qaysi mehnat vazifasiga kiradi?",
+        "ru": "Учитель прочитал новую методическую книгу по геометрии, посетил семинар и записал, что ему нужно улучшить в своих уроках. К какой трудовой функции профессионального стандарта относится эта работа?"
+      },
+      "correct": {
+        "kaa": "Ózin-ózi rawajlandırıw hám kásiplik ósiw",
+        "uz": "O‘z-o‘zini rivojlantirish va kasbiy o‘sish",
+        "ru": "Саморазвитие и профессиональный рост"
+      },
+      "wrong": [
+        {
+          "kaa": "Oqıtıw nátiyjeliligin támiyinlew",
+          "uz": "Ta’lim samaradorligini ta’minlash",
+          "ru": "Обеспечение эффективности обучения"
+        },
+        {
+          "kaa": "Tárbiyalıq iskerlikti shólkemlestiriw",
+          "uz": "Tarbiyaviy faoliyatni tashkil etish",
+          "ru": "Организация воспитательной деятельности"
+        },
+        {
+          "kaa": "Kásiplesler hám ata-analar menen birge islesiw",
+          "uz": "Hamkasblar va ota-onalar bilan hamkorlik",
+          "ru": "Сотрудничество с коллегами и родителями"
+        }
+      ],
+      "solution": {
+        "kaa": "Muǵallim óz bilimin jetilistirip atır, bul — kásiplik ósiw.",
+        "uz": "O‘qituvchi o‘z bilimini takomillashtirmoqda, bu — kasbiy o‘sish.",
+        "ru": "Учитель совершенствует собственную подготовку, это профессиональный рост."
+      }
+    },
+    {
+      "id": "sta2-03",
+      "section": "standards",
+      "type": "Y1",
+      "level": "know",
+      "difficulty": "easy",
+      "prompt": {
+        "kaa": "Muǵallim oqıwshınıń ata-anası menen ushırasıp, úyde hám mektepte kim qanday járdem beretuǵının kelisip aldı. Bul jumıs kásiplik standarttıń qaysı miynet wazıypasına kiredi?",
+        "uz": "O‘qituvchi o‘quvchining ota-onasi bilan uchrashib, uyda va maktabda kim qanday yordam berishini kelishib oldi. Bu ish kasb standartining qaysi mehnat vazifasiga kiradi?",
+        "ru": "Учитель встретился с родителями ученика и договорился, кто и как помогает ему дома и в школе. К какой трудовой функции профессионального стандарта относится эта работа?"
+      },
+      "correct": {
+        "kaa": "Kásiplesler hám ata-analar menen birge islesiw",
+        "uz": "Hamkasblar va ota-onalar bilan hamkorlik",
+        "ru": "Сотрудничество с коллегами и родителями"
+      },
+      "wrong": [
+        {
+          "kaa": "Oqıw procesin jobalaw",
+          "uz": "O‘quv jarayonini rejalashtirish",
+          "ru": "Планирование учебного процесса"
+        },
+        {
+          "kaa": "Qáwipsiz rawajlandırıwshı oqıw ortalıǵın jaratıw",
+          "uz": "Xavfsiz rivojlantiruvchi ta’lim muhitini yaratish va ta’minlash",
+          "ru": "Создание безопасной развивающей образовательной среды"
+        },
+        {
+          "kaa": "Ózin-ózi rawajlandırıw hám kásiplik ósiw",
+          "uz": "O‘z-o‘zini rivojlantirish va kasbiy o‘sish",
+          "ru": "Саморазвитие и профессиональный рост"
+        }
+      ],
+      "solution": {
+        "kaa": "Ata-ana menen juwapkershilikti bólisiw — birge islesiw wazıypası.",
+        "uz": "Ota-ona bilan mas’uliyatni taqsimlash — hamkorlik vazifasi.",
+        "ru": "Распределение ответственности с родителями — функция сотрудничества."
+      }
+    },
+    {
+      "id": "sta2-04",
+      "section": "standards",
+      "type": "Y1",
+      "level": "know",
+      "difficulty": "easy",
+      "prompt": {
+        "kaa": "Muǵallim jer silkingende ne islew kerekligin túsindirip, oqıwshılar menen klasstan shıǵıw tártibin shınıqtırdı. Bul jumıs kásiplik standarttıń qaysı miynet wazıypasına kiredi?",
+        "uz": "O‘qituvchi zilzila paytida nima qilish kerakligini tushuntirib, o‘quvchilar bilan sinfdan chiqish tartibini mashq qildi. Bu ish kasb standartining qaysi mehnat vazifasiga kiradi?",
+        "ru": "Учитель объяснил, что делать при землетрясении, и отработал с учениками порядок выхода из класса. К какой трудовой функции профессионального стандарта относится эта работа?"
+      },
+      "correct": {
+        "kaa": "Qáwipsiz rawajlandırıwshı oqıw ortalıǵın jaratıw",
+        "uz": "Xavfsiz rivojlantiruvchi ta’lim muhitini yaratish va ta’minlash",
+        "ru": "Создание безопасной развивающей образовательной среды"
+      },
+      "wrong": [
+        {
+          "kaa": "Oqıw procesin jobalaw",
+          "uz": "O‘quv jarayonini rejalashtirish",
+          "ru": "Планирование учебного процесса"
+        },
+        {
+          "kaa": "Ózlestiriwdi bahalaw hám keri baylanıs beriw",
+          "uz": "O‘zlashtirishni baholash va qayta aloqani taqdim etish",
+          "ru": "Оценивание усвоения и обратная связь"
+        },
+        {
+          "kaa": "Ózin-ózi rawajlandırıw hám kásiplik ósiw",
+          "uz": "O‘z-o‘zini rivojlantirish va kasbiy o‘sish",
+          "ru": "Саморазвитие и профессиональный рост"
+        }
+      ],
+      "solution": {
+        "kaa": "Qáwip waqtındaǵı háreketler izbe-izligin túsindiriw qáwipsiz ortalıq wazıypasına kiredi.",
+        "uz": "Tahdid paytidagi harakatlar ketma-ketligini tushuntirish xavfsiz muhit vazifasiga kiradi.",
+        "ru": "Объяснение порядка действий при угрозе входит в функцию создания безопасной среды."
+      }
+    },
+    {
+      "id": "sta2-05",
+      "section": "standards",
+      "type": "Y2",
+      "level": "apply",
+      "difficulty": "medium",
+      "prompt": {
+        "kaa": "Miynet wazıypasın oǵan sáykes háreket penen sáykeslendiriń.",
+        "uz": "Mehnat vazifasini unga mos harakat bilan moslashtiring.",
+        "ru": "Сопоставьте трудовую функцию с соответствующим действием."
+      },
+      "pairs": [
+        {
+          "left": {
+            "kaa": "Qáwipsiz rawajlandırıwshı oqıw ortalıǵın jaratıw",
+            "uz": "Xavfsiz rivojlantiruvchi ta’lim muhitini yaratish va ta’minlash",
+            "ru": "Создание безопасной развивающей образовательной среды"
+          },
+          "right": {
+            "kaa": "Klassta hámmege birdey sóylew múmkinshiligin beriw hám kemsitiwge jol qoymaw",
+            "uz": "Sinfda hammaga teng so‘zlash imkonini berish va kamsitishga yo‘l qo‘ymaslik",
+            "ru": "Дать всем равную возможность высказаться и не допускать унижения"
+          }
+        },
+        {
+          "left": {
+            "kaa": "Oqıtıw nátiyjeliligin támiyinlew",
+            "uz": "Ta’lim samaradorligini ta’minlash",
+            "ru": "Обеспечение эффективности обучения"
+          },
+          "right": {
+            "kaa": "Temanı turmıslıq máseleler menen baylanıstırıp, topar jumısın ótkeriw",
+            "uz": "Mavzuni hayotiy masalalar bilan bog‘lab, guruh ishini o‘tkazish",
+            "ru": "Связать тему с жизненными задачами и провести групповую работу"
+          }
+        },
+        {
+          "left": {
+            "kaa": "Kásiplesler hám ata-analar menen birge islesiw",
+            "uz": "Hamkasblar va ota-onalar bilan hamkorlik",
+            "ru": "Сотрудничество с коллегами и родителями"
+          },
+          "right": {
+            "kaa": "Oqıwshınıń jeke oqıw jolın ata-anası menen birge belgilew",
+            "uz": "O‘quvchining individual ta’lim yo‘lini ota-onasi bilan birga belgilash",
+            "ru": "Определить индивидуальный маршрут ученика вместе с родителями"
+          }
+        }
+      ],
+      "extra": [
+        {
+          "kaa": "Óz ashıq sabaǵın analizlep, kemshiligin anıqlaw",
+          "uz": "O‘z ochiq darsini tahlil qilib, kamchiligini aniqlash",
+          "ru": "Проанализировать свой открытый урок и найти недостатки"
+        }
+      ],
+      "solution": {
+        "kaa": "Óz sabaǵın analizlew kásiplik ósiwge tiyisli, ol dizimde joq.",
+        "uz": "O‘z darsini tahlil qilish kasbiy o‘sishga tegishli, u ro‘yxatda yo‘q.",
+        "ru": "Анализ собственного урока относится к профессиональному росту, которого нет в списке."
+      }
+    },
+    {
+      "id": "sta2-06",
+      "section": "standards",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "medium",
+      "prompt": {
+        "kaa": "Baqlaw jumısında kópshilik tekstli máselelerde qátelesti. Muǵallim kelesi eki sabaqtıń jobasın ózgertip, máseleniń shártin birge tallawǵa waqıt ajırattı. Qaysı kónlikpe kórinedi?",
+        "uz": "Nazorat ishida ko‘pchilik matnli masalalarda xato qildi. O‘qituvchi keyingi ikki dars rejasini o‘zgartirib, masala shartini birga tahlil qilishga vaqt ajratdi. Qaysi ko‘nikma namoyon bo‘ladi?",
+        "ru": "В контрольной большинство ошиблось в текстовых задачах. Учитель изменил план двух следующих уроков и выделил время на совместный разбор условий. Какое умение проявилось?"
+      },
+      "correct": {
+        "kaa": "Bahalaw nátiyjelerin talqılap, oqıtıwdı soǵan beyimlestiriw",
+        "uz": "Baholash natijalarini talqin qilib, o‘qitishni shunga moslashtirish",
+        "ru": "Интерпретировать результаты оценивания и корректировать обучение"
+      },
+      "wrong": [
+        {
+          "kaa": "Oqıwshılardıń ózin-ózi basqarıw organına járdem beriw",
+          "uz": "O‘quvchilarning o‘zini o‘zi boshqarish organiga yordam berish",
+          "ru": "Помогать органу ученического самоуправления"
+        },
+        {
+          "kaa": "Ata-analardı sheshim qabıl etiwge tartıw",
+          "uz": "Ota-onalarni qaror qabul qilishga jalb etish",
+          "ru": "Привлекать родителей к принятию решений"
+        },
+        {
+          "kaa": "Kásiplesleriniń sabaqların baqlap, tájiriybe almasıw",
+          "uz": "Hamkasblarining darslarini kuzatib, tajriba almashish",
+          "ru": "Посещать уроки коллег и обмениваться опытом"
+        }
+      ],
+      "solution": {
+        "kaa": "Joba baqlaw jumısınıń maǵlıwmatı tiykarında ózgerdi.",
+        "uz": "Reja nazorat ishi ma’lumoti asosida o‘zgardi.",
+        "ru": "План изменён на основе данных контрольной работы."
+      }
+    },
+    {
+      "id": "sta2-07",
+      "section": "standards",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "medium",
+      "prompt": {
+        "kaa": "Tómendegi háreketlerdi kórip shıǵıń.\n1) Oqıwshınıń tapsırma orınlawdaǵı qıyınshılıqların jazıp barıw\n2) Oqıwshılar keńesiniń ilajın shólkemlestiriwge járdemlesiw\n3) Bilim dárejesin hár túrli qural menen anıqlaw\n4) Qoyılǵan bahanı oqıwshıǵa tiykarlap beriw\n5) Metodikalıq keńes jıynalısına qatnasıw\nQaysıları ózlestiriwdi bahalaw hám keri baylanıs wazıypasına kiredi?",
+        "uz": "Quyidagi harakatlarni ko‘rib chiqing.\n1) O‘quvchining topshiriq bajarishdagi qiyinchiliklarini qayd etib borish\n2) O‘quvchilar kengashi tadbirini tashkil etishga yordamlashish\n3) Bilim darajasini turli vositalar bilan aniqlash\n4) Qo‘yilgan bahoni o‘quvchiga asoslab berish\n5) Metodik kengash yig‘ilishida qatnashish\nQaysilari o‘zlashtirishni baholash va qayta aloqa vazifasiga kiradi?",
+        "ru": "Рассмотрите следующие действия.\n1) Фиксировать затруднения ученика при выполнении заданий\n2) Помогать в организации мероприятия ученического совета\n3) Выявлять уровень знаний разными средствами\n4) Обосновывать ученику выставленную оценку\n5) Участвовать в заседании методического совета\nКакие из них относятся к оцениванию усвоения и обратной связи?"
+      },
+      "correct": "1, 3, 4",
+      "wrong": [
+        "1, 2, 4",
+        "1, 3, 5",
+        "2, 3, 4"
+      ],
+      "solution": {
+        "kaa": "2-háreket tárbiyalıq iskerlikke, 5-háreket kásiplik ósiwge tiyisli.",
+        "uz": "2-harakat tarbiyaviy faoliyatga, 5-harakat kasbiy o‘sishga tegishli.",
+        "ru": "Действие 2 относится к воспитательной работе, действие 5 — к профессиональному росту."
+      }
+    },
+    {
+      "id": "sta2-08",
+      "section": "standards",
+      "type": "Y3",
+      "level": "apply",
+      "difficulty": "medium",
+      "prompt": {
+        "kaa": "Bahaǵa narazı ata-ana menen sóylesiw qádemlerin durıs izbe-izlikke qoyıń.",
+        "uz": "Bahodan norozi ota-ona bilan suhbat qadamlarini to‘g‘ri ketma-ketlikda joylashtiring.",
+        "ru": "Расположите шаги беседы с родителем, недовольным оценкой, в правильном порядке."
+      },
+      "steps": [
+        {
+          "kaa": "Sabır menen qarsı alıp, tınısh jerde sóylesiwdi usınıw",
+          "uz": "Vazmin kutib olib, tinch joyda suhbatlashishni taklif qilish",
+          "ru": "Спокойно встретить и предложить поговорить в тихом месте"
+        },
+        {
+          "kaa": "Ata-ananıń pikirin bólmesten aqırına shekem tıńlaw",
+          "uz": "Ota-onaning fikrini bo‘lmasdan oxirigacha tinglash",
+          "ru": "Выслушать родителя до конца, не перебивая"
+        },
+        {
+          "kaa": "Jumıstı kriteriyalar menen birge kórsetip, bahanı túsindiriw",
+          "uz": "Ishni mezonlar bilan birga ko‘rsatib, bahoni tushuntirish",
+          "ru": "Показать работу вместе с критериями и объяснить оценку"
+        },
+        {
+          "kaa": "Oqıwshıǵa járdem beriw jobasın birge dúziw",
+          "uz": "O‘quvchiga yordam berish rejasini birga tuzish",
+          "ru": "Вместе составить план помощи ученику"
+        },
+        {
+          "kaa": "Kelisilgen waqıtta nátiyjeni ata-anaǵa xabarlaw",
+          "uz": "Kelishilgan vaqtda natijani ota-onaga xabar qilish",
+          "ru": "В условленный срок сообщить родителю о результате"
+        }
+      ],
+      "solution": {
+        "kaa": "Aldın sezim basıladı hám pikir tıńlanadı, sońınan dálil, birgeliktegi joba hám nátiyje keledi.",
+        "uz": "Avval hissiyot bosiladi va fikr tinglanadi, keyin dalil, birgalikdagi reja va natija keladi.",
+        "ru": "Сначала снимают напряжение и слушают, затем идут факты, общий план и результат."
+      }
+    },
+    {
+      "id": "sta2-09",
+      "section": "standards",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "medium",
+      "prompt": {
+        "kaa": "Muǵallimniń háreketleri berilgen.\n1) Klasstaǵı kelispewshilikti ádil sheshiw\n2) Sabaqtıń ólshenetuǵın maqsetin aldınǵı nátiyjelerge qarap belgilew\n3) Orınlanǵan jumısqa jazba keri baylanıs beriw\n4) Fizika menen pánler aralıq baylanıstı sabaq jobasına kirgiziw\n5) Sabaqta kerek bolatuǵın cifrlı qurallardı aldınnan tańlap qoyıw\nQaysıları oqıw procesin jobalawǵa kiredi?",
+        "uz": "O‘qituvchining harakatlari berilgan.\n1) Sinfdagi kelishmovchilikni adolatli hal etish\n2) Darsning o‘lchanadigan maqsadini oldingi natijalarga qarab belgilash\n3) Bajarilgan ishga yozma qayta aloqa berish\n4) Fizika bilan fanlararo bog‘lanishni dars rejasiga kiritish\n5) Darsda kerak bo‘ladigan raqamli vositalarni oldindan tanlab qo‘yish\nQaysilari o‘quv jarayonini rejalashtirishga kiradi?",
+        "ru": "Даны действия учителя.\n1) Справедливо разрешить конфликт в классе\n2) Определить измеримую цель урока с учётом прежних результатов\n3) Дать письменную обратную связь по выполненной работе\n4) Включить в план урока межпредметную связь с физикой\n5) Заранее выбрать цифровые средства для урока\nКакие из них относятся к планированию учебного процесса?"
+      },
+      "correct": "2, 4, 5",
+      "wrong": [
+        "1, 2, 4",
+        "2, 3, 5",
+        "1, 4, 5"
+      ],
+      "solution": {
+        "kaa": "1-háreket qáwipsiz ortalıqqa, 3-háreket bahalawǵa tiyisli.",
+        "uz": "1-harakat xavfsiz muhitga, 3-harakat baholashga tegishli.",
+        "ru": "Действие 1 относится к безопасной среде, действие 3 — к оцениванию."
+      }
+    },
+    {
+      "id": "sta2-10",
+      "section": "standards",
+      "type": "Y1",
+      "level": "reason",
+      "difficulty": "hard",
+      "prompt": {
+        "kaa": "Bólsheklerdi qosıw boyınsha qısqa jumısta 30 oqıwshınıń 21 i alımın alımǵa, bólimin bólimge qosqan. Muǵallimniń qaysı sheshimi nátiyjege eń jaqsı tiykarlanǵan?",
+        "uz": "Kasrlarni qo‘shish bo‘yicha qisqa ishda 30 o‘quvchidan 21 tasi suratni suratga, maxrajni maxrajga qo‘shgan. O‘qituvchining qaysi qarori natijaga eng yaxshi asoslangan?",
+        "ru": "В короткой работе на сложение дробей 21 из 30 учеников сложили числители и знаменатели отдельно. Какое решение учителя лучше всего опирается на результат?"
+      },
+      "correct": {
+        "kaa": "Temanı modelde qayta túsindirip, qısqa jumıs penen tekseriw",
+        "uz": "Mavzuni modelda qayta tushuntirib, qisqa ish bilan tekshirish",
+        "ru": "Объяснить на модели заново и проверить короткой работой"
+      },
+      "wrong": [
+        {
+          "kaa": "Qátelesken 21 oqıwshıǵa sabaqtan keyin qaǵıydanı kóshirtiw",
+          "uz": "Xato qilgan 21 o‘quvchiga darsdan keyin qoidani ko‘chirtirish",
+          "ru": "Заставить 21 ученика после урока переписать правило"
+        },
+        {
+          "kaa": "Joba buzılmawı ushın kelesi temaǵa ótiw",
+          "uz": "Reja buzilmasligi uchun keyingi mavzuga o‘tish",
+          "ru": "Перейти к следующей теме, чтобы не нарушать план"
+        },
+        {
+          "kaa": "9 oqıwshınıń nátiyjesine qarap, temanı ózlestirilgen dep esaplaw",
+          "uz": "9 o‘quvchining natijasiga qarab, mavzuni o‘zlashtirilgan deb hisoblash",
+          "ru": "Считать тему усвоенной, судя по результату 9 учеников"
+        }
+      ],
+      "solution": {
+        "kaa": "Klasstıń 70% i birdey qáte jibergen, demek túsinik qayta qurılıwı hám qayta tekseriliwi kerek.",
+        "uz": "Sinfning 70% i bir xil xato qilgan, demak tushuncha qayta qurilishi va qayta tekshirilishi kerak.",
+        "ru": "Одинаковую ошибку сделали 70% класса, значит, понятие нужно выстроить заново и проверить ещё раз."
+      }
+    },
+    {
+      "id": "sta2-11",
+      "section": "standards",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "hard",
+      "prompt": {
+        "kaa": "Muǵallimniń háreketleri berilgen.\n1) Oqıwshıǵa óz pikirin erkin hám juwapkershilik penen aytıwdı úyretiw\n2) Bir jıllıq tematikalıq jobanı dúziw\n3) Hár qıylı mádeniyattaǵı oqıwshılarǵa teń múmkinshilik beriw\n4) Internette qáwipsiz islew qaǵıydaların kelisip alıw\n5) Óziniń qánigelik kursın tańlaw\nQaysıları qáwipsiz rawajlandırıwshı ortalıqqa tiyisli?",
+        "uz": "O‘qituvchining harakatlari berilgan.\n1) O‘quvchiga o‘z fikrini erkin va mas’uliyat bilan aytishni o‘rgatish\n2) Bir yillik mavzuiy rejani tuzish\n3) Turli madaniyatdagi o‘quvchilarga teng imkoniyat berish\n4) Internetda xavfsiz ishlash qoidalarini kelishib olish\n5) O‘zining malaka oshirish kursini tanlash\nQaysilari xavfsiz rivojlantiruvchi muhitga tegishli?",
+        "ru": "Даны действия учителя.\n1) Учить ученика высказываться свободно и ответственно\n2) Составить годовой тематический план\n3) Обеспечить равные возможности ученикам разных культур\n4) Договориться о правилах безопасной работы в интернете\n5) Выбрать себе курс повышения квалификации\nКакие из них относятся к безопасной развивающей среде?"
+      },
+      "correct": "1, 3, 4",
+      "wrong": [
+        "1, 2, 3",
+        "1, 4, 5",
+        "3, 4, 5"
+      ],
+      "solution": {
+        "kaa": "2-háreket — jobalaw, 5-háreket — kásiplik ósiw.",
+        "uz": "2-harakat — rejalashtirish, 5-harakat — kasbiy o‘sish.",
+        "ru": "Действие 2 — планирование, действие 5 — профессиональный рост."
+      }
+    },
+    {
+      "id": "sta2-12",
+      "section": "standards",
+      "type": "Y1",
+      "level": "reason",
+      "difficulty": "hard",
+      "prompt": {
+        "kaa": "Tórt muǵallim óziniń kásiplik rawajlanıw maqsetin jazdı. Qaysı maqsettiń orınlanǵanın anıq tekseriwge boladı?",
+        "uz": "To‘rt o‘qituvchi o‘zining kasbiy rivojlanish maqsadini yozdi. Qaysi maqsadning bajarilganini aniq tekshirish mumkin?",
+        "ru": "Четыре учителя записали цели своего профессионального развития. Выполнение какой цели можно точно проверить?"
+      },
+      "correct": {
+        "kaa": "Eki ayda 4 sabaqta juplıq jumıstı qollanıp, oqıwshı jumısların salıstırıw",
+        "uz": "Ikki oyda 4 ta darsda juftlik ishini qo‘llab, o‘quvchi ishlarini taqqoslash",
+        "ru": "За два месяца провести парную работу на 4 уроках и сравнить работы учеников"
+      },
+      "wrong": [
+        {
+          "kaa": "Kelesi oqıw jılında burınǵıdan da jaqsı hám tájiriybeli muǵallim bolıw",
+          "uz": "Keyingi o‘quv yilida avvalgidan ham yaxshi va tajribali o‘qituvchi bo‘lish",
+          "ru": "В следующем году стать более хорошим и опытным учителем"
+        },
+        {
+          "kaa": "Zamanagóy usıllar haqqında múmkin bolǵanınsha kóbirek biliw",
+          "uz": "Zamonaviy usullar haqida imkon qadar ko‘proq bilish",
+          "ru": "Узнать как можно больше о современных методах"
+        },
+        {
+          "kaa": "Oqıwshılardıń matematikaǵa múnásibetin jaqsılawǵa háreket etiw",
+          "uz": "O‘quvchilarning matematikaga munosabatini yaxshilashga harakat qilish",
+          "ru": "Стараться улучшить отношение учеников к математике"
+        }
+      ],
+      "solution": {
+        "kaa": "Onda múddet, sabaq sanı hám nátiyjeni tekseriw jolı kórsetilgen.",
+        "uz": "Unda muddat, darslar soni va natijani tekshirish yo‘li ko‘rsatilgan.",
+        "ru": "В ней указаны срок, число уроков и способ проверки результата."
+      }
+    },
+    {
+      "id": "sta2-13",
+      "section": "standards",
+      "type": "Y2",
+      "level": "know",
+      "difficulty": "hard",
+      "prompt": {
+        "kaa": "Miynet wazıypasın ol ushın eń zárúr bilim menen sáykeslendiriń.",
+        "uz": "Mehnat vazifasini uning uchun eng zarur bilim bilan moslashtiring.",
+        "ru": "Сопоставьте трудовую функцию с наиболее необходимым для неё знанием."
+      },
+      "pairs": [
+        {
+          "left": {
+            "kaa": "Ózlestiriwdi bahalaw hám keri baylanıs beriw",
+            "uz": "O‘zlashtirishni baholash va qayta aloqani taqdim etish",
+            "ru": "Оценивание усвоения и обратная связь"
+          },
+          "right": {
+            "kaa": "Diagnostika hám bahalaw quralların dúziw qaǵıydaları",
+            "uz": "Diagnostika va baholash vositalarini tuzish qoidalari",
+            "ru": "Правила составления средств диагностики и оценивания"
+          }
+        },
+        {
+          "left": {
+            "kaa": "Tárbiyalıq iskerlikti shólkemlestiriw",
+            "uz": "Tarbiyaviy faoliyatni tashkil etish",
+            "ru": "Организация воспитательной деятельности"
+          },
+          "right": {
+            "kaa": "Jas ózgeshelikleri hám socializaciya nızamlılıqları",
+            "uz": "Yosh xususiyatlari va ijtimoiylashuv qonuniyatlari",
+            "ru": "Возрастные особенности и закономерности социализации"
+          }
+        },
+        {
+          "left": {
+            "kaa": "Qáwipsiz rawajlandırıwshı oqıw ortalıǵın jaratıw",
+            "uz": "Xavfsiz rivojlantiruvchi ta’lim muhitini yaratish va ta’minlash",
+            "ru": "Создание безопасной развивающей образовательной среды"
+          },
+          "right": {
+            "kaa": "Bala huquqları haqqındaǵı konvenciya qaǵıydaları",
+            "uz": "Bola huquqlari to‘g‘risidagi konvensiya qoidalari",
+            "ru": "Положения Конвенции о правах ребёнка"
+          }
+        }
+      ],
+      "extra": [
+        {
+          "kaa": "Oqıw reje hám sabaq jobasın dúziw tártibi",
+          "uz": "O‘quv reja va dars rejasini tuzish tartibi",
+          "ru": "Порядок составления учебного плана и плана урока"
+        }
+      ],
+      "solution": {
+        "kaa": "Oqıw reje hám sabaq jobası oqıw procesin jobalawǵa kerek.",
+        "uz": "O‘quv reja va dars rejasi o‘quv jarayonini rejalashtirishga kerak.",
+        "ru": "Знание об учебном плане и плане урока нужно для планирования."
+      }
+    },
+    {
+      "id": "sta2-14",
+      "section": "standards",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "medium",
+      "prompt": {
+        "kaa": "Muǵallimniń háreketleri berilgen.\n1) Ashıq sabaq ótip, onı kásiplesleri menen analizlew\n2) Oqıwshılarǵa dárejesine qaray tapsırma beriw\n3) Klass saatında ádep qaǵıydaların talqılaw\n4) Pánge baylanıslı jańa ádebiyatlardı úzliksiz úyreniw\n5) Óz bilimindegi boslıqtı anıqlap, jeke rawajlanıw jobasın dúziw\nQaysıları ózin-ózi rawajlandırıw hám kásiplik ósiwge kiredi?",
+        "uz": "O‘qituvchining harakatlari berilgan.\n1) Ochiq dars o‘tib, uni hamkasblari bilan tahlil qilish\n2) O‘quvchilarga darajasiga qarab topshiriq berish\n3) Sinf soatida odob qoidalarini muhokama qilish\n4) Fanga oid yangi adabiyotlarni muntazam o‘rganish\n5) O‘z bilimidagi bo‘shliqni aniqlab, shaxsiy rivojlanish rejasini tuzish\nQaysilari o‘z-o‘zini rivojlantirish va kasbiy o‘sishga kiradi?",
+        "ru": "Даны действия учителя.\n1) Провести открытый урок и разобрать его с коллегами\n2) Дать ученикам задания по их уровню\n3) Обсудить на классном часе правила поведения\n4) Регулярно изучать новую литературу по предмету\n5) Выявить пробелы в своих знаниях и составить личный план развития\nКакие из них относятся к саморазвитию и профессиональному росту?"
+      },
+      "correct": "1, 4, 5",
+      "wrong": [
+        "1, 3, 4",
+        "2, 4, 5",
+        "1, 2, 5"
+      ],
+      "solution": {
+        "kaa": "2-háreket oqıtıw nátiyjeliligine, 3-háreket tárbiyalıq iskerlikke tiyisli.",
+        "uz": "2-harakat ta’lim samaradorligiga, 3-harakat tarbiyaviy faoliyatga tegishli.",
+        "ru": "Действие 2 относится к эффективности обучения, действие 3 — к воспитательной работе."
+      }
+    },
+    {
+      "id": "sta2-15",
+      "section": "standards",
+      "type": "Y1",
+      "level": "reason",
+      "difficulty": "medium",
+      "prompt": {
+        "kaa": "Oqıwshı internetten «adamlardıń 90% i matematikanı jaqsı kórmeydi» degen diagramma alıp keldi, biraq deregi jazılmaǵan. Mediasawatlılıqtı eń jaqsı qáliplestiretuǵın tapsırma qaysı?",
+        "uz": "O‘quvchi internetdan «odamlarning 90% i matematikani yoqtirmaydi» degan diagramma olib keldi, lekin manbasi yozilmagan. Mediasavodxonlikni eng yaxshi shakllantiradigan topshiriq qaysi?",
+        "ru": "Ученик принёс из интернета диаграмму «90% людей не любят математику» без указания источника. Какое задание лучше всего формирует медиаграмотность?"
+      },
+      "correct": {
+        "kaa": "Kim, kimnen hám qalay soraǵanın izlep, juwmaqtı bahalaw",
+        "uz": "Kim, kimdan va qanday so‘raganini izlab, xulosani baholash",
+        "ru": "Найти, кто, кого и как опросил, и оценить вывод"
+      },
+      "wrong": [
+        {
+          "kaa": "Diagrammanı dápterge anıq kóshirip, reńlep shıǵıw",
+          "uz": "Diagrammani daftarga aniq ko‘chirib, bo‘yab chiqish",
+          "ru": "Точно перерисовать диаграмму в тетрадь и раскрасить"
+        },
+        {
+          "kaa": "Internet maǵlıwmatların sabaqta ulıwma paydalanbaw",
+          "uz": "Internet ma’lumotlaridan darsda umuman foydalanmaslik",
+          "ru": "Совсем не использовать на уроке данные из интернета"
+        },
+        {
+          "kaa": "Diagrammanı klass chatına jiberip, kóbirek adamǵa tarqatıw",
+          "uz": "Diagrammani sinf chatiga yuborib, ko‘proq odamga tarqatish",
+          "ru": "Отправить диаграмму в чат класса, чтобы её увидели многие"
+        }
+      ],
+      "solution": {
+        "kaa": "Mediasawatlılıq — maǵlıwmattıń deregin hám isenimliligin tekseriw.",
+        "uz": "Mediasavodxonlik — ma’lumotning manbasi va ishonchliligini tekshirish.",
+        "ru": "Медиаграмотность — это проверка источника и достоверности информации."
+      }
+    },
+    {
+      "id": "sta2-16",
+      "section": "standards",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "hard",
+      "prompt": {
+        "kaa": "Muǵallimniń háreketleri berilgen.\n1) Test tapsırmalarınıń kriteriyaların dúziw\n2) Oqıwshılardıń ózin-ózi basqarıwın qollap-quwatlaw\n3) Salamat turmıs tárizi kónlikpelerin rawajlandırıw\n4) Oqıwshılardıń bos waqtın paydalı shólkemlestiriw\n5) Kásiplesiniń sabaǵına qatnasıp, tájiriybe úyreniw\nQaysıları tárbiyalıq iskerlikti shólkemlestiriwge kiredi?",
+        "uz": "O‘qituvchining harakatlari berilgan.\n1) Test topshiriqlarining mezonlarini tuzish\n2) O‘quvchilarning o‘zini o‘zi boshqarishini qo‘llab-quvvatlash\n3) Sog‘lom turmush tarzi ko‘nikmalarini rivojlantirish\n4) O‘quvchilarning bo‘sh vaqtini foydali tashkil etish\n5) Hamkasbining darsiga qatnashib, tajriba o‘rganish\nQaysilari tarbiyaviy faoliyatni tashkil etishga kiradi?",
+        "ru": "Даны действия учителя.\n1) Составить критерии для тестовых заданий\n2) Поддерживать ученическое самоуправление\n3) Развивать навыки здорового образа жизни\n4) Организовывать полезный досуг учеников\n5) Посетить урок коллеги и перенять опыт\nКакие из них относятся к организации воспитательной деятельности?"
+      },
+      "correct": "2, 3, 4",
+      "wrong": [
+        "1, 2, 3",
+        "2, 4, 5",
+        "1, 3, 4"
+      ],
+      "solution": {
+        "kaa": "1-háreket bahalawǵa, 5-háreket kásiplik ósiwge tiyisli.",
+        "uz": "1-harakat baholashga, 5-harakat kasbiy o‘sishga tegishli.",
+        "ru": "Действие 1 относится к оцениванию, действие 5 — к профессиональному росту."
+      }
+    },
+    {
+      "id": "ped2-01",
+      "section": "pedagogy",
+      "type": "Y1",
+      "level": "know",
+      "difficulty": "easy",
+      "prompt": {
+        "kaa": "Pedagogika páni neni úyrenedi?",
+        "uz": "Pedagogika fani nimani o‘rganadi?",
+        "ru": "Что изучает педагогика?"
+      },
+      "correct": {
+        "kaa": "Shaxsqa bilim hám tárbiya beriw procesiniń nızamlılıqların",
+        "uz": "Shaxsga ta’lim va tarbiya berish jarayonining qonuniyatlarini",
+        "ru": "Закономерности процесса обучения и воспитания личности"
+      },
+      "wrong": [
+        {
+          "kaa": "Adamnıń nerv sistemasınıń dúzilisin hám jumısın",
+          "uz": "Inson asab tizimining tuzilishi va ishini",
+          "ru": "Строение и работу нервной системы человека"
+        },
+        {
+          "kaa": "Jámiyettegi ekonomikalıq qatnasıqlardıń rawajlanıwın",
+          "uz": "Jamiyatdagi iqtisodiy munosabatlarning rivojlanishini",
+          "ru": "Развитие экономических отношений в обществе"
+        },
+        {
+          "kaa": "Tek mektep basshılıǵınıń hújjet júrgiziw tártibin",
+          "uz": "Faqat maktab rahbariyatining hujjat yuritish tartibini",
+          "ru": "Только порядок ведения школьной документации"
+        }
+      ],
+      "solution": {
+        "kaa": "Pedagogikanıń predmeti — bilim hám tárbiya beriw procesi.",
+        "uz": "Pedagogikaning predmeti — ta’lim va tarbiya jarayoni.",
+        "ru": "Предмет педагогики — процесс обучения и воспитания."
+      }
+    },
+    {
+      "id": "ped2-02",
+      "section": "pedagogy",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "easy",
+      "prompt": {
+        "kaa": "Muǵallim eski qollanbadaǵı «eń úlken belgili ápiwayı san» haqqındaǵı maǵlıwmat eskirgenin bilip, onı isenimli derek boyınsha jańaladı. Qaysı didaktikalıq princip birinshi orında tur?",
+        "uz": "O‘qituvchi eski qo‘llanmadagi «ma’lum bo‘lgan eng katta tub son» haqidagi ma’lumot eskirganini bilib, uni ishonchli manba asosida yangiladi. Qaysi didaktik tamoyil ustuvor?",
+        "ru": "Учитель заметил, что в старом пособии устарели сведения о наибольшем известном простом числе, и обновил их по надёжному источнику. Какой дидактический принцип является ведущим?"
+      },
+      "correct": {
+        "kaa": "Ilimiylik",
+        "uz": "Ilmiylik",
+        "ru": "Научность"
+      },
+      "wrong": [
+        {
+          "kaa": "Kórgizbelilik",
+          "uz": "Ko‘rgazmalilik",
+          "ru": "Наглядность"
+        },
+        {
+          "kaa": "Bekkemlik",
+          "uz": "Mustahkamlik",
+          "ru": "Прочность"
+        },
+        {
+          "kaa": "Túsiniklilik",
+          "uz": "Tushunarlilik",
+          "ru": "Доступность"
+        }
+      ],
+      "solution": {
+        "kaa": "Mazmun házirgi ilim jetiskenligine sáykes bolıwı kerek.",
+        "uz": "Mazmun hozirgi fan yutuqlariga mos bo‘lishi kerak.",
+        "ru": "Содержание должно соответствовать современному уровню науки."
+      }
+    },
+    {
+      "id": "ped2-03",
+      "section": "pedagogy",
+      "type": "Y1",
+      "level": "know",
+      "difficulty": "easy",
+      "prompt": {
+        "kaa": "Muǵallim qıyın máseleni sheshken oqıwshınıń tırısqaqlıǵın klass aldında atap ótti hám oǵan raxmet ayttı. Qaysı tárbiya usılı qollanılǵan?",
+        "uz": "O‘qituvchi qiyin masalani yechgan o‘quvchining tirishqoqligini sinf oldida e’tirof etib, unga rahmat aytdi. Qaysi tarbiya usuli qo‘llangan?",
+        "ru": "Учитель при классе отметил старание ученика, решившего трудную задачу, и поблагодарил его. Какой метод воспитания применён?"
+      },
+      "correct": {
+        "kaa": "Xoshametlew",
+        "uz": "Rag‘batlantirish",
+        "ru": "Поощрение"
+      },
+      "wrong": [
+        {
+          "kaa": "Isendiriw",
+          "uz": "Ishontirish",
+          "ru": "Убеждение"
+        },
+        {
+          "kaa": "Úlgi kórsetiw",
+          "uz": "Namuna ko‘rsatish",
+          "ru": "Личный пример и образец"
+        },
+        {
+          "kaa": "Shınıqtırıw",
+          "uz": "Mashq qildirish",
+          "ru": "Упражнение (приучение)"
+        }
+      ],
+      "solution": {
+        "kaa": "Jetiskenlikti moyınlaw unamlı minez-qulıqtı bekkemleydi.",
+        "uz": "Yutuqni e’tirof etish ijobiy xulqni mustahkamlaydi.",
+        "ru": "Признание успеха закрепляет положительное поведение."
+      }
+    },
+    {
+      "id": "ped2-04",
+      "section": "pedagogy",
+      "type": "Y1",
+      "level": "know",
+      "difficulty": "easy",
+      "prompt": {
+        "kaa": "Muǵallim funkciya grafigin túsindiriw ushın proektor, plakat hám grafik dúziwshi baǵdarlamadan paydalandı. Bular qaysı didaktikalıq kategoriyaǵa kiredi?",
+        "uz": "O‘qituvchi funksiya grafigini tushuntirish uchun proyektor, plakat va grafik chizuvchi dasturdan foydalandi. Bular qaysi didaktik kategoriyaga kiradi?",
+        "ru": "Объясняя график функции, учитель использовал проектор, плакат и программу для построения графиков. К какой дидактической категории они относятся?"
+      },
+      "correct": {
+        "kaa": "Oqıtıw quralları",
+        "uz": "Ta’lim vositalari",
+        "ru": "Средства обучения"
+      },
+      "wrong": [
+        {
+          "kaa": "Oqıtıw maqseti",
+          "uz": "Ta’lim maqsadi",
+          "ru": "Цель обучения"
+        },
+        {
+          "kaa": "Oqıtıw mazmunı",
+          "uz": "Ta’lim mazmuni",
+          "ru": "Содержание обучения"
+        },
+        {
+          "kaa": "Oqıtıw nátiyjesi",
+          "uz": "Ta’lim natijasi",
+          "ru": "Результат обучения"
+        }
+      ],
+      "solution": {
+        "kaa": "Bilimdi jetkeriwge járdem beretuǵın zatlar hám baǵdarlamalar — oqıtıw quralları.",
+        "uz": "Bilimni yetkazishga yordam beradigan narsa va dasturlar — ta’lim vositalari.",
+        "ru": "Предметы и программы, помогающие передать знания, — это средства обучения."
+      }
+    },
+    {
+      "id": "ped2-05",
+      "section": "pedagogy",
+      "type": "Y1",
+      "level": "know",
+      "difficulty": "easy",
+      "prompt": {
+        "kaa": "Oqıwshılar máseleni sheshiwdiń barlıq múmkin jolların ayttı, muǵallim olardı sınǵa almay taxtaǵa jazdı, tek sońınan eń qolaylısı tańlandı. Bul qaysı usıl?",
+        "uz": "O‘quvchilar masalani yechishning barcha mumkin bo‘lgan yo‘llarini aytdi, o‘qituvchi ularni tanqid qilmay doskaga yozdi, faqat keyin eng qulayi tanlandi. Bu qaysi usul?",
+        "ru": "Ученики называли все возможные пути решения задачи, учитель без критики записывал их на доске, и лишь затем выбрали лучший. Какой это метод?"
+      },
+      "correct": {
+        "kaa": "Aqılıy hújim",
+        "uz": "Aqliy hujum",
+        "ru": "Мозговой штурм"
+      },
+      "wrong": [
+        {
+          "kaa": "Klaster",
+          "uz": "Klaster",
+          "ru": "Кластер"
+        },
+        {
+          "kaa": "SWOT-analiz",
+          "uz": "SWOT-tahlil",
+          "ru": "SWOT-анализ"
+        },
+        {
+          "kaa": "Venn diagramması",
+          "uz": "Venn diagrammasi",
+          "ru": "Диаграмма Венна"
+        }
+      ],
+      "solution": {
+        "kaa": "Aqılıy hújimde aldın ideyalar sınsız jıynaladı, sońınan bahalanadı.",
+        "uz": "Aqliy hujumda avval g‘oyalar tanqidsiz yig‘iladi, keyin baholanadi.",
+        "ru": "При мозговом штурме идеи сначала собирают без критики, а потом оценивают."
+      }
+    },
+    {
+      "id": "ped2-06",
+      "section": "pedagogy",
+      "type": "Y1",
+      "level": "know",
+      "difficulty": "easy",
+      "prompt": {
+        "kaa": "Ortaǵa «Úshmúyeshlik» sózi jazılıp, onnan «túrleri», «maydanı», «teoremalar» sıyaqlı baylanıslı túsinikler tarmaqlanıp shıǵarıldı. Bul qaysı usıl?",
+        "uz": "O‘rtaga «Uchburchak» so‘zi yozilib, undan «turlari», «yuzi», «teoremalar» kabi bog‘liq tushunchalar tarmoqlab chiqarildi. Bu qaysi usul?",
+        "ru": "В центре записали слово «Треугольник» и провели от него ветви: «виды», «площадь», «теоремы». Какой это метод?"
+      },
+      "correct": {
+        "kaa": "Klaster",
+        "uz": "Klaster",
+        "ru": "Кластер"
+      },
+      "wrong": [
+        {
+          "kaa": "Aqılıy hújim",
+          "uz": "Aqliy hujum",
+          "ru": "Мозговой штурм"
+        },
+        {
+          "kaa": "SWOT-analiz",
+          "uz": "SWOT-tahlil",
+          "ru": "SWOT-анализ"
+        },
+        {
+          "kaa": "«Balıq skeleti»",
+          "uz": "«Baliq skeleti»",
+          "ru": "«Рыбья кость»"
+        }
+      ],
+      "solution": {
+        "kaa": "Klaster tiykarǵı túsinikke baylanıslı ideyalardı tarmaq túrinde kórsetedi.",
+        "uz": "Klaster asosiy tushunchaga bog‘liq fikrlarni tarmoq shaklida ko‘rsatadi.",
+        "ru": "Кластер показывает связанные с главным понятием идеи в виде ветвей."
+      }
+    },
+    {
+      "id": "ped2-07",
+      "section": "pedagogy",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "easy",
+      "prompt": {
+        "kaa": "Muǵallim qaǵıydanı tayar túrinde aytpay, izbe-iz sorawlar menen oqıwshılardı onı ózleri tabıwına alıp keldi. Bul qaysı oqıtıw túri?",
+        "uz": "O‘qituvchi qoidani tayyor holda aytmay, ketma-ket savollar bilan o‘quvchilarni uni o‘zlari topishiga olib keldi. Bu qaysi ta’lim turi?",
+        "ru": "Учитель не сообщил правило в готовом виде, а цепочкой вопросов подвёл учеников к его открытию. Какой это вид обучения?"
+      },
+      "correct": {
+        "kaa": "Evristikalıq oqıtıw",
+        "uz": "Evristik ta’lim",
+        "ru": "Эвристическое обучение"
+      },
+      "wrong": [
+        {
+          "kaa": "Modulli oqıtıw",
+          "uz": "Modulli ta’lim",
+          "ru": "Модульное обучение"
+        },
+        {
+          "kaa": "Programmalastırılǵan oqıtıw",
+          "uz": "Dasturlashtirilgan ta’lim",
+          "ru": "Программированное обучение"
+        },
+        {
+          "kaa": "Oyın texnologiyası",
+          "uz": "O‘yin texnologiyasi",
+          "ru": "Игровая технология"
+        }
+      ],
+      "solution": {
+        "kaa": "Evristikalıq oqıtıwda bilim sorawlar arqalı ashıladı.",
+        "uz": "Evristik ta’limda bilim savollar orqali kashf etiladi.",
+        "ru": "При эвристическом обучении знание открывают с помощью вопросов."
+      }
+    },
+    {
+      "id": "ped2-08",
+      "section": "pedagogy",
+      "type": "Y1",
+      "level": "know",
+      "difficulty": "easy",
+      "prompt": {
+        "kaa": "Muǵallim óz pánin tereń biledi hám oqıwshılardıń sabaqlıqtan tıs sorawlarına da tiykarlı juwap beredi. Qaysı pedagogikalıq qábilet kórinedi?",
+        "uz": "O‘qituvchi o‘z fanini chuqur biladi va o‘quvchilarning darslikdan tashqari savollariga ham asosli javob beradi. Qaysi pedagogik qobiliyat namoyon bo‘ladi?",
+        "ru": "Учитель глубоко знает предмет и обоснованно отвечает даже на вопросы за рамками учебника. Какая педагогическая способность проявилась?"
+      },
+      "correct": {
+        "kaa": "Akademiyalıq",
+        "uz": "Akademik",
+        "ru": "Академическая"
+      },
+      "wrong": [
+        {
+          "kaa": "Perceptiv",
+          "uz": "Perseptiv",
+          "ru": "Перцептивная"
+        },
+        {
+          "kaa": "Shólkemlestiriwshilik",
+          "uz": "Tashkilotchilik",
+          "ru": "Организаторская"
+        },
+        {
+          "kaa": "Emocional turaqlılıq",
+          "uz": "Hissiy barqarorlik",
+          "ru": "Эмоциональная устойчивость"
+        }
+      ],
+      "solution": {
+        "kaa": "Akademiyalıq qábilet — pándi tereń biliw hám onı úzliksiz úyreniw.",
+        "uz": "Akademik qobiliyat — fanni chuqur bilish va uni muntazam o‘rganish.",
+        "ru": "Академическая способность — глубокое знание предмета и постоянное его изучение."
+      }
+    },
+    {
+      "id": "ped2-09",
+      "section": "pedagogy",
+      "type": "Y2",
+      "level": "know",
+      "difficulty": "medium",
+      "prompt": {
+        "kaa": "Pedagogikanıń teoriyalıq wazıypasın onıń mazmunı menen sáykeslendiriń.",
+        "uz": "Pedagogikaning nazariy vazifasini uning mazmuni bilan moslashtiring.",
+        "ru": "Сопоставьте теоретическую функцию педагогики с её содержанием."
+      },
+      "pairs": [
+        {
+          "left": {
+            "kaa": "Súwretlew (túsindiriw)",
+            "uz": "Tavsiflash (tushuntirish)",
+            "ru": "Описательная (объяснительная)"
+          },
+          "right": {
+            "kaa": "Aldıńǵı pedagogikalıq tájiriybeni úyrenip, túsindiriw",
+            "uz": "Ilg‘or pedagogik tajribani o‘rganib, tushuntirish",
+            "ru": "Изучить и объяснить передовой педагогический опыт"
+          }
+        },
+        {
+          "left": {
+            "kaa": "Diagnostikalıq",
+            "uz": "Diagnostik",
+            "ru": "Диагностическая"
+          },
+          "right": {
+            "kaa": "Pedagogikalıq qubılıstıń jaǵdayın hám sebeplerin anıqlaw",
+            "uz": "Pedagogik hodisaning holati va sabablarini aniqlash",
+            "ru": "Выявить состояние педагогического явления и его причины"
+          }
+        },
+        {
+          "left": {
+            "kaa": "Prognostikalıq",
+            "uz": "Prognostik",
+            "ru": "Прогностическая"
+          },
+          "right": {
+            "kaa": "Iskerlikti ózgertiwdiń ilimiy modelin dúziw",
+            "uz": "Faoliyatni o‘zgartirishning ilmiy modelini qurish",
+            "ru": "Построить научную модель преобразования деятельности"
+          }
+        }
+      ],
+      "extra": [
+        {
+          "kaa": "Tayar sabaq jobasın kóbeytip tarqatıw",
+          "uz": "Tayyor dars rejasini ko‘paytirib tarqatish",
+          "ru": "Размножить и раздать готовый план урока"
+        }
+      ],
+      "solution": {
+        "kaa": "Joba tarqatıw — ámeliy jumıs, ol teoriyalıq wazıypa emes.",
+        "uz": "Reja tarqatish — amaliy ish, u nazariy vazifa emas.",
+        "ru": "Раздача планов — практическая работа, а не теоретическая функция."
+      }
+    },
+    {
+      "id": "ped2-10",
+      "section": "pedagogy",
+      "type": "Y2",
+      "level": "apply",
+      "difficulty": "medium",
+      "prompt": {
+        "kaa": "Pedagogikalıq qábiletti oǵan sáykes jaǵday menen sáykeslendiriń.",
+        "uz": "Pedagogik qobiliyatni unga mos vaziyat bilan moslashtiring.",
+        "ru": "Сопоставьте педагогическую способность с соответствующей ситуацией."
+      },
+      "pairs": [
+        {
+          "left": {
+            "kaa": "Didaktikalıq",
+            "uz": "Didaktik",
+            "ru": "Дидактическая"
+          },
+          "right": {
+            "kaa": "Muǵallim quramalı temanı bóleklerge ajıratıp, ápiwayı tilde jetkeredi",
+            "uz": "O‘qituvchi murakkab mavzuni qismlarga ajratib, sodda tilda yetkazadi",
+            "ru": "Учитель делит сложную тему на части и объясняет простым языком"
+          }
+        },
+        {
+          "left": {
+            "kaa": "Shólkemlestiriwshilik",
+            "uz": "Tashkilotchilik",
+            "ru": "Организаторская"
+          },
+          "right": {
+            "kaa": "Muǵallim toparlarǵa wazıypa bólip, olardıń jumısın muwapıqlastıradı",
+            "uz": "O‘qituvchi guruhlarga vazifa taqsimlab, ularning ishini muvofiqlashtiradi",
+            "ru": "Учитель распределяет задачи между группами и координирует их работу"
+          }
+        },
+        {
+          "left": {
+            "kaa": "Emocional turaqlılıq",
+            "uz": "Hissiy barqarorlik",
+            "ru": "Эмоциональная устойчивость"
+          },
+          "right": {
+            "kaa": "Kútilmegen shawqımda da muǵallim dawısın kótermey, ózin uslap turadı",
+            "uz": "Kutilmagan shovqinda ham o‘qituvchi ovozini ko‘tarmay, o‘zini tutib turadi",
+            "ru": "При неожиданном шуме учитель не повышает голос и сохраняет самообладание"
+          }
+        }
+      ],
+      "extra": [
+        {
+          "kaa": "Muǵallim matematikadan jańa ilimiy maqalalardı oqıp baradı",
+          "uz": "O‘qituvchi matematikadan yangi ilmiy maqolalarni o‘qib boradi",
+          "ru": "Учитель читает новые научные статьи по математике"
+        }
+      ],
+      "solution": {
+        "kaa": "Ilimiy maqala oqıw akademiyalıq qábiletke tiyisli.",
+        "uz": "Ilmiy maqola o‘qish akademik qobiliyatga tegishli.",
+        "ru": "Чтение научных статей относится к академической способности."
+      }
+    },
+    {
+      "id": "ped2-11",
+      "section": "pedagogy",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "medium",
+      "prompt": {
+        "kaa": "Muǵallim bir testti sol klassqa eki hápteden keyin qayta berdi. Arada bul tema ótilmedi, eki sapardaǵı nátiyjeler derlik birdey shıqtı. Bul testtiń qaysı sıpatın kórsetedi?",
+        "uz": "O‘qituvchi bir testni o‘sha sinfga ikki haftadan keyin qayta berdi. Orada bu mavzu o‘tilmadi, ikki safargi natijalar deyarli bir xil chiqdi. Bu testning qaysi sifatini ko‘rsatadi?",
+        "ru": "Учитель дал тот же тест классу через две недели. За это время тему не повторяли, результаты почти совпали. О каком качестве теста это говорит?"
+      },
+      "correct": {
+        "kaa": "Isenimlilik",
+        "uz": "Ishonchlilik",
+        "ru": "Надёжность"
+      },
+      "wrong": [
+        {
+          "kaa": "Validlik",
+          "uz": "Validlik",
+          "ru": "Валидность"
+        },
+        {
+          "kaa": "Ashıqlıq",
+          "uz": "Oshkoralik",
+          "ru": "Открытость"
+        },
+        {
+          "kaa": "Únemlilik",
+          "uz": "Tejamkorlik",
+          "ru": "Экономичность"
+        }
+      ],
+      "solution": {
+        "kaa": "Qayta ólshegende birdey nátiyje shıǵıwı — isenimlilik.",
+        "uz": "Qayta o‘lchaganda bir xil natija chiqishi — ishonchlilik.",
+        "ru": "Совпадение результатов при повторном измерении — это надёжность."
+      }
+    },
+    {
+      "id": "ped2-12",
+      "section": "pedagogy",
+      "type": "Y3",
+      "level": "know",
+      "difficulty": "medium",
+      "prompt": {
+        "kaa": "Aralas sabaqtıń shólkemlestiriw bóliminen keyingi basqıshların durıs izbe-izlikke qoyıń.",
+        "uz": "Aralash darsning tashkiliy qismidan keyingi bosqichlarini to‘g‘ri ketma-ketlikda joylashtiring.",
+        "ru": "Расположите этапы комбинированного урока после организационного момента в правильном порядке."
+      },
+      "steps": [
+        {
+          "kaa": "Úy tapsırmasın tekseriw",
+          "uz": "Uy vazifasini tekshirish",
+          "ru": "Проверка домашнего задания"
+        },
+        {
+          "kaa": "Jańa temaǵa tayarlaw hám maqsetti aytıw",
+          "uz": "Yangi mavzuga tayyorlash va maqsadni aytish",
+          "ru": "Подготовка к новой теме и сообщение цели"
+        },
+        {
+          "kaa": "Jańa temanı túsindiriw",
+          "uz": "Yangi mavzuni tushuntirish",
+          "ru": "Объяснение новой темы"
+        },
+        {
+          "kaa": "Jańa bilimdi shınıǵıwlar menen bekkemlew",
+          "uz": "Yangi bilimni mashqlar bilan mustahkamlash",
+          "ru": "Закрепление нового с помощью упражнений"
+        },
+        {
+          "kaa": "Sabaqtı juwmaqlap, úyge tapsırma beriw",
+          "uz": "Darsni yakunlab, uyga vazifa berish",
+          "ru": "Подведение итогов и домашнее задание"
+        }
+      ],
+      "solution": {
+        "kaa": "Aldınǵı bilim tekseriledi, jańası beriledi, bekkemlenedi hám juwmaqlanadı.",
+        "uz": "Oldingi bilim tekshiriladi, yangisi beriladi, mustahkamlanadi va yakunlanadi.",
+        "ru": "Прежние знания проверяют, дают новые, закрепляют их и подводят итог."
+      }
+    },
+    {
+      "id": "ped2-13",
+      "section": "pedagogy",
+      "type": "Y1",
+      "level": "know",
+      "difficulty": "medium",
+      "prompt": {
+        "kaa": "Oqıtıwǵa qoyılatuǵın talaplar berilgen.\n1) Bilimdi oqıwshınıń jasına sáykes beriw\n2) Oqıtıwdı óndiris penen baylanıstırıw\n3) Oqıwshınıń tayarlıq dárejesin esapqa alıw\n4) Oqıtıw pátin oqıwshılardıń múmkinshiligine beyimlestiriw\n5) Pánniń sońǵı ilimiy jańalıqların kirgiziw\nQaysıları túsiniklilik principine tiyisli?",
+        "uz": "O‘qitishga qo‘yiladigan talablar berilgan.\n1) Bilimni o‘quvchining yoshiga mos berish\n2) O‘qitishni ishlab chiqarish bilan bog‘lash\n3) O‘quvchining tayyorgarlik darajasini hisobga olish\n4) O‘qitish sur’atini o‘quvchilarning imkoniyatiga moslashtirish\n5) Fanning so‘nggi ilmiy yangiliklarini kiritish\nQaysilari tushunarlilik tamoyiliga tegishli?",
+        "ru": "Даны требования к обучению.\n1) Подавать знания соответственно возрасту ученика\n2) Связывать обучение с производством\n3) Учитывать уровень подготовки ученика\n4) Согласовывать темп обучения с возможностями учеников\n5) Включать последние научные открытия\nКакие из них относятся к принципу доступности?"
+      },
+      "correct": "1, 3, 4",
+      "wrong": [
+        "1, 2, 4",
+        "1, 3, 5",
+        "3, 4, 5"
+      ],
+      "solution": {
+        "kaa": "2-talap teoriya menen ámeliyat birligine, 5-talap ilimiylikke tiyisli.",
+        "uz": "2-talab nazariya va amaliyot birligiga, 5-talab ilmiylikka tegishli.",
+        "ru": "Требование 2 относится к связи теории с практикой, требование 5 — к научности."
+      }
+    },
+    {
+      "id": "ped2-14",
+      "section": "pedagogy",
+      "type": "Y1",
+      "level": "reason",
+      "difficulty": "hard",
+      "prompt": {
+        "kaa": "Muǵallim oqıwshılardıń cirkul menen figura jasaw kónlikpesin bahalamaqshı boldı, biraq tek jasaw qádemleri haqqında jazba test berdi. Nátiyje joqarı shıqtı hám ol «kónlikpe qáliplesken» dep juwmaqladı. Juwmaqtıń kemshiligi nede?",
+        "uz": "O‘qituvchi o‘quvchilarning sirkul bilan shakl yasash ko‘nikmasini baholamoqchi bo‘ldi, lekin faqat yasash qadamlari haqida yozma test berdi. Natija yuqori chiqdi va u «ko‘nikma shakllangan» deb xulosa qildi. Xulosaning kamchiligi nimada?",
+        "ru": "Учитель хотел оценить умение строить фигуры циркулем, но дал только письменный тест о шагах построения. Результат был высоким, и он заключил: «Умение сформировано». В чём недостаток вывода?"
+      },
+      "correct": {
+        "kaa": "Test kónlikpeni emes, tek teoriyalıq bilimdi ólshegen",
+        "uz": "Test ko‘nikmani emas, faqat nazariy bilimni o‘lchagan",
+        "ru": "Тест измерил лишь теоретические знания, а не умение"
+      },
+      "wrong": [
+        {
+          "kaa": "Test nátiyjesi joqarı bolsa, onıń sorawları mudamı júdá ańsat boladı",
+          "uz": "Test natijasi yuqori bo‘lsa, uning savollari doim juda oson bo‘ladi",
+          "ru": "Если результат теста высокий, его вопросы всегда слишком лёгкие"
+        },
+        {
+          "kaa": "Kónlikpeni bahalaw ushın testti keminde úsh ret qaytalaw jetkilikli edi",
+          "uz": "Ko‘nikmani baholash uchun testni kamida uch marta takrorlash yetarli edi",
+          "ru": "Чтобы оценить умение, достаточно было трижды повторить тест"
+        },
+        {
+          "kaa": "Jazba testte oqıwshılardıń atı kórsetilgen, sonlıqtan nátiyje esapqa alınbaydı",
+          "uz": "Yozma testda o‘quvchilarning ismi ko‘rsatilgan, shuning uchun natija hisobga olinmaydi",
+          "ru": "В тесте указаны имена учеников, поэтому результат не учитывается"
+        }
+      ],
+      "solution": {
+        "kaa": "Testtiń validligi jetkiliksiz: ámeliy kónlikpe ámeliy tapsırma menen tekseriledi.",
+        "uz": "Testning validligi yetarli emas: amaliy ko‘nikma amaliy topshiriq bilan tekshiriladi.",
+        "ru": "Валидность теста недостаточна: практическое умение проверяют практическим заданием."
+      }
+    },
+    {
+      "id": "ped2-15",
+      "section": "pedagogy",
+      "type": "Y2",
+      "level": "apply",
+      "difficulty": "medium",
+      "prompt": {
+        "kaa": "Sabaqqa qoyılatuǵın talaptı oǵan sáykes háreket penen sáykeslendiriń.",
+        "uz": "Darsga qo‘yiladigan talabni unga mos harakat bilan moslashtiring.",
+        "ru": "Сопоставьте требование к уроку с соответствующим действием."
+      },
+      "pairs": [
+        {
+          "left": {
+            "kaa": "Didaktikalıq",
+            "uz": "Didaktik",
+            "ru": "Дидактическое"
+          },
+          "right": {
+            "kaa": "Sabaq maqsetine sáykes usıl hám tapsırma tańlaw",
+            "uz": "Dars maqsadiga mos usul va topshiriq tanlash",
+            "ru": "Подобрать методы и задания под цель урока"
+          }
+        },
+        {
+          "left": {
+            "kaa": "Psixologiyalıq",
+            "uz": "Psixologik",
+            "ru": "Психологическое"
+          },
+          "right": {
+            "kaa": "Oqıwshılardıń keypiyatın hám jeke ózgesheliklerin esapqa alıw",
+            "uz": "O‘quvchilarning kayfiyati va individual xususiyatlarini hisobga olish",
+            "ru": "Учитывать настроение и индивидуальные особенности учеников"
+          }
+        },
+        {
+          "left": {
+            "kaa": "Gigienalıq",
+            "uz": "Gigiyenik",
+            "ru": "Гигиеническое"
+          },
+          "right": {
+            "kaa": "Klass bólmesin samallatıp, qısqa dene shınıǵıwın ótkeriw",
+            "uz": "Sinf xonasini shamollatib, qisqa jismoniy mashq o‘tkazish",
+            "ru": "Проветрить кабинет и провести физкультминутку"
+          }
+        }
+      ],
+      "extra": [
+        {
+          "kaa": "Ata-analar menen shártnama dúziw",
+          "uz": "Ota-onalar bilan shartnoma tuzish",
+          "ru": "Заключить договор с родителями"
+        }
+      ],
+      "solution": {
+        "kaa": "Shártnama dúziw sabaqqa qoyılatuǵın talaplarǵa kirmeydi.",
+        "uz": "Shartnoma tuzish darsga qo‘yiladigan talablarga kirmaydi.",
+        "ru": "Заключение договора не входит в требования к уроку."
+      }
+    },
+    {
+      "id": "ped2-16",
+      "section": "pedagogy",
+      "type": "Y1",
+      "level": "reason",
+      "difficulty": "medium",
+      "prompt": {
+        "kaa": "Muǵallim oqıwshını hár háreketi ushın «Jaqsı!» dep maqtaydı. Dáslep nátiyje bar edi, biraq sońınan ózgeris toqtadı. Xoshametlewdi qalay jaqsılaw kerek?",
+        "uz": "O‘qituvchi o‘quvchini har bir harakati uchun «Yaxshi!» deb maqtaydi. Dastlab natija bor edi, lekin keyin o‘zgarish to‘xtadi. Rag‘batlantirishni qanday yaxshilash kerak?",
+        "ru": "Учитель хвалит ученика словом «Молодец!» за каждое действие. Сначала результат был, но затем прогресс остановился. Как улучшить поощрение?"
+      },
+      "correct": {
+        "kaa": "Neni jaqsı islegenin anıq aytıp, kelesi qádemin de kórsetiw",
+        "uz": "Nimani yaxshi qilganini aniq aytib, keyingi qadamini ham ko‘rsatish",
+        "ru": "Называть, что именно получилось, и показывать следующий шаг"
+      },
+      "wrong": [
+        {
+          "kaa": "Maqtawdı burınǵıdan da jiyi hám qattı dawıs penen aytıw",
+          "uz": "Maqtovni avvalgidan ham tez-tez va baland ovozda aytish",
+          "ru": "Хвалить ещё чаще и громче прежнего"
+        },
+        {
+          "kaa": "Maqtawdı pútkilley toqtatıp, tek kemshiligin aytıw",
+          "uz": "Maqtovni butunlay to‘xtatib, faqat kamchiligini aytish",
+          "ru": "Совсем перестать хвалить и говорить только о недостатках"
+        },
+        {
+          "kaa": "Onı basqa oqıwshılar menen salıstırıp, eń jaqsısı dep járiyalaw",
+          "uz": "Uni boshqa o‘quvchilar bilan solishtirib, eng yaxshisi deb e’lon qilish",
+          "ru": "Сравнивать его с другими и объявить лучшим"
+        }
+      ],
+      "solution": {
+        "kaa": "Anıq hám rawajlanıw jolın kórsetetuǵın maqtaw oqıwshını alǵa jeteleydi.",
+        "uz": "Aniq va rivojlanish yo‘lini ko‘rsatadigan maqtov o‘quvchini oldinga yetaklaydi.",
+        "ru": "Конкретная похвала, указывающая путь развития, ведёт ученика вперёд."
+      }
+    },
+    {
+      "id": "ped2-17",
+      "section": "pedagogy",
+      "type": "Y3",
+      "level": "apply",
+      "difficulty": "hard",
+      "prompt": {
+        "kaa": "«Kvadrat teńlemeni formula menen sheshiw» temasında kónlikpe qáliplestiriw basqıshların durıs izbe-izlikke qoyıń.",
+        "uz": "«Kvadrat tenglamani formula bilan yechish» mavzusida ko‘nikma shakllantirish bosqichlarini to‘g‘ri ketma-ketlikda joylashtiring.",
+        "ru": "Расположите этапы формирования умения по теме «Решение квадратного уравнения по формуле» в правильном порядке."
+      },
+      "steps": [
+        {
+          "kaa": "Koren hám diskriminant haqqındaǵı tayanısh bilimdi eske túsiriw",
+          "uz": "Ildiz va diskriminant haqidagi tayanch bilimni esga olish",
+          "ru": "Актуализировать опорные знания о корне и дискриминанте"
+        },
+        {
+          "kaa": "Muǵallim bir teńlemeni úlgi etip sheshiwi",
+          "uz": "O‘qituvchi bitta tenglamani namuna qilib yechishi",
+          "ru": "Учитель решает одно уравнение как образец"
+        },
+        {
+          "kaa": "Uqsas teńlemelerdi muǵallim járdeminde túsindirip sheshiw",
+          "uz": "O‘xshash tenglamalarni o‘qituvchi yordamida izohlab yechish",
+          "ru": "Решать похожие уравнения с комментированием при помощи учителя"
+        },
+        {
+          "kaa": "Uqsas teńlemelerdi óz betinshe sheshiw",
+          "uz": "O‘xshash tenglamalarni mustaqil yechish",
+          "ru": "Самостоятельно решать похожие уравнения"
+        },
+        {
+          "kaa": "Formulanı jańa jaǵdayda, tekstli máselede qollanıw",
+          "uz": "Formulani yangi vaziyatda, matnli masalada qo‘llash",
+          "ru": "Применить формулу в новой ситуации, в текстовой задаче"
+        }
+      ],
+      "solution": {
+        "kaa": "Járdem áste-aqırın azayadı: úlgi, birge islew, óz betinshe islew, jańa jaǵday.",
+        "uz": "Yordam asta-sekin kamayadi: namuna, birga ishlash, mustaqil ishlash, yangi vaziyat.",
+        "ru": "Помощь постепенно убывает: образец, совместная работа, самостоятельная работа, новая ситуация."
+      }
+    },
+    {
+      "id": "ped2-18",
+      "section": "pedagogy",
+      "type": "Y1",
+      "level": "know",
+      "difficulty": "medium",
+      "prompt": {
+        "kaa": "Oqıtıwǵa qoyılatuǵın talaplar berilgen.\n1) Abstrakt túsinikti model hám sızılma arqalı kórsetiw\n2) Jańa temanı aldınǵısı menen izbe-iz baylanıstırıw\n3) Kórgizbeli quraldı maqset emes, qural dep qaraw\n4) Ótilgen temanı waqtı-waqtı qaytalap turıw\n5) Qabıllawǵa kóriw, esitiw hám seziw aǵzaların qatnastırıw\nQaysıları kórgizbelilik principine tiyisli?",
+        "uz": "O‘qitishga qo‘yiladigan talablar berilgan.\n1) Mavhum tushunchani model va chizma orqali ko‘rsatish\n2) Yangi mavzuni oldingisi bilan izchil bog‘lash\n3) Ko‘rgazmali qurolni maqsad emas, vosita deb qarash\n4) O‘tilgan mavzuni vaqti-vaqti bilan takrorlab turish\n5) Idrok etishga ko‘rish, eshitish va sezish a’zolarini jalb qilish\nQaysilari ko‘rgazmalilik tamoyiliga tegishli?",
+        "ru": "Даны требования к обучению.\n1) Показывать абстрактное понятие с помощью модели и чертежа\n2) Последовательно связывать новую тему с предыдущей\n3) Считать наглядность средством, а не целью\n4) Периодически повторять пройденное\n5) Привлекать к восприятию зрение, слух и осязание\nКакие из них относятся к принципу наглядности?"
+      },
+      "correct": "1, 3, 5",
+      "wrong": [
+        "1, 2, 3",
+        "1, 4, 5",
+        "2, 3, 5"
+      ],
+      "solution": {
+        "kaa": "2-talap sistemalılıqqa, 4-talap bekkemlikke tiyisli.",
+        "uz": "2-talab tizimlilikka, 4-talab mustahkamlikka tegishli.",
+        "ru": "Требование 2 относится к систематичности, требование 4 — к прочности."
+      }
+    },
+    {
+      "id": "ped2-19",
+      "section": "pedagogy",
+      "type": "Y1",
+      "level": "reason",
+      "difficulty": "hard",
+      "prompt": {
+        "kaa": "Olimpiadaǵa 3 orın bar, sonlıqtan muǵallim eń joqarı ball alǵan 3 oqıwshını tańladı. Bul nátiyje haqqında qaysı juwmaq durıs?",
+        "uz": "Olimpiadaga 3 ta o‘rin bor, shuning uchun o‘qituvchi eng yuqori ball olgan 3 o‘quvchini tanladi. Bu natija haqida qaysi xulosa to‘g‘ri?",
+        "ru": "На олимпиаду есть 3 места, поэтому учитель выбрал 3 учеников с самыми высокими баллами. Какой вывод об этом результате верен?"
+      },
+      "correct": {
+        "kaa": "Bahalaw salıstırmalı: ol temanıń qanshelli ózlestirilgenin óz-ózinen dálillemeydi",
+        "uz": "Baholash nisbiy: u mavzu qanchalik o‘zlashtirilganini o‘z-o‘zidan isbotlamaydi",
+        "ru": "Оценивание относительное: само по себе оно не доказывает степень усвоения темы"
+      },
+      "wrong": [
+        {
+          "kaa": "Bahalaw kriteriyalı: tańlanǵanlar temanı 100% ózlestirgen",
+          "uz": "Baholash mezonli: tanlanganlar mavzuni 100% o‘zlashtirgan",
+          "ru": "Оценивание критериальное: выбранные усвоили тему на 100%"
+        },
+        {
+          "kaa": "Bahalaw formativ: tańlaw oqıwshılarǵa keri baylanıs beriw ushın ótkerildi",
+          "uz": "Baholash formativ: tanlov o‘quvchilarga qayta aloqa berish uchun o‘tkazildi",
+          "ru": "Оценивание формирующее: отбор провели ради обратной связи ученикам"
+        },
+        {
+          "kaa": "Qalǵan oqıwshılardıń hámmesi temanı ózlestirmegen dep esaplanadı",
+          "uz": "Qolgan o‘quvchilarning hammasi mavzuni o‘zlashtirmagan deb hisoblanadi",
+          "ru": "Все остальные ученики считаются не усвоившими тему"
+        }
+      ],
+      "solution": {
+        "kaa": "Orın bir-biri menen salıstırıw arqalı berildi, belgilengen ózlestiriw kriteriyası bolǵan joq.",
+        "uz": "O‘rin bir-biri bilan solishtirish orqali berildi, belgilangan o‘zlashtirish mezoni bo‘lmagan.",
+        "ru": "Места распределили через сравнение учеников между собой, а не по критерию усвоения."
+      }
+    },
+    {
+      "id": "ped2-20",
+      "section": "pedagogy",
+      "type": "Y2",
+      "level": "apply",
+      "difficulty": "hard",
+      "prompt": {
+        "kaa": "Pedagogikalıq sheberlik túsinigin oǵan sáykes jaǵday menen sáykeslendiriń.",
+        "uz": "Pedagogik mahorat tushunchasini unga mos vaziyat bilan moslashtiring.",
+        "ru": "Сопоставьте понятие педагогического мастерства с соответствующей ситуацией."
+      },
+      "pairs": [
+        {
+          "left": {
+            "kaa": "Pedagogikalıq takt",
+            "uz": "Pedagogik takt",
+            "ru": "Педагогический такт"
+          },
+          "right": {
+            "kaa": "Muǵallim keshikken oqıwshını uyaltpay, sebebin úzilis waqtında jeke soraydı",
+            "uz": "O‘qituvchi kechikkan o‘quvchini uyaltirmay, sababini tanaffusda yakka so‘raydi",
+            "ru": "Учитель не стыдит опоздавшего, а наедине спрашивает о причине на перемене"
+          }
+        },
+        {
+          "left": {
+            "kaa": "Pedagogikalıq refleksiya",
+            "uz": "Pedagogik refleksiya",
+            "ru": "Педагогическая рефлексия"
+          },
+          "right": {
+            "kaa": "Muǵallim oqıwshılardıń qátesine óziniń túsindiriwi qalay tásir etkenin tallaydı",
+            "uz": "O‘qituvchi o‘quvchilarning xatosiga o‘z tushuntirishi qanday ta’sir qilganini tahlil qiladi",
+            "ru": "Учитель анализирует, как его объяснение повлияло на ошибки учеников"
+          }
+        },
+        {
+          "left": {
+            "kaa": "Pedagogikalıq texnika",
+            "uz": "Pedagogik texnika",
+            "ru": "Педагогическая техника"
+          },
+          "right": {
+            "kaa": "Muǵallim dawısı, názeri hám ım-isharatı menen itibardı qayta jıynaydı",
+            "uz": "O‘qituvchi ovozi, nigohi va imo-ishorasi bilan e’tiborni qayta jamlaydi",
+            "ru": "Учитель голосом, взглядом и жестом возвращает внимание класса"
+          }
+        }
+      ],
+      "extra": [
+        {
+          "kaa": "Muǵallim sınalǵan usıl ornına jańa tapsırmalar sistemasın oylap tabadı",
+          "uz": "O‘qituvchi sinalgan usul o‘rniga yangi topshiriqlar tizimini o‘ylab topadi",
+          "ru": "Учитель вместо привычного приёма придумывает новую систему заданий"
+        }
+      ],
+      "solution": {
+        "kaa": "Jańa sistema oylap tabıw pedagogikalıq dóretiwshilikke tiyisli.",
+        "uz": "Yangi tizim o‘ylab topish pedagogik ijodkorlikka tegishli.",
+        "ru": "Создание новой системы относится к педагогическому творчеству."
+      }
+    }
+  ]
+}

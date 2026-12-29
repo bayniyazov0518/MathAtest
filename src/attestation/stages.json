@@ -78,12 +78,21 @@
   "standards": [
     { "tier": "basic", "questions": ["p1-076", "p1-077", "p1-078"] },
     { "tier": "exam", "after": 1, "questions": ["p1-079", "p1-080", "p1-081", "p1-082"] },
-    { "tier": "exam", "after": 2, "questions": ["p1-083", "p1-084", "p1-085"] }
+    { "tier": "exam", "after": 2, "questions": ["p1-083", "p1-084", "p1-085"] },
+    { "tier": "basic", "after": 1, "questions": ["sta2-01", "sta2-02", "sta2-03", "sta2-04"] },
+    { "tier": "exam", "after": 3, "questions": ["sta2-05", "sta2-06", "sta2-07", "sta2-08"] },
+    { "tier": "composite", "after": 5, "questions": ["sta2-09", "sta2-10", "sta2-11", "sta2-12"] },
+    { "tier": "composite", "after": 6, "questions": ["sta2-13", "sta2-14", "sta2-15", "sta2-16"] }
   ],
   "pedagogy": [
     { "tier": "basic", "questions": ["met-1", "met-5", "p1-086", "p1-087"] },
     { "tier": "exam", "after": 1, "questions": ["met-3", "p1-088", "p1-089"] },
-    { "tier": "exam", "after": 2, "questions": ["p1-090", "p1-091", "p1-092", "p1-093"] }
+    { "tier": "exam", "after": 2, "questions": ["p1-090", "p1-091", "p1-092", "p1-093"] },
+    { "tier": "basic", "after": 1, "questions": ["ped2-01", "ped2-02", "ped2-03", "ped2-04"] },
+    { "tier": "basic", "after": 4, "questions": ["ped2-05", "ped2-06", "ped2-07", "ped2-08"] },
+    { "tier": "exam", "after": 3, "questions": ["ped2-09", "ped2-10", "ped2-11", "ped2-12"] },
+    { "tier": "composite", "after": 6, "questions": ["ped2-13", "ped2-14", "ped2-15", "ped2-16"] },
+    { "tier": "composite", "after": 7, "questions": ["ped2-17", "ped2-18", "ped2-19", "ped2-20"] }
   ],
   "method": [
     { "tier": "basic", "questions": ["p1-094", "met-2", "met-4", "p1-095"] },

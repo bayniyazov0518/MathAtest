@@ -537,7 +537,7 @@ function StageView({
       </div>
 
       <div className={`${CARD} p-5 sm:p-8`}>
-        <h2 className="text-lg font-extrabold text-heading leading-relaxed mb-6">
+        <h2 className="text-lg font-extrabold text-heading leading-relaxed whitespace-pre-line mb-6">
           <MathText>{localize(q.prompt, lang)}</MathText>
         </h2>
         <StatementFigure question={q} />
