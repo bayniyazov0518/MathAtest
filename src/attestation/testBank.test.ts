@@ -1,12 +1,14 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { starterSection, getMathQuestionBank } from '../data/mathQuestionBank';
+import { TRANSLATIONS } from '../i18n/translations';
+import type { CustomTest } from '../types';
 import { parseMath } from '../utils/mathNotation';
 import { localize, type QuestionBank } from './bank';
 import { resolvePoints, type Vec } from './figure';
-import { pickableQuestions } from './testBank';
+import { pickableQuestions, readyQuestions, testInLanguage } from './testBank';
 
 const read = (name: string): QuestionBank =>
   JSON.parse(readFileSync(join(import.meta.dirname, 'banks', name), 'utf8'));
@@ -320,5 +322,28 @@ test('formulas in the bank are recognised', () => {
         .join('¦');
       assert.doesNotMatch(left, /[√∛∫^⁰¹²³⁴⁵⁶⁷⁸⁹₀₁₂₃₄₅₆₇₈₉]/, `${q.id} ${lang}: ${left}`);
     }
+  }
+});
+
+test('a published test follows the reader, whatever language it was made in', () => {
+  const typed = { ...getMathQuestionBank('kaa')[0], id: 'custom_1', prompt: 'Óz sorawım' };
+  const publish = (lang: (typeof LANGS)[number]): CustomTest => ({
+    id: 'x', title: 'Test', description: TRANSLATIONS[lang].methodist.defaultDesc, topic: 'all', cadence: 'weekly',
+    durationMin: 20, authorId: 'm', cohortGroup: 'math-25',
+    questions: [...readyQuestions([bank, drawn], lang).values(), typed],
+  });
+  for (const made of LANGS) {
+    for (const lang of LANGS) {
+      // The languages differ only in words: the same answer stays in the same place.
+      publish(made).questions.forEach((q, i) => assert.equal(q.correctIndex, publish(lang).questions[i].correctIndex));
+      assert.deepEqual(testInLanguage(publish(made), readyQuestions([bank, drawn], lang), lang), publish(lang));
+    }
+  }
+});
+
+test('the banks loaded for published tests are exactly those of the picker', () => {
+  const dir = join(import.meta.dirname, 'banks');
+  for (const name of readdirSync(dir).filter((item) => item.endsWith('.json'))) {
+    assert.equal(name.startsWith('test-bazasi-'), read(name).use === 'tests', name);
   }
 });

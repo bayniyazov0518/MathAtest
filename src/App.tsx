@@ -31,6 +31,7 @@ import type {
   TeacherProfile,
   TestAttempt,
 } from './types';
+import { useTestsInLanguage } from './attestation/useTestsInLanguage';
 import { getBuiltInTests } from './data/mathQuestionBank';
 import {
   checkSeedStatus,
@@ -79,7 +80,8 @@ function KAAAtestWorkspace({
 
   const [profile, setProfile] = useState<TeacherProfile | null>(null);
   const [profiles, setProfiles] = useState<TeacherProfile[]>([]);
-  const [customTests, setCustomTests] = useState<CustomTest[]>([]);
+  const [publishedTests, setPublishedTests] = useState<CustomTest[]>([]);
+  const customTests = useTestsInLanguage(publishedTests, lang);
   const [attempts, setAttempts] = useState<TestAttempt[]>([]);
   const [discussions, setDiscussions] = useState<DiscussionThread[]>([]);
 
@@ -103,11 +105,6 @@ function KAAAtestWorkspace({
     return [...customTests, ...getBuiltInTests(lang)];
   }, [customTests, lang]);
 
-  const resolvedActiveTest = useMemo(() => {
-    if (!activeTest) return null;
-    return allTests.find((item) => item.id === activeTest.id) ?? activeTest;
-  }, [activeTest, allTests]);
-
   const authError =
     authErrorKey === 'load'
       ? t.shell.authLoadError
@@ -122,7 +119,7 @@ function KAAAtestWorkspace({
       if (!nextUser) {
         setProfile(null);
         setProfiles([]);
-        setCustomTests([]);
+        setPublishedTests([]);
         setAttempts([]);
         setDiscussions([]);
         setAuthReady(true);
@@ -201,7 +198,7 @@ function KAAAtestWorkspace({
           return { id: d.id, ...data, questions: data.questions.map(correctQuestionTerms) };
         });
         list.sort((a, b) => (b.createdAt?.toMillis?.() ?? 0) - (a.createdAt?.toMillis?.() ?? 0));
-        setCustomTests(list);
+        setPublishedTests(list);
       },
       (error) => handleFirestoreError(error, OperationType.LIST, 'tests')
     );
@@ -400,7 +397,7 @@ function KAAAtestWorkspace({
           profile={profile}
           tests={allTests}
           attempts={attempts}
-          activeTest={resolvedActiveTest}
+          activeTest={activeTest}
           onSelectTest={setActiveTest}
           onAttemptSaved={reloadAttempts}
           onAskInDiscussion={handleAskInDiscussion}

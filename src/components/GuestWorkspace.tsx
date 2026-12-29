@@ -20,7 +20,6 @@ export function GuestWorkspace({ onSignIn, onExit, authError, signingIn }: Guest
   const [activeTest, setActiveTest] = useState<CustomTest | null>(null);
   const tests = useMemo(() => getBuiltInTests(lang), [lang]);
   const profile = useMemo(() => guestProfile(t.guest.name), [t]);
-  const shownTest = activeTest && (tests.find((item) => item.id === activeTest.id) ?? activeTest);
 
   return (
     <AppShell
@@ -75,7 +74,7 @@ export function GuestWorkspace({ onSignIn, onExit, authError, signingIn }: Guest
         profile={profile}
         tests={tests}
         attempts={[]}
-        activeTest={shownTest}
+        activeTest={activeTest}
         onSelectTest={setActiveTest}
         onAttemptSaved={async () => undefined}
       />

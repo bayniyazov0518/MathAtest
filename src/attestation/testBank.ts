@@ -1,5 +1,7 @@
 import type { AppLanguage } from '../i18n/types';
-import type { MathQuestion } from '../types';
+import { getMathQuestionBank } from '../data/mathQuestionBank';
+import { TRANSLATIONS } from '../i18n/translations';
+import type { CustomTest, MathQuestion } from '../types';
 import { localize, MAIN_FIGURE, type QuestionBank } from './bank';
 import { SECTION_TOPIC } from './diagnostic';
 import { SECTION_IDS, type SectionId } from './spec2026';
@@ -42,4 +44,30 @@ export function pickableQuestions(banks: QuestionBank[], lang: AppLanguage): Pic
       ];
     });
   return SECTION_IDS.flatMap((section) => items.filter((item) => item.section === section));
+}
+
+/** Every ready question by id, as the methodist's picker shows it in one language. */
+export function readyQuestions(banks: QuestionBank[], lang: AppLanguage): Map<string, MathQuestion> {
+  const questions = [
+    ...getMathQuestionBank(lang),
+    ...pickableQuestions(banks, lang).map((item) => item.question),
+  ];
+  return new Map(questions.map((q) => [q.id, q]));
+}
+
+/**
+ * A published test holds its questions in the language it was made in. Questions from the ready
+ * bank are shown in the reader's language instead; those the methodist typed stay as they are.
+ */
+export function testInLanguage(
+  test: CustomTest,
+  ready: Map<string, MathQuestion>,
+  lang: AppLanguage
+): CustomTest {
+  const isDefault = Object.values(TRANSLATIONS).some((t) => t.methodist.defaultDesc === test.description);
+  return {
+    ...test,
+    description: isDefault ? TRANSLATIONS[lang].methodist.defaultDesc : test.description,
+    questions: test.questions.map((q) => ready.get(q.id) ?? q),
+  };
 }
