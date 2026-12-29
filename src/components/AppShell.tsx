@@ -133,6 +133,7 @@ export function AppShell({
         <footer className="mk-footer">
           <span>{t.welcome.footerLeft}</span>
           <span>{t.welcome.footerRight}</span>
+          <span className="font-semibold">{t.welcome.footerCredit}</span>
           {footerExtra}
         </footer>
       </div>

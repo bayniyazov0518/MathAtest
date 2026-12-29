@@ -47,7 +47,7 @@ import {
   toPassBreakdown,
   type PracticePass,
 } from '../attestation/practice';
-import { correctTerms } from '../utils/terminology';
+import { correctProfile, correctTerms, METHODIST_SCHOOL } from '../utils/terminology';
 import { isGuest } from '../utils/guest';
 
 function makeSafeId(prefix: string): string {
@@ -93,9 +93,9 @@ export async function ensureUserProfile(user: User): Promise<TeacherProfile> {
           role: 'methodist',
           updatedAt: serverTimestamp(),
         });
-        return { ...existing, role: 'methodist' };
+        return correctProfile({ ...existing, role: 'methodist' });
       }
-      return existing;
+      return correctProfile(existing);
     }
 
     const fallbackName = (user.displayName || user.email?.split('@')[0] || 'Muǵallim')
@@ -106,7 +106,7 @@ export async function ensureUserProfile(user: User): Promise<TeacherProfile> {
     const newProfile = {
       uid: user.uid,
       displayName: safeName,
-      school: isAdmin ? 'Respublikalıq metodikalıq oray' : '',
+      school: isAdmin ? METHODIST_SCHOOL : '',
       role: isAdmin ? ('methodist' as const) : ('teacher' as const),
       cohortGroup: COHORT_GROUP as 'math-25',
       avgScore: 0,

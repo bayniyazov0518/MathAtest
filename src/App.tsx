@@ -41,7 +41,7 @@ import {
   seedStarterCohortData,
   updateOwnProfileDetails,
 } from './services/firestoreService';
-import { correctQuestionTerms } from './utils/terminology';
+import { correctProfile, correctQuestionTerms } from './utils/terminology';
 import { LanguageProvider, useLanguage } from './i18n/LanguageContext';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { AppShell } from './components/AppShell';
@@ -180,7 +180,7 @@ function KAAAtestWorkspace({
     const unsubProfiles = onSnapshot(
       profilesQuery,
       (snap) => {
-        const list = snap.docs.map((d) => d.data() as TeacherProfile);
+        const list = snap.docs.map((d) => correctProfile(d.data() as TeacherProfile));
         setProfiles(list);
         const own = list.find((p) => p.uid === uid);
         if (own) setProfile(own);
