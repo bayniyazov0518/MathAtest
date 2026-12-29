@@ -1,0 +1,534 @@
+{
+  "id": "anlatpalar-2",
+  "spec": "matematika-2026",
+  "title": {
+    "kaa": "Ańlatpalar 2",
+    "uz": "Ifodalar 2",
+    "ru": "Выражения 2"
+  },
+  "use": "practice",
+  "status": "draft",
+  "questions": [
+    {
+      "id": "exp2-01",
+      "section": "expressions",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "easy",
+      "prompt": {
+        "kaa": "(2a + b)² − (2a − b)² ańlatpasın ápiwayılastırıń.",
+        "uz": "(2a + b)² − (2a − b)² ifodani soddalashtiring.",
+        "ru": "Упростите выражение (2a + b)² − (2a − b)²."
+      },
+      "correct": "8ab",
+      "wrong": [
+        "4ab",
+        "2b²",
+        "8a² + 2b²"
+      ],
+      "solution": "(2a + b − 2a + b)(2a + b + 2a − b) = 2b · 4a = 8ab.",
+      "solutionSteps": [
+        {
+          "title": {
+            "kaa": "Formulanı qollanamız.",
+            "uz": "Formulani qo‘llaymiz.",
+            "ru": "Применяем формулу."
+          },
+          "reason": {
+            "kaa": "Kvadratlar ayırması: x² − y² = (x − y)(x + y).",
+            "uz": "Kvadratlar ayirmasi: x² − y² = (x − y)(x + y).",
+            "ru": "Разность квадратов: x² − y² = (x − y)(x + y)."
+          },
+          "calc": "(2a + b − 2a + b)(2a + b + 2a − b)"
+        },
+        {
+          "title": {
+            "kaa": "Ańlatpanı ápiwayılastıramız.",
+            "uz": "Ifodani soddalashtiramiz.",
+            "ru": "Упрощаем выражение."
+          },
+          "calc": "2b · 4a = 8ab"
+        }
+      ]
+    },
+    {
+      "id": "exp2-02",
+      "section": "expressions",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "easy",
+      "prompt": {
+        "kaa": "√50 · √2 ańlatpasınıń mánisin tabıń.",
+        "uz": "√50 · √2 ifodaning qiymatini toping.",
+        "ru": "Найдите значение выражения √50 · √2."
+      },
+      "correct": "10",
+      "wrong": [
+        "5",
+        "20",
+        "100"
+      ],
+      "solution": "√(50 · 2) = √100 = 10.",
+      "solutionSteps": [
+        {
+          "title": {
+            "kaa": "Formulanı qollanamız.",
+            "uz": "Formulani qo‘llaymiz.",
+            "ru": "Применяем формулу."
+          },
+          "reason": {
+            "kaa": "Korenlerdiń kóbeymesi kóbeymeniń korenine teń.",
+            "uz": "Ildizlarning ko‘paytmasi ko‘paytmaning ildiziga teng.",
+            "ru": "Произведение корней равно корню из произведения."
+          },
+          "calc": "√50 · √2 = √(50 · 2)"
+        },
+        {
+          "title": {
+            "kaa": "Mánisin esaplaymız.",
+            "uz": "Qiymatini hisoblaymiz.",
+            "ru": "Вычисляем значение."
+          },
+          "calc": "√100 = 10"
+        }
+      ]
+    },
+    {
+      "id": "exp2-03",
+      "section": "expressions",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "easy",
+      "prompt": {
+        "kaa": "a = 3 bolsa, (a⁵ · a³) / a⁴ ańlatpasınıń mánisin tabıń.",
+        "uz": "a = 3 bo‘lsa, (a⁵ · a³) / a⁴ ifodaning qiymatini toping.",
+        "ru": "Найдите значение выражения (a⁵ · a³) / a⁴ при a = 3."
+      },
+      "correct": "81",
+      "wrong": [
+        "12",
+        "27",
+        "243"
+      ],
+      "solution": "a⁸/a⁴ = a⁴; 3⁴ = 81.",
+      "solutionSteps": [
+        {
+          "title": {
+            "kaa": "Ańlatpanı ápiwayılastıramız.",
+            "uz": "Ifodani soddalashtiramiz.",
+            "ru": "Упрощаем выражение."
+          },
+          "reason": {
+            "kaa": "Birdey tiykarlı dárejelerdi kóbeytkende kórsetkishler qosıladı, bólgende alınadı.",
+            "uz": "Bir xil asosli darajalarni ko‘paytirganda ko‘rsatkichlar qo‘shiladi, bo‘lganda ayiriladi.",
+            "ru": "При умножении степеней с одинаковым основанием показатели складываются, при делении вычитаются."
+          },
+          "calc": "a⁸/a⁴ = a⁴"
+        },
+        {
+          "title": {
+            "kaa": "Mánisin esaplaymız.",
+            "uz": "Qiymatini hisoblaymiz.",
+            "ru": "Вычисляем значение."
+          },
+          "calc": "3⁴ = 81"
+        }
+      ]
+    },
+    {
+      "id": "exp2-04",
+      "section": "expressions",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "easy",
+      "prompt": {
+        "kaa": "cos 120° + sin 150° ańlatpasınıń mánisin tabıń.",
+        "uz": "cos 120° + sin 150° ifodaning qiymatini toping.",
+        "ru": "Найдите значение выражения cos 120° + sin 150°."
+      },
+      "correct": "0",
+      "wrong": [
+        "1",
+        "−1",
+        "1/2"
+      ],
+      "solution": "−1/2 + 1/2 = 0.",
+      "solutionSteps": [
+        {
+          "title": {
+            "kaa": "Keltiriw formulaların qollanamız.",
+            "uz": "Keltirish formulalarini qo‘llaymiz.",
+            "ru": "Применяем формулы приведения."
+          },
+          "reason": "cos(180° − α) = −cos α, sin(180° − α) = sin α.",
+          "calc": "cos 120° = −1/2, sin 150° = 1/2"
+        },
+        {
+          "title": {
+            "kaa": "Mánisin esaplaymız.",
+            "uz": "Qiymatini hisoblaymiz.",
+            "ru": "Вычисляем значение."
+          },
+          "calc": "−1/2 + 1/2 = 0"
+        }
+      ]
+    },
+    {
+      "id": "exp2-05",
+      "section": "expressions",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "hard",
+      "prompt": {
+        "kaa": "a + b + c = 6 hám ab + bc + ca = 11 bolsa, a² + b² + c² ańlatpasınıń mánisin tabıń.",
+        "uz": "a + b + c = 6 va ab + bc + ca = 11 bo‘lsa, a² + b² + c² ifodaning qiymatini toping.",
+        "ru": "Найдите значение a² + b² + c², если a + b + c = 6 и ab + bc + ca = 11."
+      },
+      "correct": "14",
+      "wrong": [
+        "25",
+        "36",
+        "58"
+      ],
+      "solution": "6² − 2 · 11 = 14.",
+      "solutionSteps": [
+        {
+          "title": {
+            "kaa": "Qosındını kvadratqa kóteremiz.",
+            "uz": "Yig‘indini kvadratga ko‘taramiz.",
+            "ru": "Возводим сумму в квадрат."
+          },
+          "calc": "(a + b + c)² = a² + b² + c² + 2(ab + bc + ca)"
+        },
+        {
+          "title": {
+            "kaa": "Mánisin esaplaymız.",
+            "uz": "Qiymatini hisoblaymiz.",
+            "ru": "Вычисляем значение."
+          },
+          "calc": "a² + b² + c² = 6² − 2 · 11 = 36 − 22 = 14"
+        }
+      ]
+    },
+    {
+      "id": "exp2-06",
+      "section": "expressions",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "hard",
+      "prompt": {
+        "kaa": "x² − 3x + 1 = 0 bolsa, x³ + 1/x³ ańlatpasınıń mánisin tabıń.",
+        "uz": "x² − 3x + 1 = 0 bo‘lsa, x³ + 1/x³ ifodaning qiymatini toping.",
+        "ru": "Найдите значение x³ + 1/x³, если x² − 3x + 1 = 0."
+      },
+      "correct": "18",
+      "wrong": [
+        "9",
+        "24",
+        "27"
+      ],
+      "solution": "x + 1/x = 3; 3³ − 3 · 3 = 18.",
+      "solutionSteps": [
+        {
+          "title": {
+            "kaa": "Teńlemeni x ke bólemiz.",
+            "uz": "Tenglamani x ga bo‘lamiz.",
+            "ru": "Делим уравнение на x."
+          },
+          "reason": {
+            "kaa": "x = 0 koren emes, sonlıqtan bóliwge boladı.",
+            "uz": "x = 0 ildiz emas, shuning uchun bo‘lish mumkin.",
+            "ru": "x = 0 не является корнем, поэтому делить можно."
+          },
+          "calc": "x + 1/x = 3"
+        },
+        {
+          "title": {
+            "kaa": "Teńlikti kubqa kóteremiz.",
+            "uz": "Tenglikni kubga ko‘taramiz.",
+            "ru": "Возводим равенство в куб."
+          },
+          "calc": "(x + 1/x)³ = x³ + 1/x³ + 3(x + 1/x)"
+        },
+        {
+          "title": {
+            "kaa": "Mánisin esaplaymız.",
+            "uz": "Qiymatini hisoblaymiz.",
+            "ru": "Вычисляем значение."
+          },
+          "calc": "x³ + 1/x³ = 3³ − 3 · 3 = 18"
+        }
+      ]
+    },
+    {
+      "id": "exp2-07",
+      "section": "expressions",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "hard",
+      "prompt": {
+        "kaa": "cos 20° · cos 40° · cos 80° ańlatpasınıń mánisin tabıń.",
+        "uz": "cos 20° · cos 40° · cos 80° ifodaning qiymatini toping.",
+        "ru": "Найдите значение выражения cos 20° · cos 40° · cos 80°."
+      },
+      "correct": "1/8",
+      "wrong": [
+        "1/2",
+        "1/4",
+        "√3/8"
+      ],
+      "solution": "sin 160° / (8sin 20°) = 1/8.",
+      "solutionSteps": [
+        {
+          "title": {
+            "kaa": "Ańlatpanı 2sin 20° qa kóbeytip, bólemiz.",
+            "uz": "Ifodani 2sin 20° ga ko‘paytirib, bo‘lamiz.",
+            "ru": "Умножаем и делим выражение на 2sin 20°."
+          },
+          "reason": {
+            "kaa": "2sin α · cos α = sin 2α formulasın izbe-iz úsh márte qollanamız.",
+            "uz": "2sin α · cos α = sin 2α formulasini ketma-ket uch marta qo‘llaymiz.",
+            "ru": "Трижды подряд применяем формулу 2sin α · cos α = sin 2α."
+          },
+          "calc": "sin 40° · cos 40° · cos 80° / (2sin 20°) = sin 80° · cos 80° / (4sin 20°) = sin 160° / (8sin 20°)"
+        },
+        {
+          "title": {
+            "kaa": "Juwaptı tabamız.",
+            "uz": "Javobni topamiz.",
+            "ru": "Находим ответ."
+          },
+          "reason": "sin 160° = sin(180° − 20°) = sin 20°.",
+          "calc": "sin 20° / (8sin 20°) = 1/8"
+        }
+      ]
+    },
+    {
+      "id": "exp2-08",
+      "section": "expressions",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "hard",
+      "prompt": {
+        "kaa": "log₂3 = a bolsa, log₁₂18 di a arqalı ańlatıń.",
+        "uz": "log₂3 = a bo‘lsa, log₁₂18 ni a orqali ifodalang.",
+        "ru": "Выразите log₁₂18 через a, если log₂3 = a."
+      },
+      "correct": "(1 + 2a)/(2 + a)",
+      "wrong": [
+        "(2 + a)/(1 + 2a)",
+        "(1 + a)/(2 + a)",
+        "(2 + 2a)/(1 + a)"
+      ],
+      "solution": "log₂18/log₂12 = (1 + 2a)/(2 + a).",
+      "solutionSteps": [
+        {
+          "title": {
+            "kaa": "2 tiykarına ótemiz.",
+            "uz": "2 asosga o‘tamiz.",
+            "ru": "Переходим к основанию 2."
+          },
+          "calc": "log₁₂18 = log₂18/log₂12"
+        },
+        {
+          "title": {
+            "kaa": "Sanlardı kóbeytiwshilerge ajıratamız.",
+            "uz": "Sonlarni ko‘paytuvchilarga ajratamiz.",
+            "ru": "Раскладываем числа на множители."
+          },
+          "reason": "18 = 2 · 3², 12 = 2² · 3.",
+          "calc": "log₂18 = 1 + 2a, log₂12 = 2 + a"
+        },
+        {
+          "title": {
+            "kaa": "Juwaptı tabamız.",
+            "uz": "Javobni topamiz.",
+            "ru": "Находим ответ."
+          },
+          "calc": "log₁₂18 = (1 + 2a)/(2 + a)"
+        }
+      ]
+    },
+    {
+      "id": "exp2-09",
+      "section": "expressions",
+      "type": "Y1",
+      "level": "reason",
+      "difficulty": "hard",
+      "prompt": {
+        "kaa": "x² + 4y² − 6x + 8y + 20 ańlatpasınıń eń kishi mánisin tabıń.",
+        "uz": "x² + 4y² − 6x + 8y + 20 ifodaning eng kichik qiymatini toping.",
+        "ru": "Найдите наименьшее значение выражения x² + 4y² − 6x + 8y + 20."
+      },
+      "correct": "7",
+      "wrong": [
+        "0",
+        "13",
+        "20"
+      ],
+      "solution": "(x − 3)² + 4(y + 1)² + 7.",
+      "solutionSteps": [
+        {
+          "title": {
+            "kaa": "Tolıq kvadratlardı ajıratamız.",
+            "uz": "To‘liq kvadratlarni ajratamiz.",
+            "ru": "Выделяем полные квадраты."
+          },
+          "calc": "(x² − 6x + 9) + 4(y² + 2y + 1) + 20 − 9 − 4 = (x − 3)² + 4(y + 1)² + 7"
+        },
+        {
+          "title": {
+            "kaa": "Eń kishi mánisti tabamız.",
+            "uz": "Eng kichik qiymatni topamiz.",
+            "ru": "Находим наименьшее значение."
+          },
+          "reason": {
+            "kaa": "Kvadratlar teris bolmaydı. x = 3, y = −1 bolǵanda ekewi de nolge teń.",
+            "uz": "Kvadratlar manfiy bo‘lmaydi. x = 3, y = −1 bo‘lganda ikkalasi ham nolga teng.",
+            "ru": "Квадраты неотрицательны. При x = 3, y = −1 оба равны нулю."
+          },
+          "calc": "0 + 4 · 0 + 7 = 7"
+        }
+      ]
+    },
+    {
+      "id": "exp2-10",
+      "section": "expressions",
+      "type": "Y1",
+      "level": "reason",
+      "difficulty": "hard",
+      "prompt": {
+        "kaa": "1/(1 · 2) + 1/(2 · 3) + 1/(3 · 4) + … + 1/(99 · 100) qosındısın tabıń.",
+        "uz": "1/(1 · 2) + 1/(2 · 3) + 1/(3 · 4) + … + 1/(99 · 100) yig‘indini toping.",
+        "ru": "Найдите сумму 1/(1 · 2) + 1/(2 · 3) + 1/(3 · 4) + … + 1/(99 · 100)."
+      },
+      "correct": "0,99",
+      "wrong": [
+        "0,9",
+        "0,98",
+        "1"
+      ],
+      "solution": "1/(n(n + 1)) = 1/n − 1/(n + 1) ⇒ 1 − 1/100 = 0,99.",
+      "solutionSteps": [
+        {
+          "title": {
+            "kaa": "Hár bólshekti eki bólshektiń ayırması etip jazamız.",
+            "uz": "Har bir kasrni ikki kasrning ayirmasi qilib yozamiz.",
+            "ru": "Записываем каждую дробь как разность двух дробей."
+          },
+          "calc": "1/(n(n + 1)) = 1/n − 1/(n + 1)"
+        },
+        {
+          "title": {
+            "kaa": "Qosındını ápiwayılastıramız.",
+            "uz": "Yig‘indini soddalashtiramiz.",
+            "ru": "Упрощаем сумму."
+          },
+          "reason": {
+            "kaa": "Ortadaǵı barlıq aǵzalar qısqaradı, tek birinshisi hám aqırǵısı qaladı.",
+            "uz": "O‘rtadagi barcha hadlar qisqaradi, faqat birinchisi va oxirgisi qoladi.",
+            "ru": "Все средние слагаемые сокращаются, остаются только первое и последнее."
+          },
+          "calc": "1 − 1/100 = 0,99"
+        }
+      ]
+    },
+    {
+      "id": "exp2-11",
+      "section": "expressions",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "hard",
+      "prompt": {
+        "kaa": "3sin x + 4cos x ańlatpasınıń eń úlken mánisin tabıń.",
+        "uz": "3sin x + 4cos x ifodaning eng katta qiymatini toping.",
+        "ru": "Найдите наибольшее значение выражения 3sin x + 4cos x."
+      },
+      "correct": "5",
+      "wrong": [
+        "4",
+        "7",
+        "12"
+      ],
+      "solution": "√(3² + 4²) = 5.",
+      "solutionSteps": [
+        {
+          "title": {
+            "kaa": "5 sanın qawıstan shıǵaramız.",
+            "uz": "5 sonini qavsdan chiqaramiz.",
+            "ru": "Выносим 5 за скобки."
+          },
+          "reason": {
+            "kaa": "√(3² + 4²) = 5. (3/5)² + (4/5)² = 1, sonlıqtan cos φ = 3/5, sin φ = 4/5 bolatuǵın φ múyeshi bar.",
+            "uz": "√(3² + 4²) = 5. (3/5)² + (4/5)² = 1, shuning uchun cos φ = 3/5, sin φ = 4/5 bo‘ladigan φ burchak bor.",
+            "ru": "√(3² + 4²) = 5. Так как (3/5)² + (4/5)² = 1, есть угол φ, для которого cos φ = 3/5, sin φ = 4/5."
+          },
+          "calc": "3sin x + 4cos x = 5sin (x + φ)"
+        },
+        {
+          "title": {
+            "kaa": "Eń úlken mánisti tabamız.",
+            "uz": "Eng katta qiymatni topamiz.",
+            "ru": "Находим наибольшее значение."
+          },
+          "reason": {
+            "kaa": "Sinustıń eń úlken mánisi 1 ge teń.",
+            "uz": "Sinusning eng katta qiymati 1 ga teng.",
+            "ru": "Наибольшее значение синуса равно 1."
+          },
+          "calc": "5 · 1 = 5"
+        }
+      ]
+    },
+    {
+      "id": "exp2-12",
+      "section": "expressions",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "hard",
+      "prompt": {
+        "kaa": "x³ + ax² + bx − 6 kópaǵzalısı x² − 3x + 2 ge qaldıqsız bólinedi. a hám b nı tabıń.",
+        "uz": "x³ + ax² + bx − 6 ko‘phad x² − 3x + 2 ga qoldiqsiz bo‘linadi. a va b ni toping.",
+        "ru": "Многочлен x³ + ax² + bx − 6 делится без остатка на x² − 3x + 2. Найдите a и b."
+      },
+      "correct": "a = −6, b = 11",
+      "wrong": [
+        "a = 6, b = −11",
+        "a = −6, b = −11",
+        "a = 11, b = −6"
+      ],
+      "solution": "P(1) = 0, P(2) = 0 ⇒ a + b = 5, 2a + b = −1.",
+      "solutionSteps": [
+        {
+          "title": {
+            "kaa": "Bóliwshiniń korenlerin tabamız.",
+            "uz": "Bo‘luvchining ildizlarini topamiz.",
+            "ru": "Находим корни делителя."
+          },
+          "calc": "x² − 3x + 2 = (x − 1)(x − 2)"
+        },
+        {
+          "title": {
+            "kaa": "Shártti jazamız.",
+            "uz": "Shartni yozamiz.",
+            "ru": "Записываем условие."
+          },
+          "reason": {
+            "kaa": "Bezu teoreması boyınsha, P(1) = 0 hám P(2) = 0.",
+            "uz": "Bezu teoremasi bo‘yicha, P(1) = 0 va P(2) = 0.",
+            "ru": "По теореме Безу P(1) = 0 и P(2) = 0."
+          },
+          "calc": "1 + a + b − 6 = 0, 8 + 4a + 2b − 6 = 0"
+        },
+        {
+          "title": {
+            "kaa": "Sistemanı sheshemiz.",
+            "uz": "Sistemani yechamiz.",
+            "ru": "Решаем систему."
+          },
+          "calc": "a + b = 5, 2a + b = −1 ⇒ a = −6, b = 11"
+        }
+      ]
+    }
+  ]
+}

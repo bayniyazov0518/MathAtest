@@ -1,0 +1,626 @@
+{
+  "id": "sanlar-2",
+  "spec": "matematika-2026",
+  "title": {
+    "kaa": "Sanlar 2",
+    "uz": "Sonlar 2",
+    "ru": "Числа 2"
+  },
+  "use": "practice",
+  "status": "draft",
+  "questions": [
+    {
+      "id": "num2-01",
+      "section": "numbers",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "easy",
+      "prompt": {
+        "kaa": "2 ge, 3 ke hám 5 ke bólinetuǵın eń kishi úsh xanalı sandı tabıń.",
+        "uz": "2 ga, 3 ga va 5 ga bo‘linadigan eng kichik uch xonali sonni toping.",
+        "ru": "Найдите наименьшее трёхзначное число, которое делится на 2, на 3 и на 5."
+      },
+      "correct": "120",
+      "wrong": [
+        "100",
+        "105",
+        "150"
+      ],
+      "solution": "2 · 3 · 5 = 30, 30 · 4 = 120.",
+      "solutionSteps": [
+        {
+          "title": {
+            "kaa": "Shártti jazamız.",
+            "uz": "Shartni yozamiz.",
+            "ru": "Записываем условие."
+          },
+          "reason": {
+            "kaa": "2, 3 hám 5 — óz ara ápiwayı sanlar, sonlıqtan san olardıń kóbeymesine bóliniwi kerek.",
+            "uz": "2, 3 va 5 — o‘zaro tub sonlar, shuning uchun son ularning ko‘paytmasiga bo‘linishi kerak.",
+            "ru": "Числа 2, 3 и 5 взаимно простые, поэтому число должно делиться на их произведение."
+          },
+          "calc": "2 · 3 · 5 = 30"
+        },
+        {
+          "title": {
+            "kaa": "Sáykes mánislerdi tańlaymız.",
+            "uz": "Mos qiymatlarni tanlaymiz.",
+            "ru": "Отбираем подходящие значения."
+          },
+          "reason": {
+            "kaa": "30 · 3 = 90 — eki xanalı, kelesisi úsh xanalı.",
+            "uz": "30 · 3 = 90 — ikki xonali, keyingisi uch xonali.",
+            "ru": "30 · 3 = 90 — двузначное, следующее уже трёхзначное."
+          },
+          "calc": "30 · 4 = 120"
+        }
+      ]
+    },
+    {
+      "id": "num2-02",
+      "section": "numbers",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "easy",
+      "prompt": {
+        "kaa": "Sannıń 35% i 84 ke teń. Usı sandı tabıń.",
+        "uz": "Sonning 35% i 84 ga teng. Shu sonni toping.",
+        "ru": "35% числа равны 84. Найдите это число."
+      },
+      "correct": "240",
+      "wrong": [
+        "210",
+        "245",
+        "294"
+      ],
+      "solution": "84 : 0,35 = 240.",
+      "solutionSteps": [
+        {
+          "title": {
+            "kaa": "Teńleme dúzemiz.",
+            "uz": "Tenglama tuzamiz.",
+            "ru": "Составляем уравнение."
+          },
+          "reason": {
+            "kaa": "35% — sannıń 0,35 bólegi.",
+            "uz": "35% — sonning 0,35 qismi.",
+            "ru": "35% — это 0,35 числа."
+          },
+          "calc": "0,35x = 84"
+        },
+        {
+          "title": {
+            "kaa": "Teńlemeni sheshemiz.",
+            "uz": "Tenglamani yechamiz.",
+            "ru": "Решаем уравнение."
+          },
+          "calc": "x = 84/0,35 = 240"
+        }
+      ]
+    },
+    {
+      "id": "num2-03",
+      "section": "numbers",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "easy",
+      "prompt": {
+        "kaa": "(−2)³ + 3² · 2 − 10 : 5 ańlatpasınıń mánisin tabıń.",
+        "uz": "(−2)³ + 3² · 2 − 10 : 5 ifodaning qiymatini toping.",
+        "ru": "Найдите значение выражения (−2)³ + 3² · 2 − 10 : 5."
+      },
+      "correct": "8",
+      "wrong": [
+        "4",
+        "24",
+        "−8"
+      ],
+      "solution": "−8 + 18 − 2 = 8.",
+      "solutionSteps": [
+        {
+          "title": {
+            "kaa": "Dárejelerdi esaplaymız.",
+            "uz": "Darajalarni hisoblaymiz.",
+            "ru": "Вычисляем степени."
+          },
+          "reason": {
+            "kaa": "Teris sannıń taq dárejesi teris boladı.",
+            "uz": "Manfiy sonning toq darajasi manfiy bo‘ladi.",
+            "ru": "Нечётная степень отрицательного числа отрицательна."
+          },
+          "calc": "(−2)³ = −8, 3² = 9"
+        },
+        {
+          "title": {
+            "kaa": "Mánisin esaplaymız.",
+            "uz": "Qiymatini hisoblaymiz.",
+            "ru": "Вычисляем значение."
+          },
+          "reason": {
+            "kaa": "Aldın kóbeytiw hám bóliw, sońınan qosıw hám alıw orınlanadı.",
+            "uz": "Avval ko‘paytirish va bo‘lish, keyin qo‘shish va ayirish bajariladi.",
+            "ru": "Сначала выполняем умножение и деление, затем сложение и вычитание."
+          },
+          "calc": "−8 + 18 − 2 = 8"
+        }
+      ]
+    },
+    {
+      "id": "num2-04",
+      "section": "numbers",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "easy",
+      "prompt": {
+        "kaa": "72 hám 120 sanlarınıń eń úlken ulıwma bóliwshisin tabıń.",
+        "uz": "72 va 120 sonlarining eng katta umumiy bo‘luvchisini toping.",
+        "ru": "Найдите наибольший общий делитель чисел 72 и 120."
+      },
+      "correct": "24",
+      "wrong": [
+        "12",
+        "36",
+        "360"
+      ],
+      "solution": "72 = 2³ · 3², 120 = 2³ · 3 · 5 ⇒ 2³ · 3 = 24.",
+      "solutionSteps": [
+        {
+          "title": {
+            "kaa": "Ápiwayı kóbeytiwshilerge ajıratamız.",
+            "uz": "Tub ko‘paytuvchilarga ajratamiz.",
+            "ru": "Раскладываем на простые множители."
+          },
+          "calc": "72 = 2³ · 3², 120 = 2³ · 3 · 5"
+        },
+        {
+          "title": {
+            "kaa": "Juwaptı tabamız.",
+            "uz": "Javobni topamiz.",
+            "ru": "Находим ответ."
+          },
+          "reason": {
+            "kaa": "Ulıwma kóbeytiwshilerdi eń kishi dárejesi menen alamız.",
+            "uz": "Umumiy ko‘paytuvchilarni eng kichik darajasi bilan olamiz.",
+            "ru": "Берём общие множители в наименьшей степени."
+          },
+          "calc": "2³ · 3 = 24"
+        }
+      ]
+    },
+    {
+      "id": "num2-05",
+      "section": "numbers",
+      "type": "Y1",
+      "level": "reason",
+      "difficulty": "hard",
+      "prompt": {
+        "kaa": "n — natural san, n² + 17 sanı natural sannıń kvadratına teń. n di tabıń.",
+        "uz": "n — natural son, n² + 17 soni natural sonning kvadratiga teng. n ni toping.",
+        "ru": "n — натуральное число, а n² + 17 — квадрат натурального числа. Найдите n."
+      },
+      "correct": "8",
+      "wrong": [
+        "4",
+        "9",
+        "16"
+      ],
+      "solution": "(m − n)(m + n) = 17 ⇒ m = 9, n = 8.",
+      "solutionSteps": [
+        {
+          "title": {
+            "kaa": "Teńleme dúzemiz.",
+            "uz": "Tenglama tuzamiz.",
+            "ru": "Составляем уравнение."
+          },
+          "reason": {
+            "kaa": "n² + 17 = m² dep belgileymiz, m — natural san.",
+            "uz": "n² + 17 = m² deb belgilaymiz, m — natural son.",
+            "ru": "Обозначим n² + 17 = m², где m — натуральное число."
+          },
+          "calc": "(m − n)(m + n) = 17"
+        },
+        {
+          "title": {
+            "kaa": "Sistemanı sheshemiz.",
+            "uz": "Sistemani yechamiz.",
+            "ru": "Решаем систему."
+          },
+          "reason": {
+            "kaa": "17 — ápiwayı san, onıń bóliwshileri tek 1 hám 17.",
+            "uz": "17 — tub son, uning bo‘luvchilari faqat 1 va 17.",
+            "ru": "17 — простое число, его делители только 1 и 17."
+          },
+          "calc": "m − n = 1, m + n = 17 ⇒ m = 9, n = 8"
+        },
+        {
+          "title": {
+            "kaa": "Juwaptı tekseremiz.",
+            "uz": "Javobni tekshiramiz.",
+            "ru": "Проверяем ответ."
+          },
+          "calc": "8² + 17 = 81 = 9²"
+        }
+      ]
+    },
+    {
+      "id": "num2-06",
+      "section": "numbers",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "hard",
+      "prompt": {
+        "kaa": "Eki xanalı san óziniń cifrları qosındısınan 4 ese úlken, al cifrlarınıń kóbeymesi 18 ge teń. Usı sandı tabıń.",
+        "uz": "Ikki xonali son o‘z raqamlari yig‘indisidan 4 marta katta, raqamlarining ko‘paytmasi esa 18 ga teng. Shu sonni toping.",
+        "ru": "Двузначное число в 4 раза больше суммы своих цифр, а произведение его цифр равно 18. Найдите это число."
+      },
+      "correct": "36",
+      "wrong": [
+        "29",
+        "63",
+        "92"
+      ],
+      "solution": "10a + b = 4(a + b) ⇒ b = 2a; 2a² = 18 ⇒ a = 3, b = 6.",
+      "solutionSteps": [
+        {
+          "title": {
+            "kaa": "Teńleme dúzemiz.",
+            "uz": "Tenglama tuzamiz.",
+            "ru": "Составляем уравнение."
+          },
+          "reason": {
+            "kaa": "a — onlıqlar cifrı, b — birlikler cifrı.",
+            "uz": "a — o‘nliklar raqami, b — birliklar raqami.",
+            "ru": "a — цифра десятков, b — цифра единиц."
+          },
+          "calc": "10a + b = 4(a + b) ⇒ 6a = 3b ⇒ b = 2a"
+        },
+        {
+          "title": {
+            "kaa": "Teńlemeni sheshemiz.",
+            "uz": "Tenglamani yechamiz.",
+            "ru": "Решаем уравнение."
+          },
+          "reason": {
+            "kaa": "Cifr teris bolmaydı, sonlıqtan a = 3.",
+            "uz": "Raqam manfiy bo‘lmaydi, shuning uchun a = 3.",
+            "ru": "Цифра не бывает отрицательной, поэтому a = 3."
+          },
+          "calc": "a · 2a = 18 ⇒ a² = 9 ⇒ a = 3, b = 6"
+        },
+        {
+          "title": {
+            "kaa": "Juwaptı tekseremiz.",
+            "uz": "Javobni tekshiramiz.",
+            "ru": "Проверяем ответ."
+          },
+          "calc": "4 · (3 + 6) = 36, 3 · 6 = 18"
+        }
+      ]
+    },
+    {
+      "id": "num2-07",
+      "section": "numbers",
+      "type": "Y1",
+      "level": "reason",
+      "difficulty": "hard",
+      "prompt": {
+        "kaa": "Eki natural sannıń eń úlken ulıwma bóliwshisi 12, kóbeymesi 4320. Usınday neshe jup bar (juptaǵı sanlardıń tártibi esapqa alınbaydı)?",
+        "uz": "Ikki natural sonning eng katta umumiy bo‘luvchisi 12, ko‘paytmasi 4320. Bunday juftliklar nechta (juftlikdagi sonlar tartibi hisobga olinmaydi)?",
+        "ru": "Наибольший общий делитель двух натуральных чисел равен 12, а их произведение — 4320. Сколько существует таких пар (порядок чисел в паре не учитывается)?"
+      },
+      "correct": "4",
+      "wrong": [
+        "2",
+        "3",
+        "8"
+      ],
+      "solution": "a = 12x, b = 12y, xy = 30; (1; 30), (2; 15), (3; 10), (5; 6).",
+      "solutionSteps": [
+        {
+          "title": {
+            "kaa": "Sanlardı 12 arqalı jazamız.",
+            "uz": "Sonlarni 12 orqali yozamiz.",
+            "ru": "Выражаем числа через 12."
+          },
+          "reason": {
+            "kaa": "x hám y — óz ara ápiwayı sanlar, bolmasa ulıwma bóliwshi 12 den úlken bolar edi.",
+            "uz": "x va y — o‘zaro tub sonlar, aks holda umumiy bo‘luvchi 12 dan katta bo‘lar edi.",
+            "ru": "x и y взаимно простые, иначе общий делитель был бы больше 12."
+          },
+          "calc": "a = 12x, b = 12y"
+        },
+        {
+          "title": {
+            "kaa": "Teńleme dúzemiz.",
+            "uz": "Tenglama tuzamiz.",
+            "ru": "Составляем уравнение."
+          },
+          "calc": "144xy = 4320 ⇒ xy = 30"
+        },
+        {
+          "title": {
+            "kaa": "Barlıq jaǵdaylardı sanaymız.",
+            "uz": "Barcha hollarni sanaymiz.",
+            "ru": "Считаем все случаи."
+          },
+          "reason": {
+            "kaa": "30 = 2 · 3 · 5, hár ápiwayı kóbeytiwshi tolıǵı menen bir sanda turadı.",
+            "uz": "30 = 2 · 3 · 5, har bir tub ko‘paytuvchi to‘liq bitta sonda turadi.",
+            "ru": "30 = 2 · 3 · 5, каждый простой множитель целиком входит в одно из чисел."
+          },
+          "calc": "30 = 1 · 30 = 2 · 15 = 3 · 10 = 5 · 6"
+        }
+      ]
+    },
+    {
+      "id": "num2-08",
+      "section": "numbers",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "hard",
+      "prompt": {
+        "kaa": "2ⁿ · 9 sanınıń dál 15 natural bóliwshisi bar. Usı sandı tabıń.",
+        "uz": "2ⁿ · 9 sonining roppa-rosa 15 ta natural bo‘luvchisi bor. Shu sonni toping.",
+        "ru": "Число 2ⁿ · 9 имеет ровно 15 натуральных делителей. Найдите это число."
+      },
+      "correct": "144",
+      "wrong": [
+        "72",
+        "288",
+        "576"
+      ],
+      "solution": "(n + 1)(2 + 1) = 15 ⇒ n = 4; 2⁴ · 9 = 144.",
+      "solutionSteps": [
+        {
+          "title": {
+            "kaa": "Bóliwshiler sanınıń formulasın jazamız.",
+            "uz": "Bo‘luvchilar soni formulasini yozamiz.",
+            "ru": "Записываем формулу числа делителей."
+          },
+          "reason": {
+            "kaa": "Hár dáreje kórsetkishine 1 qosıp, nátiyjelerdi kóbeytemiz: 2ⁿ · 3².",
+            "uz": "Har bir daraja ko‘rsatkichiga 1 qo‘shib, natijalarni ko‘paytiramiz: 2ⁿ · 3².",
+            "ru": "К каждому показателю прибавляем 1 и перемножаем: 2ⁿ · 3²."
+          },
+          "calc": "(n + 1)(2 + 1) = 15"
+        },
+        {
+          "title": {
+            "kaa": "Teńlemeni sheshemiz.",
+            "uz": "Tenglamani yechamiz.",
+            "ru": "Решаем уравнение."
+          },
+          "calc": "n + 1 = 5 ⇒ n = 4"
+        },
+        {
+          "title": {
+            "kaa": "Juwaptı tabamız.",
+            "uz": "Javobni topamiz.",
+            "ru": "Находим ответ."
+          },
+          "calc": "2⁴ · 9 = 16 · 9 = 144"
+        }
+      ]
+    },
+    {
+      "id": "num2-09",
+      "section": "numbers",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "hard",
+      "prompt": {
+        "kaa": "3²⁰²⁶ + 7²⁰²⁶ sanınıń aqırǵı cifrın tabıń.",
+        "uz": "3²⁰²⁶ + 7²⁰²⁶ sonining oxirgi raqamini toping.",
+        "ru": "Найдите последнюю цифру числа 3²⁰²⁶ + 7²⁰²⁶."
+      },
+      "correct": "8",
+      "wrong": [
+        "0",
+        "2",
+        "6"
+      ],
+      "solution": "2026 = 4 · 506 + 2; 3² = 9, 7² = 49 ⇒ 9 + 9 = 18.",
+      "solutionSteps": [
+        {
+          "title": {
+            "kaa": "Aqırǵı cifrlardıń qaytalanıwın kóremiz.",
+            "uz": "Oxirgi raqamlarning takrorlanishini ko‘ramiz.",
+            "ru": "Смотрим, как повторяются последние цифры."
+          },
+          "reason": {
+            "kaa": "3 tiń dárejeleri 3, 9, 7, 1, al 7 niń dárejeleri 7, 9, 3, 1 cifrları menen tamamlanadı: hár 4 dárejede qaytalanadı.",
+            "uz": "3 ning darajalari 3, 9, 7, 1, 7 ning darajalari esa 7, 9, 3, 1 raqamlari bilan tugaydi: har 4 darajada takrorlanadi.",
+            "ru": "Степени числа 3 оканчиваются на 3, 9, 7, 1, а числа 7 — на 7, 9, 3, 1: цифры повторяются через 4."
+          }
+        },
+        {
+          "title": {
+            "kaa": "Dárejeni 4 ke bólemiz.",
+            "uz": "Darajani 4 ga bo‘lamiz.",
+            "ru": "Делим показатель на 4."
+          },
+          "reason": {
+            "kaa": "Qaldıq 2, demek ekinshi dárejeniń aqırǵı cifrın alamız: eki sanda da 9.",
+            "uz": "Qoldiq 2, demak ikkinchi darajaning oxirgi raqamini olamiz: ikkala sonda ham 9.",
+            "ru": "Остаток 2, значит, берём последнюю цифру второй степени: у обоих чисел это 9."
+          },
+          "calc": "2026 = 4 · 506 + 2"
+        },
+        {
+          "title": {
+            "kaa": "Juwaptı tabamız.",
+            "uz": "Javobni topamiz.",
+            "ru": "Находим ответ."
+          },
+          "reason": {
+            "kaa": "Qosındınıń aqırǵı cifrı — 8.",
+            "uz": "Yig‘indining oxirgi raqami — 8.",
+            "ru": "Последняя цифра суммы — 8."
+          },
+          "calc": "9 + 9 = 18"
+        }
+      ]
+    },
+    {
+      "id": "num2-10",
+      "section": "numbers",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "hard",
+      "prompt": {
+        "kaa": "Bankke 8 mln sum qoyıldı. Bank hár jıl sońında qaldıqqa birdey procent qosadı. Eki jıldan keyin 9,68 mln sum boldı. Jıllıq procentti tabıń.",
+        "uz": "Bankka 8 mln so‘m qo‘yildi. Bank har yil oxirida qoldiqqa bir xil foiz qo‘shadi. Ikki yildan keyin 9,68 mln so‘m bo‘ldi. Yillik foizni toping.",
+        "ru": "В банк положили 8 млн сумов. В конце каждого года банк начисляет на остаток один и тот же процент. Через два года стало 9,68 млн сумов. Найдите годовой процент."
+      },
+      "correct": "10%",
+      "wrong": [
+        "10,5%",
+        "11%",
+        "21%"
+      ],
+      "solution": "8(1 + x)² = 9,68 ⇒ (1 + x)² = 1,21 ⇒ x = 0,1.",
+      "solutionSteps": [
+        {
+          "title": {
+            "kaa": "Teńleme dúzemiz.",
+            "uz": "Tenglama tuzamiz.",
+            "ru": "Составляем уравнение."
+          },
+          "reason": {
+            "kaa": "Hár jılı summa (1 + x) ese kóbeyedi, x — procenttiń onlıq bólshegi.",
+            "uz": "Har yili summa (1 + x) marta ko‘payadi, x — foizning o‘nli kasri.",
+            "ru": "Каждый год сумма увеличивается в (1 + x) раз, x — процент в виде десятичной дроби."
+          },
+          "calc": "8(1 + x)² = 9,68"
+        },
+        {
+          "title": {
+            "kaa": "Teńlemeni sheshemiz.",
+            "uz": "Tenglamani yechamiz.",
+            "ru": "Решаем уравнение."
+          },
+          "reason": {
+            "kaa": "1 + x oń san.",
+            "uz": "1 + x musbat son.",
+            "ru": "Число 1 + x положительно."
+          },
+          "calc": "(1 + x)² = 9,68/8 = 1,21 ⇒ 1 + x = 1,1"
+        },
+        {
+          "title": {
+            "kaa": "Juwaptı tabamız.",
+            "uz": "Javobni topamiz.",
+            "ru": "Находим ответ."
+          },
+          "calc": "x = 0,1 = 10%"
+        }
+      ]
+    },
+    {
+      "id": "num2-11",
+      "section": "numbers",
+      "type": "Y1",
+      "level": "reason",
+      "difficulty": "hard",
+      "prompt": {
+        "kaa": "5 ke bólgende 3 qaldıq, 7 ge bólgende 4 qaldıq qalatuǵın eń úlken eki xanalı sandı tabıń.",
+        "uz": "5 ga bo‘lganda 3 qoldiq, 7 ga bo‘lganda 4 qoldiq qoladigan eng katta ikki xonali sonni toping.",
+        "ru": "Найдите наибольшее двузначное число, которое при делении на 5 даёт остаток 3, а при делении на 7 — остаток 4."
+      },
+      "correct": "88",
+      "wrong": [
+        "53",
+        "93",
+        "95"
+      ],
+      "solution": {
+        "kaa": "18, 53, 88: hár 35 ten qaytalanadı.",
+        "uz": "18, 53, 88: har 35 dan takrorlanadi.",
+        "ru": "18, 53, 88: числа повторяются через 35."
+      },
+      "solutionSteps": [
+        {
+          "title": {
+            "kaa": "Eń kishi sandı tabamız.",
+            "uz": "Eng kichik sonni topamiz.",
+            "ru": "Находим наименьшее такое число."
+          },
+          "reason": {
+            "kaa": "7 ge bólgende 4 qaldıq beretuǵın sanlar: 4, 11, 18. Olardan 18 ǵana 5 ke bólgende 3 qaldıq beredi.",
+            "uz": "7 ga bo‘lganda 4 qoldiq beradigan sonlar: 4, 11, 18. Ulardan faqat 18 soni 5 ga bo‘lganda 3 qoldiq beradi.",
+            "ru": "Остаток 4 при делении на 7 дают 4, 11, 18. Из них только 18 даёт остаток 3 при делении на 5."
+          },
+          "calc": "18 = 5 · 3 + 3, 18 = 7 · 2 + 4"
+        },
+        {
+          "title": {
+            "kaa": "Sáykes mánislerdi tańlaymız.",
+            "uz": "Mos qiymatlarni tanlaymiz.",
+            "ru": "Отбираем подходящие значения."
+          },
+          "reason": {
+            "kaa": "Eki shárt te 5 · 7 = 35 ten keyin qaytalanadı.",
+            "uz": "Ikkala shart ham 5 · 7 = 35 dan keyin takrorlanadi.",
+            "ru": "Оба условия повторяются через 5 · 7 = 35."
+          },
+          "calc": "18 + 35 = 53, 53 + 35 = 88"
+        },
+        {
+          "title": {
+            "kaa": "Juwaptı tekseremiz.",
+            "uz": "Javobni tekshiramiz.",
+            "ru": "Проверяем ответ."
+          },
+          "calc": "88 = 5 · 17 + 3, 88 = 7 · 12 + 4"
+        }
+      ]
+    },
+    {
+      "id": "num2-12",
+      "section": "numbers",
+      "type": "Y1",
+      "level": "reason",
+      "difficulty": "hard",
+      "prompt": {
+        "kaa": "$\\sqrt{6 + \\sqrt{6 + \\sqrt{6 + \\ldots}}}$ ańlatpasınıń mánisin tabıń (korenler sheksiz dawam etedi).",
+        "uz": "$\\sqrt{6 + \\sqrt{6 + \\sqrt{6 + \\ldots}}}$ ifodaning qiymatini toping (ildizlar cheksiz davom etadi).",
+        "ru": "Найдите значение выражения $\\sqrt{6 + \\sqrt{6 + \\sqrt{6 + \\ldots}}}$ (корни продолжаются бесконечно)."
+      },
+      "correct": "3",
+      "wrong": [
+        "2",
+        "6",
+        "√6"
+      ],
+      "solution": "x² = 6 + x ⇒ x = 3.",
+      "solutionSteps": [
+        {
+          "title": {
+            "kaa": "Teńleme dúzemiz.",
+            "uz": "Tenglama tuzamiz.",
+            "ru": "Составляем уравнение."
+          },
+          "reason": {
+            "kaa": "Ańlatpanı x dep belgilesek, birinshi koren astında 6 hám jáne sol ańlatpanıń ózi turadı.",
+            "uz": "Ifodani x deb belgilasak, birinchi ildiz ostida 6 va yana shu ifodaning o‘zi turadi.",
+            "ru": "Обозначим выражение через x: под первым корнем стоит 6 и снова то же выражение."
+          },
+          "calc": "x = √(6 + x) ⇒ x² − x − 6 = 0"
+        },
+        {
+          "title": {
+            "kaa": "Teńlemeni sheshemiz.",
+            "uz": "Tenglamani yechamiz.",
+            "ru": "Решаем уравнение."
+          },
+          "reason": {
+            "kaa": "Korenleri 3 hám −2. Kvadrat koren teris bolmaydı, sonlıqtan x = 3.",
+            "uz": "Ildizlari 3 va −2. Kvadrat ildiz manfiy bo‘lmaydi, shuning uchun x = 3.",
+            "ru": "Корни 3 и −2. Квадратный корень не бывает отрицательным, поэтому x = 3."
+          },
+          "calc": "x = 3"
+        }
+      ]
+    }
+  ]
+}

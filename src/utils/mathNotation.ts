@@ -514,6 +514,13 @@ class Parser {
 
   /** Variables: x, α, a⃗ and products such as xy, πRl, AB. */
   private letters(attached: boolean): Node | null {
+    // Names of figures and planes with numbered points: ABCDA₁B₁C₁D₁, A₁BD.
+    const name = /^(?=[A-Z]*[₀-₉])(?:[A-Z][₀-₉]?){2,8}(?![\p{Lu}\p{Ll}\p{Lo}\p{M}\d₀-₉])/u.exec(this.rest())?.[0];
+    if (name && !attached) {
+      this.pos += name.length;
+      this.evidence.strong = true;
+      return { tex: name.replace(/[₀-₉]/g, (ch) => `_{${translate(ch, SUB_FROM, SUB_TO)}}`), kind: 'letters' };
+    }
     const run = /^[\p{Lu}\p{Ll}\p{Lo}\p{M}\u20d7]+/u.exec(this.rest())?.[0];
     if (!run) return null;
     const next = this.text.slice(this.pos + run.length, this.pos + run.length + 2);
