@@ -1,4 +1,5 @@
 import type { AppLanguage } from './types';
+import type { SectionId } from '../attestation/spec2026';
 import type { AppSection, DiscussionTopic, MathTopic } from '../types';
 
 export interface TranslationDictionary {
@@ -177,6 +178,44 @@ export interface TranslationDictionary {
     solutionPrefix: string;
     discussionTopicSuffix: string;
     discussionBodyTemplate: (testTitle: string, prompt: string, correctOpt: string) => string;
+  };
+  diagnostic: {
+    title: string;
+    cardDesc: string;
+    draftBadge: string;
+    draftNote: string;
+    freeNote: string;
+    startBtn: string;
+    resumeBtn: string;
+    openResultBtn: string;
+    retakeBtn: string;
+    lastResult: string;
+    loading: string;
+    loadError: string;
+    retryLoadBtn: string;
+    matchHint: string;
+    orderHint: string;
+    optionsLabel: string;
+    confirmTitle: string;
+    unanswered: (count: number) => string;
+    confirmBtn: string;
+    continueBtn: string;
+    timeUp: string;
+    startHere: string;
+    startWhy: (points: number) => string;
+    allCorrect: string;
+    nextSections: string;
+    pointsUnit: string;
+    sectionsTitle: string;
+    practiceBtn: string;
+    saving: string;
+    saved: string;
+    saveError: string;
+    saveRetryBtn: string;
+    blankTag: string;
+    yourAnswer: string;
+    correctOrder: string;
+    sections: Record<SectionId, string>;
   };
   analytics: {
     title: string;
@@ -599,6 +638,58 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationDictionary> = {
       discussionBodyTemplate: (testTitle, prompt, correctOpt) =>
         `Test: ${testTitle}\n\nSoraw: ${prompt}\n\nDurıs juwap: ${correctOpt}\n\nUsı máseleniń basqa ańsatıraq sheshiw jolı bar ma?`,
     },
+    diagnostic: {
+      title: 'Diagnostika testi',
+      cardDesc: '2026-jılǵı specifikaciya boyınsha 13 bólimnen 50 soraw. Sońında tayarlıqtı qaysı bólimnen baslaw qolaylı ekenin kórsetedi.',
+      draftBadge: 'Joyba',
+      draftNote: 'Bul test joyba: sorawlardı metodist ele tastıyıqlaǵan joq.',
+      freeNote: 'Nátiyje reytingke hám ortasha ballǵa qosılmaydı.',
+      startBtn: 'Testti baslaw',
+      resumeBtn: 'Dawam etiw',
+      openResultBtn: 'Nátiyjeni kóriw',
+      retakeBtn: 'Qayta tapsırıw',
+      lastResult: 'Sońǵı nátiyje:',
+      loading: 'Sorawlar júklenbekte...',
+      loadError: 'Sorawlardı júklew múmkin bolmadı. Internetti tekserip, qayta kóriń.',
+      retryLoadBtn: 'Qayta júklew',
+      matchHint: 'Hár bir qatar ushın sáykes variant háribin tańlań. Bir variant artıq.',
+      orderHint: 'Qádemlerdi durıs izbe-izlikte basıń. Qayta bassańız, qádem dizimnen shıǵadı.',
+      optionsLabel: 'Variantlar',
+      confirmTitle: 'Testti juwmaqlaysız ba?',
+      unanswered: (n) => (n > 0 ? `${n} sorawǵa juwap berilmegen.` : 'Barlıq sorawǵa juwap berildi.'),
+      confirmBtn: 'Juwmaqlaw',
+      continueBtn: 'Testke qaytıw',
+      timeUp: '120 minut tamamlandı, test ózi juwmaqlandı. Berilgen juwaplar esapqa alındı.',
+      startHere: 'Usı bólimnen baslań',
+      startWhy: (n) => `Bul bólimde jáne ${n} ball jıynawǵa boladı.`,
+      allCorrect: 'Barlıq bólimdegi sorawlarǵa durıs juwap berdińiz.',
+      nextSections: 'Keyin:',
+      pointsUnit: 'ball',
+      sectionsTitle: 'Bólimler boyınsha nátiyje',
+      practiceBtn: 'Usı bólimnen shınıǵıw',
+      saving: 'Nátiyje saqlanbaqta...',
+      saved: 'Nátiyje saqlandı.',
+      saveError: 'Nátiyje ele saqlanbadı, ol usı brauzerde turıptı.',
+      saveRetryBtn: 'Qayta saqlaw',
+      blankTag: 'Juwap berilmegen',
+      yourAnswer: 'Sizdiń juwabıńız:',
+      correctOrder: 'Durıs izbe-izlik:',
+      sections: {
+        numbers: 'Sanlar',
+        expressions: 'Ańlatpalar',
+        progressions: 'Progressiyalar',
+        equations: 'Teńleme hám teńsizlikler',
+        combinatorics: 'Kombinatorika',
+        probability: 'Itimallıq',
+        binomial: 'Nyuton binomı',
+        analysis: 'Limit, tuwındı, integral',
+        planimetry: 'Planimetriya',
+        stereometry: 'Stereometriya hám vektorlar',
+        standards: 'Kásiplik standart',
+        pedagogy: 'Ulıwma pedagogika',
+        method: 'Matematika oqıtıw metodikası',
+      },
+    },
     analytics: {
       title: 'Kúnlik hám háptelik progres analizi',
       subtitle: 'Dinamikanı kúnler, hápteler hám matematika bólimleri kesiminde baqlaw.',
@@ -1019,6 +1110,58 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationDictionary> = {
       discussionBodyTemplate: (testTitle, prompt, correctOpt) =>
         `Test: ${testTitle}\n\nSavol: ${prompt}\n\nTo‘g‘ri javob: ${correctOpt}\n\nUshbu masalaning boshqa osonroq yechish usuli bormi?`,
     },
+    diagnostic: {
+      title: 'Diagnostika testi',
+      cardDesc: '2026-yilgi spetsifikatsiya bo‘yicha 13 bo‘limdan 50 savol. Oxirida tayyorgarlikni qaysi bo‘limdan boshlash qulayligini ko‘rsatadi.',
+      draftBadge: 'Loyiha',
+      draftNote: 'Bu test loyiha: savollarni metodist hali tasdiqlamagan.',
+      freeNote: 'Natija reytingga va o‘rtacha ballga qo‘shilmaydi.',
+      startBtn: 'Testni boshlash',
+      resumeBtn: 'Davom etish',
+      openResultBtn: 'Natijani ko‘rish',
+      retakeBtn: 'Qayta topshirish',
+      lastResult: 'So‘nggi natija:',
+      loading: 'Savollar yuklanmoqda...',
+      loadError: 'Savollarni yuklab bo‘lmadi. Internetni tekshirib, qayta urinib ko‘ring.',
+      retryLoadBtn: 'Qayta yuklash',
+      matchHint: 'Har bir qator uchun mos variant harfini tanlang. Bitta variant ortiqcha.',
+      orderHint: 'Qadamlarni to‘g‘ri ketma-ketlikda bosing. Qayta bossangiz, qadam ro‘yxatdan chiqadi.',
+      optionsLabel: 'Variantlar',
+      confirmTitle: 'Testni yakunlaysizmi?',
+      unanswered: (n) => (n > 0 ? `${n} ta savolga javob berilmagan.` : 'Barcha savollarga javob berildi.'),
+      confirmBtn: 'Yakunlash',
+      continueBtn: 'Testga qaytish',
+      timeUp: '120 daqiqa tugadi, test o‘zi yakunlandi. Berilgan javoblar hisobga olindi.',
+      startHere: 'Shu bo‘limdan boshlang',
+      startWhy: (n) => `Bu bo‘limda yana ${n} ball to‘plash mumkin.`,
+      allCorrect: 'Barcha bo‘limdagi savollarga to‘g‘ri javob berdingiz.',
+      nextSections: 'Keyin:',
+      pointsUnit: 'ball',
+      sectionsTitle: 'Bo‘limlar bo‘yicha natija',
+      practiceBtn: 'Shu bo‘limdan mashq',
+      saving: 'Natija saqlanmoqda...',
+      saved: 'Natija saqlandi.',
+      saveError: 'Natija hali saqlanmadi, u shu brauzerda turibdi.',
+      saveRetryBtn: 'Qayta saqlash',
+      blankTag: 'Javob berilmagan',
+      yourAnswer: 'Sizning javobingiz:',
+      correctOrder: 'To‘g‘ri ketma-ketlik:',
+      sections: {
+        numbers: 'Sonlar',
+        expressions: 'Ifodalar',
+        progressions: 'Progressiyalar',
+        equations: 'Tenglama va tengsizliklar',
+        combinatorics: 'Kombinatorika',
+        probability: 'Ehtimollik',
+        binomial: 'Nyuton binomi',
+        analysis: 'Limit, hosila, integral',
+        planimetry: 'Planimetriya',
+        stereometry: 'Stereometriya va vektorlar',
+        standards: 'Kasbiy standart',
+        pedagogy: 'Umumiy pedagogika',
+        method: 'Matematika o‘qitish metodikasi',
+      },
+    },
     analytics: {
       title: 'Kunlik va haftalik progress tahlili',
       subtitle: 'Dinamikani kunlar, haftalar va matematika bo‘limlari kesimida kuzatish.',
@@ -1438,6 +1581,58 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationDictionary> = {
       discussionTopicSuffix: 'Разбор вопроса',
       discussionBodyTemplate: (testTitle, prompt, correctOpt) =>
         `Тест: ${testTitle}\n\nВопрос: ${prompt}\n\nВерный ответ: ${correctOpt}\n\nЕсть ли более простой способ решения этой задачи?`,
+    },
+    diagnostic: {
+      title: 'Диагностический тест',
+      cardDesc: '50 вопросов из 13 разделов по спецификации 2026 года. В конце тест покажет, с какого раздела удобнее начать подготовку.',
+      draftBadge: 'Проект',
+      draftNote: 'Это проект теста: методист ещё не утвердил вопросы.',
+      freeNote: 'Результат не влияет на рейтинг и средний балл.',
+      startBtn: 'Начать тест',
+      resumeBtn: 'Продолжить',
+      openResultBtn: 'Посмотреть результат',
+      retakeBtn: 'Пройти снова',
+      lastResult: 'Последний результат:',
+      loading: 'Загрузка вопросов...',
+      loadError: 'Не удалось загрузить вопросы. Проверьте интернет и попробуйте снова.',
+      retryLoadBtn: 'Загрузить снова',
+      matchHint: 'Для каждой строки выберите букву подходящего варианта. Один вариант лишний.',
+      orderHint: 'Нажимайте шаги в правильном порядке. Повторное нажатие убирает шаг.',
+      optionsLabel: 'Варианты',
+      confirmTitle: 'Завершить тест?',
+      unanswered: (n) => (n > 0 ? `Вопросов без ответа: ${n}.` : 'Вы ответили на все вопросы.'),
+      confirmBtn: 'Завершить',
+      continueBtn: 'Вернуться к тесту',
+      timeUp: '120 минут истекли, тест завершился сам. Данные ответы учтены.',
+      startHere: 'Начните с этого раздела',
+      startWhy: (n) => `Здесь можно набрать ещё баллов: ${n}.`,
+      allCorrect: 'Вы верно ответили на вопросы всех разделов.',
+      nextSections: 'Затем:',
+      pointsUnit: 'балл.',
+      sectionsTitle: 'Результат по разделам',
+      practiceBtn: 'Тренировка по разделу',
+      saving: 'Сохраняем результат...',
+      saved: 'Результат сохранён.',
+      saveError: 'Результат пока не сохранён, он остаётся в этом браузере.',
+      saveRetryBtn: 'Сохранить снова',
+      blankTag: 'Нет ответа',
+      yourAnswer: 'Ваш ответ:',
+      correctOrder: 'Правильный порядок:',
+      sections: {
+        numbers: 'Числа',
+        expressions: 'Выражения',
+        progressions: 'Прогрессии',
+        equations: 'Уравнения и неравенства',
+        combinatorics: 'Комбинаторика',
+        probability: 'Вероятность',
+        binomial: 'Бином Ньютона',
+        analysis: 'Предел, производная, интеграл',
+        planimetry: 'Планиметрия',
+        stereometry: 'Стереометрия и векторы',
+        standards: 'Профессиональный стандарт',
+        pedagogy: 'Общая педагогика',
+        method: 'Методика преподавания математики',
+      },
     },
     analytics: {
       title: 'Дневной и недельный анализ прогресса',

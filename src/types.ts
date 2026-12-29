@@ -1,4 +1,5 @@
 import type { Timestamp } from 'firebase/firestore';
+import type { SectionId } from './attestation/spec2026';
 
 export type MathTopic =
   | 'algebra'
@@ -19,6 +20,11 @@ export interface TopicMetric {
 }
 
 export type TopicStatsMap = Partial<Record<MathTopic, TopicMetric>>;
+
+/** In a diagnostic attempt, each topic also carries its sections of the specification. */
+export type AttemptBreakdown = Partial<
+  Record<MathTopic, TopicMetric & { sections?: Partial<Record<SectionId, TopicMetric>> }>
+>;
 
 export interface TeacherProfile {
   uid: string;
@@ -76,7 +82,7 @@ export interface TestAttempt {
   durationSec: number;
   dayKey: string;
   weekKey: string;
-  topicBreakdown: TopicStatsMap;
+  topicBreakdown: AttemptBreakdown;
   cohortGroup: 'math-25';
   createdAt?: Timestamp;
 }
