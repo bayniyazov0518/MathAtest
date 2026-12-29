@@ -58,7 +58,7 @@ const TRILINGUAL_BANK: TrilingualQuestion[] = [
       kaa: {
         prompt: 'log₂(x − 3) + log₂(x − 5) = 3 teńlemeniń haqıyqıy korenlerin tabıń.',
         options: ['x = 7', 'x = 1 hám x = 7', 'x = 6', 'x = 8'],
-        explanation: 'Anıqlanıw tarawı: x > 5. (x − 3)(x − 5) = 8 ⇒ x² − 8x + 7 = 0 ⇒ x₁ = 1 (kirmeydi), x₂ = 7.',
+        explanation: 'Anıqlanıw oblastı: x > 5. (x − 3)(x − 5) = 8 ⇒ x² − 8x + 7 = 0 ⇒ x₁ = 1 (kirmeydi), x₂ = 7.',
       },
       uz: {
         prompt: 'log₂(x − 3) + log₂(x − 5) = 3 tenglamaning haqiqiy ildizlarini toping.',
@@ -242,7 +242,7 @@ const TRILINGUAL_BANK: TrilingualQuestion[] = [
     correctIndex: 0,
     text: {
       kaa: {
-        prompt: 'y = ln(2x − 6) funkciyasınıń anıqlanıw tarawın tabıń.',
+        prompt: 'y = ln(2x − 6) funkciyasınıń anıqlanıw oblastın tabıń.',
         options: ['(3; +∞)', '[3; +∞)', '(−∞; 3)', '(0; +∞)'],
         explanation: '2x − 6 > 0 ⇒ x > 3, yaǵnıy (3; +∞).',
       },
@@ -685,7 +685,7 @@ const TRILINGUAL_BANK: TrilingualQuestion[] = [
     correctIndex: 0,
     text: {
       kaa: {
-        prompt: 'y = 3sin(2x) − 1 funkciyasınıń mánisler tarawın tabıń.',
+        prompt: 'y = 3sin(2x) − 1 funkciyasınıń mánisler oblastın tabıń.',
         options: ['[−4; 2]', '[−3; 3]', '[−2; 4]', '[−1; 3]'],
         explanation: '−1 ≤ sin(2x) ≤ 1 ⇒ −3 ≤ 3sin(2x) ≤ 3 ⇒ −4 ≤ y ≤ 2.',
       },
