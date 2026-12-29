@@ -454,7 +454,7 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationDictionary> = {
       all: 'Barlıǵı',
       daily: 'Kúnlik',
       weekly: 'Háptelik',
-      full: 'Tolıq sınaq',
+      full: 'Tolıq sınaw',
       dailyLong: 'Kúnlik shınıǵıw',
       weeklyLong: 'Háptelik baqlaw',
       fullLong: 'Tolıq atestaciya',
@@ -513,7 +513,7 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationDictionary> = {
           index: '01',
           title: 'Atestaciya testleri',
           description:
-            'Algebra, analiz, planimetriya, stereometriya, trigonometriya hám metodika boyınsha kúnlik, háptelik hám tolıq sınaq testleri.',
+            'Algebra, analiz, planimetriya, stereometriya, trigonometriya hám metodika boyınsha kúnlik, háptelik hám tolıq sınaw testleri.',
         },
         {
           index: '02',
@@ -572,7 +572,7 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationDictionary> = {
       teacherSub: 'KAAAtest muǵallim jeke kabineti',
       hello: 'Salam',
       methodistDesc: 'Barlıq muǵallimlerdiń kúnlik belsendiligin hám bekkemlew kerek bolǵan temalardı baqlań.',
-      teacherDesc: 'Kúnlik qısqa testler hám háptelik sınaqlar arqalı 70% atestaciya shegarasınan ótiń.',
+      teacherDesc: 'Kúnlik qısqa testler hám háptelik sınawlar arqalı 70% atestaciya shegarasınan ótiń.',
       addSchoolLink: 'Mektep atın qosıw →',
       seedTitle: 'Baslanǵısh úlgi maǵlıwmatlardı hám 1-hápte diagnostika testin júklew',
       seedDesc:
@@ -629,7 +629,7 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationDictionary> = {
     },
     tests: {
       title: 'Atestaciya testleri',
-      subtitle: 'Kúnlik qısqa shınıǵıwlar, háptelik baqlaw testleri hám 6 tiykarǵı bólim boyınsha sınaqlar.',
+      subtitle: 'Kúnlik qısqa shınıǵıwlar, háptelik baqlaw testleri hám 6 tiykarǵı bólim boyınsha sınawlar.',
       filterTopicAria: 'Bólim boyınsha filtrlew',
       allTopics: 'Barlıq bólimler',
       builtInSource: 'Tiykarǵı baza',
@@ -765,7 +765,7 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationDictionary> = {
       csvHeaders: ['Sáne', 'Muǵallim', 'Test atı', 'Turi', 'Ball (%)', 'Durıs/Jámi', 'Waqıt (sek)'],
       kpiCompleted: 'Tapsırılǵan testler',
       kpiAvg: 'Ortasha nátiyje',
-      kpiPassed70: '70% ten joqarı sınaqlar',
+      kpiPassed70: '70% ten joqarı sınawlar',
       kpiAvgTime: 'Ortasha test waqtı',
       chartDailyTitle: 'Sońǵı 10 kúnlik dinamika',
       chartWeeklyTitle: 'Sońǵı 8 háptelik progres',

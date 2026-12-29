@@ -21,6 +21,7 @@ test('retired terms are not used in any text of the app', () => {
 test('texts saved with the retired terms are corrected, suffixes kept', () => {
   assert.equal(correctTerms('haqıyqıy túbirlerin tabıń'), 'haqıyqıy korenlerin tabıń');
   assert.equal(correctTerms('Anıqlanıw tarawı: x > 5'), 'Anıqlanıw oblastı: x > 5');
+  assert.equal(correctTerms('Dáslepki sınaqlarda'), 'Dáslepki sınawlarda');
   assert.equal(correctTerms('mánisler tarawın tabıń'), 'mánisler oblastın tabıń');
 });
 

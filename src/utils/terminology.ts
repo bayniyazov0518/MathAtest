@@ -1,13 +1,15 @@
 import type { MathQuestion } from '../types';
 
 /**
- * Replaces retired Karakalpak maths terms. The app's own texts already use the new ones;
+ * Replaces retired Karakalpak terms. The app's own texts already use the new ones;
  * this is for texts saved in Firestore before the change. Suffixes stay as they are.
  */
 export function correctTerms(text: string): string {
   return text
     .replaceAll('túbir', 'koren')
     .replaceAll('Túbir', 'Koren')
+    .replaceAll('sınaq', 'sınaw')
+    .replaceAll('Sınaq', 'Sınaw')
     .replace(/(anıqlanıw|mánisler) taraw/giu, '$1 oblast');
 }
 
