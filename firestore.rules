@@ -38,6 +38,11 @@ service cloud.firestore {
       );
     }
 
+    // The owner. Only they decide who is an admin; an added admin cannot add others.
+    function isMainAdmin() {
+      return isVerified() && request.auth.token.email == 'bayniyazov0518@gmail.com';
+    }
+
     function isValidTopic(topic) {
       return topic is string && topic.size() <= 30 &&
         topic in ['all', 'algebra', 'analysis', 'geometry', 'stereometry', 'trigonometry', 'methodology'];
@@ -211,8 +216,8 @@ service cloud.firestore {
         incoming().uid == userId &&
         incoming().createdAt == request.time &&
         incoming().updatedAt == request.time && (
-          (isOwner(userId) && incoming().role == 'teacher') ||
-          isAdmin()
+          ((isOwner(userId) || isAdmin()) && incoming().role == 'teacher') ||
+          isMainAdmin()
         );
       allow update: if isVerified() &&
         isValidId(userId) &&
@@ -222,7 +227,9 @@ service cloud.firestore {
         incoming().createdAt == existing().createdAt &&
         incoming().updatedAt == request.time && (
           // Action: Admin update
-          isAdmin() ||
+          (isAdmin() && incoming().role == existing().role) ||
+          // Action: Main admin adds or removes an admin
+          isMainAdmin() ||
           // Action: Owner profile edit
           (isOwner(userId) &&
             incoming().role == existing().role &&
@@ -401,13 +408,13 @@ service cloud.firestore {
     match /admins/{userId} {
       allow get: if isSignedIn() && isValidId(userId) && (isOwner(userId) || isAdmin());
       allow list: if false;
-      allow create: if isAdmin() &&
+      allow create: if isMainAdmin() &&
         isValidId(userId) &&
         isValidAdminRecord(incoming()) &&
         incoming().uid == userId &&
         incoming().createdAt == request.time;
       allow update: if false;
-      allow delete: if isAdmin() && isValidId(userId);
+      allow delete: if isMainAdmin() && isValidId(userId);
     }
 
     // 7. Starter Seed Sentinel (Methodist Only)

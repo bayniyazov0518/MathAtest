@@ -402,6 +402,34 @@ export interface TranslationDictionary {
     colAvg: string;
     emptyMatrix: string;
   };
+  adminTools: {
+    title: string;
+    desc: string;
+    howToAdd: string;
+    searchLabel: string;
+    noneFound: string;
+    mainBadge: string;
+    adminBadge: string;
+    stats: (tests: number, avg: number, points: number) => string;
+    makeAdminBtn: string;
+    removeAdminBtn: string;
+    resetBtn: string;
+    emailLabel: string;
+    emailLoading: string;
+    noEmail: string;
+    makeTitle: string;
+    makeDesc: string;
+    removeTitle: string;
+    removeDesc: string;
+    resetTitle: string;
+    resetDesc: string;
+    resetConfirm: string;
+    working: string;
+    failed: string;
+    made: (name: string) => string;
+    removed: (name: string) => string;
+    resetDone: (name: string) => string;
+  };
   profileModal: {
     title: string;
     closeAria: string;
@@ -927,6 +955,34 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationDictionary> = {
       colAvg: 'Ortasha',
       emptyMatrix: 'Muǵallimler qosılǵannan keyin matricada kórinedi.',
     },
+    adminTools: {
+      title: 'Paydalanıwshılar hám adminler',
+      desc: 'Saylanǵan adamnıń barlıq nátiyjelerin nóllew.',
+      howToAdd: 'Jańa admin qosıw ushın ol adam aldın saytqa Google akkauntı menen bir ret kiriwi kerek. Sońınan onı usı dizimnen tawıp, «Admin etiw» túymesin basıń.',
+      searchLabel: 'Atı yamasa mektebi boyınsha izlew',
+      noneFound: 'Bunday adam tabılmadı.',
+      mainBadge: 'Bas admin',
+      adminBadge: 'Admin',
+      stats: (tests, avg, points) => `${tests} test · ortasha ${avg}% · ${points} ball`,
+      makeAdminBtn: 'Admin etiw',
+      removeAdminBtn: 'Adminlikten alıw',
+      resetBtn: 'Nátiyjelerin nóllew',
+      emailLabel: 'Google poshtası',
+      emailLoading: 'Júklenbekte...',
+      noEmail: 'Bul adam saytqa ele kirmegen, sonlıqtan onı admin etip bolmaydı.',
+      makeTitle: 'Admin etiw',
+      makeDesc: 'Admin metodist panelin ashadı, test qosadı hám óshiredi, barlıq adamlardıń nátiyjelerin kóredi hám nólley aladı. Basqa admin qosa almaydı. Atın hár kim ózi jazadı, sonlıqtan poshtasın tekserip alıń.',
+      removeTitle: 'Adminlikten alıw',
+      removeDesc: 'Bul adamǵa metodist paneli jabıladı. Óz nátiyjeleri saqlanıp qaladı, keyin qaytadan admin etiwge boladı.',
+      resetTitle: 'Nátiyjelerin nóllew',
+      resetDesc: 'Barlıq test hám diagnostika nátiyjeleri, ótken tapsırmaları, ortasha bahası hám reyting balları óshiriledi. Tapsırmalar birinshisinen qayta baslanadı. Atı, mektebi hám pikirleri qaladı.',
+      resetConfirm: 'Óshirilgen nátiyjelerdi qaytarıp bolmaytuǵının túsindim',
+      working: 'Orınlanbaqta...',
+      failed: 'Orınlanbadı. Internetti tekserip, qaytadan basıp kóriń.',
+      made: (name) => `${name} endi admin.`,
+      removed: (name) => `${name} adminlikten alındı.`,
+      resetDone: (name) => `${name}: barlıq nátiyjeleri nóllendi.`,
+    },
     profileModal: {
       title: 'Profil maǵlıwmatları',
       closeAria: 'Jabıw',
@@ -1451,6 +1507,34 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationDictionary> = {
       colAvg: 'O‘rtacha',
       emptyMatrix: 'O‘qituvchilar qo‘shilgandan so‘ng matritsada ko‘rinadi.',
     },
+    adminTools: {
+      title: 'Foydalanuvchilar va adminlar',
+      desc: 'Tanlangan odamning barcha natijalarini nolga tushirish.',
+      howToAdd: 'Yangi admin qo‘shish uchun u avval saytga Google akkaunti bilan bir marta kirishi kerak. Keyin uni shu ro‘yxatdan topib, «Admin qilish» tugmasini bosing.',
+      searchLabel: 'Ismi yoki maktabi bo‘yicha qidirish',
+      noneFound: 'Bunday odam topilmadi.',
+      mainBadge: 'Bosh admin',
+      adminBadge: 'Admin',
+      stats: (tests, avg, points) => `${tests} test · o‘rtacha ${avg}% · ${points} ball`,
+      makeAdminBtn: 'Admin qilish',
+      removeAdminBtn: 'Adminlikdan olish',
+      resetBtn: 'Natijalarini nollash',
+      emailLabel: 'Google pochtasi',
+      emailLoading: 'Yuklanmoqda...',
+      noEmail: 'Bu odam saytga hali kirmagan, shuning uchun uni admin qilib bo‘lmaydi.',
+      makeTitle: 'Admin qilish',
+      makeDesc: 'Admin metodist panelini ochadi, test qo‘shadi va o‘chiradi, barcha odamlarning natijalarini ko‘radi va nollay oladi. Boshqa admin qo‘sha olmaydi. Ismini har kim o‘zi yozadi, shuning uchun pochtasini tekshirib oling.',
+      removeTitle: 'Adminlikdan olish',
+      removeDesc: 'Bu odam uchun metodist paneli yopiladi. O‘z natijalari saqlanib qoladi, keyin yana admin qilish mumkin.',
+      resetTitle: 'Natijalarini nollash',
+      resetDesc: 'Barcha test va diagnostika natijalari, o‘tgan topshiriqlari, o‘rtacha bahosi va reyting ballari o‘chiriladi. Topshiriqlar birinchisidan qayta boshlanadi. Ismi, maktabi va fikrlari qoladi.',
+      resetConfirm: 'O‘chirilgan natijalarni qaytarib bo‘lmasligini tushundim',
+      working: 'Bajarilmoqda...',
+      failed: 'Bajarilmadi. Internetni tekshirib, qayta bosib ko‘ring.',
+      made: (name) => `${name} endi admin.`,
+      removed: (name) => `${name} adminlikdan olindi.`,
+      resetDone: (name) => `${name}: barcha natijalari nollandi.`,
+    },
     profileModal: {
       title: 'Profil ma’lumotlari',
       closeAria: 'Yopish',
@@ -1974,6 +2058,34 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationDictionary> = {
       colTeacher: 'Учитель',
       colAvg: 'Средний',
       emptyMatrix: 'Учителя появятся в матрице после подключения к платформе.',
+    },
+    adminTools: {
+      title: 'Пользователи и администраторы',
+      desc: 'Обнуление всех результатов выбранного человека.',
+      howToAdd: 'Чтобы добавить администратора, этот человек должен сначала один раз войти на сайт через Google. Затем найдите его в списке и нажмите «Сделать админом».',
+      searchLabel: 'Поиск по имени или школе',
+      noneFound: 'Никого не найдено.',
+      mainBadge: 'Главный админ',
+      adminBadge: 'Админ',
+      stats: (tests, avg, points) => `Тестов: ${tests} · в среднем ${avg}% · баллов: ${points}`,
+      makeAdminBtn: 'Сделать админом',
+      removeAdminBtn: 'Снять права админа',
+      resetBtn: 'Обнулить результаты',
+      emailLabel: 'Почта Google',
+      emailLoading: 'Загрузка...',
+      noEmail: 'Этот человек ещё не входил на сайт, поэтому сделать его админом нельзя.',
+      makeTitle: 'Сделать админом',
+      makeDesc: 'Админ открывает панель методиста, добавляет и удаляет тесты, видит и может обнулить результаты всех. Добавлять других админов он не может. Имя каждый пишет сам, поэтому проверьте почту.',
+      removeTitle: 'Снять права админа',
+      removeDesc: 'Панель методиста для этого человека закроется. Его результаты сохранятся, позже его можно снова сделать админом.',
+      resetTitle: 'Обнулить результаты',
+      resetDesc: 'Будут удалены все результаты тестов и диагностики, пройденные задания, средняя оценка и баллы рейтинга. Задания начнутся с первого. Имя, школа и сообщения останутся.',
+      resetConfirm: 'Я понимаю, что удалённые результаты нельзя вернуть',
+      working: 'Выполняется...',
+      failed: 'Не получилось. Проверьте интернет и попробуйте ещё раз.',
+      made: (name) => `${name}: теперь админ.`,
+      removed: (name) => `${name}: права админа сняты.`,
+      resetDone: (name) => `${name}: все результаты обнулены.`,
     },
     profileModal: {
       title: 'Данные профиля',
