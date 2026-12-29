@@ -341,7 +341,7 @@ export function TestsView({
                   </div>
                 </div>
 
-                <p className="text-sm font-medium text-heading mb-4 leading-relaxed">
+                <p className="text-sm font-medium text-heading mb-4 leading-relaxed whitespace-pre-line">
                   <MathText>{q.prompt}</MathText>
                 </p>
                 <TestFigure figure={q.figure} />
@@ -483,7 +483,7 @@ export function TestsView({
               </button>
             </div>
 
-            <h2 className="text-lg font-extrabold text-heading leading-relaxed mb-6">
+            <h2 className="text-lg font-extrabold text-heading leading-relaxed whitespace-pre-line mb-6">
               <MathText>{q.prompt}</MathText>
             </h2>
             <TestFigure figure={q.figure} />

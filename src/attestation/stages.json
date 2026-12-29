@@ -1,92 +1,93 @@
 {
   "numbers": [
-    { "tier": "basic", "questions": ["p1-001", "p1-002", "p1-003", "p1-004"] },
-    { "tier": "exam", "after": 1, "questions": ["p1-005", "p1-006", "p1-007", "p1-008"] },
-    { "tier": "exam", "after": 2, "questions": ["p1-009", "p1-010", "p1-011", "p1-012"] },
-    { "tier": "basic", "after": 1, "questions": ["num2-01", "num2-02", "num2-03", "num2-04"] },
-    { "tier": "composite", "after": 3, "questions": ["num2-05", "num2-06", "num2-07", "num2-08"] },
-    { "tier": "composite", "after": 5, "questions": ["num2-09", "num2-10", "num2-11", "num2-12"] }
+    ["p1-001", "p1-002", "p1-003", "p1-004", "num2-01"],
+    ["num2-02", "num2-03", "num2-04", "num3-01", "p1-005"],
+    ["p1-006", "p1-007", "p1-008", "p1-009", "p1-010"],
+    ["p1-011", "p1-012", "num2-05", "num2-06", "num2-07"],
+    ["num2-08", "num2-09", "num2-10", "num2-11", "num2-12"]
   ],
   "expressions": [
-    { "tier": "basic", "questions": ["tri-2", "p1-013", "p1-014", "tri-1"] },
-    { "tier": "exam", "after": 1, "questions": ["tri-6", "p1-015", "p1-016", "p1-017"] },
-    { "tier": "exam", "after": 2, "questions": ["p1-018", "tri-4", "p1-019", "p1-020"] },
-    { "tier": "basic", "after": 1, "questions": ["exp2-01", "exp2-02", "exp2-03", "exp2-04"] },
-    { "tier": "composite", "after": 3, "questions": ["exp2-05", "exp2-06", "exp2-07", "exp2-08"] },
-    { "tier": "composite", "after": 5, "questions": ["exp2-09", "exp2-10", "exp2-11", "exp2-12"] }
+    ["tri-2", "p1-013", "p1-014", "tri-1", "exp2-01"],
+    ["exp2-02", "exp2-03", "exp2-04", "exp3-01", "tri-6"],
+    ["p1-015", "p1-016", "p1-017", "p1-018", "tri-4"],
+    ["p1-019", "p1-020", "exp2-05", "exp2-06", "exp2-07"],
+    ["exp2-08", "exp2-09", "exp2-10", "exp2-11", "exp2-12"]
   ],
   "progressions": [
-    { "tier": "basic", "questions": ["p1-021", "p1-022", "alg-5", "p1-023"] },
-    { "tier": "exam", "after": 1, "questions": ["p1-024", "p1-025", "p1-026", "p1-027"] },
-    { "tier": "basic", "after": 1, "questions": ["prg2-01", "prg2-02", "prg2-03", "prg2-04"] },
-    { "tier": "composite", "after": 2, "questions": ["prg2-05", "prg2-06", "prg2-07", "prg2-08"] },
-    { "tier": "composite", "after": 4, "questions": ["prg2-09", "prg2-10", "prg2-11", "prg2-12"] }
+    ["p1-021", "p1-022", "alg-5", "p1-023", "prg2-01"],
+    ["prg2-02", "prg2-03", "prg2-04", "prg3-01", "prg3-02"],
+    ["prg3-03", "prg3-04", "prg3-05", "p1-024", "p1-025"],
+    ["p1-026", "p1-027", "prg2-05", "prg2-06", "prg2-07"],
+    ["prg2-08", "prg2-09", "prg2-10", "prg2-11", "prg2-12"]
   ],
   "equations": [
-    { "tier": "basic", "questions": ["alg-3", "p1-028", "p1-029", "alg-1"] },
-    { "tier": "exam", "after": 1, "questions": ["alg-2", "tri-3", "p1-030", "p1-031"] },
-    { "tier": "exam", "after": 2, "questions": ["p1-032", "alg-4", "alg-6", "p1-033"] },
-    { "tier": "basic", "after": 1, "questions": ["eqn2-01", "eqn2-02", "eqn2-03", "eqn2-04"] },
-    { "tier": "composite", "after": 3, "questions": ["eqn2-05", "eqn2-06", "eqn2-07", "eqn2-08"] },
-    { "tier": "composite", "after": 5, "questions": ["eqn2-09", "eqn2-10", "eqn2-11", "eqn2-12"] }
+    ["alg-3", "p1-028", "p1-029", "alg-1", "eqn2-01"],
+    ["eqn2-02", "eqn2-03", "eqn2-04", "eqn3-01", "alg-2"],
+    ["tri-3", "p1-030", "p1-031", "p1-032", "alg-4"],
+    ["alg-6", "p1-033", "eqn2-05", "eqn2-06", "eqn2-07"],
+    ["eqn2-08", "eqn2-09", "eqn2-10", "eqn2-11", "eqn2-12"]
   ],
   "combinatorics": [
-    { "tier": "basic", "questions": ["p1-034", "p1-035", "p1-036", "p1-037"] },
-    { "tier": "exam", "after": 1, "questions": ["p1-038", "p1-039", "p1-040", "p1-041"] },
-    { "tier": "basic", "after": 1, "questions": ["cmb2-01", "cmb2-02", "cmb2-03", "cmb2-04"] },
-    { "tier": "composite", "after": 2, "questions": ["cmb2-05", "cmb2-06", "cmb2-07", "cmb2-08"] },
-    { "tier": "composite", "after": 4, "questions": ["cmb2-09", "cmb2-10", "cmb2-11", "cmb2-12"] }
+    ["p1-034", "p1-035", "p1-036", "p1-037", "cmb2-01"],
+    ["cmb2-02", "cmb2-03", "cmb2-04", "cmb3-01", "cmb3-02"],
+    ["cmb3-03", "cmb3-04", "cmb3-05", "p1-038", "p1-039"],
+    ["p1-040", "p1-041", "cmb2-05", "cmb2-06", "cmb2-07"],
+    ["cmb2-08", "cmb2-09", "cmb2-10", "cmb2-11", "cmb2-12"]
   ],
   "probability": [
-    { "tier": "basic", "questions": ["p1-042", "p1-043", "p1-044", "p1-045"] },
-    { "tier": "exam", "after": 1, "questions": ["p1-046", "p1-047", "p1-048", "p1-049"] },
-    { "tier": "basic", "after": 1, "questions": ["prb2-01", "prb2-02", "prb2-03", "prb2-04"] },
-    { "tier": "composite", "after": 2, "questions": ["prb2-05", "prb2-06", "prb2-07", "prb2-08"] },
-    { "tier": "composite", "after": 4, "questions": ["prb2-09", "prb2-10", "prb2-11", "prb2-12"] }
+    ["p1-042", "p1-043", "p1-044", "p1-045", "prb2-01"],
+    ["prb2-02", "prb2-03", "prb2-04", "prb3-01", "prb3-02"],
+    ["prb3-03", "prb3-04", "prb3-05", "p1-046", "p1-047"],
+    ["p1-048", "p1-049", "prb2-05", "prb2-06", "prb2-07"],
+    ["prb2-08", "prb2-09", "prb2-10", "prb2-11", "prb2-12"]
   ],
   "binomial": [
-    { "tier": "basic", "questions": ["p1-050", "p1-051", "p1-052", "p1-053"] },
-    { "tier": "exam", "after": 1, "questions": ["p1-054", "p1-055", "p1-056", "p1-057"] },
-    { "tier": "basic", "after": 1, "questions": ["bin2-01", "bin2-02", "bin2-03", "bin2-04"] },
-    { "tier": "composite", "after": 2, "questions": ["bin2-05", "bin2-06", "bin2-07", "bin2-08"] },
-    { "tier": "composite", "after": 4, "questions": ["bin2-09", "bin2-10", "bin2-11", "bin2-12"] }
+    ["p1-050", "p1-051", "p1-052", "p1-053", "bin2-01"],
+    ["bin2-02", "bin2-03", "bin2-04", "bin3-01", "bin3-02"],
+    ["bin3-03", "bin3-04", "bin3-05", "p1-054", "p1-055"],
+    ["p1-056", "p1-057", "bin2-05", "bin2-06", "bin2-07"],
+    ["bin2-08", "bin2-09", "bin2-10", "bin2-11", "bin2-12"]
   ],
   "analysis": [
-    { "tier": "basic", "questions": ["ana-3", "p1-058", "ana-1", "ana-2"] },
-    { "tier": "exam", "after": 1, "questions": ["ana-5", "tri-5", "p1-059", "p1-060"] },
-    { "tier": "exam", "after": 2, "questions": ["p1-061", "ana-4", "ana-6", "p1-062"] },
-    { "tier": "basic", "after": 1, "questions": ["ana2-01", "ana2-02", "ana2-03", "ana2-04"] },
-    { "tier": "composite", "after": 3, "questions": ["ana2-05", "ana2-06", "ana2-07", "ana2-08"] },
-    { "tier": "composite", "after": 5, "questions": ["ana2-09", "ana2-10", "ana2-11", "ana2-12"] }
+    ["ana-3", "p1-058", "ana-1", "ana-2", "ana2-01"],
+    ["ana2-02", "ana2-03", "ana2-04", "ana3-01", "ana-5"],
+    ["tri-5", "p1-059", "p1-060", "p1-061", "ana-4"],
+    ["ana-6", "p1-062", "ana2-05", "ana2-06", "ana2-07"],
+    ["ana2-08", "ana2-09", "ana2-10", "ana2-11", "ana2-12"]
   ],
   "planimetry": [
-    { "tier": "basic", "questions": ["geo-1", "geo-6", "p1-063", "p1-064"] },
-    { "tier": "exam", "after": 1, "questions": ["geo-2", "geo-3", "geo-5", "p1-065", "p1-066"] },
-    { "tier": "exam", "after": 2, "questions": ["p1-067", "p1-068", "p1-069", "s1-01"] },
-    { "tier": "basic", "after": 1, "questions": ["p2-001", "p2-002", "p2-003", "p2-004"] },
-    { "tier": "composite", "after": 3, "questions": ["p2-005", "p2-006", "p2-007", "p2-008"] },
-    { "tier": "composite", "after": 5, "questions": ["p2-009", "p2-010", "p2-011", "p2-012"] }
+    ["geo-1", "geo-6", "p1-063", "p1-064", "p2-001"],
+    ["p2-002", "p2-003", "p2-004", "geo-2", "geo-3"],
+    ["geo-5", "p1-065", "p1-066", "p1-067", "p1-068"],
+    ["p1-069", "s1-01", "p2-005", "p2-006", "p2-007"],
+    ["p2-008", "p2-009", "p2-010", "p2-011", "p2-012"]
   ],
   "stereometry": [
-    { "tier": "basic", "questions": ["ste-4", "p1-070", "p1-071", "p1-072"] },
-    { "tier": "exam", "after": 1, "questions": ["ste-1", "ste-2", "ste-5", "p1-073", "p1-074"] },
-    { "tier": "exam", "after": 2, "questions": ["geo-4", "ste-3", "p1-075", "s1-02"] },
-    { "tier": "basic", "after": 1, "questions": ["ste2-01", "ste2-02", "ste2-03", "ste2-04"] },
-    { "tier": "composite", "after": 3, "questions": ["ste2-05", "ste2-06", "ste2-07", "ste2-08"] },
-    { "tier": "composite", "after": 5, "questions": ["ste2-09", "ste2-10", "ste2-11", "ste2-12"] }
+    ["ste-4", "p1-070", "p1-071", "p1-072", "ste2-01"],
+    ["ste2-02", "ste2-03", "ste2-04", "ste-1", "ste-2"],
+    ["ste-5", "p1-073", "p1-074", "geo-4", "ste-3"],
+    ["p1-075", "s1-02", "ste2-05", "ste2-06", "ste2-07"],
+    ["ste2-08", "ste2-09", "ste2-10", "ste2-11", "ste2-12"]
   ],
   "standards": [
-    { "tier": "basic", "questions": ["p1-076", "p1-077", "p1-078"] },
-    { "tier": "exam", "after": 1, "questions": ["p1-079", "p1-080", "p1-081", "p1-082"] },
-    { "tier": "exam", "after": 2, "questions": ["p1-083", "p1-084", "p1-085"] }
+    ["p1-076", "p1-077", "p1-078", "sta2-01", "sta2-02"],
+    ["sta2-04", "p1-079", "p1-080", "p1-081", "p1-082"],
+    ["p1-083", "p1-084", "p1-085", "sta2-05", "sta2-06"],
+    ["sta2-07", "sta2-08", "sta2-09", "sta2-10", "sta2-11"],
+    ["sta2-12", "sta2-13", "sta2-14", "sta2-15", "sta2-16"]
   ],
   "pedagogy": [
-    { "tier": "basic", "questions": ["met-1", "met-5", "p1-086", "p1-087"] },
-    { "tier": "exam", "after": 1, "questions": ["met-3", "p1-088", "p1-089"] },
-    { "tier": "exam", "after": 2, "questions": ["p1-090", "p1-091", "p1-092", "p1-093"] }
+    ["met-1", "met-5", "p1-086", "p1-087", "ped2-01"],
+    ["ped2-02", "ped2-06", "ped2-07", "met-3", "p1-088"],
+    ["p1-089", "p1-090", "p1-091", "p1-092", "p1-093"],
+    ["ped2-09", "ped2-10", "ped2-11", "ped2-12", "ped2-14"],
+    ["ped2-15", "ped2-16", "ped2-17", "ped2-19", "ped2-20"]
   ],
   "method": [
-    { "tier": "basic", "questions": ["p1-094", "met-2", "met-4", "p1-095"] },
-    { "tier": "exam", "after": 1, "questions": ["p1-096", "p1-097", "met-6", "p1-098"] }
+    ["p1-094", "met-2", "mth2-01", "mth2-02", "mth2-03"],
+    ["met-4", "mth2-04", "mth2-05", "mth2-06", "p1-095"],
+    ["p1-096", "p1-097", "met-6", "mth2-07", "mth2-09"],
+    ["p1-098", "mth2-08", "mth2-10", "mth2-11", "mth2-13"],
+    ["mth2-12", "mth2-14", "mth2-15", "mth2-16", "mth2-17"]
   ]
 }

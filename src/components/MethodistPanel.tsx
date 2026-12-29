@@ -403,7 +403,7 @@ export function MethodistPanel({
                         {t.diagnostic.sections[section]}
                       </span>
                     )}
-                    <span className="text-xs text-heading"><MathText>{q.prompt}</MathText></span>
+                    <span className="text-xs text-heading whitespace-pre-line"><MathText>{q.prompt}</MathText></span>
                     {q.figure && (
                       <div className="mt-3 max-w-56">
                         <TestFigure figure={q.figure} />

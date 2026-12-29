@@ -1,5 +1,4 @@
 import assert from 'node:assert/strict';
-import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
@@ -17,6 +16,7 @@ import {
   practiceOrder,
   PRACTICE_TEST_ID,
   progressOf,
+  savedNumber,
   toPassBreakdown,
   type PracticePass,
   type StagePlans,
@@ -32,106 +32,66 @@ const written = readdirSync(dir)
 const starter = getStarterPracticeBank();
 const pass: PracticePass = {
   section: 'planimetry',
-  stage: 2,
-  correct: 3,
-  total: 4,
+  stage: savedNumber(2),
+  correct: 4,
+  total: 5,
   durationSec: 90,
   finishedAt: 1_000_000,
 };
 
-const plans = stagePlans as StagePlans;
+const plans: StagePlans = stagePlans;
 
 test('the starter practice bank is valid and keeps every question', () => {
   assert.deepEqual(validateBanks([starter]), []);
   assert.equal(starter.questions.length, 35);
 });
 
-test('every section has at least two stages to unlock', () => {
-  assert.deepEqual(validateBanks([starter, ...written]), []);
-  const stages = buildStages([starter, ...written]);
-  for (const id of SECTION_IDS) assert.ok((stages[id]?.length ?? 0) >= 2, id);
-});
-
-test('the plan puts every practice question in one stage of its own section', () => {
-  const questions = [starter, ...written].flatMap((bank) => bank.questions);
-  const sectionOf = new Map(questions.map((q) => [q.id, q.section]));
-  const planned = SECTION_IDS.flatMap((id) => plans[id]!.flatMap((stage) => stage.questions));
+test('every section has five tasks of five questions, each question in one task', () => {
+  const banks = [starter, ...written];
+  assert.deepEqual(validateBanks(banks), []);
+  const sectionOf = new Map(banks.flatMap((bank) => bank.questions).map((q) => [q.id, q.section]));
+  const planned = SECTION_IDS.flatMap((id) => plans[id]!.flat());
   assert.deepEqual([...planned].sort(), [...sectionOf.keys()].sort());
+  const stages = buildStages(banks);
   for (const id of SECTION_IDS) {
-    plans[id]!.forEach((stage, i) => {
-      assert.ok(stage.questions.length >= 3 && stage.questions.length <= 5, `${id} ${i + 1}`);
-      for (const q of stage.questions) assert.equal(sectionOf.get(q), id, q);
-      // Every stage can be reached: it follows an earlier one, and only the first is open.
-      if (i === 0) assert.equal(stage.after, undefined, id);
-      else assert.ok(stage.after! >= 1 && stage.after! <= i, `${id} ${i + 1}`);
-    });
-  }
-});
-
-test('the stages published before the levels keep their numbers, questions and order', () => {
-  const counts = [3, 3, 2, 3, 2, 2, 2, 3, 3, 3, 3, 3, 2];
-  const published = SECTION_IDS.map((id, i) =>
-    plans[id]!.slice(0, counts[i]).map(({ after, questions }) => [after ?? 0, questions])
-  );
-  const hash = createHash('sha256').update(JSON.stringify(published)).digest('hex');
-  assert.equal(hash.slice(0, 16), '063bba1d9cc91b13', 'add new stages at the end of a list instead');
-});
-
-test('stages are shown level by level and numbered within the level', () => {
-  const stages = buildStages([starter, ...written]).planimetry!;
-  assert.deepEqual(
-    stages.map(({ tier, number, stage }) => [tier, number, stage]),
-    [['basic', 1, 1], ['basic', 2, 4], ['exam', 1, 2], ['exam', 2, 3], ['composite', 1, 5], ['composite', 2, 6]]
-  );
-  // Without its bank a stage is left out, and the others keep their numbers.
-  const old = buildStages([starter, ...written.filter((bank) => bank.id !== 'planimetriya-2')]);
-  assert.deepEqual(old.planimetry!.map(({ stage }) => stage), [1, 2, 3]);
-});
-
-test('about 70% opens the next stage', () => {
-  assert.deepEqual([3, 4, 5].map(neededToPass), [2, 3, 4]);
-});
-
-test('a stage opens after the one it follows', () => {
-  const stages = buildStages([starter, ...written]).planimetry!;
-  const open = (...passed: number[]) => {
-    const progress = progressOf(passed.map((stage) => ({ section: 'planimetry', stage })));
-    return stages.filter((s) => isStageOpen(progress, 'planimetry', s)).map((s) => s.stage);
-  };
-  assert.deepEqual(open(), [1]);
-  assert.deepEqual(open(1), [1, 4, 2]);
-  assert.deepEqual(open(1, 4), [1, 4, 2]);
-  assert.deepEqual(open(1, 2, 3), [1, 4, 2, 3, 5]);
-});
-
-test('results saved before the levels keep every passed and every open stage', () => {
-  const counts = [3, 3, 2, 3, 2, 2, 2, 3, 3, 3, 3, 3, 2];
-  SECTION_IDS.forEach((section, i) => {
-    for (let highest = 0; highest <= counts[i]; highest += 1) {
-      // Before, the highest passed stage counted for all those below it.
-      const progress = progressOf(highest ? [{ section, stage: highest }] : []);
-      for (let stage = 1; stage <= counts[i]; stage += 1) {
-        assert.equal(isPassed(progress, section, stage), stage <= highest);
-        const { after } = plans[section]![stage - 1];
-        assert.equal(isStageOpen(progress, section, { stage, after }), stage <= highest + 1);
-      }
+    assert.deepEqual(stages[id]!.map(({ number }) => number), [1, 2, 3, 4, 5], id);
+    for (const { questions } of stages[id]!) {
+      assert.equal(questions.length, 5, id);
+      for (const q of questions) assert.equal(q.section, id, q.id);
     }
-  });
+  }
 });
 
-test('the next stage goes on from the current one, then returns to those left out', () => {
+test('four of five open the next task', () => {
+  assert.equal(neededToPass(5), 4);
+});
+
+test('a task opens only after the one before it', () => {
   const stages = buildStages([starter, ...written]).planimetry!;
-  const walked: number[] = [];
-  for (;;) {
-    const progress = progressOf(walked.map((stage) => ({ section: 'planimetry', stage })));
-    const next = nextStage(stages, progress, 'planimetry', walked.at(-1));
-    if (!next) break;
-    walked.push(next.stage);
+  for (let done = 0; done <= 5; done += 1) {
+    const passes = Array.from({ length: done }, (_, i) => ({ section: 'planimetry' as const, stage: savedNumber(i + 1) }));
+    const progress = progressOf(passes);
+    const open = stages.filter(({ number }) => isStageOpen(progress, 'planimetry', number));
+    assert.equal(open.length, Math.min(done + 1, 5));
+    assert.equal(stages.filter(({ number }) => isPassed(progress, 'planimetry', number)).length, done);
+    assert.equal(nextStage(stages, progress, 'planimetry')?.number, done < 5 ? done + 1 : undefined);
+    assert.equal(isPassed(progress, 'numbers', 1), false);
   }
-  assert.deepEqual(walked, [1, 4, 2, 3, 5, 6]);
-  const old = progressOf([3, 5].map((stage) => ({ section: 'planimetry', stage })));
-  assert.equal(nextStage(stages, old, 'planimetry', 5)?.stage, 6);
-  assert.equal(nextStage(stages, old, 'planimetry', 6)?.stage, 4);
+});
+
+test('results of the earlier tasks carry over', () => {
+  const after = (...stages: number[]) =>
+    progressOf(stages.map((stage) => ({ section: 'numbers', stage }))).numbers;
+  // Any passed task still counts, and all six of a section complete it.
+  assert.deepEqual(
+    [[1], [1, 2], [1, 2, 4], [1, 2, 3, 4], [1, 2, 3, 4, 5], [1, 2, 3, 4, 5, 6]].map((s) => after(...s)),
+    [1, 2, 2, 3, 4, 5]
+  );
+  assert.equal(after(1, 1, 1), 1);
+  // New results go on from there and are never lowered by old ones.
+  assert.equal(after(1, 2, savedNumber(3)), 3);
+  assert.equal(after(1, 2, 3, 4, 5, savedNumber(1)), 4);
+  assert.equal(after(1, 2, 3, 4, 5, 6, 7, 8), 5);
 });
 
 test('the diagnostic result sets the order, and without one it is exam order', () => {

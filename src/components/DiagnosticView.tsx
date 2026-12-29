@@ -407,7 +407,7 @@ function Runner({
           </button>
         </div>
 
-        <h2 className="text-lg font-extrabold text-heading leading-relaxed mb-6">
+        <h2 className="text-lg font-extrabold text-heading leading-relaxed whitespace-pre-line mb-6">
           <MathText>{localize(q.prompt, lang)}</MathText>
         </h2>
         <StatementFigure question={q} />
@@ -814,7 +814,7 @@ export function ReviewCard({
         </div>
       </div>
 
-      <p className="text-sm font-medium text-heading mb-4 leading-relaxed">
+      <p className="text-sm font-medium text-heading mb-4 leading-relaxed whitespace-pre-line">
         <MathText>{localize(q.prompt, lang)}</MathText>
       </p>
       <StatementFigure question={q} />

@@ -347,3 +347,28 @@ test('the banks loaded for published tests are exactly those of the picker', () 
     assert.equal(name.startsWith('test-bazasi-'), read(name).use === 'tests', name);
   }
 });
+
+test('the standards and pedagogy questions with numbered statements are well formed', () => {
+  const files = ['test-bazasi-3.json', 'standart-pedagogika-2.json'].map(read);
+  assert.deepEqual([...new Set(files[0].questions.map((q) => q.section))].sort(), ['pedagogy', 'standards']);
+  assert.equal(pickableQuestions([files[0]], 'kaa').length, files[0].questions.length);
+  let checked = 0;
+  for (const q of files.flatMap((item) => item.questions)) {
+    const numbered = LANGS.map((lang) => localize(q.prompt, lang).match(/^\d\) /gm)?.length ?? 0);
+    assert.equal(new Set(numbered).size, 1, `${q.id}: languages differ`);
+    if (!numbered[0]) continue;
+    assert.ok(q.type === 'Y1');
+    checked += 1;
+    for (const option of [q.correct, ...q.wrong]) {
+      const numbers = localize(option, 'kaa').split(', ').map(Number);
+      assert.deepEqual(numbers, [...new Set(numbers)].sort((a, b) => a - b), q.id);
+      assert.ok(numbers.every((n) => n >= 1 && n <= numbered[0]), q.id);
+    }
+    // The solution explains each statement left out, so the key cannot drift from it.
+    const right = localize(q.correct, 'kaa').split(', ');
+    const named = [...localize(q.solution, 'kaa').matchAll(/(\d)-(?:háreket|talap)/g)].map((m) => m[1]);
+    for (const n of named) assert.ok(!right.includes(n), `${q.id}: ${n}`);
+    if (named.length) assert.equal(named.length + right.length, numbered[0], q.id);
+  }
+  assert.ok(checked >= 12, `only ${checked} checked`);
+});
