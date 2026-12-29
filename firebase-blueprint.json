@@ -1,0 +1,453 @@
+{
+  "entities": {
+    "TeacherProfile": {
+      "title": "TeacherProfile",
+      "description": "Public cohort profile for leaderboard and progress tracking without PII.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "school": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        "role": {
+          "type": "string",
+          "enum": ["teacher", "methodist"]
+        },
+        "cohortGroup": {
+          "type": "string",
+          "enum": ["math-25"]
+        },
+        "avgScore": {
+          "type": "number"
+        },
+        "bestScore": {
+          "type": "number"
+        },
+        "testsCompleted": {
+          "type": "number"
+        },
+        "weeklyPoints": {
+          "type": "number"
+        },
+        "streakDays": {
+          "type": "number"
+        },
+        "weakestTopic": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "topicStats": {
+          "type": "object"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "school",
+        "role",
+        "cohortGroup",
+        "avgScore",
+        "bestScore",
+        "testsCompleted",
+        "weeklyPoints",
+        "streakDays",
+        "weakestTopic",
+        "topicStats",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Isolated PII document accessible strictly to owner or methodist admin.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "createdAt", "updatedAt"]
+    },
+    "CustomTest": {
+      "title": "CustomTest",
+      "description": "Attestation test created by the math methodist for the 25-teacher cohort.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "topic": {
+          "type": "string",
+          "enum": ["all", "algebra", "analysis", "geometry", "stereometry", "trigonometry", "methodology"]
+        },
+        "cadence": {
+          "type": "string",
+          "enum": ["daily", "weekly", "full"]
+        },
+        "durationMin": {
+          "type": "number"
+        },
+        "questions": {
+          "type": "array"
+        },
+        "authorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "cohortGroup": {
+          "type": "string",
+          "enum": ["math-25"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "title",
+        "description",
+        "topic",
+        "cadence",
+        "durationMin",
+        "questions",
+        "authorId",
+        "cohortGroup",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "TestAttempt": {
+      "title": "TestAttempt",
+      "description": "Immutable record of a completed math attestation test attempt.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "testId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "testTitle": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140
+        },
+        "topic": {
+          "type": "string",
+          "enum": ["all", "algebra", "analysis", "geometry", "stereometry", "trigonometry", "methodology"]
+        },
+        "cadence": {
+          "type": "string",
+          "enum": ["daily", "weekly", "full"]
+        },
+        "scorePercent": {
+          "type": "number"
+        },
+        "correctCount": {
+          "type": "number"
+        },
+        "totalCount": {
+          "type": "number"
+        },
+        "durationSec": {
+          "type": "number"
+        },
+        "dayKey": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "maxLength": 10
+        },
+        "weekKey": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-W[0-9]{2}$",
+          "maxLength": 8
+        },
+        "topicBreakdown": {
+          "type": "object"
+        },
+        "cohortGroup": {
+          "type": "string",
+          "enum": ["math-25"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "testId",
+        "testTitle",
+        "topic",
+        "cadence",
+        "scorePercent",
+        "correctCount",
+        "totalCount",
+        "durationSec",
+        "dayKey",
+        "weekKey",
+        "topicBreakdown",
+        "cohortGroup",
+        "createdAt"
+      ]
+    },
+    "DiscussionThread": {
+      "title": "DiscussionThread",
+      "description": "Peer discussion thread for math problem solving and attestation advice.",
+      "type": "object",
+      "properties": {
+        "authorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "authorRole": {
+          "type": "string",
+          "enum": ["teacher", "methodist"]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 140
+        },
+        "body": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 2500
+        },
+        "topic": {
+          "type": "string",
+          "enum": ["algebra", "analysis", "geometry", "stereometry", "trigonometry", "methodology", "general"]
+        },
+        "replyCount": {
+          "type": "number"
+        },
+        "isPinned": {
+          "type": "boolean"
+        },
+        "isResolved": {
+          "type": "boolean"
+        },
+        "cohortGroup": {
+          "type": "string",
+          "enum": ["math-25"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "authorId",
+        "authorName",
+        "authorRole",
+        "title",
+        "body",
+        "topic",
+        "replyCount",
+        "isPinned",
+        "isResolved",
+        "cohortGroup",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DiscussionReply": {
+      "title": "DiscussionReply",
+      "description": "Reply to a math peer discussion thread.",
+      "type": "object",
+      "properties": {
+        "discussionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "authorRole": {
+          "type": "string",
+          "enum": ["teacher", "methodist"]
+        },
+        "body": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 2000
+        },
+        "isVerifiedSolution": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "discussionId",
+        "authorId",
+        "authorName",
+        "authorRole",
+        "body",
+        "isVerifiedSolution",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Explicit methodist admin record.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "createdAt"]
+    },
+    "SeedSentinel": {
+      "title": "SeedSentinel",
+      "description": "Tracks one-time starter content seeding by methodist.",
+      "type": "object",
+      "properties": {
+        "seeded": {
+          "type": "boolean"
+        },
+        "seededBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["seeded", "seededBy", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/profiles/{userId}": {
+      "schema": { "$ref": "#/entities/TeacherProfile" },
+      "description": "Public cohort teacher/methodist leaderboard and progress stats (PII-free)."
+    },
+    "/userPrivate/{userId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Private PII (email) readable only by document owner or methodist admin."
+    },
+    "/tests/{testId}": {
+      "schema": { "$ref": "#/entities/CustomTest" },
+      "description": "Custom attestation tests authored by the methodist."
+    },
+    "/attempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/TestAttempt" },
+      "description": "Immutable test attempt records for daily/weekly progress analytics."
+    },
+    "/discussions/{discussionId}": {
+      "schema": { "$ref": "#/entities/DiscussionThread" },
+      "description": "Peer discussion threads for math attestation preparation."
+    },
+    "/discussions/{discussionId}/replies/{replyId}": {
+      "schema": { "$ref": "#/entities/DiscussionReply" },
+      "description": "Replies under a math discussion thread."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Methodist admin role lookup table."
+    },
+    "/meta/{metaId}": {
+      "schema": { "$ref": "#/entities/SeedSentinel" },
+      "description": "One-time starter data seeding sentinel."
+    }
+  }
+}

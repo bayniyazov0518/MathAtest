@@ -1,0 +1,6 @@
+{
+  "name": "MathAtest — Matematika Atestaciya Platforması",
+  "description": "Matematika páni metodisti hám 25 muǵallim ushın atestaciya testleri, kúnlik hám háptelik progres analizi, reyting hám óz ara pikir almasıw platforması.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

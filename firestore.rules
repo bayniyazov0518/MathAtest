@@ -1,0 +1,426 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net (Default Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Primitive Helpers ---
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isVerified() && (
+        request.auth.token.email == 'bayniyazov0518@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidTopic(topic) {
+      return topic is string && topic.size() <= 30 &&
+        topic in ['all', 'algebra', 'analysis', 'geometry', 'stereometry', 'trigonometry', 'methodology'];
+    }
+
+    function isValidDiscussionTopic(topic) {
+      return topic is string && topic.size() <= 30 &&
+        topic in ['algebra', 'analysis', 'geometry', 'stereometry', 'trigonometry', 'methodology', 'general'];
+    }
+
+    function isValidTopicMap(m) {
+      return m is map &&
+        m.keys().hasOnly(['algebra', 'analysis', 'geometry', 'stereometry', 'trigonometry', 'methodology']);
+    }
+
+    // --- Entity Validation Blueprints ---
+    function isValidProfile(data) {
+      return data.keys().hasAll([
+        'uid', 'displayName', 'school', 'role', 'cohortGroup',
+        'avgScore', 'bestScore', 'testsCompleted', 'weeklyPoints',
+        'streakDays', 'weakestTopic', 'topicStats', 'createdAt', 'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'uid', 'displayName', 'school', 'role', 'cohortGroup',
+        'avgScore', 'bestScore', 'testsCompleted', 'weeklyPoints',
+        'streakDays', 'weakestTopic', 'topicStats', 'createdAt', 'updatedAt'
+      ]) &&
+      isValidId(data.uid) &&
+      data.displayName is string && data.displayName.size() >= 2 && data.displayName.size() <= 80 &&
+      data.school is string && data.school.size() <= 120 &&
+      data.role is string && data.role.size() <= 20 && data.role in ['teacher', 'methodist'] &&
+      data.cohortGroup is string && data.cohortGroup.size() <= 20 && data.cohortGroup == 'math-25' &&
+      data.avgScore is number && data.avgScore >= 0 && data.avgScore <= 100 &&
+      data.bestScore is number && data.bestScore >= 0 && data.bestScore <= 100 &&
+      data.testsCompleted is number && data.testsCompleted >= 0 && data.testsCompleted <= 10000 &&
+      data.weeklyPoints is number && data.weeklyPoints >= 0 && data.weeklyPoints <= 100000 &&
+      data.streakDays is number && data.streakDays >= 0 && data.streakDays <= 3650 &&
+      data.weakestTopic is string && data.weakestTopic.size() <= 60 &&
+      isValidTopicMap(data.topicStats) &&
+      data.createdAt is timestamp &&
+      data.updatedAt is timestamp;
+    }
+
+    function isValidUserPrivate(data) {
+      return data.keys().hasAll(['uid', 'email', 'createdAt', 'updatedAt']) &&
+      data.keys().hasOnly(['uid', 'email', 'createdAt', 'updatedAt']) &&
+      isValidId(data.uid) &&
+      data.email is string && data.email.size() >= 3 && data.email.size() <= 160 &&
+      data.createdAt is timestamp &&
+      data.updatedAt is timestamp;
+    }
+
+    function isValidCustomTest(data) {
+      return data.keys().hasAll([
+        'title', 'description', 'topic', 'cadence', 'durationMin',
+        'questions', 'authorId', 'cohortGroup', 'createdAt', 'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'title', 'description', 'topic', 'cadence', 'durationMin',
+        'questions', 'authorId', 'cohortGroup', 'createdAt', 'updatedAt'
+      ]) &&
+      data.title is string && data.title.size() >= 3 && data.title.size() <= 120 &&
+      data.description is string && data.description.size() <= 400 &&
+      isValidTopic(data.topic) &&
+      data.cadence is string && data.cadence.size() <= 20 && data.cadence in ['daily', 'weekly', 'full'] &&
+      data.durationMin is number && data.durationMin >= 2 && data.durationMin <= 180 &&
+      data.questions is list && data.questions.size() >= 1 && data.questions.size() <= 30 && data.questions[0] is map &&
+      isValidId(data.authorId) &&
+      data.cohortGroup is string && data.cohortGroup.size() <= 20 && data.cohortGroup == 'math-25' &&
+      data.createdAt is timestamp &&
+      data.updatedAt is timestamp;
+    }
+
+    function isValidAttempt(data) {
+      return data.keys().hasAll([
+        'uid', 'displayName', 'testId', 'testTitle', 'topic', 'cadence',
+        'scorePercent', 'correctCount', 'totalCount', 'durationSec',
+        'dayKey', 'weekKey', 'topicBreakdown', 'cohortGroup', 'createdAt'
+      ]) &&
+      data.keys().hasOnly([
+        'uid', 'displayName', 'testId', 'testTitle', 'topic', 'cadence',
+        'scorePercent', 'correctCount', 'totalCount', 'durationSec',
+        'dayKey', 'weekKey', 'topicBreakdown', 'cohortGroup', 'createdAt'
+      ]) &&
+      isValidId(data.uid) &&
+      data.displayName is string && data.displayName.size() >= 2 && data.displayName.size() <= 80 &&
+      isValidId(data.testId) &&
+      data.testTitle is string && data.testTitle.size() >= 2 && data.testTitle.size() <= 140 &&
+      isValidTopic(data.topic) &&
+      data.cadence is string && data.cadence.size() <= 20 && data.cadence in ['daily', 'weekly', 'full'] &&
+      data.scorePercent is number && data.scorePercent >= 0 && data.scorePercent <= 100 &&
+      data.correctCount is number && data.correctCount >= 0 && data.correctCount <= 100 &&
+      data.totalCount is number && data.totalCount >= 1 && data.totalCount <= 100 &&
+      data.correctCount <= data.totalCount &&
+      data.durationSec is number && data.durationSec >= 0 && data.durationSec <= 14400 &&
+      data.dayKey is string && data.dayKey.size() == 10 && data.dayKey.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$') &&
+      data.weekKey is string && data.weekKey.size() == 8 && data.weekKey.matches('^[0-9]{4}-W[0-9]{2}$') &&
+      isValidTopicMap(data.topicBreakdown) &&
+      data.cohortGroup is string && data.cohortGroup.size() <= 20 && data.cohortGroup == 'math-25' &&
+      data.createdAt is timestamp;
+    }
+
+    function isValidDiscussion(data) {
+      return data.keys().hasAll([
+        'authorId', 'authorName', 'authorRole', 'title', 'body', 'topic',
+        'replyCount', 'isPinned', 'isResolved', 'cohortGroup', 'createdAt', 'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'authorId', 'authorName', 'authorRole', 'title', 'body', 'topic',
+        'replyCount', 'isPinned', 'isResolved', 'cohortGroup', 'createdAt', 'updatedAt'
+      ]) &&
+      isValidId(data.authorId) &&
+      data.authorName is string && data.authorName.size() >= 2 && data.authorName.size() <= 80 &&
+      data.authorRole is string && data.authorRole.size() <= 20 && data.authorRole in ['teacher', 'methodist'] &&
+      data.title is string && data.title.size() >= 4 && data.title.size() <= 140 &&
+      data.body is string && data.body.size() >= 6 && data.body.size() <= 2500 &&
+      isValidDiscussionTopic(data.topic) &&
+      data.replyCount is number && data.replyCount >= 0 && data.replyCount <= 10000 &&
+      data.isPinned is bool &&
+      data.isResolved is bool &&
+      data.cohortGroup is string && data.cohortGroup.size() <= 20 && data.cohortGroup == 'math-25' &&
+      data.createdAt is timestamp &&
+      data.updatedAt is timestamp;
+    }
+
+    function isValidReply(data) {
+      return data.keys().hasAll([
+        'discussionId', 'authorId', 'authorName', 'authorRole',
+        'body', 'isVerifiedSolution', 'createdAt', 'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'discussionId', 'authorId', 'authorName', 'authorRole',
+        'body', 'isVerifiedSolution', 'createdAt', 'updatedAt'
+      ]) &&
+      isValidId(data.discussionId) &&
+      isValidId(data.authorId) &&
+      data.authorName is string && data.authorName.size() >= 2 && data.authorName.size() <= 80 &&
+      data.authorRole is string && data.authorRole.size() <= 20 && data.authorRole in ['teacher', 'methodist'] &&
+      data.body is string && data.body.size() >= 2 && data.body.size() <= 2000 &&
+      data.isVerifiedSolution is bool &&
+      data.createdAt is timestamp &&
+      data.updatedAt is timestamp;
+    }
+
+    function isValidAdminRecord(data) {
+      return data.keys().hasAll(['uid', 'createdAt']) &&
+      data.keys().hasOnly(['uid', 'createdAt']) &&
+      isValidId(data.uid) &&
+      data.createdAt is timestamp;
+    }
+
+    function isValidSeedSentinel(data) {
+      return data.keys().hasAll(['seeded', 'seededBy', 'createdAt']) &&
+      data.keys().hasOnly(['seeded', 'seededBy', 'createdAt']) &&
+      data.seeded is bool &&
+      isValidId(data.seededBy) &&
+      data.createdAt is timestamp;
+    }
+
+    // --- Collection Rules ---
+
+    // 1. Public Cohort Profiles (PII-free)
+    match /profiles/{userId} {
+      allow get: if isSignedIn() && isValidId(userId) && (
+        resource.data.cohortGroup == 'math-25' || isOwner(userId) || isAdmin()
+      );
+      allow list: if isSignedIn() && resource.data.cohortGroup == 'math-25';
+      allow create: if isVerified() &&
+        isValidId(userId) &&
+        isValidProfile(incoming()) &&
+        incoming().uid == userId &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time && (
+          (isOwner(userId) && incoming().role == 'teacher') ||
+          isAdmin()
+        );
+      allow update: if isVerified() &&
+        isValidId(userId) &&
+        isValidProfile(incoming()) &&
+        incoming().uid == existing().uid &&
+        incoming().cohortGroup == existing().cohortGroup &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time && (
+          // Action: Admin update
+          isAdmin() ||
+          // Action: Owner profile edit
+          (isOwner(userId) &&
+            incoming().role == existing().role &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'school', 'updatedAt'])) ||
+          // Action: Owner test score & stats sync
+          (isOwner(userId) &&
+            incoming().role == existing().role &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'avgScore', 'bestScore', 'testsCompleted', 'weeklyPoints',
+              'streakDays', 'weakestTopic', 'topicStats', 'updatedAt'
+            ]))
+        );
+      allow delete: if isAdmin() && isValidId(userId);
+    }
+
+    // 2. Private User PII (Strict Owner / Admin Isolation)
+    match /userPrivate/{userId} {
+      allow get: if isSignedIn() && isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if false;
+      allow create: if isVerified() &&
+        isValidId(userId) &&
+        isValidUserPrivate(incoming()) &&
+        isOwner(userId) &&
+        incoming().uid == request.auth.uid &&
+        incoming().email == request.auth.token.email &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isVerified() &&
+        isValidId(userId) &&
+        isValidUserPrivate(incoming()) &&
+        isOwner(userId) &&
+        incoming().uid == existing().uid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().email == request.auth.token.email &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['email', 'updatedAt']);
+      allow delete: if isAdmin() && isValidId(userId);
+    }
+
+    // 3. Custom Attestation Tests (Authored by Methodist)
+    match /tests/{testId} {
+      allow get: if isSignedIn() && isValidId(testId) && (
+        resource.data.cohortGroup == 'math-25' || isAdmin()
+      );
+      allow list: if isSignedIn() && resource.data.cohortGroup == 'math-25';
+      allow create: if isAdmin() &&
+        isValidId(testId) &&
+        isValidCustomTest(incoming()) &&
+        incoming().authorId == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isAdmin() &&
+        isValidId(testId) &&
+        isValidCustomTest(incoming()) &&
+        incoming().authorId == existing().authorId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'title', 'description', 'topic', 'cadence', 'durationMin', 'questions', 'updatedAt'
+        ]);
+      allow delete: if isAdmin() && isValidId(testId);
+    }
+
+    // 4. Test Attempts (Immutable Progress History)
+    match /attempts/{attemptId} {
+      allow get: if isSignedIn() && isValidId(attemptId) && (
+        resource.data.uid == request.auth.uid || isAdmin()
+      );
+      allow list: if isSignedIn() && (
+        resource.data.uid == request.auth.uid ||
+        (isAdmin() && resource.data.cohortGroup == 'math-25')
+      );
+      allow create: if isVerified() &&
+        isValidId(attemptId) &&
+        isValidAttempt(incoming()) &&
+        incoming().createdAt == request.time && (
+          incoming().uid == request.auth.uid ||
+          isAdmin()
+        );
+      allow update: if false;
+      allow delete: if isAdmin() && isValidId(attemptId);
+    }
+
+    // 5. Peer Discussion Threads
+    match /discussions/{discussionId} {
+      allow get: if isSignedIn() && isValidId(discussionId) && (
+        resource.data.cohortGroup == 'math-25' || isAdmin()
+      );
+      allow list: if isSignedIn() && resource.data.cohortGroup == 'math-25';
+      allow create: if isVerified() &&
+        isValidId(discussionId) &&
+        isValidDiscussion(incoming()) &&
+        incoming().authorId == request.auth.uid &&
+        incoming().replyCount == 0 &&
+        incoming().isResolved == false &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time && (
+          (incoming().isPinned == false && incoming().authorRole == 'teacher') ||
+          isAdmin()
+        );
+      allow update: if isVerified() &&
+        isValidId(discussionId) &&
+        isValidDiscussion(incoming()) &&
+        incoming().authorId == existing().authorId &&
+        incoming().cohortGroup == existing().cohortGroup &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time && (
+          // Action: Admin moderation
+          isAdmin() ||
+          // Action: Author edits title/body/topic (blocked if resolved)
+          (existing().authorId == request.auth.uid &&
+            existing().isResolved == false &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['title', 'body', 'topic', 'updatedAt'])) ||
+          // Action: Author marks resolved (one-way terminal transition)
+          (existing().authorId == request.auth.uid &&
+            existing().isResolved == false &&
+            incoming().isResolved == true &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['isResolved', 'updatedAt'])) ||
+          // Action: Atomic reply count increment by cohort member
+          (existing().cohortGroup == 'math-25' &&
+            incoming().replyCount == existing().replyCount + 1 &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['replyCount', 'updatedAt']))
+        );
+      allow delete: if isVerified() && isValidId(discussionId) && (
+        isAdmin() || existing().authorId == request.auth.uid
+      );
+
+      // 5b. Discussion Replies (Master Gate + Atomicity Guarantee)
+      match /replies/{replyId} {
+        allow get: if isSignedIn() &&
+          isValidId(discussionId) &&
+          isValidId(replyId) &&
+          get(/databases/$(database)/documents/discussions/$(discussionId)).data.cohortGroup == 'math-25';
+        allow list: if isSignedIn() &&
+          isValidId(discussionId) &&
+          get(/databases/$(database)/documents/discussions/$(discussionId)).data.cohortGroup == 'math-25';
+        allow create: if isVerified() &&
+          isValidId(discussionId) &&
+          isValidId(replyId) &&
+          isValidReply(incoming()) &&
+          incoming().discussionId == discussionId &&
+          incoming().authorId == request.auth.uid &&
+          incoming().createdAt == request.time &&
+          incoming().updatedAt == request.time &&
+          (incoming().isVerifiedSolution == false || isAdmin()) &&
+          (incoming().authorRole == 'teacher' || isAdmin()) &&
+          get(/databases/$(database)/documents/discussions/$(discussionId)).data.cohortGroup == 'math-25' &&
+          getAfter(/databases/$(database)/documents/discussions/$(discussionId)).data.replyCount ==
+            get(/databases/$(database)/documents/discussions/$(discussionId)).data.replyCount + 1;
+        allow update: if isVerified() &&
+          isValidId(discussionId) &&
+          isValidId(replyId) &&
+          isValidReply(incoming()) &&
+          incoming().discussionId == existing().discussionId &&
+          incoming().authorId == existing().authorId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time &&
+          get(/databases/$(database)/documents/discussions/$(discussionId)).data.cohortGroup == 'math-25' && (
+            // Action: Admin verifies solution or moderates
+            isAdmin() ||
+            // Action: Author edits reply text
+            (existing().authorId == request.auth.uid &&
+              incoming().isVerifiedSolution == existing().isVerifiedSolution &&
+              incoming().diff(existing()).affectedKeys().hasOnly(['body', 'updatedAt']))
+          );
+        allow delete: if isVerified() &&
+          isValidId(discussionId) &&
+          isValidId(replyId) &&
+          get(/databases/$(database)/documents/discussions/$(discussionId)).data.cohortGroup == 'math-25' && (
+            isAdmin() || existing().authorId == request.auth.uid
+          );
+      }
+    }
+
+    // 6. Admins Lookup Table
+    match /admins/{userId} {
+      allow get: if isSignedIn() && isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if false;
+      allow create: if isAdmin() &&
+        isValidId(userId) &&
+        isValidAdminRecord(incoming()) &&
+        incoming().uid == userId &&
+        incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isAdmin() && isValidId(userId);
+    }
+
+    // 7. Starter Seed Sentinel (Methodist Only)
+    match /meta/{metaId} {
+      allow get: if isAdmin() && isValidId(metaId);
+      allow list: if false;
+      allow create: if isAdmin() &&
+        isValidId(metaId) &&
+        isValidSeedSentinel(incoming()) &&
+        incoming().seededBy == request.auth.uid &&
+        incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isAdmin() && isValidId(metaId);
+    }
+  }
+}
