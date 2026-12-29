@@ -34,6 +34,12 @@ import type {
 } from '../types';
 import { computeWeakestTopic, getDayKey, getWeekKey, mergeTopicStats } from '../utils/dateUtils';
 import { MATH_QUESTION_BANK } from '../data/mathQuestionBank';
+import {
+  DIAGNOSTIC_TEST_ID,
+  toTopicBreakdown,
+  totals,
+  type SectionResults,
+} from '../attestation/diagnostic';
 import { correctTerms } from '../utils/terminology';
 
 function makeSafeId(prefix: string): string {
@@ -200,6 +206,50 @@ export async function submitTestAttempt(params: {
     };
   } catch (error) {
     handleFirestoreError(error, OperationType.WRITE, `attempts/${attemptId}`);
+  }
+}
+
+/**
+ * Saves a diagnostic result as an attempt only: it shows where to start, so it does not
+ * change the teacher's average, rating points or place in the ranking.
+ */
+export async function saveDiagnosticAttempt(params: {
+  profile: TeacherProfile;
+  attemptId: string;
+  title: string;
+  sections: SectionResults;
+  durationSec: number;
+  finishedAt: number;
+}): Promise<void> {
+  const { profile, attemptId, sections } = params;
+  const { correct, total } = totals(sections);
+  const finished = new Date(params.finishedAt);
+  const ref = doc(db, 'attempts', attemptId);
+  try {
+    await setDoc(ref, {
+      uid: profile.uid,
+      displayName: profile.displayName.slice(0, 80),
+      testId: DIAGNOSTIC_TEST_ID,
+      testTitle: params.title.slice(0, 140),
+      topic: 'all',
+      cadence: 'full',
+      scorePercent: Math.round((correct / Math.max(1, total)) * 100),
+      correctCount: correct,
+      totalCount: total,
+      durationSec: params.durationSec,
+      dayKey: getDayKey(finished),
+      weekKey: getWeekKey(finished),
+      topicBreakdown: toTopicBreakdown(sections),
+      cohortGroup: COHORT_GROUP,
+      createdAt: serverTimestamp(),
+    });
+  } catch (error) {
+    // Attempts cannot be overwritten, so a retry after a lost reply is refused: it is saved.
+    const alreadySaved = await getDoc(ref).then(
+      (snap) => snap.exists(),
+      () => false
+    );
+    if (!alreadySaved) handleFirestoreError(error, OperationType.CREATE, `attempts/${attemptId}`);
   }
 }
 

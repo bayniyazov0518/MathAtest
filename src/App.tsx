@@ -384,11 +384,10 @@ function KAAAtestWorkspace({
         <TestsView
           profile={profile}
           tests={allTests}
+          attempts={attempts}
           activeTest={resolvedActiveTest}
           onSelectTest={setActiveTest}
-          onAttemptSaved={async () => {
-            await reloadAttempts();
-          }}
+          onAttemptSaved={reloadAttempts}
           onAskInDiscussion={handleAskInDiscussion}
         />
       )}

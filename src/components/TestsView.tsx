@@ -23,6 +23,7 @@ import type {
 } from '../types';
 import { ALL_TOPICS } from '../data/mathQuestionBank';
 import { useLanguage } from '../i18n/LanguageContext';
+import { DiagnosticCard, DiagnosticView } from './DiagnosticView';
 import { MathText } from './MathText';
 import { formatDuration, getReadinessStatus } from '../utils/dateUtils';
 import { submitTestAttempt } from '../services/firestoreService';
@@ -30,9 +31,10 @@ import { submitTestAttempt } from '../services/firestoreService';
 interface TestsViewProps {
   profile: TeacherProfile;
   tests: CustomTest[];
+  attempts: TestAttempt[];
   activeTest: CustomTest | null;
   onSelectTest: (test: CustomTest | null) => void;
-  onAttemptSaved: (attempt: TestAttempt) => Promise<void>;
+  onAttemptSaved: () => Promise<void>;
   onAskInDiscussion: (topic: DiscussionTopic, title: string, body: string) => void;
 }
 
@@ -41,6 +43,7 @@ const OPTION_LETTERS = ['A', 'B', 'C', 'D'];
 export function TestsView({
   profile,
   tests,
+  attempts,
   activeTest,
   onSelectTest,
   onAttemptSaved,
@@ -49,6 +52,8 @@ export function TestsView({
   const { t } = useLanguage();
   const [cadenceFilter, setCadenceFilter] = useState<'all' | TestCadence>('all');
   const [topicFilter, setTopicFilter] = useState<TestTopicFilter>('all');
+
+  const [diagnostic, setDiagnostic] = useState<{ restart: boolean } | null>(null);
 
   const [currentIdx, setCurrentIdx] = useState(0);
   const [answers, setAnswers] = useState<Record<number, number>>({});
@@ -68,6 +73,7 @@ export function TestsView({
 
   useEffect(() => {
     if (activeTest) {
+      setDiagnostic(null);
       setCurrentIdx(0);
       setAnswers({});
       setFlagged({});
@@ -94,6 +100,11 @@ export function TestsView({
     });
   }, [tests, cadenceFilter, topicFilter]);
 
+  const practiceTopics = useMemo(
+    () => new Set(tests.map((item) => item.topic).filter((topic) => topic !== 'all')),
+    [tests]
+  );
+
   const handleSubmitTest = async () => {
     if (!activeTest || submitting) return;
     setSubmitting(true);
@@ -114,7 +125,7 @@ export function TestsView({
       const durationSec = Math.max(1, Math.round((Date.now() - startedAtMs) / 1000));
       const scorePercent = Math.round((correctCount / Math.max(1, totalCount)) * 100);
 
-      const savedAttempt = await submitTestAttempt({
+      await submitTestAttempt({
         profile,
         test: activeTest,
         correctCount,
@@ -132,7 +143,7 @@ export function TestsView({
         answers: { ...answers },
         test: activeTest,
       });
-      await onAttemptSaved(savedAttempt);
+      await onAttemptSaved();
     } finally {
       setSubmitting(false);
     }
@@ -521,6 +532,25 @@ export function TestsView({
     );
   }
 
+  // --- DIAGNOSTIC TEST ---
+  if (diagnostic) {
+    return (
+      <DiagnosticView
+        profile={profile}
+        restart={diagnostic.restart}
+        practiceTopics={practiceTopics}
+        onClose={() => setDiagnostic(null)}
+        onSaved={onAttemptSaved}
+        onPractice={(topic) => {
+          setCadenceFilter('all');
+          setTopicFilter(topic);
+          setDiagnostic(null);
+        }}
+        onAskInDiscussion={onAskInDiscussion}
+      />
+    );
+  }
+
   // --- TEST CATALOG ---
   return (
     <div className="space-y-6">
@@ -528,6 +558,12 @@ export function TestsView({
         <h1 className="text-[1.68rem] leading-tight font-extrabold text-heading tracking-tight">{t.tests.title}</h1>
         <p className="text-sm text-secondary mt-1">{t.tests.subtitle}</p>
       </div>
+
+      <DiagnosticCard
+        uid={profile.uid}
+        attempts={attempts}
+        onOpen={(restart) => setDiagnostic({ restart })}
+      />
 
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="inline-flex flex-wrap items-center gap-1 p-[3px] bg-subtle border border-line rounded-[10px] self-start">
