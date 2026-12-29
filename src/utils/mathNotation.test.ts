@@ -74,3 +74,11 @@ test('every formula in the question banks is recognised and typesets', () => {
     }
   }
 });
+
+test('the spacing rule for formulas names a class that KaTeX still uses', () => {
+  // KaTeX 0.19 renamed "base" to "katex-base", which silently switched the spacing off.
+  const css = readFileSync(join(import.meta.dirname, '../index.css'), 'utf8');
+  const name = /\.katex \.([\w-]+):has\(\.mfrac\)/.exec(css)?.[1];
+  assert.ok(name);
+  assert.ok(katex.renderToString('\\dfrac{a}{2}').includes(`class="${name}"`));
+});
