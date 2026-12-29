@@ -34,12 +34,14 @@ import type {
 import { getBuiltInTests } from './data/mathQuestionBank';
 import {
   checkSeedStatus,
+  correctStarterDiscussion,
   ensureUserProfile,
   fetchUserAttempts,
   isMethodistEmail,
   seedStarterCohortData,
   updateOwnProfileDetails,
 } from './services/firestoreService';
+import { correctQuestionTerms } from './utils/terminology';
 import { LanguageProvider, useLanguage } from './i18n/LanguageContext';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { AppShell } from './components/AppShell';
@@ -158,6 +160,7 @@ function KAAAtestWorkspace({
     }
     checkSeedStatus().then((alreadySeeded) => {
       setCanSeedDemo(!alreadySeeded);
+      if (alreadySeeded) correctStarterDiscussion();
     });
   }, [authReady, uid, isMethodist]);
 
@@ -189,10 +192,10 @@ function KAAAtestWorkspace({
     const unsubTests = onSnapshot(
       testsQuery,
       (snap) => {
-        const list = snap.docs.map((d) => ({
-          id: d.id,
-          ...(d.data() as Omit<CustomTest, 'id'>),
-        }));
+        const list = snap.docs.map((d) => {
+          const data = d.data() as Omit<CustomTest, 'id'>;
+          return { id: d.id, ...data, questions: data.questions.map(correctQuestionTerms) };
+        });
         list.sort((a, b) => (b.createdAt?.toMillis?.() ?? 0) - (a.createdAt?.toMillis?.() ?? 0));
         setCustomTests(list);
       },

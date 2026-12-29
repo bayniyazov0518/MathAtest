@@ -34,6 +34,7 @@ import type {
 } from '../types';
 import { computeWeakestTopic, getDayKey, getWeekKey, mergeTopicStats } from '../utils/dateUtils';
 import { MATH_QUESTION_BANK } from '../data/mathQuestionBank';
+import { correctTerms } from '../utils/terminology';
 
 function makeSafeId(prefix: string): string {
   const rand = Math.random().toString(36).slice(2, 10);
@@ -569,7 +570,7 @@ export async function seedStarterCohortData(adminProfile: TeacherProfile): Promi
       authorId: adminProfile.uid,
       authorName: adminProfile.displayName.slice(0, 80),
       authorRole: 'methodist',
-      title: 'Logarifmlik teńlemelerde anıqlanıw tarawın (ODZ) qáte jibermey tekseriw usılı',
+      title: 'Logarifmlik teńlemelerde anıqlanıw oblastın (ODZ) qáte jibermey tekseriw usılı',
       body: 'Húrmetli muǵallimler! Dáslepki sınaqlarda kópshiligi log₂(x − 3) + log₂(x − 5) = 3 sıyaqlı teńlemelerde artıqsha korendi (x = 1) taslap ketiwdi umıtıp atır. Keliń, oqıwshılarǵa hám ózimizge qolaylı bolǵan tekseriw algoritmin birgelikte talqılayıq.',
       topic: 'algebra',
       replyCount: 0,
@@ -598,5 +599,23 @@ export async function seedStarterCohortData(adminProfile: TeacherProfile): Promi
     await batch.commit();
   } catch (error) {
     handleFirestoreError(error, OperationType.WRITE, 'meta/starter_seed_v1');
+  }
+}
+
+/**
+ * The starter forum post was saved with terms that have since been corrected.
+ * Rewrites them once; does nothing when the post is missing or already correct.
+ */
+export async function correctStarterDiscussion(): Promise<void> {
+  const ref = doc(db, 'discussions', 'disc_starter_log');
+  try {
+    const snap = await getDoc(ref);
+    if (!snap.exists()) return;
+    const { title, body } = snap.data() as { title: string; body: string };
+    const next = { title: correctTerms(title), body: correctTerms(body) };
+    if (next.title === title && next.body === body) return;
+    await updateDoc(ref, { ...next, updatedAt: serverTimestamp() });
+  } catch (error) {
+    console.warn('Starter post terms were not updated', error);
   }
 }
