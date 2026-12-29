@@ -67,7 +67,8 @@ export interface OrderingQuestion extends QuestionBase {
 
 export type BankQuestion = SingleChoiceQuestion | MatchingQuestion | OrderingQuestion;
 
-export type BankUse = 'diagnostic' | 'practice';
+/** `tests`: ready questions the methodist picks from when making a test. */
+export type BankUse = 'diagnostic' | 'practice' | 'tests';
 
 export interface QuestionBank {
   id: string;
@@ -151,7 +152,7 @@ export function validateBanks(banks: QuestionBank[]): string[] {
     if (bank.spec !== SPEC_2026.id) problems.push(`${bank.id}: unknown spec ${bank.spec}`);
     if (!['draft', 'approved'].includes(bank.status)) problems.push(`${bank.id}: bad status`);
 
-    if (!['diagnostic', 'practice'].includes(bankUse(bank))) problems.push(`${bank.id}: bad use`);
+    if (!['diagnostic', 'practice', 'tests'].includes(bankUse(bank))) problems.push(`${bank.id}: bad use`);
 
     for (const q of bank.questions) {
       const report = (message: string) => problems.push(`${bank.id}/${q.id}: ${message}`);

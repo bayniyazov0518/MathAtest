@@ -1,4 +1,5 @@
 import type { Timestamp } from 'firebase/firestore';
+import type { Figure } from './attestation/figure';
 import type { SectionId } from './attestation/spec2026';
 
 export type MathTopic =
@@ -54,6 +55,8 @@ export interface MathQuestion {
   options: [string, string, string, string];
   correctIndex: number;
   explanation: string;
+  /** The drawing of the statement. Left out, never undefined: Firestore refuses undefined. */
+  figure?: Figure;
 }
 
 export interface CustomTest {

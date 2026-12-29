@@ -28,7 +28,7 @@ import { loadStarterBank } from '../attestation/loadBanks';
 import { DiagnosticCard, DiagnosticView } from './DiagnosticView';
 import { PracticeCard, PracticeView } from './PracticeView';
 import { MathText } from './MathText';
-import { SolutionSteps } from './SolutionSteps';
+import { SolutionSteps, TestFigure } from './SolutionSteps';
 import { formatDuration, getReadinessStatus } from '../utils/dateUtils';
 import { isGuest } from '../utils/guest';
 import { submitTestAttempt } from '../services/firestoreService';
@@ -322,7 +322,7 @@ export function TestsView({
                             `${t.topicsShort[q.topic]}: ${t.tests.discussionTopicSuffix}`,
                             t.tests.discussionBodyTemplate(
                               result.test.title,
-                              q.prompt,
+                              q.figure ? `${q.prompt} (${localize(q.figure.alt, lang)})` : q.prompt,
                               q.options[q.correctIndex]
                             )
                           )
@@ -339,6 +339,7 @@ export function TestsView({
                 <p className="text-sm font-medium text-heading mb-4 leading-relaxed">
                   <MathText>{q.prompt}</MathText>
                 </p>
+                <TestFigure figure={q.figure} />
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-4">
                   {q.options.map((opt, oIdx) => {
@@ -480,6 +481,7 @@ export function TestsView({
             <h2 className="text-lg font-extrabold text-heading leading-relaxed mb-6">
               <MathText>{q.prompt}</MathText>
             </h2>
+            <TestFigure figure={q.figure} />
 
             <div className="space-y-3">
               {q.options.map((opt, oIdx) => {

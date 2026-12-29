@@ -1009,6 +1009,11 @@ const SPEC_PLACE: Record<string, [SectionId, CognitiveLevel]> = {
   'met-6': ['method', 'know'],
 };
 
+/** The specification section of one of these questions. */
+export function starterSection(id: string): SectionId {
+  return SPEC_PLACE[id][0];
+}
+
 /** The same questions as a practice bank, for the step-by-step tasks. */
 export function getStarterPracticeBank(): QuestionBank {
   const perLang = (pick: (text: LocalizedQuestionText) => string, q: TrilingualQuestion): Localized => ({

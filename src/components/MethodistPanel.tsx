@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Check, Plus, Trash2 } from 'lucide-react';
 import type {
   CustomTest,
@@ -8,10 +8,15 @@ import type {
   TestCadence,
   TestTopicFilter,
 } from '../types';
-import { ALL_TOPICS, getMathQuestionBank } from '../data/mathQuestionBank';
+import type { QuestionBank } from '../attestation/bank';
+import { loadBanks } from '../attestation/loadBanks';
+import { SECTION_IDS, type SectionId } from '../attestation/spec2026';
+import { pickableQuestions } from '../attestation/testBank';
+import { ALL_TOPICS, getMathQuestionBank, starterSection } from '../data/mathQuestionBank';
 import { createCustomTest, deleteCustomTest } from '../services/firestoreService';
 import { useLanguage } from '../i18n/LanguageContext';
 import { MathPreview, MathText } from './MathText';
+import { TestFigure } from './SolutionSteps';
 
 interface MethodistPanelProps {
   profile: TeacherProfile;
@@ -25,7 +30,23 @@ export function MethodistPanel({
   customTests,
 }: MethodistPanelProps) {
   const { lang, t } = useLanguage();
-  const bank = useMemo(() => getMathQuestionBank(lang), [lang]);
+  const [testBanks, setTestBanks] = useState<QuestionBank[]>([]);
+  const [bankFailed, setBankFailed] = useState(false);
+  useEffect(() => {
+    loadBanks('tests').then(setTestBanks, () => setBankFailed(true));
+  }, []);
+  const bank = useMemo(() => {
+    const items = [
+      ...getMathQuestionBank(lang).map((question) => ({ section: starterSection(question.id), question })),
+      ...pickableQuestions(testBanks, lang),
+    ];
+    return SECTION_IDS.flatMap((section) => items.filter((item) => item.section === section));
+  }, [lang, testBanks]);
+  const [bankSection, setBankSection] = useState<SectionId | 'all'>('all');
+  const bankSections = SECTION_IDS.map((id) => ({
+    id,
+    count: bank.filter((item) => item.section === id).length,
+  })).filter((item) => item.count > 0);
 
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
@@ -93,7 +114,9 @@ export function MethodistPanel({
     setErrorMsg(null);
     setStatusMsg(null);
 
-    const bankSelected = bank.filter((q) => selectedBankIds.includes(q.id));
+    const bankSelected = bank
+      .filter((item) => selectedBankIds.includes(item.question.id))
+      .map((item) => item.question);
     const allQuestions = [...customQuestions, ...bankSelected].slice(0, 30);
 
     if (title.trim().length < 3) {
@@ -334,8 +357,27 @@ export function MethodistPanel({
               {t.methodist.totalQCount(customQuestions.length + selectedBankIds.length)}
             </span>
           </div>
-          <div className="max-h-60 overflow-y-auto border border-line rounded-lg divide-y divide-line">
-            {bank.map((q) => {
+          <div className="flex flex-wrap gap-2 mb-3">
+            {[{ id: 'all' as const, count: bank.length }, ...bankSections].map(({ id, count }) => (
+              <button
+                key={id}
+                type="button"
+                aria-pressed={bankSection === id}
+                onClick={() => setBankSection(id)}
+                className={`px-3 py-1.5 text-xs font-semibold rounded-lg border transition-colors ${
+                  bankSection === id
+                    ? 'bg-accent border-accent text-white'
+                    : 'bg-surface border-line-strong text-secondary hover:bg-page'
+                }`}
+              >
+                {id === 'all' ? t.discussions.allFilter : t.diagnostic.sections[id]}{' '}
+                <span className="tabular-nums opacity-80">{count}</span>
+              </button>
+            ))}
+          </div>
+          {bankFailed && <p className="text-xs text-bad mb-3">{t.methodist.bankLoadError}</p>}
+          <div className="max-h-96 overflow-y-auto border border-line rounded-lg divide-y divide-line">
+            {bank.filter((item) => bankSection === 'all' || item.section === bankSection).map(({ section, question: q }) => {
               const checked = selectedBankIds.includes(q.id);
               return (
                 <button
@@ -356,10 +398,17 @@ export function MethodistPanel({
                     {checked && <Check className="w-3 h-3" />}
                   </span>
                   <div className="min-w-0">
-                    <span className="text-[11px] font-medium text-muted mr-2">
-                      {t.topicsShort[q.topic]}
-                    </span>
+                    {bankSection === 'all' && (
+                      <span className="text-[11px] font-medium text-muted mr-2">
+                        {t.diagnostic.sections[section]}
+                      </span>
+                    )}
                     <span className="text-xs text-heading"><MathText>{q.prompt}</MathText></span>
+                    {q.figure && (
+                      <div className="mt-3 max-w-56">
+                        <TestFigure figure={q.figure} />
+                      </div>
+                    )}
                   </div>
                 </button>
               );
