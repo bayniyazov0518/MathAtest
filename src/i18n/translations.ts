@@ -245,6 +245,7 @@ export interface TranslationDictionary {
     categoryLabel: string;
     bodyLabel: string;
     bodyPlaceholder: string;
+    formulaPreview: string;
     validationError: string;
     cancelBtn: string;
     publishingBtn: string;
@@ -665,6 +666,7 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationDictionary> = {
       categoryLabel: 'Bólim',
       bodyLabel: 'Másele shárti yamasa pikir',
       bodyPlaceholder: 'Esaptıń shártin, ózińizdiń sheshim urınısıńızdı yamasa sorawıńızdı jazıń...',
+      formulaPreview: 'Formulalar usılay kórinedi:',
       validationError: 'Tema keminde 4 hárip, tekst keminde 6 hárip bolıwı kerek.',
       cancelBtn: 'Biykar etiw',
       publishingBtn: 'Járiyalanbaqta...',
@@ -1084,6 +1086,7 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationDictionary> = {
       categoryLabel: 'Bo‘lim',
       bodyLabel: 'Masala sharti yoki fikr',
       bodyPlaceholder: 'Masalaning shartini, o‘z yechim urinishingizni yoki savolingizni yozing...',
+      formulaPreview: 'Formulalar shunday ko‘rinadi:',
       validationError: 'Mavzu kamida 4 ta harf, matn kamida 6 ta harf bo‘lishi kerak.',
       cancelBtn: 'Bekor qilish',
       publishingBtn: 'Joylanmoqda...',
@@ -1503,6 +1506,7 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationDictionary> = {
       categoryLabel: 'Раздел',
       bodyLabel: 'Условие задачи или комментарий',
       bodyPlaceholder: 'Опишите условие задачи, вашу попытку решения или вопрос коллегам...',
+      formulaPreview: 'Формулы будут выглядеть так:',
       validationError: 'Заголовок должен содержать минимум 4 символа, текст — минимум 6.',
       cancelBtn: 'Отмена',
       publishingBtn: 'Публикация...',
