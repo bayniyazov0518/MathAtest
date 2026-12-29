@@ -13,6 +13,13 @@ export async function loadBanks(use: BankUse): Promise<QuestionBank[]> {
   return banks.filter((bank) => bankUse(bank) === use);
 }
 
+const testFiles = import.meta.glob<QuestionBank>('./banks/test-bazasi-*.json', { import: 'default' });
+
+/** The banks of the methodist's picker, without loading the others: every teacher needs them. */
+export function loadTestBanks(): Promise<QuestionBank[]> {
+  return Promise.all(Object.values(testFiles).map((load) => load()));
+}
+
 /** The first 35 questions as a bank. Their worked solutions are a separate file, also loaded on demand. */
 export async function loadStarterBank(): Promise<QuestionBank> {
   const { default: solutions } = await import('../data/starterSolutions.json');

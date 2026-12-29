@@ -9,7 +9,7 @@ import type {
   TestTopicFilter,
 } from '../types';
 import type { QuestionBank } from '../attestation/bank';
-import { loadBanks } from '../attestation/loadBanks';
+import { loadTestBanks } from '../attestation/loadBanks';
 import { SECTION_IDS, type SectionId } from '../attestation/spec2026';
 import { pickableQuestions } from '../attestation/testBank';
 import { ALL_TOPICS, getMathQuestionBank, starterSection } from '../data/mathQuestionBank';
@@ -33,7 +33,7 @@ export function MethodistPanel({
   const [testBanks, setTestBanks] = useState<QuestionBank[]>([]);
   const [bankFailed, setBankFailed] = useState(false);
   useEffect(() => {
-    loadBanks('tests').then(setTestBanks, () => setBankFailed(true));
+    loadTestBanks().then(setTestBanks, () => setBankFailed(true));
   }, []);
   const bank = useMemo(() => {
     const items = [

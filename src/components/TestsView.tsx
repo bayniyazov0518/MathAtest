@@ -37,6 +37,7 @@ interface TestsViewProps {
   profile: TeacherProfile;
   tests: CustomTest[];
   attempts: TestAttempt[];
+  /** The test as it was chosen; choosing one, even the same again, starts it from the beginning. */
   activeTest: CustomTest | null;
   onSelectTest: (test: CustomTest | null) => void;
   onAttemptSaved: () => Promise<void>;
@@ -50,13 +51,16 @@ export function TestsView({
   profile,
   tests,
   attempts,
-  activeTest,
+  activeTest: chosenTest,
   onSelectTest,
   onAttemptSaved,
   onAskInDiscussion,
 }: TestsViewProps) {
   const { t, lang } = useLanguage();
   const guest = isGuest(profile.uid);
+  // The current version from the list, so a change of language reaches a test under way.
+  const current = (test: CustomTest) => tests.find((item) => item.id === test.id) ?? test;
+  const activeTest = chosenTest && current(chosenTest);
   const [cadenceFilter, setCadenceFilter] = useState<'all' | TestCadence>('all');
   const [topicFilter, setTopicFilter] = useState<TestTopicFilter>('all');
 
@@ -87,17 +91,17 @@ export function TestsView({
   }, [result]);
 
   useEffect(() => {
-    if (activeTest) {
+    if (chosenTest) {
       setDiagnostic(null);
       setPractice(false);
       setCurrentIdx(0);
       setAnswers({});
       setFlagged({});
-      setSecondsLeft(activeTest.durationMin * 60);
+      setSecondsLeft(chosenTest.durationMin * 60);
       setStartedAtMs(Date.now());
       setResult(null);
     }
-  }, [activeTest]);
+  }, [chosenTest]);
 
   useEffect(() => {
     if (!activeTest || result) return;
@@ -162,13 +166,14 @@ export function TestsView({
 
   // --- POST-TEST REVIEW ---
   if (result) {
+    const resultTest = current(result.test);
     const status = getReadinessStatus(result.scorePercent, t.readiness);
     return (
       <div className="space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <p className="text-xs text-muted">
-              {t.tests.reviewCompleted} · {result.test.title}
+              {t.tests.reviewCompleted} · {resultTest.title}
             </p>
             <h1 className="text-2xl font-extrabold text-heading mt-1">{t.tests.reviewTitle}</h1>
             {guest && <p className="text-sm text-secondary mt-1">{t.guest.notSaved}</p>}
@@ -177,7 +182,7 @@ export function TestsView({
             <button
               type="button"
               onClick={() => {
-                const retryTest = result.test;
+                const retryTest = resultTest;
                 setResult(null);
                 onSelectTest({ ...retryTest });
               }}
@@ -234,7 +239,7 @@ export function TestsView({
               {formatDuration(result.durationSec)}
             </p>
             <p className="text-xs text-muted mt-1.5">
-              {t.tests.timeLimitPrefix} {result.test.durationMin} {t.dashboard.minUnit}
+              {t.tests.timeLimitPrefix} {resultTest.durationMin} {t.dashboard.minUnit}
             </p>
           </div>
 
@@ -245,7 +250,7 @@ export function TestsView({
                 +
                 {Math.round(
                   result.scorePercent *
-                    (result.test.cadence === 'full' ? 2 : result.test.cadence === 'weekly' ? 1.5 : 1)
+                    (resultTest.cadence === 'full' ? 2 : resultTest.cadence === 'weekly' ? 1.5 : 1)
                 )}
               </p>
               <p className="text-xs text-muted mt-1.5">{t.tests.ratingAddedDesc}</p>
@@ -287,10 +292,10 @@ export function TestsView({
 
         <div className="space-y-4">
           <h2 className="text-base font-extrabold text-heading">
-            {t.tests.questionsSolutionsTitle} ({result.test.questions.length})
+            {t.tests.questionsSolutionsTitle} ({resultTest.questions.length})
           </h2>
 
-          {result.test.questions.map((q, idx) => {
+          {resultTest.questions.map((q, idx) => {
             const chosen = result.answers[idx];
             const isCorrect = chosen === q.correctIndex;
             // A saved test keeps its own copy of a question, which may since have been edited.
@@ -321,7 +326,7 @@ export function TestsView({
                             q.topic,
                             `${t.topicsShort[q.topic]}: ${t.tests.discussionTopicSuffix}`,
                             t.tests.discussionBodyTemplate(
-                              result.test.title,
+                              resultTest.title,
                               q.figure ? `${q.prompt} (${localize(q.figure.alt, lang)})` : q.prompt,
                               q.options[q.correctIndex]
                             )
