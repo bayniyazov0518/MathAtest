@@ -243,7 +243,7 @@
       "figures": {
         "main": {
           "alt": {
-            "kaa": "ABC tik múyeshli úshmúyeshligi: ∠C = 90°, ∠A = 30°, AB = 14 sm.",
+            "kaa": "ABC tuwrı múyeshli úshmúyeshligi: ∠C = 90°, ∠A = 30°, AB = 14 sm.",
             "uz": "ABC to‘g‘ri burchakli uchburchak: ∠C = 90°, ∠A = 30°, AB = 14 sm.",
             "ru": "Прямоугольный треугольник ABC: ∠C = 90°, ∠A = 30°, AB = 14 см."
           },
@@ -324,7 +324,7 @@
             "ru": "Рассматриваем катет, лежащий против угла 30°."
           },
           "reason": {
-            "kaa": "Tik múyeshli úshmúyeshlikte 30° lı múyeshke qarsı jatqan katet gipotenuzanıń yarımına teń.",
+            "kaa": "Tuwrı múyeshli úshmúyeshlikte 30° lı múyeshke qarsı jatqan katet gipotenuzanıń yarımına teń.",
             "uz": "To‘g‘ri burchakli uchburchakda 30° li burchak qarshisidagi katet gipotenuzaning yarmiga teng.",
             "ru": "В прямоугольном треугольнике катет, лежащий против угла 30°, равен половине гипотенузы."
           },
@@ -417,7 +417,7 @@
       "level": "apply",
       "difficulty": "hard",
       "prompt": {
-        "kaa": "Tik múyeshli ABC úshmúyeshligine ishley sızılǵan sheńber AB gipotenuzasına K noqatında tiyedi. AK = 5 sm, KB = 12 sm. Úshmúyeshliktiń maydanın tabıń.",
+        "kaa": "Tuwrı múyeshli ABC úshmúyeshligine ishley sızılǵan sheńber AB gipotenuzasına K noqatında tiyedi. AK = 5 sm, KB = 12 sm. Úshmúyeshliktiń maydanın tabıń.",
         "uz": "To‘g‘ri burchakli ABC uchburchakka ichki chizilgan aylana AB gipotenuzaga K nuqtada urinadi. AK = 5 sm, KB = 12 sm. Uchburchakning yuzini toping.",
         "ru": "Окружность, вписанная в прямоугольный треугольник ABC, касается гипотенузы AB в точке K. AK = 5 см, KB = 12 см. Найдите площадь треугольника."
       },
@@ -447,7 +447,7 @@
       "figures": {
         "main": {
           "alt": {
-            "kaa": "ABC tik múyeshli úshmúyeshligi, C — tuwrı múyesh. Ishley sızılǵan sheńber AB ǵa K noqatında tiyedi, AK = 5 sm, KB = 12 sm.",
+            "kaa": "ABC tuwrı múyeshli úshmúyeshligi, C — tuwrı múyesh. Ishley sızılǵan sheńber AB ǵa K noqatında tiyedi, AK = 5 sm, KB = 12 sm.",
             "uz": "ABC to‘g‘ri burchakli uchburchak, C — to‘g‘ri burchak. Ichki chizilgan aylana AB ga K nuqtada urinadi, AK = 5 sm, KB = 12 sm.",
             "ru": "Прямоугольный треугольник ABC с прямым углом C. Вписанная окружность касается AB в точке K, AK = 5 см, KB = 12 см."
           },
@@ -654,7 +654,7 @@
             "ru": "Вычисляем площадь."
           },
           "reason": {
-            "kaa": "Tik múyeshli úshmúyeshliktiń maydanı katetleri kóbeymesiniń yarımına teń. Bul jerde ol AK · KB ǵa da teń: 5 · 12 = 60.",
+            "kaa": "Tuwrı múyeshli úshmúyeshliktiń maydanı katetleri kóbeymesiniń yarımına teń. Bul jerde ol AK · KB ǵa da teń: 5 · 12 = 60.",
             "uz": "To‘g‘ri burchakli uchburchakning yuzi katetlari ko‘paytmasining yarmiga teng. Bu yerda u AK · KB ga ham teng: 5 · 12 = 60.",
             "ru": "Площадь прямоугольного треугольника равна половине произведения катетов. Здесь она равна и AK · KB: 5 · 12 = 60."
           },
@@ -856,7 +856,7 @@
             "ru": "Определяем вид четырёхугольника."
           },
           "reason": {
-            "kaa": "Urınıw noqatına ótkerilgen radius urınbaǵa perpendikulyar. Demek, O₁A ∥ O₂B hám O₁ABO₂ — tik múyeshli trapeciya.",
+            "kaa": "Urınıw noqatına ótkerilgen radius urınbaǵa perpendikulyar. Demek, O₁A ∥ O₂B hám O₁ABO₂ — tuwrı múyeshli trapeciya.",
             "uz": "Urinish nuqtasiga o‘tkazilgan radius urinmaga perpendikulyar. Demak, O₁A ∥ O₂B va O₁ABO₂ — to‘g‘ri burchakli trapetsiya.",
             "ru": "Радиус, проведённый в точку касания, перпендикулярен касательной. Значит, O₁A ∥ O₂B и O₁ABO₂ — прямоугольная трапеция."
           },

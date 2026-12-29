@@ -2160,7 +2160,7 @@
       "level": "apply",
       "difficulty": "medium",
       "prompt": {
-        "kaa": "Tik múyeshli úshmúyeshliktiń gipotenuzasına túsirilgen biyiklik onı 4 sm hám 9 sm kesindilerge bóledi. Biyiklikti tabıń.",
+        "kaa": "Tuwrı múyeshli úshmúyeshliktiń gipotenuzasına túsirilgen biyiklik onı 4 sm hám 9 sm kesindilerge bóledi. Biyiklikti tabıń.",
         "uz": "To‘g‘ri burchakli uchburchakning gipotenuzasiga tushirilgan balandlik uni 4 sm va 9 sm kesmalarga bo‘ladi. Balandlikni toping.",
         "ru": "Высота, проведённая к гипотенузе прямоугольного треугольника, делит её на отрезки 4 см и 9 см. Найдите высоту."
       },
@@ -2313,7 +2313,7 @@
             "ru": "Находим подобные треугольники."
           },
           "reason": {
-            "kaa": "CH biyikligi úshmúyeshlikti ózine uqsas eki tik múyeshli úshmúyeshlikke bóledi.",
+            "kaa": "CH biyikligi úshmúyeshlikti ózine uqsas eki tuwrı múyeshli úshmúyeshlikke bóledi.",
             "uz": "CH balandlik uchburchakni o‘ziga o‘xshash ikki to‘g‘ri burchakli uchburchakka bo‘ladi.",
             "ru": "Высота CH делит треугольник на два подобных ему прямоугольных треугольника."
           },

@@ -265,12 +265,12 @@
         },
         {
           "title": {
-            "kaa": "Tik múyeshli IOK úshmúyeshliginen r di tabamız.",
+            "kaa": "Tuwrı múyeshli IOK úshmúyeshliginen r di tabamız.",
             "uz": "To‘g‘ri burchakli IOK uchburchakdan r ni topamiz.",
             "ru": "Находим r из прямоугольного треугольника IOK."
           },
           "reason": {
-            "kaa": "Tik múyeshli úshmúyeshlikte múyeshtiń tangensi qarsı jatqan katettiń irgeles katetke qatnasına teń.",
+            "kaa": "Tuwrı múyeshli úshmúyeshlikte múyeshtiń tangensi qarsı jatqan katettiń irgeles katetke qatnasına teń.",
             "uz": "To‘g‘ri burchakli uchburchakda burchakning tangensi qarshi yotgan katetning yopishgan katetga nisbatiga teng.",
             "ru": "В прямоугольном треугольнике тангенс угла равен отношению противолежащего катета к прилежащему."
           },

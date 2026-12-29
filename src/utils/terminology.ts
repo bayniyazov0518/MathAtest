@@ -10,6 +10,8 @@ export function correctTerms(text: string): string {
     .replaceAll('Túbir', 'Koren')
     .replaceAll('sınaq', 'sınaw')
     .replaceAll('Sınaq', 'Sınaw')
+    .replaceAll('tik múyesh', 'tuwrı múyesh')
+    .replaceAll('Tik múyesh', 'Tuwrı múyesh')
     .replace(/(anıqlanıw|mánisler) taraw/giu, '$1 oblast');
 }
 

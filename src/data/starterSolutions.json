@@ -1450,7 +1450,7 @@
           "ru": "Используем свойство медианы."
         },
         "reason": {
-          "kaa": "Tik múyeshli úshmúyeshlik diametri gipotenuza bolǵan sheńberge ishley sızıladı. Mediana — usı sheńberdiń radiusı.",
+          "kaa": "Tuwrı múyeshli úshmúyeshlik diametri gipotenuza bolǵan sheńberge ishley sızıladı. Mediana — usı sheńberdiń radiusı.",
           "uz": "To‘g‘ri burchakli uchburchak diametri gipotenuza bo‘lgan aylanaga ichki chiziladi. Mediana — shu aylananing radiusi.",
           "ru": "Прямоугольный треугольник вписан в окружность, диаметр которой — гипотенуза. Медиана — радиус этой окружности."
         },
@@ -1796,7 +1796,7 @@
           "ru": "Находим образующую."
         },
         "reason": {
-          "kaa": "SOB úshmúyeshligi tik múyeshli: SO ⊥ OB.",
+          "kaa": "SOB úshmúyeshligi tuwrı múyeshli: SO ⊥ OB.",
           "uz": "SOB uchburchak to‘g‘ri burchakli: SO ⊥ OB.",
           "ru": "Треугольник SOB прямоугольный: SO ⊥ OB."
         },
