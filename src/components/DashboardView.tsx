@@ -17,8 +17,9 @@ import {
   Play,
   TrendingUp,
 } from 'lucide-react';
-import type { AppSection, CustomTest, TeacherProfile, TestAttempt } from '../types';
-import { ALL_TOPICS, TOPIC_LABELS, TOPIC_SHORT_LABELS } from '../data/mathQuestionBank';
+import type { AppSection, CustomTest, MathTopic, TeacherProfile, TestAttempt } from '../types';
+import { ALL_TOPICS } from '../data/mathQuestionBank';
+import { useLanguage } from '../i18n/LanguageContext';
 import {
   formatShortDay,
   getDayKey,
@@ -53,6 +54,8 @@ export function DashboardView({
   onNavigate,
   onEditProfile,
 }: DashboardViewProps) {
+  const { t } = useLanguage();
+
   const teacherProfiles = useMemo(
     () => profiles.filter((p) => p.role === 'teacher'),
     [profiles]
@@ -62,21 +65,20 @@ export function DashboardView({
 
   const cohortStats = useMemo(() => {
     const activeCount = teacherProfiles.length;
-    const testedTeachers = teacherProfiles.filter((t) => t.testsCompleted > 0);
+    const testedTeachers = teacherProfiles.filter((item) => item.testsCompleted > 0);
     const avgCohort =
       testedTeachers.length > 0
         ? Math.round(
-            testedTeachers.reduce((acc, t) => acc + t.avgScore, 0) / testedTeachers.length
+            testedTeachers.reduce((acc, item) => acc + item.avgScore, 0) / testedTeachers.length
           )
         : 0;
-    const readyCount = teacherProfiles.filter((t) => t.avgScore >= 70).length;
+    const readyCount = teacherProfiles.filter((item) => item.avgScore >= 70).length;
     const lowScoreTeachers = [...teacherProfiles]
-      .filter((t) => t.avgScore < 65)
+      .filter((item) => item.avgScore < 65)
       .sort((a, b) => a.avgScore - b.avgScore)
       .slice(0, 6);
     const todayTests = attempts.filter((a) => a.dayKey === todayKey).length;
 
-    // Aggregate weakest topic across cohort
     const totals: Record<string, { c: number; t: number }> = {};
     for (const topic of ALL_TOPICS) {
       totals[topic] = { c: 0, t: 0 };
@@ -90,7 +92,7 @@ export function DashboardView({
         }
       }
     }
-    let weakestCohortTopic = 'stereometry';
+    let weakestCohortTopic: MathTopic = 'stereometry';
     let lowestPct = 101;
     for (const topic of ALL_TOPICS) {
       if (totals[topic].t > 0) {
@@ -121,7 +123,6 @@ export function DashboardView({
     return idx >= 0 ? idx + 1 : 1;
   }, [profiles, profile.uid]);
 
-  // 7-day trend chart data
   const sevenDayData = useMemo(() => {
     const days = getLastNDays(7);
     const relevantAttempts = isMethodist
@@ -145,9 +146,9 @@ export function DashboardView({
   }, [attempts, isMethodist, profile.uid]);
 
   const recommendedTests = useMemo(() => {
-    const daily = tests.find((t) => t.cadence === 'daily');
-    const weekly = tests.find((t) => t.cadence === 'weekly');
-    const topicTest = tests.find((t) => t.topic === profile.weakestTopic);
+    const daily = tests.find((item) => item.cadence === 'daily');
+    const weekly = tests.find((item) => item.cadence === 'weekly');
+    const topicTest = tests.find((item) => item.topic === profile.weakestTopic);
     const list: CustomTest[] = [];
     if (daily) list.push(daily);
     if (weekly && !list.some((x) => x.id === weekly.id)) list.push(weekly);
@@ -155,7 +156,7 @@ export function DashboardView({
     return list.slice(0, 3);
   }, [tests, profile.weakestTopic]);
 
-  const personalStatus = getReadinessStatus(profile.avgScore);
+  const personalStatus = getReadinessStatus(profile.avgScore, t.readiness);
 
   return (
     <div className="space-y-8">
@@ -163,15 +164,13 @@ export function DashboardView({
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
           <p className="text-xs font-medium text-slate-500">
-            {isMethodist ? 'Metodist basqarıw kórinisi · 25 muǵallimlik topar' : 'Muǵallim jeke kabineti'}
+            {isMethodist ? t.dashboard.methodistSub : t.dashboard.teacherSub}
           </p>
           <h1 className="text-2xl font-bold text-slate-900 tracking-tight mt-1">
-            Salam, {profile.displayName}
+            {t.dashboard.hello}, {profile.displayName}
           </h1>
           <p className="text-sm text-slate-600 mt-1">
-            {isMethodist
-              ? 'Topardıń kúnlik belsendiligi, tómen ball toplaǵan muǵallimler hám ázzi temalardı baqlań.'
-              : 'Kúnlik qısqa testler hám háptelik sınaqlar arqalı 70% atestaciya shegarasınan ótiń.'}
+            {isMethodist ? t.dashboard.methodistDesc : t.dashboard.teacherDesc}
           </p>
         </div>
 
@@ -179,9 +178,9 @@ export function DashboardView({
           <button
             type="button"
             onClick={onEditProfile}
-            className="text-sm font-medium text-[#0F4C81] hover:underline self-start md:self-auto whitespace-nowrap shrink-0"
+            className="text-sm font-medium text-[#0B3D91] hover:underline self-start md:self-auto whitespace-nowrap shrink-0"
           >
-            Mektep atın qosıw →
+            {t.dashboard.addSchoolLink}
           </button>
         )}
       </div>
@@ -190,21 +189,17 @@ export function DashboardView({
       {isMethodist && canSeedDemo && (
         <div className="bg-white border border-slate-200 rounded-xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h2 className="text-sm font-semibold text-slate-900">
-              Topar úlgisin hám 1-hápte diagnostika testin júklew
-            </h2>
-            <p className="text-sm text-slate-600 mt-0.5">
-              Platformanı dárhal sınap kóriw ushın 5 úlgi muǵallim, 1 háptelik test hám 2 talqılaw temasın bazaaǵa qosıwıńız múmkin.
-            </p>
+            <h2 className="text-sm font-semibold text-slate-900">{t.dashboard.seedTitle}</h2>
+            <p className="text-sm text-slate-600 mt-0.5">{t.dashboard.seedDesc}</p>
           </div>
           <button
             type="button"
             onClick={onSeedDemo}
             disabled={seedingDemo}
-            className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-[#0F4C81] hover:bg-[#0B3B66] disabled:opacity-60 rounded-lg transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-[#0B3D91] hover:bg-[#082E6E] disabled:opacity-60 rounded-lg transition-colors whitespace-nowrap shrink-0"
           >
             <Database className="w-4 h-4" />
-            {seedingDemo ? 'Júklenbekte...' : 'Úlgi maǵlıwmatlardı qosıw'}
+            {seedingDemo ? t.dashboard.seedingBtn : t.dashboard.seedBtn}
           </button>
         </div>
       )}
@@ -214,66 +209,79 @@ export function DashboardView({
         {isMethodist ? (
           <>
             <div className="bg-white border border-slate-200 rounded-xl p-5">
-              <p className="text-xs font-medium text-slate-500">Qosılǵan muǵallimler</p>
+              <p className="text-xs font-medium text-slate-500">{t.dashboard.kpiTeachers}</p>
               <div className="mt-2 flex items-baseline gap-1.5">
                 <span className="font-mono tabular-nums text-2xl font-semibold text-slate-900">
                   {cohortStats.activeCount}
                 </span>
-                <span className="font-mono tabular-nums text-sm text-slate-400">/ 25</span>
+                <span className="text-xs text-slate-400">{t.dashboard.unlimitedTag}</span>
               </div>
               <p className="text-xs text-slate-500 mt-2">
-                Tayar (≥70%): <span className="font-mono tabular-nums text-emerald-700 font-medium">{cohortStats.readyCount}</span> muǵallim
+                {t.dashboard.readyLabel}{' '}
+                <span className="font-mono tabular-nums text-emerald-700 font-medium">
+                  {cohortStats.readyCount}
+                </span>{' '}
+                (
+                {cohortStats.activeCount > 0
+                  ? Math.round((cohortStats.readyCount / cohortStats.activeCount) * 100)
+                  : 0}
+                %)
               </p>
             </div>
 
             <div className="bg-white border border-slate-200 rounded-xl p-5">
-              <p className="text-xs font-medium text-slate-500">Topar ortasha ballı</p>
+              <p className="text-xs font-medium text-slate-500">{t.dashboard.kpiAvgCohort}</p>
               <div className="mt-2 flex items-baseline gap-2">
                 <span className="font-mono tabular-nums text-2xl font-semibold text-slate-900">
                   {cohortStats.avgCohort}%
                 </span>
-                <span className="text-xs text-slate-500">shegara 70%</span>
+                <span className="text-xs text-slate-500">{t.dashboard.threshold70}</span>
               </div>
               <p className="text-xs text-slate-500 mt-2">
-                {cohortStats.avgCohort >= 70 ? 'Maqsetli kórsetkishke jetildi' : `Maqsetke ${Math.max(0, 70 - cohortStats.avgCohort)}% qaldı`}
+                {cohortStats.avgCohort >= 70
+                  ? t.dashboard.targetReached
+                  : `${t.dashboard.targetRemaining} ${Math.max(0, 70 - cohortStats.avgCohort)}%`}
               </p>
             </div>
 
             <div className="bg-white border border-slate-200 rounded-xl p-5">
-              <p className="text-xs font-medium text-slate-500">Búgingi tapsırılǵan testler</p>
+              <p className="text-xs font-medium text-slate-500">{t.dashboard.kpiTodayTests}</p>
               <div className="mt-2 flex items-baseline gap-2">
                 <span className="font-mono tabular-nums text-2xl font-semibold text-slate-900">
                   {cohortStats.todayTests}
                 </span>
-                <span className="text-xs text-slate-500">búgin</span>
+                <span className="text-xs text-slate-500">{t.dashboard.todayTag}</span>
               </div>
               <p className="text-xs text-slate-500 mt-2">
-                Jámi bazadaǵı nátiyjeler: <span className="font-mono tabular-nums">{attempts.length}</span>
+                {t.dashboard.totalDbResults}{' '}
+                <span className="font-mono tabular-nums">{attempts.length}</span>
               </p>
             </div>
 
             <div className="bg-white border border-slate-200 rounded-xl p-5">
-              <p className="text-xs font-medium text-slate-500">Eń ázzi bólim (topar boyınsha)</p>
+              <p className="text-xs font-medium text-slate-500">{t.dashboard.kpiWeakestCohort}</p>
               <div className="mt-2 text-lg font-semibold text-slate-900 truncate">
-                {TOPIC_SHORT_LABELS[cohortStats.weakestCohortTopic as keyof typeof TOPIC_SHORT_LABELS] || 'Stereometriya'}
+                {t.topicsShort[cohortStats.weakestCohortTopic]}
               </div>
               <p className="text-xs text-red-700 mt-2 flex items-center gap-1">
                 <AlertCircle className="w-3.5 h-3.5 shrink-0" />
                 {cohortStats.weakestCohortPct !== null
-                  ? `Ortasha durıslıq: ${cohortStats.weakestCohortPct}%`
-                  : 'Qosımsha sabaq usınıladı'}
+                  ? `${t.dashboard.avgAccuracy} ${cohortStats.weakestCohortPct}%`
+                  : t.dashboard.extraLessonRec}
               </p>
             </div>
           </>
         ) : (
           <>
             <div className="bg-white border border-slate-200 rounded-xl p-5">
-              <p className="text-xs font-medium text-slate-500">Ortasha nátiyje</p>
+              <p className="text-xs font-medium text-slate-500">{t.dashboard.kpiMyAvg}</p>
               <div className="mt-2 flex items-baseline gap-2">
                 <span className="font-mono tabular-nums text-2xl font-semibold text-slate-900">
                   {profile.avgScore}%
                 </span>
-                <span className="text-xs text-slate-500">eń joqarı: {profile.bestScore}%</span>
+                <span className="text-xs text-slate-500">
+                  {t.dashboard.bestScore} {profile.bestScore}%
+                </span>
               </div>
               <p
                 className={`text-xs mt-2 font-medium ${
@@ -289,7 +297,7 @@ export function DashboardView({
             </div>
 
             <div className="bg-white border border-slate-200 rounded-xl p-5">
-              <p className="text-xs font-medium text-slate-500">Topardaǵı reyting ornı</p>
+              <p className="text-xs font-medium text-slate-500">{t.dashboard.kpiMyRank}</p>
               <div className="mt-2 flex items-baseline gap-1.5">
                 <span className="font-mono tabular-nums text-2xl font-semibold text-slate-900">
                   #{personalRank}
@@ -299,34 +307,39 @@ export function DashboardView({
                 </span>
               </div>
               <p className="text-xs text-slate-500 mt-2">
-                Háptelik ball: <span className="font-mono tabular-nums font-medium text-slate-800">{profile.weeklyPoints}</span>
+                {t.dashboard.weeklyPoints}{' '}
+                <span className="font-mono tabular-nums font-medium text-slate-800">
+                  {profile.weeklyPoints}
+                </span>
               </p>
             </div>
 
             <div className="bg-white border border-slate-200 rounded-xl p-5">
-              <p className="text-xs font-medium text-slate-500">Islengen testler</p>
+              <p className="text-xs font-medium text-slate-500">{t.dashboard.kpiTestsDone}</p>
               <div className="mt-2 flex items-baseline gap-2">
                 <span className="font-mono tabular-nums text-2xl font-semibold text-slate-900">
                   {profile.testsCompleted}
                 </span>
-                <span className="text-xs text-slate-500">test</span>
+                <span className="text-xs text-slate-500">{t.dashboard.testsUnit}</span>
               </div>
               <p className="text-xs text-slate-500 mt-2">
-                Kúnlik izbe-izlik: <span className="font-mono tabular-nums">{profile.streakDays}</span> kún
+                {t.dashboard.streakDays}{' '}
+                <span className="font-mono tabular-nums">{profile.streakDays}</span>{' '}
+                {t.dashboard.daysUnit}
               </p>
             </div>
 
             <div className="bg-white border border-slate-200 rounded-xl p-5">
-              <p className="text-xs font-medium text-slate-500">Kúsheytiw kerek bólim</p>
+              <p className="text-xs font-medium text-slate-500">{t.dashboard.kpiWeakTopic}</p>
               <div className="mt-2 text-lg font-semibold text-slate-900 truncate">
-                {TOPIC_SHORT_LABELS[profile.weakestTopic as keyof typeof TOPIC_SHORT_LABELS] || 'Algebra'}
+                {t.topicsShort[profile.weakestTopic as MathTopic] || t.topicsShort.algebra}
               </div>
               <button
                 type="button"
                 onClick={() => onNavigate('tests')}
-                className="text-xs text-[#0F4C81] font-medium hover:underline mt-2 inline-flex items-center gap-1"
+                className="text-xs text-[#0B3D91] font-medium hover:underline mt-2 inline-flex items-center gap-1"
               >
-                Usı bólimnen test islew
+                {t.dashboard.practiceTopicLink}
                 <ArrowRight className="w-3 h-3" />
               </button>
             </div>
@@ -336,23 +349,20 @@ export function DashboardView({
 
       {/* Main 2-Column Workspace Row */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-        {/* Left: 7-Day Trend Chart */}
         <div className="lg:col-span-7 bg-white border border-slate-200 rounded-xl p-6 flex flex-col">
           <div className="flex items-center justify-between gap-4 mb-5">
             <div>
-              <h2 className="text-base font-semibold text-slate-900">
-                Sońǵı 7 kúnlik progres dinamikası
-              </h2>
+              <h2 className="text-base font-semibold text-slate-900">{t.dashboard.trendTitle}</h2>
               <p className="text-xs text-slate-500 mt-0.5">
-                {isMethodist ? 'Barlıq muǵallimlerdiń kúnlik ortasha ballı (%)' : 'Siziń kúnlik test nátiyjelerińiz (%)'}
+                {isMethodist ? t.dashboard.trendSubMethodist : t.dashboard.trendSubTeacher}
               </p>
             </div>
             <button
               type="button"
               onClick={() => onNavigate('analytics')}
-              className="text-xs font-medium text-[#0F4C81] hover:underline whitespace-nowrap shrink-0"
+              className="text-xs font-medium text-[#0B3D91] hover:underline whitespace-nowrap shrink-0"
             >
-              Tolıq analiz →
+              {t.dashboard.fullAnalyticsLink}
             </button>
           </div>
 
@@ -362,15 +372,15 @@ export function DashboardView({
                 <AreaChart data={sevenDayData} margin={{ top: 10, right: 12, left: -16, bottom: 0 }}>
                   <defs>
                     <linearGradient id="scoreFill" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#0F4C81" stopOpacity={0.18} />
-                      <stop offset="95%" stopColor="#0F4C81" stopOpacity={0} />
+                      <stop offset="5%" stopColor="#0B3D91" stopOpacity={0.18} />
+                      <stop offset="95%" stopColor="#0B3D91" stopOpacity={0} />
                     </linearGradient>
                   </defs>
                   <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" vertical={false} />
                   <XAxis dataKey="day" tick={{ fontSize: 12, fill: '#64748B' }} axisLine={false} tickLine={false} />
                   <YAxis domain={[0, 100]} tick={{ fontSize: 12, fill: '#64748B' }} axisLine={false} tickLine={false} />
                   <Tooltip
-                    formatter={(value: unknown) => [`${value ?? 0}%`, 'Ortasha ball']}
+                    formatter={(value: unknown) => [`${value ?? 0}%`, t.dashboard.tooltipAvgScore]}
                     contentStyle={{
                       borderRadius: '8px',
                       border: '1px solid #E2E8F0',
@@ -381,76 +391,78 @@ export function DashboardView({
                     y={70}
                     stroke="#059669"
                     strokeDasharray="4 4"
-                    label={{ value: '70% shegara', position: 'insideTopRight', fill: '#059669', fontSize: 11 }}
+                    label={{
+                      value: t.dashboard.thresholdLine,
+                      position: 'insideTopRight',
+                      fill: '#059669',
+                      fontSize: 11,
+                    }}
                   />
                   <Area
                     type="monotone"
                     dataKey="score"
                     connectNulls
-                    stroke="#0F4C81"
+                    stroke="#0B3D91"
                     strokeWidth={2.5}
                     fill="url(#scoreFill)"
-                    dot={{ r: 4, fill: '#0F4C81', strokeWidth: 0 }}
+                    dot={{ r: 4, fill: '#0B3D91', strokeWidth: 0 }}
                   />
                 </AreaChart>
               </ResponsiveContainer>
             ) : (
               <div className="h-full flex flex-col items-center justify-center text-center px-6 border border-dashed border-slate-200 rounded-lg">
                 <TrendingUp className="w-6 h-6 text-slate-400 mb-2" />
-                <p className="text-sm font-medium text-slate-700">Házirshe kúnlik test nátiyjeleri joq</p>
-                <p className="text-xs text-slate-500 mt-1 max-w-xs">
-                  Birinshi kúnlik testti tapsırǵannan keyin grafik avtomatikalıq túrde tolıp baradı.
-                </p>
+                <p className="text-sm font-medium text-slate-700">{t.dashboard.noDailyTitle}</p>
+                <p className="text-xs text-slate-500 mt-1 max-w-xs">{t.dashboard.noDailyDesc}</p>
                 <button
                   type="button"
                   onClick={() => onNavigate('tests')}
-                  className="mt-4 px-4 py-2 text-xs font-medium text-white bg-[#0F4C81] hover:bg-[#0B3B66] rounded-lg transition-colors whitespace-nowrap"
+                  className="mt-4 px-4 py-2 text-xs font-medium text-white bg-[#0B3D91] hover:bg-[#082E6E] rounded-lg transition-colors whitespace-nowrap"
                 >
-                  Birinshi testti baslaw
+                  {t.dashboard.startFirstTestBtn}
                 </button>
               </div>
             )}
           </div>
         </div>
 
-        {/* Right: Priority Attention (Methodist) OR Recommended Weak Topic Breakdown (Teacher) */}
         <div className="lg:col-span-5 bg-white border border-slate-200 rounded-xl p-6 flex flex-col">
           {isMethodist ? (
             <>
               <div className="flex items-center justify-between gap-2 mb-4">
                 <div>
                   <h2 className="text-base font-semibold text-slate-900">
-                    Diqqat talap etetuǵın muǵallimler
+                    {t.dashboard.attentionTitle}
                   </h2>
-                  <p className="text-xs text-slate-500 mt-0.5">
-                    65% ten tómen nátiyje kórsetip atırǵan qatnasıwshılar
-                  </p>
+                  <p className="text-xs text-slate-500 mt-0.5">{t.dashboard.attentionDesc}</p>
                 </div>
                 <button
                   type="button"
                   onClick={() => onNavigate('leaderboard')}
-                  className="text-xs font-medium text-[#0F4C81] hover:underline whitespace-nowrap shrink-0"
+                  className="text-xs font-medium text-[#0B3D91] hover:underline whitespace-nowrap shrink-0"
                 >
-                  Reyting →
+                  {t.dashboard.leaderboardLink}
                 </button>
               </div>
 
               {cohortStats.lowScoreTeachers.length > 0 ? (
                 <div className="divide-y divide-slate-100 flex-1">
-                  {cohortStats.lowScoreTeachers.map((t) => {
-                    const status = getReadinessStatus(t.avgScore);
+                  {cohortStats.lowScoreTeachers.map((item) => {
+                    const status = getReadinessStatus(item.avgScore, t.readiness);
                     return (
-                      <div key={t.uid} className="py-3 flex items-center justify-between gap-3">
+                      <div key={item.uid} className="py-3 flex items-center justify-between gap-3">
                         <div className="min-w-0">
-                          <p className="text-sm font-medium text-slate-900 truncate">{t.displayName}</p>
+                          <p className="text-sm font-medium text-slate-900 truncate">
+                            {item.displayName}
+                          </p>
                           <p className="text-xs text-slate-500 truncate">
-                            {t.school || 'Mektep kórsetilmegen'} · Ázzi:{' '}
-                            {TOPIC_SHORT_LABELS[t.weakestTopic as keyof typeof TOPIC_SHORT_LABELS] || t.weakestTopic}
+                            {item.school || t.dashboard.noSchool} · {t.dashboard.weakShort}{' '}
+                            {t.topicsShort[item.weakestTopic as MathTopic] || item.weakestTopic}
                           </p>
                         </div>
                         <div className="text-right shrink-0">
                           <div className="font-mono tabular-nums text-sm font-semibold text-slate-900">
-                            {t.avgScore}%
+                            {item.avgScore}%
                           </div>
                           <div
                             className={`text-[11px] font-medium ${
@@ -469,40 +481,41 @@ export function DashboardView({
                   <CheckCircle2 className="w-6 h-6 text-emerald-600 mb-2" />
                   <p className="text-sm font-medium text-slate-800">
                     {teacherProfiles.length === 0
-                      ? 'Házirshe muǵallimler qosılmaǵan'
-                      : 'Barlıq muǵallimler 65% ten joqarı kórsetkishte'}
+                      ? t.dashboard.noTeachersYet
+                      : t.dashboard.allAbove65}
                   </p>
-                  <p className="text-xs text-slate-500 mt-1">
-                    Muǵallimler Google arqalı kirip test islegende bul jerde kórinip turadı.
-                  </p>
+                  <p className="text-xs text-slate-500 mt-1">{t.dashboard.teachersJoinHint}</p>
                 </div>
               )}
             </>
           ) : (
             <>
               <div className="mb-4">
-                <h2 className="text-base font-semibold text-slate-900">Bólimler boyınsha ózlestiriw</h2>
-                <p className="text-xs text-slate-500 mt-0.5">
-                  Hár bir matematika bólimindegi durıs juwaplar úlesi
-                </p>
+                <h2 className="text-base font-semibold text-slate-900">
+                  {t.dashboard.topicMasteryTitle}
+                </h2>
+                <p className="text-xs text-slate-500 mt-0.5">{t.dashboard.topicMasteryDesc}</p>
               </div>
               <div className="space-y-3.5 flex-1">
                 {ALL_TOPICS.map((topic) => {
                   const stat = profile.topicStats?.[topic];
-                  const pct = stat && stat.total > 0 ? Math.round((stat.correct / stat.total) * 100) : 0;
+                  const pct =
+                    stat && stat.total > 0 ? Math.round((stat.correct / stat.total) * 100) : 0;
                   const barColor =
                     pct >= 70 ? 'bg-emerald-600' : pct >= 50 ? 'bg-amber-500' : 'bg-red-600';
                   return (
                     <div key={topic}>
                       <div className="flex items-center justify-between text-xs mb-1">
-                        <span className="font-medium text-slate-700">{TOPIC_LABELS[topic]}</span>
+                        <span className="font-medium text-slate-700">{t.topics[topic]}</span>
                         <span className="font-mono tabular-nums text-slate-600">
                           {stat && stat.total > 0 ? `${pct}% (${stat.correct}/${stat.total})` : '—'}
                         </span>
                       </div>
                       <div className="h-2 bg-slate-100 rounded-full overflow-hidden">
                         <div
-                          className={`h-full rounded-full transition-all ${stat && stat.total > 0 ? barColor : 'bg-slate-200'}`}
+                          className={`h-full rounded-full transition-all ${
+                            stat && stat.total > 0 ? barColor : 'bg-slate-200'
+                          }`}
                           style={{ width: `${stat && stat.total > 0 ? pct : 0}%` }}
                         />
                       </div>
@@ -518,40 +531,41 @@ export function DashboardView({
       {/* Quick Start Tests */}
       <div>
         <div className="flex items-center justify-between mb-4">
-          <h2 className="text-base font-semibold text-slate-900">Usınılǵan atestaciya testleri</h2>
+          <h2 className="text-base font-semibold text-slate-900">{t.dashboard.recommendedTitle}</h2>
           <button
             type="button"
             onClick={() => onNavigate('tests')}
-            className="text-xs font-medium text-[#0F4C81] hover:underline whitespace-nowrap"
+            className="text-xs font-medium text-[#0B3D91] hover:underline whitespace-nowrap"
           >
-            Barlıq testler ({tests.length}) →
+            {t.dashboard.allTestsLink} ({tests.length}) →
           </button>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          {recommendedTests.map((t) => (
+          {recommendedTests.map((item) => (
             <div
-              key={t.id}
+              key={item.id}
               className="bg-white border border-slate-200 rounded-xl p-5 flex flex-col justify-between gap-4"
             >
               <div>
                 <p className="text-xs text-slate-500">
-                  {t.cadence === 'daily'
-                    ? 'Kúnlik shınıǵıw'
-                    : t.cadence === 'weekly'
-                      ? 'Háptelik baqlaw'
-                      : 'Tolıq sınaq'}{' '}
-                  · {t.questions.length} soraw · {t.durationMin} min
+                  {item.cadence === 'daily'
+                    ? t.cadence.dailyLong
+                    : item.cadence === 'weekly'
+                      ? t.cadence.weeklyLong
+                      : t.cadence.fullLong}{' '}
+                  · {item.questions.length} {t.dashboard.questionsUnit} · {item.durationMin}{' '}
+                  {t.dashboard.minUnit}
                 </p>
-                <h3 className="text-sm font-semibold text-slate-900 mt-1.5">{t.title}</h3>
-                <p className="text-xs text-slate-600 mt-1 line-clamp-2">{t.description}</p>
+                <h3 className="text-sm font-semibold text-slate-900 mt-1.5">{item.title}</h3>
+                <p className="text-xs text-slate-600 mt-1 line-clamp-2">{item.description}</p>
               </div>
               <button
                 type="button"
-                onClick={() => onStartTest(t)}
-                className="inline-flex items-center justify-center gap-2 px-4 py-2 text-xs font-medium text-white bg-[#0F4C81] hover:bg-[#0B3B66] rounded-lg transition-colors whitespace-nowrap"
+                onClick={() => onStartTest(item)}
+                className="inline-flex items-center justify-center gap-2 px-4 py-2 text-xs font-medium text-white bg-[#0B3D91] hover:bg-[#082E6E] rounded-lg transition-colors whitespace-nowrap"
               >
                 <Play className="w-3.5 h-3.5" />
-                Testti baslaw
+                {t.dashboard.startTestBtn}
               </button>
             </div>
           ))}

@@ -1,0 +1,1549 @@
+import type { AppLanguage } from './types';
+import type { AppSection, DiscussionTopic, MathTopic } from '../types';
+
+export interface TranslationDictionary {
+  meta: {
+    title: string;
+    loading: string;
+  };
+  nav: Record<AppSection, string>;
+  topics: Record<MathTopic, string>;
+  topicsShort: Record<MathTopic, string>;
+  discussionTopics: Record<DiscussionTopic, string>;
+  cadence: {
+    all: string;
+    daily: string;
+    weekly: string;
+    full: string;
+    dailyLong: string;
+    weeklyLong: string;
+    fullLong: string;
+  };
+  readiness: {
+    readyFull: string;
+    readyShort: string;
+    midFull: string;
+    midShort: string;
+    lowFull: string;
+    lowShort: string;
+  };
+  shell: {
+    returnToMathKAA: string;
+    methodistRole: string;
+    teacherRole: string;
+    profileBtn: string;
+    signOutBtn: string;
+    ecosystemLabel: string;
+    modeEmbedded: string;
+    modeStandalone: string;
+    quickDailyTestBtn: string;
+    openMenuAria: string;
+    closeMenuAria: string;
+    authLoadError: string;
+    authSignInError: string;
+  };
+  welcome: {
+    navFeatures: string;
+    navTopics: string;
+    navWorkflow: string;
+    navEcosystem: string;
+    signInGoogle: string;
+    signingIn: string;
+    eyebrow: string;
+    heroTitle: string;
+    heroDesc: string;
+    primaryCta: string;
+    signingInLong: string;
+    googleNote: string;
+    statUnlimited: string;
+    statTopics: string;
+    statThreshold: string;
+    bannerAlt: string;
+    bannerSubtitle: string;
+    bannerCaption: string;
+    modulesTitle: string;
+    modulesDesc: string;
+    features: { index: string; title: string; description: string }[];
+    topicsTitle: string;
+    topicDetails: [string, string][];
+    ecosystemTitle: string;
+    ecosystemSteps: { index: string; title: string; description: string }[];
+    footerLeft: string;
+    footerRight: string;
+  };
+  dashboard: {
+    methodistSub: string;
+    teacherSub: string;
+    hello: string;
+    methodistDesc: string;
+    teacherDesc: string;
+    addSchoolLink: string;
+    seedTitle: string;
+    seedDesc: string;
+    seedBtn: string;
+    seedingBtn: string;
+    kpiTeachers: string;
+    unlimitedTag: string;
+    readyLabel: string;
+    kpiAvgCohort: string;
+    threshold70: string;
+    targetReached: string;
+    targetRemaining: string;
+    kpiTodayTests: string;
+    todayTag: string;
+    totalDbResults: string;
+    kpiWeakestCohort: string;
+    avgAccuracy: string;
+    extraLessonRec: string;
+    kpiMyAvg: string;
+    bestScore: string;
+    kpiMyRank: string;
+    weeklyPoints: string;
+    kpiTestsDone: string;
+    testsUnit: string;
+    streakDays: string;
+    daysUnit: string;
+    kpiWeakTopic: string;
+    practiceTopicLink: string;
+    trendTitle: string;
+    trendSubMethodist: string;
+    trendSubTeacher: string;
+    fullAnalyticsLink: string;
+    tooltipAvgScore: string;
+    thresholdLine: string;
+    noDailyTitle: string;
+    noDailyDesc: string;
+    startFirstTestBtn: string;
+    attentionTitle: string;
+    attentionDesc: string;
+    leaderboardLink: string;
+    noSchool: string;
+    weakShort: string;
+    allAbove65: string;
+    noTeachersYet: string;
+    teachersJoinHint: string;
+    topicMasteryTitle: string;
+    topicMasteryDesc: string;
+    recommendedTitle: string;
+    allTestsLink: string;
+    questionsUnit: string;
+    minUnit: string;
+    startTestBtn: string;
+  };
+  tests: {
+    title: string;
+    subtitle: string;
+    filterTopicAria: string;
+    allTopics: string;
+    builtInSource: string;
+    methodistSource: string;
+    mixedTopic: string;
+    startBtn: string;
+    emptyFilter: string;
+    clearFilters: string;
+    exitTest: string;
+    answeredLabel: string;
+    finishTestBtn: string;
+    savingBtn: string;
+    flaggedTitle: string;
+    questionWord: string;
+    flaggedBtn: string;
+    flagLaterBtn: string;
+    prevBtn: string;
+    nextBtn: string;
+    seeResultBtn: string;
+    calculatingBtn: string;
+    reviewCompleted: string;
+    reviewTitle: string;
+    retryBtn: string;
+    backToListBtn: string;
+    totalScoreLabel: string;
+    correctAnswersLabel: string;
+    wrongPrefix: string;
+    timeSpentLabel: string;
+    timeLimitPrefix: string;
+    ratingPointsLabel: string;
+    ratingAddedDesc: string;
+    topicBreakdownTitle: string;
+    questionsSolutionsTitle: string;
+    correctTag: string;
+    wrongTag: string;
+    askInDiscussionBtn: string;
+    solutionPrefix: string;
+    discussionTopicSuffix: string;
+    discussionBodyTemplate: (testTitle: string, prompt: string, correctOpt: string) => string;
+  };
+  analytics: {
+    title: string;
+    subtitle: string;
+    selectTeacherAria: string;
+    allTeachersOption: string;
+    exportCsvBtn: string;
+    csvHeaders: string[];
+    kpiCompleted: string;
+    kpiAvg: string;
+    kpiPassed70: string;
+    kpiAvgTime: string;
+    chartDailyTitle: string;
+    chartWeeklyTitle: string;
+    chartTopicsTitle: string;
+    chartSubtitle: string;
+    tabDaily: string;
+    tabWeekly: string;
+    tabTopics: string;
+    tooltipMastery: string;
+    ledgerTitle: string;
+    ledgerSub: string;
+    colDate: string;
+    colTeacher: string;
+    colTest: string;
+    colType: string;
+    colCorrect: string;
+    colTime: string;
+    colResult: string;
+    emptyLedger: string;
+  };
+  leaderboard: {
+    title: (count: number) => string;
+    subtitle: string;
+    cardReady: string;
+    cardMid: string;
+    cardLow: string;
+    teacherUnit: string;
+    sortWeekly: string;
+    sortAvg: string;
+    sortTests: string;
+    filterSchoolAria: string;
+    allSchools: (count: number) => string;
+    searchPlaceholder: string;
+    colRank: string;
+    colTeacher: string;
+    colWeakest: string;
+    colTests: string;
+    colAvg: string;
+    colPoints: string;
+    colStatus: string;
+    youTag: string;
+    methodistTag: string;
+    noResults: string;
+    showingCount: (shown: number, total: number) => string;
+    loadMore: (count: number) => string;
+  };
+  discussions: {
+    title: string;
+    subtitle: string;
+    closeComposer: string;
+    newThreadBtn: string;
+    composerTitle: string;
+    topicTitleLabel: string;
+    topicTitlePlaceholder: string;
+    categoryLabel: string;
+    bodyLabel: string;
+    bodyPlaceholder: string;
+    validationError: string;
+    cancelBtn: string;
+    publishingBtn: string;
+    publishBtn: string;
+    allFilter: string;
+    searchPlaceholder: string;
+    pinnedAria: string;
+    resolvedAria: string;
+    repliesUnit: string;
+    emptyListTitle: string;
+    emptyListDesc: string;
+    unpinBtn: string;
+    pinBtn: string;
+    markResolvedBtn: string;
+    deleteBtn: string;
+    resolvedNotice: string;
+    repliesHeading: (count: number) => string;
+    verifiedBadge: string;
+    unverifyBtn: string;
+    verifyBtn: string;
+    noRepliesYet: string;
+    replyPlaceholder: string;
+    sendBtn: string;
+    selectThreadHint: string;
+    nowLabel: string;
+  };
+  methodist: {
+    title: string;
+    subtitle: string;
+    builderTitle: string;
+    builderDesc: string;
+    testTitleLabel: string;
+    testTitlePlaceholder: string;
+    typeLabel: string;
+    durationLabel: string;
+    descLabel: string;
+    descPlaceholder: string;
+    mainTopicLabel: string;
+    mixedOption: string;
+    customQHeading: (count: number) => string;
+    qPromptPlaceholder: string;
+    optPlaceholders: [string, string, string, string];
+    correctLabels: [string, string, string, string];
+    explanationPlaceholder: string;
+    addQBtn: string;
+    bankHeading: (count: number) => string;
+    totalQCount: (count: number) => string;
+    errFillQuestion: string;
+    errTitleLen: string;
+    errNeedQuestion: string;
+    publishedSuccess: string;
+    defaultDesc: string;
+    defaultExplanation: string;
+    publishingBtn: string;
+    publishTestBtn: string;
+    publishedTestsTitle: (count: number) => string;
+    noPublishedTests: string;
+    matrixTitle: (count: number) => string;
+    matrixSub: string;
+    colTeacher: string;
+    colAvg: string;
+    emptyMatrix: string;
+  };
+  profileModal: {
+    title: string;
+    closeAria: string;
+    desc: string;
+    nameLabel: string;
+    namePlaceholder: string;
+    schoolLabel: string;
+    schoolPlaceholder: string;
+    nameError: string;
+    saveError: string;
+    cancelBtn: string;
+    savingBtn: string;
+    saveBtn: string;
+  };
+  errorBoundary: {
+    title: string;
+    fallbackMsg: string;
+    dbErrorPrefix: string;
+    reloadBtn: string;
+  };
+}
+
+export const TRANSLATIONS: Record<AppLanguage, TranslationDictionary> = {
+  kaa: {
+    meta: {
+      title: 'KAAAtest — MathKAA Atestaciya Platforması',
+      loading: 'KAAAtest júklenbekte...',
+    },
+    nav: {
+      dashboard: 'Bas bet',
+      tests: 'Atestaciya testleri',
+      analytics: 'Progres analizi',
+      leaderboard: 'Reyting',
+      discussions: 'Pikir almasıw',
+      methodist: 'Metodist paneli',
+    },
+    topics: {
+      algebra: 'Algebra hám teńlemeler',
+      analysis: 'Funkciyalar hám analiz',
+      geometry: 'Planimetriya',
+      stereometry: 'Stereometriya',
+      trigonometry: 'Trigonometriya',
+      methodology: 'Metodika hám pedagogika',
+    },
+    topicsShort: {
+      algebra: 'Algebra',
+      analysis: 'Analiz',
+      geometry: 'Planimetriya',
+      stereometry: 'Stereometriya',
+      trigonometry: 'Trigonometriya',
+      methodology: 'Metodika',
+    },
+    discussionTopics: {
+      algebra: 'Algebra hám teńlemeler',
+      analysis: 'Funkciyalar hám analiz',
+      geometry: 'Planimetriya',
+      stereometry: 'Stereometriya',
+      trigonometry: 'Trigonometriya',
+      methodology: 'Metodika hám pedagogika',
+      general: 'Ulıwma pikirler',
+    },
+    cadence: {
+      all: 'Barlıǵı',
+      daily: 'Kúnlik',
+      weekly: 'Háptelik',
+      full: 'Tolıq sınaq',
+      dailyLong: 'Kúnlik shınıǵıw',
+      weeklyLong: 'Háptelik baqlaw',
+      fullLong: 'Tolıq atestaciya',
+    },
+    readiness: {
+      readyFull: 'Atestaciyaǵa tayar (≥70%)',
+      readyShort: 'Tayar',
+      midFull: 'Ósiwde — bekkemlew kerek',
+      midShort: 'Ósiwde',
+      lowFull: 'Tómen — qosımsha tayarlıq kerek',
+      lowShort: 'Kómek kerek',
+    },
+    shell: {
+      returnToMathKAA: 'MathKAA bas betine qaytıw',
+      methodistRole: 'Matematika metodisti',
+      teacherRole: 'Matematika muǵallimi',
+      profileBtn: 'Profil',
+      signOutBtn: 'Shıǵıw',
+      ecosystemLabel: 'MathKAA ekosisteması',
+      modeEmbedded: 'Biriktirilgen',
+      modeStandalone: 'Bólek rejim',
+      quickDailyTestBtn: 'Kúnlik test baslaw',
+      openMenuAria: 'Menyudı ashıw',
+      closeMenuAria: 'Menyudı jabıw',
+      authLoadError: 'Profil maǵlıwmatların júklewde qátelik júz berdi.',
+      authSignInError: 'Google arqalı kiriwde qátelik júz berdi. Qayta urınıp kóriń.',
+    },
+    welcome: {
+      navFeatures: 'Imkaniyatlar',
+      navTopics: 'Pán bólimleri',
+      navWorkflow: 'Tayarlıq tártibi',
+      navEcosystem: 'MathKAA ekosisteması',
+      signInGoogle: 'Google arqalı kiriw',
+      signingIn: 'Kiriwde...',
+      eyebrow: 'MathKAA ekosisteması · Qaraqalpaqstan matematika muǵallimleri ushın atestaciya orayı',
+      heroTitle: 'KAAAtest — matematika atestaciyasına sistemalı tayarlıq platforması',
+      heroDesc:
+        'Barlıq matematika muǵallimleri ushın sheklewsiz ashıq tayarlıq maydanı. Kúnlik qısqa shınıǵıwlar, háptelik baqlaw testleri, ázzi temalar diagnostikası hám respublikalıq reyting bir orında jámlesken.',
+      primaryCta: 'KAAAtestke kiriw',
+      signingInLong: 'Kiriw ámelge asırılmaqta...',
+      googleNote: 'Google akkauntı arqalı tez qosılıw',
+      statUnlimited: 'Qatnasıwshılar sanı sheksiz',
+      statTopics: 'Atestaciya pán bólimi',
+      statThreshold: 'Maqsetli ótiw shegarası',
+      bannerAlt: 'MathKAA geometriya hám analiz sızılması',
+      bannerSubtitle: 'MathKAA · KAAAtest moduli',
+      bannerCaption: 'Hár kúni 10 minutlıq shınıǵıw + háptelik baqlaw testi arqalı turaqlı ósiw.',
+      modulesTitle: 'KAAAtest platformasınıń tiykarǵı bólimleri',
+      modulesDesc: 'Metodist baqlawı hám muǵallimlerdiń óz betinshe tayarlıǵı ushın bir pútin sistema.',
+      features: [
+        {
+          index: '01',
+          title: 'Atestaciya testleri',
+          description:
+            'Algebra, analiz, planimetriya, stereometriya, trigonometriya hám metodika boyınsha kúnlik, háptelik hám tolıq sınaq testleri.',
+        },
+        {
+          index: '02',
+          title: 'Kúnlik hám háptelik analiz',
+          description:
+            'Hár bir muǵallimniń dinamikası, 70% atestaciya shegarasına jaqınlasıwı hám eń ázzi temaları boyınsha anıq grafikler.',
+        },
+        {
+          index: '03',
+          title: 'Ashıq ulıwma reyting',
+          description:
+            'Qatnasıwshılar sanına sheklewsiz — barlıq matematika muǵallimleriniń háptelik aktivligi hám ortasha ballı boyınsha reyting.',
+        },
+        {
+          index: '04',
+          title: 'Óz ara pikir almasıw',
+          description:
+            'Qıyın atestaciya esapların birgelikte talqılaw, sheshim usılların bólisiw hám metodist tastıyıqlaǵan juwaplardı alıw.',
+        },
+      ],
+      topicsTitle: 'Qamtılǵan atestaciya bólimleri',
+      topicDetails: [
+        ['01. Algebra hám teńlemeler', 'Logarifm, kórsetkishli, irracional teńlemeler, progressiyalar'],
+        ['02. Funkciyalar hám analiz', 'Limit, tuwındı, urınba, ekstremumlar hám anıq integral'],
+        ['03. Planimetriya', 'Úshmúyeshlik, sheńber, trapeciya, vektorlar hám maydanlar'],
+        ['04. Stereometriya', 'Kub, prizma, piramida, konus, cilindr hám shar kólemleri'],
+        ['05. Trigonometriya', 'Trigonometriyalıq teńlikler, teńlemeler hám keri funkciyalar'],
+        ['06. Metodika hám pedagogika', 'Blum taksonomiyası, PISA sawatlılıǵı hám formativ bahalaw'],
+      ],
+      ecosystemTitle: 'MathKAA ekosisteması menen baylanıs',
+      ecosystemSteps: [
+        {
+          index: '01',
+          title: 'Bólek platforma sıpatında tolıq jumıs',
+          description:
+            'Házirshe KAAAtest óz aldına platforma retinde islep turadı — barlıq rayon hám mekteplerden sheksiz muǵallimler qosıla aladı.',
+        },
+        {
+          index: '02',
+          title: 'MathKAA platformasına biriktiriwge tayar arxitektura',
+          description:
+            'KAAAtest modulli komponent hám ortaq dizayn ózgeriwshileri menen qurılǵan — keyinsheli MathKAA platformasınıń /atestaciya bólimi sıpatında ańsat qosıladı.',
+        },
+        {
+          index: '03',
+          title: 'Metodist baqlawı hám CSV esabatlar',
+          description:
+            'Metodist jańa kúnlik hám háptelik testler qosadı, mektepler kesiminde analiz júrgizedi hám nátiyjelerdi CSV formatında júklep aladı.',
+        },
+      ],
+      footerLeft: 'KAAAtest — MathKAA ekosisteması atestaciya moduli',
+      footerRight: 'Qaraqalpaqstan matematika muǵallimleri ushın',
+    },
+    dashboard: {
+      methodistSub: 'KAAAtest metodist basqarıwı · MathKAA ekosisteması',
+      teacherSub: 'KAAAtest muǵallim jeke kabineti',
+      hello: 'Salam',
+      methodistDesc: 'Barlıq muǵallimlerdiń kúnlik belsendiligi, tómen ball toplaǵanlar hám ázzi temalardı baqlań.',
+      teacherDesc: 'Kúnlik qısqa testler hám háptelik sınaqlar arqalı 70% atestaciya shegarasınan ótiń.',
+      addSchoolLink: 'Mektep atın qosıw →',
+      seedTitle: 'Baslanǵısh úlgi maǵlıwmatlardı hám 1-hápte diagnostika testin júklew',
+      seedDesc:
+        'Platformanı dárhal sınap kóriw ushın 5 úlgi muǵallim, 1 háptelik test hám 2 talqılaw temasın bazaǵa qosıwıńız múmkin.',
+      seedBtn: 'Úlgi maǵlıwmatlardı qosıw',
+      seedingBtn: 'Júklenbekte...',
+      kpiTeachers: 'Qosılǵan muǵallimler',
+      unlimitedTag: 'sheklewsiz',
+      readyLabel: 'Tayar (≥70%):',
+      kpiAvgCohort: 'Ulıwma ortasha ball',
+      threshold70: 'shegara 70%',
+      targetReached: 'Maqsetli kórsetkishke jetildi',
+      targetRemaining: 'Maqsetke qaldı:',
+      kpiTodayTests: 'Búgingi tapsırılǵan testler',
+      todayTag: 'búgin',
+      totalDbResults: 'Jámi bazadaǵı nátiyjeler:',
+      kpiWeakestCohort: 'Eń ázzi bólim (ulıwma)',
+      avgAccuracy: 'Ortasha durıslıq:',
+      extraLessonRec: 'Qosımsha sabaq usınıladı',
+      kpiMyAvg: 'Ortasha nátiyje',
+      bestScore: 'eń joqarı:',
+      kpiMyRank: 'Reytingtegi ornıńız',
+      weeklyPoints: 'Háptelik ball:',
+      kpiTestsDone: 'Islengen testler',
+      testsUnit: 'test',
+      streakDays: 'Kúnlik izbe-izlik:',
+      daysUnit: 'kún',
+      kpiWeakTopic: 'Kúsheytiw kerek bólim',
+      practiceTopicLink: 'Usı bólimnen test islew',
+      trendTitle: 'Sońǵı 7 kúnlik progres dinamikası',
+      trendSubMethodist: 'Barlıq muǵallimlerdiń kúnlik ortasha ballı (%)',
+      trendSubTeacher: 'Siziń kúnlik test nátiyjelerińiz (%)',
+      fullAnalyticsLink: 'Tolıq analiz →',
+      tooltipAvgScore: 'Ortasha ball',
+      thresholdLine: '70% shegara',
+      noDailyTitle: 'Házirshe kúnlik test nátiyjeleri joq',
+      noDailyDesc: 'Birinshi kúnlik testti tapsırǵannan keyin grafik avtomatikalıq túrde tolıp baradı.',
+      startFirstTestBtn: 'Birinshi testti baslaw',
+      attentionTitle: 'Diqqat talap etetuǵın muǵallimler',
+      attentionDesc: '65% ten tómen nátiyje kórsetip atırǵan qatnasıwshılar',
+      leaderboardLink: 'Reyting →',
+      noSchool: 'Mektep kórsetilmegen',
+      weakShort: 'Ázzi:',
+      allAbove65: 'Barlıq muǵallimler 65% ten joqarı kórsetkishte',
+      noTeachersYet: 'Házirshe muǵallimler qosılmaǵan',
+      teachersJoinHint: 'Muǵallimler Google arqalı kirip test islegende bul jerde kórinip turadı.',
+      topicMasteryTitle: 'Bólimler boyınsha ózlestiriw',
+      topicMasteryDesc: 'Hár bir matematika bólimindegi durıs juwaplar úlesi',
+      recommendedTitle: 'Usınılǵan atestaciya testleri',
+      allTestsLink: 'Barlıq testler',
+      questionsUnit: 'soraw',
+      minUnit: 'min',
+      startTestBtn: 'Testti baslaw',
+    },
+    tests: {
+      title: 'Atestaciya testleri',
+      subtitle: 'Kúnlik qısqa shınıǵıwlar, háptelik baqlaw testleri hám 6 tiykarǵı bólim boyınsha sınaqlar.',
+      filterTopicAria: 'Bólim boyınsha filtrlew',
+      allTopics: 'Barlıq bólimler',
+      builtInSource: 'Tiykarǵı baza',
+      methodistSource: 'Metodist testi',
+      mixedTopic: 'Aralas',
+      startBtn: 'Baslaw',
+      emptyFilter: 'Tańlanǵan filtr boyınsha test tabılmadı',
+      clearFilters: 'Filtrlerdi tazalaw',
+      exitTest: 'Testten shıǵıw',
+      answeredLabel: 'Juwap berildi',
+      finishTestBtn: 'Testti juwmaqlaw',
+      savingBtn: 'Saqlanbaqta...',
+      flaggedTitle: 'Belgilep qoyılǵan',
+      questionWord: 'Soraw',
+      flaggedBtn: 'Belgilengen',
+      flagLaterBtn: 'Keyinirek tekseriw',
+      prevBtn: 'Aldınǵı',
+      nextBtn: 'Keyingi soraw',
+      seeResultBtn: 'Nátiyjeni kóriw',
+      calculatingBtn: 'Esaplanbaqta...',
+      reviewCompleted: 'Test juwmaqlandı',
+      reviewTitle: 'Nátiyje hám qáteler analizi',
+      retryBtn: 'Qayta tapsırıw',
+      backToListBtn: 'Testler dizimine qaytıw',
+      totalScoreLabel: 'Ulıwma ball',
+      correctAnswersLabel: 'Durıs juwaplar',
+      wrongPrefix: 'Qáte:',
+      timeSpentLabel: 'Sarplanǵan waqıt',
+      timeLimitPrefix: 'Limit:',
+      ratingPointsLabel: 'Reyting ballı',
+      ratingAddedDesc: 'Háptelik reytingke qosıldı',
+      topicBreakdownTitle: 'Bólimler boyınsha kórsetkish',
+      questionsSolutionsTitle: 'Sorawlar hám tolıq sheshimler',
+      correctTag: 'Durıs juwap',
+      wrongTag: 'Qáte juwap',
+      askInDiscussionBtn: 'Pikir almasıwda soraw',
+      solutionPrefix: 'Sheshimi:',
+      discussionTopicSuffix: 'Soraw boyınsha talqılaw',
+      discussionBodyTemplate: (testTitle, prompt, correctOpt) =>
+        `Test: ${testTitle}\n\nSoraw: ${prompt}\n\nDurıs juwap: ${correctOpt}\n\nUsı máseleniń basqa ańsatıraq sheshiw jolı bar ma?`,
+    },
+    analytics: {
+      title: 'Kúnlik hám háptelik progres analizi',
+      subtitle: 'Dinamikanı kúnler, hápteler hám matematika bólimleri kesiminde baqlaw.',
+      selectTeacherAria: 'Muǵallimdi tańlaw',
+      allTeachersOption: 'Barlıq muǵallimler (ulıwma)',
+      exportCsvBtn: 'CSV júklep alıw',
+      csvHeaders: ['Sáne', 'Muǵallim', 'Test atı', 'Turi', 'Ball (%)', 'Durıs/Jámi', 'Waqıt (sek)'],
+      kpiCompleted: 'Tapsırılǵan testler',
+      kpiAvg: 'Ortasha nátiyje',
+      kpiPassed70: '70% ten joqarı sınaqlar',
+      kpiAvgTime: 'Ortasha test waqtı',
+      chartDailyTitle: 'Sońǵı 10 kúnlik dinamika',
+      chartWeeklyTitle: 'Sońǵı 8 háptelik progres',
+      chartTopicsTitle: '6 matematika bólimi boyınsha ózlestiriw (%)',
+      chartSubtitle: 'Jasıl úzik sızıq — 70% atestaciya ótiw shegarası',
+      tabDaily: 'Kúnlik',
+      tabWeekly: 'Háptelik',
+      tabTopics: 'Bólimler boyınsha',
+      tooltipMastery: 'Ózlestiriw',
+      ledgerTitle: 'Test nátiyjeleri jurnalı',
+      ledgerSub: 'Sońǵı tapsırılǵan testler',
+      colDate: 'Sáne',
+      colTeacher: 'Muǵallim',
+      colTest: 'Test atı',
+      colType: 'Turi',
+      colCorrect: 'Durıs',
+      colTime: 'Waqıt',
+      colResult: 'Nátiyje',
+      emptyLedger: 'Házirshe bul tańlaw boyınsha test nátiyjeleri joq.',
+    },
+    leaderboard: {
+      title: (count) => `KAAAtest ulıwma reytingi (${count} qatnasıwshı)`,
+      subtitle: 'Qatnasıwshılar sanına sheklewsiz — háptelik aktivlik, ortasha atestaciya ballı hám turaqlı shınıǵıw nátiyjeleri.',
+      cardReady: 'Atestaciyaǵa tayar (≥70%)',
+      cardMid: 'Ósiwde (50% – 69%)',
+      cardLow: 'Qosımsha kómek kerek (<50%)',
+      teacherUnit: 'muǵallim',
+      sortWeekly: 'Háptelik ball',
+      sortAvg: 'Ortasha ball (%)',
+      sortTests: 'Testler sanı',
+      filterSchoolAria: 'Mektep boyınsha filtrlew',
+      allSchools: (count) => `Barlıq mektepler (${count})`,
+      searchPlaceholder: 'Muǵallim yamasa mektep izlew...',
+      colRank: 'Orın',
+      colTeacher: 'Muǵallim',
+      colWeakest: 'Ázzi bólimi',
+      colTests: 'Testler',
+      colAvg: 'Ortasha',
+      colPoints: 'Háptelik ball',
+      colStatus: 'Tayarlıq jaǵdayı',
+      youTag: '(Siz)',
+      methodistTag: '· Metodist',
+      noResults: 'Izlew boyınsha qatnasıwshı tabılmadı.',
+      showingCount: (shown, total) => `Kórsetilmekte: ${shown} / ${total}`,
+      loadMore: (count) => `Jáne ${count} qatnasıwshını kórsetiw`,
+    },
+    discussions: {
+      title: 'Óz ara pikir almasıw hám esaplar talqılawı',
+      subtitle: 'Qıyın atestaciya sorawların birgelikte sheshiń, metodikalıq tájiriybe almasıń.',
+      closeComposer: 'Formanı jabıw',
+      newThreadBtn: 'Jańa tema ashıw',
+      composerTitle: 'Jańa soraw yamasa pikir qaldırıw',
+      topicTitleLabel: 'Tema atı',
+      topicTitlePlaceholder: 'Mısalı: Parametrli kvadrat teńlemeni tez sheshiw usılı',
+      categoryLabel: 'Bólim',
+      bodyLabel: 'Másele shárti yamasa pikir',
+      bodyPlaceholder: 'Esaptıń shártin, ózińizdiń sheshim urınısıńızdı yamasa sorawıńızdı jazıń...',
+      validationError: 'Tema keminde 4 hárip, tekst keminde 6 hárip bolıwı kerek.',
+      cancelBtn: 'Biykar etiw',
+      publishingBtn: 'Járiyalanbaqta...',
+      publishBtn: 'Járiyalaw',
+      allFilter: 'Barlıǵı',
+      searchPlaceholder: 'Temalardan izlew...',
+      pinnedAria: 'Bekitilgen',
+      resolvedAria: 'Sheshildi',
+      repliesUnit: 'juwap',
+      emptyListTitle: 'Házirshe temalar joq',
+      emptyListDesc: 'Birinshi sorawdı yamasa metodikalıq pikirdi siz qaldırıń.',
+      unpinBtn: 'Bekitiwdi alıw',
+      pinBtn: 'Joqarıǵa bekitiw',
+      markResolvedBtn: 'Sheshildi dep belgilew',
+      deleteBtn: 'Óshiriw',
+      resolvedNotice: 'Usı tema boyınsha juwap tabıldı hám sheshildi',
+      repliesHeading: (count) => `Juwaplar hám pikirler (${count})`,
+      verifiedBadge: 'Metodist tastıyıqlaǵan sheshim',
+      unverifyBtn: 'Tastıyıqtı alıw',
+      verifyBtn: 'Sheshimdi tastıyıqlaw',
+      noRepliesYet: 'Házirshe juwap jazılmaǵan. Óz sheshimińizdi yamasa pikirińizdi jazıń.',
+      replyPlaceholder: 'Juwap yamasa túsindirme jazıń...',
+      sendBtn: 'Jiberiw',
+      selectThreadHint: 'Talqılawdı kóriw ushın shep tárepten temanı tańlań yamasa jańa tema ashıń.',
+      nowLabel: 'Házir',
+    },
+    methodist: {
+      title: 'Metodist paneli',
+      subtitle: 'Barlıq matematika muǵallimleri ushın jańa kúnlik yamasa háptelik atestaciya testlerin dúziw hám diagnostikanı basqarıw.',
+      builderTitle: 'Jańa atestaciya testin jaratıw',
+      builderDesc: 'Tayar bazadan sorawlar tańlań yamasa ózińizdiń jańa matematika esaplarıńızdı qosıń.',
+      testTitleLabel: 'Test atı',
+      testTitlePlaceholder: 'Mısalı: 2-hápte baqlaw: Stereometriya hám analiz',
+      typeLabel: 'Turi',
+      durationLabel: 'Waqıt (minut)',
+      descLabel: 'Qısqasha túsindirme',
+      descPlaceholder: 'Qaysı temalar qamtılǵanı hám maqsetli ball haqqında...',
+      mainTopicLabel: 'Tiykarǵı bólim',
+      mixedOption: 'Aralas (barlıq bólimler)',
+      customQHeading: (count) => `Óz sorawıńızdı qosıw (qálew boyınsha · qosılǵan: ${count})`,
+      qPromptPlaceholder: 'Soraw teksti (mısalı: 2x² − 8 = 0 teńlemeniń túbirlerin tabıń)',
+      optPlaceholders: ['A variantı', 'B variantı', 'C variantı', 'D variantı'],
+      correctLabels: ['Durıs juwap: A', 'Durıs juwap: B', 'Durıs juwap: C', 'Durıs juwap: D'],
+      explanationPlaceholder: 'Sheshimi (qısqasha túsindirme)',
+      addQBtn: 'Sorawdı qosıw',
+      bankHeading: (count) => `Tayar bazadan sorawlar tańlaw (${count} tańlandı)`,
+      totalQCount: (count) => `Jámi test sorawları: ${count} / 30`,
+      errFillQuestion: 'Jańa soraw teksti hám barlıq 4 juwap variantın toltırıń.',
+      errTitleLen: 'Test atı keminde 3 hárip bolıwı kerek.',
+      errNeedQuestion: 'Keminde 1 soraw tańlań yamasa jańa soraw qosıń.',
+      publishedSuccess: 'Jańa atestaciya testi tabıslı járiyalandı hám barlıq muǵallimlerge ashıldı.',
+      defaultDesc: 'Metodist tárepinen atestaciya tayarlıǵı ushın dúzilgen test.',
+      defaultExplanation: 'Metodist tárepinen kirgizilgen soraw.',
+      publishingBtn: 'Járiyalanbaqta...',
+      publishTestBtn: 'Testti KAAAtestte járiyalaw',
+      publishedTestsTitle: (count) => `Metodist járiyalaǵan testler (${count})`,
+      noPublishedTests: 'Házirshe jeke járiyalanǵan test joq. Joqarıdaǵı forma arqalı birinshi háptelik testti qosıń.',
+      matrixTitle: (count) => `Muǵallimlerdiń 6 bólim boyınsha diagnostika matricası (${count} muǵallim)`,
+      matrixSub: 'Durıs juwaplar (%)',
+      colTeacher: 'Muǵallim',
+      colAvg: 'Ortasha',
+      emptyMatrix: 'Muǵallimler qosılǵannan keyin matricada kórinedi.',
+    },
+    profileModal: {
+      title: 'Profil maǵlıwmatları',
+      closeAria: 'Jabıw',
+      desc: 'Reyting hám pikir almasıw bóliminde kórinip turıwı ushın tolıq atı-familiyańız hám mektebińizdi kórsetiń.',
+      nameLabel: 'Atı-familiya',
+      namePlaceholder: 'Mısalı: Baxıtjan Tólebaev',
+      schoolLabel: 'Mektep yamasa rayon atı',
+      schoolPlaceholder: 'Mısalı: Nókis qalası 12-mektep',
+      nameError: 'Atı-familiya keminde 2 háripli bolıwı kerek.',
+      saveError: 'Saqlawda qátelik júz berdi.',
+      cancelBtn: 'Biykar etiw',
+      savingBtn: 'Saqlanbaqta...',
+      saveBtn: 'Saqlaw',
+    },
+    errorBoundary: {
+      title: 'Sistemada qátelik júz berdi',
+      fallbackMsg: 'Kútilmegen qátelik júz berdi.',
+      dbErrorPrefix: 'Maǵlıwmatlar bazası qáteligi',
+      reloadBtn: 'Betti qayta júklew',
+    },
+  },
+
+  uz: {
+    meta: {
+      title: 'KAAAtest — MathKAA Attestatsiya Platformasi',
+      loading: 'KAAAtest yuklanmoqda...',
+    },
+    nav: {
+      dashboard: 'Bosh sahifa',
+      tests: 'Attestatsiya testlari',
+      analytics: 'Progress tahlili',
+      leaderboard: 'Reyting',
+      discussions: 'Fikr almashish',
+      methodist: 'Metodist paneli',
+    },
+    topics: {
+      algebra: 'Algebra va tenglamalar',
+      analysis: 'Funksiyalar va tahlil',
+      geometry: 'Planimetriya',
+      stereometry: 'Stereometriya',
+      trigonometry: 'Trigonometriya',
+      methodology: 'Metodika va pedagogika',
+    },
+    topicsShort: {
+      algebra: 'Algebra',
+      analysis: 'Tahlil',
+      geometry: 'Planimetriya',
+      stereometry: 'Stereometriya',
+      trigonometry: 'Trigonometriya',
+      methodology: 'Metodika',
+    },
+    discussionTopics: {
+      algebra: 'Algebra va tenglamalar',
+      analysis: 'Funksiyalar va tahlil',
+      geometry: 'Planimetriya',
+      stereometry: 'Stereometriya',
+      trigonometry: 'Trigonometriya',
+      methodology: 'Metodika va pedagogika',
+      general: 'Umumiy fikrlar',
+    },
+    cadence: {
+      all: 'Barchasi',
+      daily: 'Kunlik',
+      weekly: 'Haftalik',
+      full: 'To‘liq sinov',
+      dailyLong: 'Kunlik mashq',
+      weeklyLong: 'Haftalik nazorat',
+      fullLong: 'To‘liq attestatsiya',
+    },
+    readiness: {
+      readyFull: 'Attestatsiyaga tayyor (≥70%)',
+      readyShort: 'Tayyor',
+      midFull: 'O‘sishda — mustahkamlash kerak',
+      midShort: 'O‘sishda',
+      lowFull: 'Past — qo‘shimcha tayyorgarlik kerak',
+      lowShort: 'Yordam kerak',
+    },
+    shell: {
+      returnToMathKAA: 'MathKAA bosh sahifasiga qaytish',
+      methodistRole: 'Matematika metodisti',
+      teacherRole: 'Matematika o‘qituvchisi',
+      profileBtn: 'Profil',
+      signOutBtn: 'Chiqish',
+      ecosystemLabel: 'MathKAA ekotizimi',
+      modeEmbedded: 'Birlashtirilgan',
+      modeStandalone: 'Alohida rejim',
+      quickDailyTestBtn: 'Kunlik testni boshlash',
+      openMenuAria: 'Menyuni ochish',
+      closeMenuAria: 'Menyuni yopish',
+      authLoadError: 'Profil ma’lumotlarini yuklashda xatolik yuz berdi.',
+      authSignInError: 'Google orqali kirishda xatolik yuz berdi. Qayta urinib ko‘ring.',
+    },
+    welcome: {
+      navFeatures: 'Imkoniyatlar',
+      navTopics: 'Fan bo‘limlari',
+      navWorkflow: 'Tayyorgarlik tartibi',
+      navEcosystem: 'MathKAA ekotizimi',
+      signInGoogle: 'Google orqali kirish',
+      signingIn: 'Kirilmoqda...',
+      eyebrow: 'MathKAA ekotizimi · Matematika o‘qituvchilari uchun attestatsiya markazi',
+      heroTitle: 'KAAAtest — matematika attestatsiyasiga tizimli tayyorgarlik platformasi',
+      heroDesc:
+        'Barcha matematika o‘qituvchilari uchun cheklovsiz ochiq tayyorgarlik maydoni. Kunlik qisqa mashqlar, haftalik nazorat testlari, zaif mavzular diagnostikasi va umumiy reyting bir joyda jamlangan.',
+      primaryCta: 'KAAAtestga kirish',
+      signingInLong: 'Kirish amalga oshirilmoqda...',
+      googleNote: 'Google hisobi orqali tez ulanish',
+      statUnlimited: 'Ishtirokchilar soni cheksiz',
+      statTopics: 'Attestatsiya fan bo‘limi',
+      statThreshold: 'Maqsadli o‘tish chegarasi',
+      bannerAlt: 'MathKAA geometriya va tahlil chizmasi',
+      bannerSubtitle: 'MathKAA · KAAAtest moduli',
+      bannerCaption: 'Har kuni 10 daqiqalik mashq + haftalik nazorat testi orqali barqaror o‘sish.',
+      modulesTitle: 'KAAAtest platformasining asosiy bo‘limlari',
+      modulesDesc: 'Metodist nazorati va o‘qituvchilarning mustaqil tayyorgarligi uchun yagona tizim.',
+      features: [
+        {
+          index: '01',
+          title: 'Attestatsiya testlari',
+          description:
+            'Algebra, tahlil, planimetriya, stereometriya, trigonometriya va metodika bo‘yicha kunlik, haftalik va to‘liq sinov testlari.',
+        },
+        {
+          index: '02',
+          title: 'Kunlik va haftalik tahlil',
+          description:
+            'Har bir o‘qituvchining dinamikasi, 70% attestatsiya chegarasiga yaqinlashishi va eng zaif mavzulari bo‘yicha aniq grafiklar.',
+        },
+        {
+          index: '03',
+          title: 'Ochiq umumiy reyting',
+          description:
+            'Ishtirokchilar soniga cheklovsiz — barcha matematika o‘qituvchilarining haftalik faolligi va o‘rtacha bali bo‘yicha reyting.',
+        },
+        {
+          index: '04',
+          title: 'O‘zaro fikr almashish',
+          description:
+            'Murakkab attestatsiya masalalarini birgalikda muhokama qilish, yechim usullarini bo‘lishish va metodist tasdiqlagan javoblarni olish.',
+        },
+      ],
+      topicsTitle: 'Qamrab olingan attestatsiya bo‘limlari',
+      topicDetails: [
+        ['01. Algebra va tenglamalar', 'Logarifmik, ko‘rsatkichli, irratsional tenglamalar, progressiyalar'],
+        ['02. Funksiyalar va tahlil', 'Limit, hosila, urinma, ekstremumlar va aniq integral'],
+        ['03. Planimetriya', 'Uchburchak, aylana, trapetsiya, vektorlar va yuzalar'],
+        ['04. Stereometriya', 'Kub, prizma, piramida, konus, silindr va shar hajmlari'],
+        ['05. Trigonometriya', 'Trigonometrik ayniyatlar, tenglamalar va teskari funksiyalar'],
+        ['06. Metodika va pedagogika', 'Blum taksonomiyasi, PISA savodxonligi va formativ baholash'],
+      ],
+      ecosystemTitle: 'MathKAA ekotizimi bilan integratsiya',
+      ecosystemSteps: [
+        {
+          index: '01',
+          title: 'Alohida platforma sifatida to‘liq ishlash',
+          description:
+            'Hozircha KAAAtest mustaqil platforma sifatida ishlaydi — barcha tuman va maktablardan cheksiz o‘qituvchilar qo‘shilishi mumkin.',
+        },
+        {
+          index: '02',
+          title: 'MathKAA platformasiga ulanishga tayyor arxitektura',
+          description:
+            'KAAAtest modulli komponent va umumiy dizayn o‘zgaruvchilari bilan qurilgan — keyinchalik MathKAA ning /atestaciya bo‘limi sifatida oson birlashadi.',
+        },
+        {
+          index: '03',
+          title: 'Metodist nazorati va CSV hisobotlar',
+          description:
+            'Metodist yangi kunlik va haftalik testlar yaratadi, maktablar kesimida tahlil yuritadi va natijalarni CSV formatida yuklab oladi.',
+        },
+      ],
+      footerLeft: 'KAAAtest — MathKAA ekotizimi attestatsiya moduli',
+      footerRight: 'Matematika o‘qituvchilari uchun',
+    },
+    dashboard: {
+      methodistSub: 'KAAAtest metodist boshqaruvi · MathKAA ekotizimi',
+      teacherSub: 'KAAAtest o‘qituvchi shaxsiy kabineti',
+      hello: 'Salom',
+      methodistDesc: 'Barcha o‘qituvchilarning kunlik faolligi, past ball to‘plaganlar va zaif mavzularni kuzating.',
+      teacherDesc: 'Kunlik qisqa testlar va haftalik sinovlar orqali 70% attestatsiya chegarasidan o‘ting.',
+      addSchoolLink: 'Maktab nomini qo‘shish →',
+      seedTitle: 'Boshlang‘ich namuna ma’lumotlar va 1-hafta diagnostika testini yuklash',
+      seedDesc:
+        'Platformani darhol sinab ko‘rish uchun 5 ta namuna o‘qituvchi, 1 ta haftalik test va 2 ta muhokama mavzusini bazaga qo‘shishingiz mumkin.',
+      seedBtn: 'Namuna ma’lumotlarni qo‘shish',
+      seedingBtn: 'Yuklanmoqda...',
+      kpiTeachers: 'Qo‘shilgan o‘qituvchilar',
+      unlimitedTag: 'cheklovsiz',
+      readyLabel: 'Tayyor (≥70%):',
+      kpiAvgCohort: 'Umumiy o‘rtacha ball',
+      threshold70: 'chegara 70%',
+      targetReached: 'Maqsadli ko‘rsatkichga erishildi',
+      targetRemaining: 'Maqsadgacha qoldi:',
+      kpiTodayTests: 'Bugun topshirilgan testlar',
+      todayTag: 'bugun',
+      totalDbResults: 'Bazadagi jami natijalar:',
+      kpiWeakestCohort: 'Eng zaif bo‘lim (umumiy)',
+      avgAccuracy: 'O‘rtacha aniqlik:',
+      extraLessonRec: 'Qo‘shimcha mashg‘ulot tavsiya etiladi',
+      kpiMyAvg: 'O‘rtacha natija',
+      bestScore: 'eng yuqori:',
+      kpiMyRank: 'Reytingdagi o‘rningiz',
+      weeklyPoints: 'Haftalik ball:',
+      kpiTestsDone: 'Yechilgan testlar',
+      testsUnit: 'test',
+      streakDays: 'Kunlik ketma-ketlik:',
+      daysUnit: 'kun',
+      kpiWeakTopic: 'Kuchaytirish kerak bo‘lim',
+      practiceTopicLink: 'Shu bo‘limdan test ishlash',
+      trendTitle: 'So‘nggi 7 kunlik progress dinamikasi',
+      trendSubMethodist: 'Barcha o‘qituvchilarning kunlik o‘rtacha bali (%)',
+      trendSubTeacher: 'Sizning kunlik test natijalaringiz (%)',
+      fullAnalyticsLink: 'To‘liq tahlil →',
+      tooltipAvgScore: 'O‘rtacha ball',
+      thresholdLine: '70% chegara',
+      noDailyTitle: 'Hozircha kunlik test natijalari yo‘q',
+      noDailyDesc: 'Birinchi kunlik testni topshirganingizdan so‘ng grafik avtomatik to‘lib boradi.',
+      startFirstTestBtn: 'Birinchi testni boshlash',
+      attentionTitle: 'E’tibor talab etuvchi o‘qituvchilar',
+      attentionDesc: '65% dan past natija ko‘rsatayotgan ishtirokchilar',
+      leaderboardLink: 'Reyting →',
+      noSchool: 'Maktab ko‘rsatilmagan',
+      weakShort: 'Zaif:',
+      allAbove65: 'Barcha o‘qituvchilar 65% dan yuqori ko‘rsatkichda',
+      noTeachersYet: 'Hozircha o‘qituvchilar qo‘shilmagan',
+      teachersJoinHint: 'O‘qituvchilar Google orqali kirib test ishlaganda shu yerda ko‘rinadi.',
+      topicMasteryTitle: 'Bo‘limlar bo‘yicha o‘zlashtirish',
+      topicMasteryDesc: 'Har bir matematika bo‘limidagi to‘g‘ri javoblar ulushi',
+      recommendedTitle: 'Tavsiya etilgan attestatsiya testlari',
+      allTestsLink: 'Barcha testlar',
+      questionsUnit: 'savol',
+      minUnit: 'daq',
+      startTestBtn: 'Testni boshlash',
+    },
+    tests: {
+      title: 'Attestatsiya testlari',
+      subtitle: 'Kunlik qisqa mashqlar, haftalik nazorat testlari va 6 asosiy bo‘lim bo‘yicha sinovlar.',
+      filterTopicAria: 'Bo‘lim bo‘yicha filtrlash',
+      allTopics: 'Barcha bo‘limlar',
+      builtInSource: 'Asosiy baza',
+      methodistSource: 'Metodist testi',
+      mixedTopic: 'Aralash',
+      startBtn: 'Boshlash',
+      emptyFilter: 'Tanlangan filtr bo‘yicha test topilmadi',
+      clearFilters: 'Filtrlarni tozalash',
+      exitTest: 'Testdan chiqish',
+      answeredLabel: 'Javob berildi',
+      finishTestBtn: 'Testni yakunlash',
+      savingBtn: 'Saqlanmoqda...',
+      flaggedTitle: 'Belgilab qo‘yilgan',
+      questionWord: 'Savol',
+      flaggedBtn: 'Belgilangan',
+      flagLaterBtn: 'Keyinroq tekshirish',
+      prevBtn: 'Oldingi',
+      nextBtn: 'Keyingi savol',
+      seeResultBtn: 'Natijani ko‘rish',
+      calculatingBtn: 'Hisoblanmoqda...',
+      reviewCompleted: 'Test yakunlandi',
+      reviewTitle: 'Natija va xatolar tahlili',
+      retryBtn: 'Qayta topshirish',
+      backToListBtn: 'Testlar ro‘yxatiga qaytish',
+      totalScoreLabel: 'Umumiy ball',
+      correctAnswersLabel: 'To‘g‘ri javoblar',
+      wrongPrefix: 'Xato:',
+      timeSpentLabel: 'Sarflangan vaqt',
+      timeLimitPrefix: 'Limit:',
+      ratingPointsLabel: 'Reyting bali',
+      ratingAddedDesc: 'Haftalik reytingga qo‘shildi',
+      topicBreakdownTitle: 'Bo‘limlar bo‘yicha ko‘rsatkich',
+      questionsSolutionsTitle: 'Savollar va to‘liq yechimlar',
+      correctTag: 'To‘g‘ri javob',
+      wrongTag: 'Xato javob',
+      askInDiscussionBtn: 'Fikr almashishda so‘rash',
+      solutionPrefix: 'Yechimi:',
+      discussionTopicSuffix: 'Savol bo‘yicha muhokama',
+      discussionBodyTemplate: (testTitle, prompt, correctOpt) =>
+        `Test: ${testTitle}\n\nSavol: ${prompt}\n\nTo‘g‘ri javob: ${correctOpt}\n\nUshbu masalaning boshqa osonroq yechish usuli bormi?`,
+    },
+    analytics: {
+      title: 'Kunlik va haftalik progress tahlili',
+      subtitle: 'Dinamikani kunlar, haftalar va matematika bo‘limlari kesimida kuzatish.',
+      selectTeacherAria: 'O‘qituvchini tanlash',
+      allTeachersOption: 'Barcha o‘qituvchilar (umumiy)',
+      exportCsvBtn: 'CSV yuklab olish',
+      csvHeaders: ['Sana', 'O‘qituvchi', 'Test nomi', 'Turi', 'Ball (%)', 'To‘g‘ri/Jami', 'Vaqt (sek)'],
+      kpiCompleted: 'Topshirilgan testlar',
+      kpiAvg: 'O‘rtacha natija',
+      kpiPassed70: '70% dan yuqori sinovlar',
+      kpiAvgTime: 'O‘rtacha test vaqti',
+      chartDailyTitle: 'So‘nggi 10 kunlik dinamika',
+      chartWeeklyTitle: 'So‘nggi 8 haftalik progress',
+      chartTopicsTitle: '6 matematika bo‘limi bo‘yicha o‘zlashtirish (%)',
+      chartSubtitle: 'Yashil uzuk chiziq — 70% attestatsiya o‘tish chegarasi',
+      tabDaily: 'Kunlik',
+      tabWeekly: 'Haftalik',
+      tabTopics: 'Bo‘limlar bo‘yicha',
+      tooltipMastery: 'O‘zlashtirish',
+      ledgerTitle: 'Test natijalari jurnali',
+      ledgerSub: 'So‘nggi topshirilgan testlar',
+      colDate: 'Sana',
+      colTeacher: 'O‘qituvchi',
+      colTest: 'Test nomi',
+      colType: 'Turi',
+      colCorrect: 'To‘g‘ri',
+      colTime: 'Vaqt',
+      colResult: 'Natija',
+      emptyLedger: 'Hozircha bu tanlov bo‘yicha test natijalari yo‘q.',
+    },
+    leaderboard: {
+      title: (count) => `KAAAtest umumiy reytingi (${count} ishtirokchi)`,
+      subtitle: 'Ishtirokchilar soniga cheklovsiz — haftalik faollik, o‘rtacha attestatsiya bali va muntazam mashq natijalari.',
+      cardReady: 'Attestatsiyaga tayyor (≥70%)',
+      cardMid: 'O‘sishda (50% – 69%)',
+      cardLow: 'Qo‘shimcha yordam kerak (<50%)',
+      teacherUnit: 'o‘qituvchi',
+      sortWeekly: 'Haftalik ball',
+      sortAvg: 'O‘rtacha ball (%)',
+      sortTests: 'Testlar soni',
+      filterSchoolAria: 'Maktab bo‘yicha filtrlash',
+      allSchools: (count) => `Barcha maktablar (${count})`,
+      searchPlaceholder: 'O‘qituvchi yoki maktab qidirish...',
+      colRank: 'O‘rin',
+      colTeacher: 'O‘qituvchi',
+      colWeakest: 'Zaif bo‘limi',
+      colTests: 'Testlar',
+      colAvg: 'O‘rtacha',
+      colPoints: 'Haftalik ball',
+      colStatus: 'Tayyorgarlik holati',
+      youTag: '(Siz)',
+      methodistTag: '· Metodist',
+      noResults: 'Qidiruv bo‘yicha ishtirokchi topilmadi.',
+      showingCount: (shown, total) => `Ko‘rsatilmoqda: ${shown} / ${total}`,
+      loadMore: (count) => `Yana ${count} ishtirokchini ko‘rsatish`,
+    },
+    discussions: {
+      title: 'O‘zaro fikr almashish va masalalar muhokamasi',
+      subtitle: 'Murakkab attestatsiya savollarini birgalikda yeching, metodik tajriba almashing.',
+      closeComposer: 'Formani yopish',
+      newThreadBtn: 'Yangi mavzu ochish',
+      composerTitle: 'Yangi savol yoki fikr qoldirish',
+      topicTitleLabel: 'Mavzu nomi',
+      topicTitlePlaceholder: 'Masalan: Parametrli kvadrat tenglamani tez yechish usuli',
+      categoryLabel: 'Bo‘lim',
+      bodyLabel: 'Masala sharti yoki fikr',
+      bodyPlaceholder: 'Masalaning shartini, o‘z yechim urinishingizni yoki savolingizni yozing...',
+      validationError: 'Mavzu kamida 4 ta harf, matn kamida 6 ta harf bo‘lishi kerak.',
+      cancelBtn: 'Bekor qilish',
+      publishingBtn: 'Joylanmoqda...',
+      publishBtn: 'Joylash',
+      allFilter: 'Barchasi',
+      searchPlaceholder: 'Mavzulardan qidirish...',
+      pinnedAria: 'Mahkamlangan',
+      resolvedAria: 'Yechilgan',
+      repliesUnit: 'javob',
+      emptyListTitle: 'Hozircha mavzular yo‘q',
+      emptyListDesc: 'Birinchi savol yoki metodik fikrni siz qoldiring.',
+      unpinBtn: 'Mahkamlashni olish',
+      pinBtn: 'Yuqoriga mahkamlash',
+      markResolvedBtn: 'Yechilgan deb belgilash',
+      deleteBtn: 'O‘chirish',
+      resolvedNotice: 'Ushbu mavzu bo‘yicha javob topildi va yechilgan deb belgilandi',
+      repliesHeading: (count) => `Javoblar va fikrlar (${count})`,
+      verifiedBadge: 'Metodist tasdiqlagan yechim',
+      unverifyBtn: 'Tasdiqni olish',
+      verifyBtn: 'Yechimni tasdiqlash',
+      noRepliesYet: 'Hozircha javob yozilmagan. O‘z yechimingiz yoki fikringizni yozing.',
+      replyPlaceholder: 'Javob yoki tushuntirish yozing...',
+      sendBtn: 'Yuborish',
+      selectThreadHint: 'Muhokamani ko‘rish uchun chap tomondan mavzuni tanlang yoki yangi mavzu oching.',
+      nowLabel: 'Hozir',
+    },
+    methodist: {
+      title: 'Metodist paneli',
+      subtitle: 'Barcha matematika o‘qituvchilari uchun yangi kunlik yoki haftalik attestatsiya testlarini tuzish va diagnostikani boshqarish.',
+      builderTitle: 'Yangi attestatsiya testini yaratish',
+      builderDesc: 'Tayyor bazadan savollar tanlang yoki o‘zingizning yangi matematika masalalaringizni qo‘shing.',
+      testTitleLabel: 'Test nomi',
+      testTitlePlaceholder: 'Masalan: 2-hafta nazorat: Stereometriya va tahlil',
+      typeLabel: 'Turi',
+      durationLabel: 'Vaqt (daqiqa)',
+      descLabel: 'Qisqacha izoh',
+      descPlaceholder: 'Qaysi mavzular qamrab olingani va maqsadli ball haqida...',
+      mainTopicLabel: 'Asosiy bo‘lim',
+      mixedOption: 'Aralash (barcha bo‘limlar)',
+      customQHeading: (count) => `O‘z savolingizni qo‘shish (ixtiyoriy · qo‘shilgan: ${count})`,
+      qPromptPlaceholder: 'Savol matni (masalan: 2x² − 8 = 0 tenglamaning ildizlarini toping)',
+      optPlaceholders: ['A varianti', 'B varianti', 'C varianti', 'D varianti'],
+      correctLabels: ['To‘g‘ri javob: A', 'To‘g‘ri javob: B', 'To‘g‘ri javob: C', 'To‘g‘ri javob: D'],
+      explanationPlaceholder: 'Yechimi (qisqacha tushuntirish)',
+      addQBtn: 'Savolni qo‘shish',
+      bankHeading: (count) => `Tayyor bazadan savollar tanlash (${count} tanlandi)`,
+      totalQCount: (count) => `Jami test savollari: ${count} / 30`,
+      errFillQuestion: 'Yangi savol matni va barcha 4 ta javob variantini to‘ldiring.',
+      errTitleLen: 'Test nomi kamida 3 ta harf bo‘lishi kerak.',
+      errNeedQuestion: 'Kamida 1 ta savol tanlang yoki yangi savol qo‘shing.',
+      publishedSuccess: 'Yangi attestatsiya testi muvaffaqiyatli joylandi va barcha o‘qituvchilarga ochildi.',
+      defaultDesc: 'Metodist tomonidan attestatsiya tayyorgarligi uchun tuzilgan test.',
+      defaultExplanation: 'Metodist tomonidan kiritilgan savol.',
+      publishingBtn: 'Joylanmoqda...',
+      publishTestBtn: 'Testni KAAAtestga joylash',
+      publishedTestsTitle: (count) => `Metodist joylagan testlar (${count})`,
+      noPublishedTests: 'Hozircha shaxsiy joylangan test yo‘q. Yuqoridagi forma orqali birinchi haftalik testni qo‘shing.',
+      matrixTitle: (count) => `O‘qituvchilarning 6 bo‘lim bo‘yicha diagnostika matritsasi (${count} o‘qituvchi)`,
+      matrixSub: 'To‘g‘ri javoblar (%)',
+      colTeacher: 'O‘qituvchi',
+      colAvg: 'O‘rtacha',
+      emptyMatrix: 'O‘qituvchilar qo‘shilgandan so‘ng matritsada ko‘rinadi.',
+    },
+    profileModal: {
+      title: 'Profil ma’lumotlari',
+      closeAria: 'Yopish',
+      desc: 'Reyting va fikr almashish bo‘limida ko‘rinib turishi uchun to‘liq ism-familiyangiz va maktabingizni kiriting.',
+      nameLabel: 'Ism-familiya',
+      namePlaceholder: 'Masalan: Baxitjan Tolebayev',
+      schoolLabel: 'Maktab yoki tuman nomi',
+      schoolPlaceholder: 'Masalan: Nukus shahri 12-maktab',
+      nameError: 'Ism-familiya kamida 2 ta harfdan iborat bo‘lishi kerak.',
+      saveError: 'Saqlashda xatolik yuz berdi.',
+      cancelBtn: 'Bekor qilish',
+      savingBtn: 'Saqlanmoqda...',
+      saveBtn: 'Saqlash',
+    },
+    errorBoundary: {
+      title: 'Tizimda xatolik yuz berdi',
+      fallbackMsg: 'Kutilmagan xatolik yuz berdi.',
+      dbErrorPrefix: 'Ma’lumotlar bazasi xatoligi',
+      reloadBtn: 'Sahifani qayta yuklash',
+    },
+  },
+
+  ru: {
+    meta: {
+      title: 'KAAAtest — Платформа аттестации MathKAA',
+      loading: 'Загрузка KAAAtest...',
+    },
+    nav: {
+      dashboard: 'Главная',
+      tests: 'Тесты аттестации',
+      analytics: 'Анализ прогресса',
+      leaderboard: 'Рейтинг',
+      discussions: 'Обсуждения',
+      methodist: 'Панель методиста',
+    },
+    topics: {
+      algebra: 'Алгебра и уравнения',
+      analysis: 'Функции и анализ',
+      geometry: 'Планиметрия',
+      stereometry: 'Стереометрия',
+      trigonometry: 'Тригонометрия',
+      methodology: 'Методика и педагогика',
+    },
+    topicsShort: {
+      algebra: 'Алгебра',
+      analysis: 'Анализ',
+      geometry: 'Планиметрия',
+      stereometry: 'Стереометрия',
+      trigonometry: 'Тригонометрия',
+      methodology: 'Методика',
+    },
+    discussionTopics: {
+      algebra: 'Алгебра и уравнения',
+      analysis: 'Функции и анализ',
+      geometry: 'Планиметрия',
+      stereometry: 'Стереометрия',
+      trigonometry: 'Тригонометрия',
+      methodology: 'Методика и педагогика',
+      general: 'Общие вопросы',
+    },
+    cadence: {
+      all: 'Все',
+      daily: 'Ежедневный',
+      weekly: 'Еженедельный',
+      full: 'Полный пробник',
+      dailyLong: 'Ежедневная тренировка',
+      weeklyLong: 'Еженедельный контроль',
+      fullLong: 'Полная аттестация',
+    },
+    readiness: {
+      readyFull: 'Готов к аттестации (≥70%)',
+      readyShort: 'Готов',
+      midFull: 'В прогрессе — нужно закрепить',
+      midShort: 'В прогрессе',
+      lowFull: 'Низкий — нужна доп. подготовка',
+      lowShort: 'Нужна помощь',
+    },
+    shell: {
+      returnToMathKAA: 'Вернуться на главную MathKAA',
+      methodistRole: 'Методист по математике',
+      teacherRole: 'Учитель математики',
+      profileBtn: 'Профиль',
+      signOutBtn: 'Выход',
+      ecosystemLabel: 'Экосистема MathKAA',
+      modeEmbedded: 'Встроенный',
+      modeStandalone: 'Автономный режим',
+      quickDailyTestBtn: 'Начать дневной тест',
+      openMenuAria: 'Открыть меню',
+      closeMenuAria: 'Закрыть меню',
+      authLoadError: 'Ошибка при загрузке данных профиля.',
+      authSignInError: 'Ошибка входа через Google. Попробуйте ещё раз.',
+    },
+    welcome: {
+      navFeatures: 'Возможности',
+      navTopics: 'Разделы',
+      navWorkflow: 'Порядок работы',
+      navEcosystem: 'Экосистема MathKAA',
+      signInGoogle: 'Войти через Google',
+      signingIn: 'Вход...',
+      eyebrow: 'Экосистема MathKAA · Центр подготовки учителей математики к аттестации',
+      heroTitle: 'KAAAtest — системная платформа подготовки к аттестации по математике',
+      heroDesc:
+        'Открытая площадка без ограничения по числу участников для всех учителей математики. Ежедневные мини-тесты, еженедельные контрольные, диагностика слабых тем и общий рейтинг в одном пространстве.',
+      primaryCta: 'Войти в KAAAtest',
+      signingInLong: 'Выполняется вход...',
+      googleNote: 'Быстрый вход через аккаунт Google',
+      statUnlimited: 'Участников без ограничений',
+      statTopics: 'Разделов аттестации',
+      statThreshold: 'Целевой порог сдачи',
+      bannerAlt: 'Геометрический и аналитический чертёж MathKAA',
+      bannerSubtitle: 'MathKAA · Модуль KAAAtest',
+      bannerCaption: 'Устойчивый рост за счёт 10-минутных ежедневных тренировок и еженедельного контроля.',
+      modulesTitle: 'Основные модули платформы KAAAtest',
+      modulesDesc: 'Единая система для методического сопровождения и самостоятельной подготовки учителей.',
+      features: [
+        {
+          index: '01',
+          title: 'Тесты аттестации',
+          description:
+            'Ежедневные, еженедельные и полные пробные тесты по алгебре, анализу, планиметрии, стереометрии, тригонометрии и методике.',
+        },
+        {
+          index: '02',
+          title: 'Дневной и недельный анализ',
+          description:
+            'Наглядные графики прогресса каждого учителя, приближение к порогу 70% и выявление самых слабых разделов.',
+        },
+        {
+          index: '03',
+          title: 'Открытый общий рейтинг',
+          description:
+            'Без лимита участников — рейтинг учителей по недельной активности, среднему баллу и регулярности тренировок.',
+        },
+        {
+          index: '04',
+          title: 'Взаимный обмен опытом',
+          description:
+            'Совместный разбор сложных задач аттестации, обмен методиками и подтверждённые методистом решения.',
+        },
+      ],
+      topicsTitle: 'Охватываемые разделы аттестации',
+      topicDetails: [
+        ['01. Алгебра и уравнения', 'Логарифмические, показательные, иррациональные уравнения, прогрессии'],
+        ['02. Функции и анализ', 'Пределы, производная, касательная, экстремумы и определённый интеграл'],
+        ['03. Планиметрия', 'Треугольники, окружности, трапеции, векторы и площади фигур'],
+        ['04. Стереометрия', 'Куб, призма, пирамида, конус, цилиндр и объём шара'],
+        ['05. Тригонометрия', 'Тригонометрические тождества, уравнения и обратные функции'],
+        ['06. Методика и педагогика', 'Таксономия Блума, грамотность PISA и формативное оценивание'],
+      ],
+      ecosystemTitle: 'Интеграция с экосистемой MathKAA',
+      ecosystemSteps: [
+        {
+          index: '01',
+          title: 'Полноценная работа как отдельной платформы',
+          description:
+            'Сейчас KAAAtest работает автономно — подключаться могут учителя из любых районов и школ без ограничения количества.',
+        },
+        {
+          index: '02',
+          title: 'Готовность к объединению с основной MathKAA',
+          description:
+            'Модульная архитектура и общие дизайн-токены позволяют в любой момент встроить KAAAtest в MathKAA как раздел /atestaciya.',
+        },
+        {
+          index: '03',
+          title: 'Контроль методиста и выгрузка CSV',
+          description:
+            'Методист публикует собственные тесты, фильтрует статистику по школам и экспортирует отчёты прогресса в CSV.',
+        },
+      ],
+      footerLeft: 'KAAAtest — аттестационный модуль экосистемы MathKAA',
+      footerRight: 'Для учителей математики',
+    },
+    dashboard: {
+      methodistSub: 'Управление методиста KAAAtest · Экосистема MathKAA',
+      teacherSub: 'Личный кабинет учителя KAAAtest',
+      hello: 'Здравствуйте',
+      methodistDesc: 'Отслеживайте ежедневную активность всех учителей, участников с низким баллом и слабые темы.',
+      teacherDesc: 'Преодолейте порог аттестации 70% с помощью ежедневных мини-тестов и еженедельных проверок.',
+      addSchoolLink: 'Указать школу →',
+      seedTitle: 'Загрузить стартовые примеры и диагностический тест 1-й недели',
+      seedDesc:
+        'Для быстрой проверки платформы можно добавить 5 примеров учителей, 1 еженедельный тест и 2 темы обсуждений.',
+      seedBtn: 'Добавить примеры данных',
+      seedingBtn: 'Загрузка...',
+      kpiTeachers: 'Подключено учителей',
+      unlimitedTag: 'без лимита',
+      readyLabel: 'Готовы (≥70%):',
+      kpiAvgCohort: 'Общий средний балл',
+      threshold70: 'порог 70%',
+      targetReached: 'Целевой показатель достигнут',
+      targetRemaining: 'До цели осталось:',
+      kpiTodayTests: 'Сдано тестов сегодня',
+      todayTag: 'сегодня',
+      totalDbResults: 'Всего попыток в базе:',
+      kpiWeakestCohort: 'Самый слабый раздел',
+      avgAccuracy: 'Средняя точность:',
+      extraLessonRec: 'Рекомендуется доп. занятие',
+      kpiMyAvg: 'Средний результат',
+      bestScore: 'лучший:',
+      kpiMyRank: 'Место в рейтинге',
+      weeklyPoints: 'Недельные баллы:',
+      kpiTestsDone: 'Пройдено тестов',
+      testsUnit: 'тест.',
+      streakDays: 'Серия дней:',
+      daysUnit: 'дн.',
+      kpiWeakTopic: 'Раздел для усиления',
+      practiceTopicLink: 'Пройти тест по разделу',
+      trendTitle: 'Динамика прогресса за последние 7 дней',
+      trendSubMethodist: 'Средний дневной балл всех учителей (%)',
+      trendSubTeacher: 'Ваши дневные результаты тестов (%)',
+      fullAnalyticsLink: 'Подробный анализ →',
+      tooltipAvgScore: 'Средний балл',
+      thresholdLine: 'порог 70%',
+      noDailyTitle: 'Пока нет дневных результатов',
+      noDailyDesc: 'После прохождения первого дневного теста график заполнится автоматически.',
+      startFirstTestBtn: 'Начать первый тест',
+      attentionTitle: 'Учителя, требующие внимания',
+      attentionDesc: 'Участники с результатом ниже 65%',
+      leaderboardLink: 'Рейтинг →',
+      noSchool: 'Школа не указана',
+      weakShort: 'Слабая тема:',
+      allAbove65: 'Все учителя показывают результат выше 65%',
+      noTeachersYet: 'Учителя пока не подключились',
+      teachersJoinHint: 'После входа через Google и сдачи тестов учителя появятся здесь.',
+      topicMasteryTitle: 'Освоение по разделам',
+      topicMasteryDesc: 'Доля правильных ответов в каждом разделе математики',
+      recommendedTitle: 'Рекомендуемые тесты аттестации',
+      allTestsLink: 'Все тесты',
+      questionsUnit: 'вопр.',
+      minUnit: 'мин',
+      startTestBtn: 'Начать тест',
+    },
+    tests: {
+      title: 'Тесты аттестации',
+      subtitle: 'Ежедневные короткие тренировки, еженедельный контроль и пробники по 6 ключевым разделам.',
+      filterTopicAria: 'Фильтр по разделу',
+      allTopics: 'Все разделы',
+      builtInSource: 'Основная база',
+      methodistSource: 'Тест методиста',
+      mixedTopic: 'Смешанный',
+      startBtn: 'Начать',
+      emptyFilter: 'По выбранному фильтру тесты не найдены',
+      clearFilters: 'Сбросить фильтры',
+      exitTest: 'Выйти из теста',
+      answeredLabel: 'Отвечено',
+      finishTestBtn: 'Завершить тест',
+      savingBtn: 'Сохранение...',
+      flaggedTitle: 'Отмечено для проверки',
+      questionWord: 'Вопрос',
+      flaggedBtn: 'Отмечен',
+      flagLaterBtn: 'Проверить позже',
+      prevBtn: 'Назад',
+      nextBtn: 'Следующий вопрос',
+      seeResultBtn: 'Посмотреть результат',
+      calculatingBtn: 'Подсчёт...',
+      reviewCompleted: 'Тест завершён',
+      reviewTitle: 'Результат и разбор ошибок',
+      retryBtn: 'Пройти снова',
+      backToListBtn: 'К списку тестов',
+      totalScoreLabel: 'Общий балл',
+      correctAnswersLabel: 'Верных ответов',
+      wrongPrefix: 'Ошибок:',
+      timeSpentLabel: 'Затрачено времени',
+      timeLimitPrefix: 'Лимит:',
+      ratingPointsLabel: 'Баллы рейтинга',
+      ratingAddedDesc: 'Добавлено в недельный рейтинг',
+      topicBreakdownTitle: 'Результаты по разделам',
+      questionsSolutionsTitle: 'Вопросы и подробные решения',
+      correctTag: 'Верный ответ',
+      wrongTag: 'Ошибка',
+      askInDiscussionBtn: 'Обсудить на форуме',
+      solutionPrefix: 'Решение:',
+      discussionTopicSuffix: 'Разбор вопроса',
+      discussionBodyTemplate: (testTitle, prompt, correctOpt) =>
+        `Тест: ${testTitle}\n\nВопрос: ${prompt}\n\nВерный ответ: ${correctOpt}\n\nЕсть ли более простой способ решения этой задачи?`,
+    },
+    analytics: {
+      title: 'Дневной и недельный анализ прогресса',
+      subtitle: 'Отслеживание динамики по дням, неделям и разделам математики.',
+      selectTeacherAria: 'Выбрать учителя',
+      allTeachersOption: 'Все учителя (общая сводка)',
+      exportCsvBtn: 'Скачать CSV',
+      csvHeaders: ['Дата', 'Учитель', 'Название теста', 'Тип', 'Балл (%)', 'Верно/Всего', 'Время (сек)'],
+      kpiCompleted: 'Сдано тестов',
+      kpiAvg: 'Средний результат',
+      kpiPassed70: 'Попыток выше 70%',
+      kpiAvgTime: 'Среднее время теста',
+      chartDailyTitle: 'Динамика за последние 10 дней',
+      chartWeeklyTitle: 'Прогресс за последние 8 недель',
+      chartTopicsTitle: 'Освоение 6 разделов математики (%)',
+      chartSubtitle: 'Зелёная пунктирная линия — порог сдачи аттестации 70%',
+      tabDaily: 'По дням',
+      tabWeekly: 'По неделям',
+      tabTopics: 'По разделам',
+      tooltipMastery: 'Освоение',
+      ledgerTitle: 'Журнал результатов тестов',
+      ledgerSub: 'Последние пройденные тесты',
+      colDate: 'Дата',
+      colTeacher: 'Учитель',
+      colTest: 'Тест',
+      colType: 'Тип',
+      colCorrect: 'Верно',
+      colTime: 'Время',
+      colResult: 'Результат',
+      emptyLedger: 'Пока нет результатов тестов по выбранному фильтру.',
+    },
+    leaderboard: {
+      title: (count) => `Общий рейтинг KAAAtest (${count} участн.)`,
+      subtitle: 'Без ограничения по числу участников — недельная активность, средний балл аттестации и регулярность тренировок.',
+      cardReady: 'Готовы к аттестации (≥70%)',
+      cardMid: 'В прогрессе (50% – 69%)',
+      cardLow: 'Нужна доп. помощь (<50%)',
+      teacherUnit: 'учит.',
+      sortWeekly: 'Недельные баллы',
+      sortAvg: 'Средний балл (%)',
+      sortTests: 'Кол-во тестов',
+      filterSchoolAria: 'Фильтр по школе',
+      allSchools: (count) => `Все школы (${count})`,
+      searchPlaceholder: 'Поиск учителя или школы...',
+      colRank: 'Место',
+      colTeacher: 'Учитель',
+      colWeakest: 'Слабый раздел',
+      colTests: 'Тесты',
+      colAvg: 'Средний',
+      colPoints: 'Баллы/нед',
+      colStatus: 'Готовность',
+      youTag: '(Вы)',
+      methodistTag: '· Методист',
+      noResults: 'По запросу участники не найдены.',
+      showingCount: (shown, total) => `Показано: ${shown} / ${total}`,
+      loadMore: (count) => `Показать ещё ${count}`,
+    },
+    discussions: {
+      title: 'Обмен опытом и разбор задач',
+      subtitle: 'Решайте сложные задания аттестации вместе и делитесь методическими приёмами.',
+      closeComposer: 'Закрыть форму',
+      newThreadBtn: 'Создать тему',
+      composerTitle: 'Новый вопрос или обсуждение',
+      topicTitleLabel: 'Заголовок темы',
+      topicTitlePlaceholder: 'Например: Быстрый способ решения квадратных уравнений с параметром',
+      categoryLabel: 'Раздел',
+      bodyLabel: 'Условие задачи или комментарий',
+      bodyPlaceholder: 'Опишите условие задачи, вашу попытку решения или вопрос коллегам...',
+      validationError: 'Заголовок должен содержать минимум 4 символа, текст — минимум 6.',
+      cancelBtn: 'Отмена',
+      publishingBtn: 'Публикация...',
+      publishBtn: 'Опубликовать',
+      allFilter: 'Все',
+      searchPlaceholder: 'Поиск по темам...',
+      pinnedAria: 'Закреплено',
+      resolvedAria: 'Решено',
+      repliesUnit: 'отв.',
+      emptyListTitle: 'Тем пока нет',
+      emptyListDesc: 'Задайте первый вопрос или поделитесь методическим советом.',
+      unpinBtn: 'Открепить',
+      pinBtn: 'Закрепить сверху',
+      markResolvedBtn: 'Отметить решённым',
+      deleteBtn: 'Удалить',
+      resolvedNotice: 'По этой теме найдено решение и обсуждение закрыто как решённое',
+      repliesHeading: (count) => `Ответы и комментарии (${count})`,
+      verifiedBadge: 'Решение подтверждено методистом',
+      unverifyBtn: 'Снять отметку',
+      verifyBtn: 'Подтвердить решение',
+      noRepliesYet: 'Ответов пока нет. Напишите своё решение или комментарий.',
+      replyPlaceholder: 'Напишите ответ или пояснение...',
+      sendBtn: 'Отправить',
+      selectThreadHint: 'Выберите тему слева или создайте новое обсуждение.',
+      nowLabel: 'Сейчас',
+    },
+    methodist: {
+      title: 'Панель методиста',
+      subtitle: 'Создание ежедневных и еженедельных тестов аттестации и диагностика всех учителей математики.',
+      builderTitle: 'Создать новый тест аттестации',
+      builderDesc: 'Выберите задачи из готового банка или добавьте собственные авторские вопросы.',
+      testTitleLabel: 'Название теста',
+      testTitlePlaceholder: 'Например: Контроль 2-й недели: Стереометрия и анализ',
+      typeLabel: 'Тип',
+      durationLabel: 'Время (мин)',
+      descLabel: 'Краткое описание',
+      descPlaceholder: 'Какие темы охвачены и какой целевой балл...',
+      mainTopicLabel: 'Основной раздел',
+      mixedOption: 'Смешанный (все разделы)',
+      customQHeading: (count) => `Добавить свой вопрос (по желанию · добавлено: ${count})`,
+      qPromptPlaceholder: 'Текст вопроса (например: Найдите корни уравнения 2x² − 8 = 0)',
+      optPlaceholders: ['Вариант A', 'Вариант B', 'Вариант C', 'Вариант D'],
+      correctLabels: ['Верный ответ: A', 'Верный ответ: B', 'Верный ответ: C', 'Верный ответ: D'],
+      explanationPlaceholder: 'Решение (краткое пояснение)',
+      addQBtn: 'Добавить вопрос',
+      bankHeading: (count) => `Выбор вопросов из банка (${count} выбрано)`,
+      totalQCount: (count) => `Всего вопросов в тесте: ${count} / 30`,
+      errFillQuestion: 'Заполните текст вопроса и все 4 варианта ответа.',
+      errTitleLen: 'Название теста должно содержать минимум 3 символа.',
+      errNeedQuestion: 'Выберите хотя бы 1 вопрос или добавьте новый.',
+      publishedSuccess: 'Новый тест аттестации успешно опубликован и доступен всем учителям.',
+      defaultDesc: 'Тест составлен методистом для подготовки к аттестации.',
+      defaultExplanation: 'Вопрос добавлен методистом.',
+      publishingBtn: 'Публикация...',
+      publishTestBtn: 'Опубликовать тест в KAAAtest',
+      publishedTestsTitle: (count) => `Тесты, опубликованные методистом (${count})`,
+      noPublishedTests: 'Пока нет авторских тестов. Создайте первый еженедельный тест в форме выше.',
+      matrixTitle: (count) => `Диагностическая матрица по 6 разделам (${count} учит.)`,
+      matrixSub: 'Верные ответы (%)',
+      colTeacher: 'Учитель',
+      colAvg: 'Средний',
+      emptyMatrix: 'Учителя появятся в матрице после подключения к платформе.',
+    },
+    profileModal: {
+      title: 'Данные профиля',
+      closeAria: 'Закрыть',
+      desc: 'Укажите полные ФИО и школу, чтобы они корректно отображались в рейтинге и обсуждениях.',
+      nameLabel: 'ФИО',
+      namePlaceholder: 'Например: Бахытжан Толебаев',
+      schoolLabel: 'Школа или район',
+      schoolPlaceholder: 'Например: г. Нукус, школа №12',
+      nameError: 'ФИО должно содержать минимум 2 символа.',
+      saveError: 'Ошибка при сохранении профиля.',
+      cancelBtn: 'Отмена',
+      savingBtn: 'Сохранение...',
+      saveBtn: 'Сохранить',
+    },
+    errorBoundary: {
+      title: 'Произошла системная ошибка',
+      fallbackMsg: 'Произошла непредвиденная ошибка.',
+      dbErrorPrefix: 'Ошибка базы данных',
+      reloadBtn: 'Перезагрузить страницу',
+    },
+  },
+};

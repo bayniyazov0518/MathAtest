@@ -13,7 +13,8 @@ import {
 } from 'recharts';
 import { Download } from 'lucide-react';
 import type { TeacherProfile, TestAttempt } from '../types';
-import { ALL_TOPICS, TOPIC_SHORT_LABELS } from '../data/mathQuestionBank';
+import { ALL_TOPICS } from '../data/mathQuestionBank';
+import { useLanguage } from '../i18n/LanguageContext';
 import {
   formatDuration,
   formatShortDay,
@@ -36,6 +37,7 @@ export function AnalyticsView({
   attempts,
   isMethodist,
 }: AnalyticsViewProps) {
+  const { t } = useLanguage();
   const [periodMode, setPeriodMode] = useState<'daily' | 'weekly' | 'topics'>('daily');
   const [selectedTeacherId, setSelectedTeacherId] = useState<string>(
     isMethodist ? 'cohort' : profile.uid
@@ -72,7 +74,7 @@ export function AnalyticsView({
           ? Math.round(subset.reduce((sum, x) => sum + x.scorePercent, 0) / subset.length)
           : null;
       return {
-        label: wk.slice(5), // W01
+        label: wk.slice(5),
         score: avg,
         tests: subset.length,
       };
@@ -94,7 +96,6 @@ export function AnalyticsView({
         }
       }
     } else {
-      // Fall back to profile stats (e.g., seeded teacher profiles)
       const targetProfiles =
         selectedTeacherId === 'cohort'
           ? profiles.filter((p) => p.role === 'teacher')
@@ -111,14 +112,14 @@ export function AnalyticsView({
     }
 
     return ALL_TOPICS.map((topic) => ({
-      topic: TOPIC_SHORT_LABELS[topic],
+      topic: t.topicsShort[topic],
       percent: agg[topic].t > 0 ? Math.round((agg[topic].c / agg[topic].t) * 100) : 0,
       total: agg[topic].t,
     }));
-  }, [filteredAttempts, profiles, selectedTeacherId]);
+  }, [filteredAttempts, profiles, selectedTeacherId, t.topicsShort]);
 
   const exportCsv = () => {
-    const headers = ['Sáne', 'Muǵallim', 'Test atı', 'Turi', 'Ball (%)', 'Durıs/Jámi', 'Waqıt (sek)'];
+    const headers = t.analytics.csvHeaders;
     const rows = filteredAttempts.map((a) => [
       a.dayKey,
       `"${a.displayName.replace(/"/g, '""')}"`,
@@ -133,7 +134,7 @@ export function AnalyticsView({
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = `mathatest-progres-${selectedTeacherId}.csv`;
+    link.download = `kaaatest-progres-${selectedTeacherId}.csv`;
     link.click();
     URL.revokeObjectURL(url);
   };
@@ -156,12 +157,8 @@ export function AnalyticsView({
     <div className="space-y-6">
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900 tracking-tight">
-            Kúnlik hám háptelik progres analizi
-          </h1>
-          <p className="text-sm text-slate-600 mt-1">
-            Dinamikanı kúnler, hápteler hám matematika bólimleri kesiminde baqlaw.
-          </p>
+          <h1 className="text-2xl font-bold text-slate-900 tracking-tight">{t.analytics.title}</h1>
+          <p className="text-sm text-slate-600 mt-1">{t.analytics.subtitle}</p>
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
@@ -169,10 +166,10 @@ export function AnalyticsView({
             <select
               value={selectedTeacherId}
               onChange={(e) => setSelectedTeacherId(e.target.value)}
-              aria-label="Muǵallimdi tańlaw"
-              className="px-3.5 py-2 text-sm bg-white border border-slate-200 rounded-lg text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#0F4C81]/30 focus:border-[#0F4C81]"
+              aria-label={t.analytics.selectTeacherAria}
+              className="px-3.5 py-2 text-sm bg-white border border-slate-200 rounded-lg text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#0B3D91]/30 focus:border-[#0B3D91]"
             >
-              <option value="cohort">Ulıwma topar (barlıq muǵallimler)</option>
+              <option value="cohort">{t.analytics.allTeachersOption}</option>
               {profiles.map((p) => (
                 <option key={p.uid} value={p.uid}>
                   {p.displayName} ({p.avgScore}%)
@@ -187,7 +184,7 @@ export function AnalyticsView({
             className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 disabled:opacity-40 rounded-lg transition-colors whitespace-nowrap shrink-0"
           >
             <Download className="w-4 h-4" />
-            CSV júklep alıw
+            {t.analytics.exportCsvBtn}
           </button>
         </div>
       </div>
@@ -195,25 +192,25 @@ export function AnalyticsView({
       {/* KPI Summary */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <div className="bg-white border border-slate-200 rounded-xl p-5">
-          <p className="text-xs text-slate-500">Tapsırılǵan testler</p>
+          <p className="text-xs text-slate-500">{t.analytics.kpiCompleted}</p>
           <p className="font-mono tabular-nums text-2xl font-semibold text-slate-900 mt-1">
             {summary.count}
           </p>
         </div>
         <div className="bg-white border border-slate-200 rounded-xl p-5">
-          <p className="text-xs text-slate-500">Ortasha nátiyje</p>
+          <p className="text-xs text-slate-500">{t.analytics.kpiAvg}</p>
           <p className="font-mono tabular-nums text-2xl font-semibold text-slate-900 mt-1">
             {summary.avg}%
           </p>
         </div>
         <div className="bg-white border border-slate-200 rounded-xl p-5">
-          <p className="text-xs text-slate-500">70% ten joqarı sınaqlar</p>
+          <p className="text-xs text-slate-500">{t.analytics.kpiPassed70}</p>
           <p className="font-mono tabular-nums text-2xl font-semibold text-emerald-700 mt-1">
             {summary.passCount}
           </p>
         </div>
         <div className="bg-white border border-slate-200 rounded-xl p-5">
-          <p className="text-xs text-slate-500">Ortasha test waqtı</p>
+          <p className="text-xs text-slate-500">{t.analytics.kpiAvgTime}</p>
           <p className="font-mono tabular-nums text-2xl font-semibold text-slate-900 mt-1">
             {formatDuration(summary.avgSec)}
           </p>
@@ -226,22 +223,20 @@ export function AnalyticsView({
           <div>
             <h2 className="text-base font-semibold text-slate-900">
               {periodMode === 'daily'
-                ? 'Sońǵı 10 kúnlik dinamika'
+                ? t.analytics.chartDailyTitle
                 : periodMode === 'weekly'
-                  ? 'Sońǵı 8 háptelik progres'
-                  : '6 matematika bólimi boyınsha ózlestiriw (%)'}
+                  ? t.analytics.chartWeeklyTitle
+                  : t.analytics.chartTopicsTitle}
             </h2>
-            <p className="text-xs text-slate-500 mt-0.5">
-              Jasıl úzik sızıq — 70% atestaciya ótiw shegarası
-            </p>
+            <p className="text-xs text-slate-500 mt-0.5">{t.analytics.chartSubtitle}</p>
           </div>
 
           <div className="inline-flex items-center gap-1 p-1 bg-slate-100 rounded-lg self-start">
             {(
               [
-                ['daily', 'Kúnlik'],
-                ['weekly', 'Háptelik'],
-                ['topics', 'Bólimler boyınsha'],
+                ['daily', t.analytics.tabDaily],
+                ['weekly', t.analytics.tabWeekly],
+                ['topics', t.analytics.tabTopics],
               ] as const
             ).map(([k, lbl]) => (
               <button
@@ -268,11 +263,11 @@ export function AnalyticsView({
                 <XAxis dataKey="topic" tick={{ fontSize: 12, fill: '#475569' }} axisLine={false} tickLine={false} />
                 <YAxis domain={[0, 100]} tick={{ fontSize: 12, fill: '#64748B' }} axisLine={false} tickLine={false} />
                 <Tooltip
-                  formatter={(value: unknown) => [`${value ?? 0}%`, 'Ózlestiriw']}
+                  formatter={(value: unknown) => [`${value ?? 0}%`, t.analytics.tooltipMastery]}
                   contentStyle={{ borderRadius: '8px', border: '1px solid #E2E8F0', fontSize: '12px' }}
                 />
                 <ReferenceLine y={70} stroke="#059669" strokeDasharray="4 4" />
-                <Bar dataKey="percent" fill="#0F4C81" radius={[6, 6, 0, 0]} maxBarSize={48} />
+                <Bar dataKey="percent" fill="#0B3D91" radius={[6, 6, 0, 0]} maxBarSize={48} />
               </BarChart>
             </ResponsiveContainer>
           ) : (
@@ -285,7 +280,7 @@ export function AnalyticsView({
                 <XAxis dataKey="label" tick={{ fontSize: 12, fill: '#64748B' }} axisLine={false} tickLine={false} />
                 <YAxis domain={[0, 100]} tick={{ fontSize: 12, fill: '#64748B' }} axisLine={false} tickLine={false} />
                 <Tooltip
-                  formatter={(value: unknown) => [`${value ?? 0}%`, 'Ortasha ball']}
+                  formatter={(value: unknown) => [`${value ?? 0}%`, t.dashboard.tooltipAvgScore]}
                   contentStyle={{ borderRadius: '8px', border: '1px solid #E2E8F0', fontSize: '12px' }}
                 />
                 <ReferenceLine y={70} stroke="#059669" strokeDasharray="4 4" />
@@ -293,9 +288,9 @@ export function AnalyticsView({
                   type="monotone"
                   dataKey="score"
                   connectNulls
-                  stroke="#0F4C81"
+                  stroke="#0B3D91"
                   strokeWidth={2.5}
-                  dot={{ r: 4, fill: '#0F4C81' }}
+                  dot={{ r: 4, fill: '#0B3D91' }}
                 />
               </LineChart>
             </ResponsiveContainer>
@@ -307,9 +302,9 @@ export function AnalyticsView({
       <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
         <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
           <h2 className="text-sm font-semibold text-slate-900">
-            Test nátiyjeleri jurnalı ({filteredAttempts.length})
+            {t.analytics.ledgerTitle} ({filteredAttempts.length})
           </h2>
-          <span className="text-xs text-slate-500">Sońǵı tapsırılǵan testler</span>
+          <span className="text-xs text-slate-500">{t.analytics.ledgerSub}</span>
         </div>
 
         {filteredAttempts.length > 0 ? (
@@ -317,22 +312,22 @@ export function AnalyticsView({
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="border-b border-slate-200 bg-slate-50/70 text-xs font-medium text-slate-500">
-                  <th className="py-2.5 px-5">Sáne</th>
-                  {isMethodist && <th className="py-2.5 px-4">Muǵallim</th>}
-                  <th className="py-2.5 px-4">Test atı</th>
-                  <th className="py-2.5 px-4">Turi</th>
-                  <th className="py-2.5 px-4 text-right">Durıs</th>
-                  <th className="py-2.5 px-4 text-right">Waqıt</th>
-                  <th className="py-2.5 px-5 text-right">Nátiyje</th>
+                  <th className="py-2.5 px-5">{t.analytics.colDate}</th>
+                  {isMethodist && <th className="py-2.5 px-4">{t.analytics.colTeacher}</th>}
+                  <th className="py-2.5 px-4">{t.analytics.colTest}</th>
+                  <th className="py-2.5 px-4">{t.analytics.colType}</th>
+                  <th className="py-2.5 px-4 text-right">{t.analytics.colCorrect}</th>
+                  <th className="py-2.5 px-4 text-right">{t.analytics.colTime}</th>
+                  <th className="py-2.5 px-5 text-right">{t.analytics.colResult}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100 text-sm">
                 {filteredAttempts.slice(0, 40).map((att) => {
-                  const status = getReadinessStatus(att.scorePercent);
+                  const status = getReadinessStatus(att.scorePercent, t.readiness);
                   return (
                     <tr key={att.id} className="hover:bg-slate-50/80 transition-colors">
                       <td className="py-2.5 px-5 font-mono tabular-nums text-xs text-slate-600 whitespace-nowrap">
-                        {formatTimestamp(att.createdAt)}
+                        {formatTimestamp(att.createdAt, t.discussions.nowLabel)}
                       </td>
                       {isMethodist && (
                         <td className="py-2.5 px-4 font-medium text-slate-900 whitespace-nowrap">
@@ -344,10 +339,10 @@ export function AnalyticsView({
                       </td>
                       <td className="py-2.5 px-4 text-xs text-slate-500 whitespace-nowrap">
                         {att.cadence === 'daily'
-                          ? 'Kúnlik'
+                          ? t.cadence.daily
                           : att.cadence === 'weekly'
-                            ? 'Háptelik'
-                            : 'Tolıq'}
+                            ? t.cadence.weekly
+                            : t.cadence.full}
                       </td>
                       <td className="py-2.5 px-4 font-mono tabular-nums text-xs text-slate-700 text-right whitespace-nowrap">
                         {att.correctCount}/{att.totalCount}
@@ -378,9 +373,7 @@ export function AnalyticsView({
             </table>
           </div>
         ) : (
-          <div className="p-10 text-center text-sm text-slate-500">
-            Házirshe bul tańlaw boyınsha test nátiyjeleri joq.
-          </div>
+          <div className="p-10 text-center text-sm text-slate-500">{t.analytics.emptyLedger}</div>
         )}
       </div>
     </div>

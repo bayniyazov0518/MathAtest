@@ -29,8 +29,11 @@ export function formatDuration(seconds: number): string {
   return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
 }
 
-export function formatTimestamp(ts?: { toDate: () => Date } | null): string {
-  if (!ts || typeof ts.toDate !== 'function') return 'Házir';
+export function formatTimestamp(
+  ts?: { toDate: () => Date } | null,
+  nowLabel = 'Házir'
+): string {
+  if (!ts || typeof ts.toDate !== 'function') return nowLabel;
   const d = ts.toDate();
   const day = String(d.getDate()).padStart(2, '0');
   const month = String(d.getMonth() + 1).padStart(2, '0');
@@ -96,16 +99,38 @@ export function getLastNWeeks(n: number): string[] {
   return res;
 }
 
-export function getReadinessStatus(score: number): {
+export function getReadinessStatus(
+  score: number,
+  labels?: {
+    readyFull: string;
+    readyShort: string;
+    midFull: string;
+    midShort: string;
+    lowFull: string;
+    lowShort: string;
+  }
+): {
   label: string;
   shortLabel: string;
   tone: 'emerald' | 'amber' | 'crimson';
 } {
   if (score >= 70) {
-    return { label: 'Atestaciyaǵa tayar (≥70%)', shortLabel: 'Tayar', tone: 'emerald' };
+    return {
+      label: labels?.readyFull ?? 'Atestaciyaǵa tayar (≥70%)',
+      shortLabel: labels?.readyShort ?? 'Tayar',
+      tone: 'emerald',
+    };
   }
   if (score >= 50) {
-    return { label: 'Ósiwde — bekkemlew kerek', shortLabel: 'Ósiwde', tone: 'amber' };
+    return {
+      label: labels?.midFull ?? 'Ósiwde — bekkemlew kerek',
+      shortLabel: labels?.midShort ?? 'Ósiwde',
+      tone: 'amber',
+    };
   }
-  return { label: 'Tómen — qosımsha tayarlıq kerek', shortLabel: 'Kómek kerek', tone: 'crimson' };
+  return {
+    label: labels?.lowFull ?? 'Tómen — qosımsha tayarlıq kerek',
+    shortLabel: labels?.lowShort ?? 'Kómek kerek',
+    tone: 'crimson',
+  };
 }

@@ -14,13 +14,15 @@ import type {
   CustomTest,
   DiscussionTopic,
   MathQuestion,
+  MathTopic,
   TeacherProfile,
   TestAttempt,
   TestCadence,
   TestTopicFilter,
   TopicStatsMap,
 } from '../types';
-import { ALL_TOPICS, TOPIC_LABELS, TOPIC_SHORT_LABELS } from '../data/mathQuestionBank';
+import { ALL_TOPICS } from '../data/mathQuestionBank';
+import { useLanguage } from '../i18n/LanguageContext';
 import { formatDuration, getReadinessStatus } from '../utils/dateUtils';
 import { submitTestAttempt } from '../services/firestoreService';
 
@@ -43,10 +45,10 @@ export function TestsView({
   onAttemptSaved,
   onAskInDiscussion,
 }: TestsViewProps) {
+  const { t } = useLanguage();
   const [cadenceFilter, setCadenceFilter] = useState<'all' | TestCadence>('all');
   const [topicFilter, setTopicFilter] = useState<TestTopicFilter>('all');
 
-  // Test Runner State
   const [currentIdx, setCurrentIdx] = useState(0);
   const [answers, setAnswers] = useState<Record<number, number>>({});
   const [flagged, setFlagged] = useState<Record<number, boolean>>({});
@@ -63,7 +65,6 @@ export function TestsView({
     test: CustomTest;
   } | null>(null);
 
-  // Initialize runner when activeTest changes
   useEffect(() => {
     if (activeTest) {
       setCurrentIdx(0);
@@ -75,7 +76,6 @@ export function TestsView({
     }
   }, [activeTest]);
 
-  // Countdown timer
   useEffect(() => {
     if (!activeTest || result) return;
     if (secondsLeft <= 0) return;
@@ -86,9 +86,9 @@ export function TestsView({
   }, [activeTest, result, secondsLeft]);
 
   const filteredTests = useMemo(() => {
-    return tests.filter((t) => {
-      if (cadenceFilter !== 'all' && t.cadence !== cadenceFilter) return false;
-      if (topicFilter !== 'all' && t.topic !== topicFilter) return false;
+    return tests.filter((item) => {
+      if (cadenceFilter !== 'all' && item.cadence !== cadenceFilter) return false;
+      if (topicFilter !== 'all' && item.topic !== topicFilter) return false;
       return true;
     });
   }, [tests, cadenceFilter, topicFilter]);
@@ -137,17 +137,17 @@ export function TestsView({
     }
   };
 
-  // --- POST-TEST REVIEW SCREEN ---
+  // --- POST-TEST REVIEW ---
   if (result) {
-    const status = getReadinessStatus(result.scorePercent);
+    const status = getReadinessStatus(result.scorePercent, t.readiness);
     return (
       <div className="space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <p className="text-xs text-slate-500">Test juwmaqlandı · {result.test.title}</p>
-            <h1 className="text-2xl font-bold text-slate-900 mt-1">
-              Nátiyje hám qáteler analizi
-            </h1>
+            <p className="text-xs text-slate-500">
+              {t.tests.reviewCompleted} · {result.test.title}
+            </p>
+            <h1 className="text-2xl font-bold text-slate-900 mt-1">{t.tests.reviewTitle}</h1>
           </div>
           <div className="flex items-center gap-3 shrink-0">
             <button
@@ -160,7 +160,7 @@ export function TestsView({
               className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 rounded-lg transition-colors whitespace-nowrap"
             >
               <RotateCcw className="w-4 h-4" />
-              Qayta tapsırıw
+              {t.tests.retryBtn}
             </button>
             <button
               type="button"
@@ -168,17 +168,16 @@ export function TestsView({
                 setResult(null);
                 onSelectTest(null);
               }}
-              className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-[#0F4C81] hover:bg-[#0B3B66] rounded-lg transition-colors whitespace-nowrap"
+              className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-[#0B3D91] hover:bg-[#082E6E] rounded-lg transition-colors whitespace-nowrap"
             >
-              Testler dizimine qaytıw
+              {t.tests.backToListBtn}
             </button>
           </div>
         </div>
 
-        {/* Score Summary Strip */}
         <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
           <div className="bg-white border border-slate-200 rounded-xl p-5">
-            <p className="text-xs text-slate-500">Ulıwma ball</p>
+            <p className="text-xs text-slate-500">{t.tests.totalScoreLabel}</p>
             <p className="font-mono tabular-nums text-3xl font-bold text-slate-900 mt-1">
               {result.scorePercent}%
             </p>
@@ -196,40 +195,42 @@ export function TestsView({
           </div>
 
           <div className="bg-white border border-slate-200 rounded-xl p-5">
-            <p className="text-xs text-slate-500">Durıs juwaplar</p>
+            <p className="text-xs text-slate-500">{t.tests.correctAnswersLabel}</p>
             <p className="font-mono tabular-nums text-3xl font-bold text-slate-900 mt-1">
               {result.correctCount}/{result.totalCount}
             </p>
             <p className="text-xs text-slate-500 mt-1.5">
-              Qáte: {result.totalCount - result.correctCount} soraw
+              {t.tests.wrongPrefix} {result.totalCount - result.correctCount}
             </p>
           </div>
 
           <div className="bg-white border border-slate-200 rounded-xl p-5">
-            <p className="text-xs text-slate-500">Sarplanǵan waqıt</p>
+            <p className="text-xs text-slate-500">{t.tests.timeSpentLabel}</p>
             <p className="font-mono tabular-nums text-3xl font-bold text-slate-900 mt-1">
               {formatDuration(result.durationSec)}
             </p>
             <p className="text-xs text-slate-500 mt-1.5">
-              Limit: {result.test.durationMin} minut
+              {t.tests.timeLimitPrefix} {result.test.durationMin} {t.dashboard.minUnit}
             </p>
           </div>
 
           <div className="bg-white border border-slate-200 rounded-xl p-5">
-            <p className="text-xs text-slate-500">Reyting ballı</p>
-            <p className="font-mono tabular-nums text-3xl font-bold text-[#0F4C81] mt-1">
-              +{Math.round(
+            <p className="text-xs text-slate-500">{t.tests.ratingPointsLabel}</p>
+            <p className="font-mono tabular-nums text-3xl font-bold text-[#0B3D91] mt-1">
+              +
+              {Math.round(
                 result.scorePercent *
                   (result.test.cadence === 'full' ? 2 : result.test.cadence === 'weekly' ? 1.5 : 1)
               )}
             </p>
-            <p className="text-xs text-slate-500 mt-1.5">Háptelik reytingke qosıldı</p>
+            <p className="text-xs text-slate-500 mt-1.5">{t.tests.ratingAddedDesc}</p>
           </div>
         </div>
 
-        {/* Topic Breakdown */}
         <div className="bg-white border border-slate-200 rounded-xl p-6">
-          <h2 className="text-sm font-semibold text-slate-900 mb-4">Bólimler boyınsha kórsetkish</h2>
+          <h2 className="text-sm font-semibold text-slate-900 mb-4">
+            {t.tests.topicBreakdownTitle}
+          </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {Object.entries(result.topicBreakdown).map(([topic, stat]) => {
               if (!stat) return null;
@@ -238,7 +239,7 @@ export function TestsView({
                 <div key={topic} className="border border-slate-200 rounded-lg p-3.5">
                   <div className="flex items-center justify-between text-xs mb-1.5">
                     <span className="font-medium text-slate-800">
-                      {TOPIC_SHORT_LABELS[topic as keyof typeof TOPIC_SHORT_LABELS] || topic}
+                      {t.topicsShort[topic as MathTopic] || topic}
                     </span>
                     <span className="font-mono tabular-nums text-slate-600">
                       {stat.correct}/{stat.total} ({pct}%)
@@ -258,10 +259,9 @@ export function TestsView({
           </div>
         </div>
 
-        {/* Detailed Question-by-Question Review */}
         <div className="space-y-4">
           <h2 className="text-base font-semibold text-slate-900">
-            Sorawlar hám tolıq sheshimler ({result.test.questions.length})
+            {t.tests.questionsSolutionsTitle} ({result.test.questions.length})
           </h2>
 
           {result.test.questions.map((q, idx) => {
@@ -271,18 +271,18 @@ export function TestsView({
               <div key={q.id + idx} className="bg-white border border-slate-200 rounded-xl p-6">
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                   <span className="text-xs text-slate-500 font-mono">
-                    Soraw #{idx + 1} · {TOPIC_LABELS[q.topic]}
+                    {t.tests.questionWord} #{idx + 1} · {t.topics[q.topic]}
                   </span>
                   <div className="flex items-center gap-3">
                     {isCorrect ? (
                       <span className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700">
                         <CheckCircle2 className="w-4 h-4" />
-                        Durıs juwap
+                        {t.tests.correctTag}
                       </span>
                     ) : (
                       <span className="inline-flex items-center gap-1.5 text-xs font-medium text-red-700">
                         <XCircle className="w-4 h-4" />
-                        Qáte juwap
+                        {t.tests.wrongTag}
                       </span>
                     )}
                     <button
@@ -290,28 +290,34 @@ export function TestsView({
                       onClick={() =>
                         onAskInDiscussion(
                           q.topic,
-                          `${TOPIC_SHORT_LABELS[q.topic]}: Soraw boyınsha talqılaw`,
-                          `Test: ${result.test.title}\n\nSoraw: ${q.prompt}\n\nDurıs juwap: ${q.options[q.correctIndex]}\n\nUsı máseleniń basqa ańsatıraq sheshiw jolı bar ma?`
+                          `${t.topicsShort[q.topic]}: ${t.tests.discussionTopicSuffix}`,
+                          t.tests.discussionBodyTemplate(
+                            result.test.title,
+                            q.prompt,
+                            q.options[q.correctIndex]
+                          )
                         )
                       }
-                      className="inline-flex items-center gap-1.5 text-xs font-medium text-[#0F4C81] hover:underline whitespace-nowrap"
+                      className="inline-flex items-center gap-1.5 text-xs font-medium text-[#0B3D91] hover:underline whitespace-nowrap"
                     >
                       <MessageSquarePlus className="w-3.5 h-3.5" />
-                      Pikir almasıwda soraw
+                      {t.tests.askInDiscussionBtn}
                     </button>
                   </div>
                 </div>
 
-                <p className="text-sm font-medium text-slate-900 mb-4 leading-relaxed">{q.prompt}</p>
+                <p className="text-sm font-medium text-slate-900 mb-4 leading-relaxed">
+                  {q.prompt}
+                </p>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-4">
                   {q.options.map((opt, oIdx) => {
                     const isRightOpt = oIdx === q.correctIndex;
                     const isPicked = oIdx === chosen;
                     let cls = 'border-slate-200 bg-slate-50/50 text-slate-700';
-                    if (isRightOpt) cls = 'border-emerald-300 bg-emerald-50 text-emerald-900 font-medium';
-                    else if (isPicked && !isRightOpt)
-                      cls = 'border-red-300 bg-red-50 text-red-900';
+                    if (isRightOpt)
+                      cls = 'border-emerald-300 bg-emerald-50 text-emerald-900 font-medium';
+                    else if (isPicked && !isRightOpt) cls = 'border-red-300 bg-red-50 text-red-900';
 
                     return (
                       <div key={oIdx} className={`px-3.5 py-2.5 text-sm border rounded-lg ${cls}`}>
@@ -325,7 +331,7 @@ export function TestsView({
                 </div>
 
                 <div className="bg-slate-50 border border-slate-200 rounded-lg px-4 py-3 text-xs text-slate-700 leading-relaxed">
-                  <span className="font-semibold text-slate-900">Sheshimi: </span>
+                  <span className="font-semibold text-slate-900">{t.tests.solutionPrefix} </span>
                   {q.explanation}
                 </div>
               </div>
@@ -344,7 +350,6 @@ export function TestsView({
 
     return (
       <div className="space-y-6">
-        {/* Runner Header */}
         <div className="bg-white border border-slate-200 rounded-xl px-6 py-4 flex flex-wrap items-center justify-between gap-4">
           <div className="min-w-0">
             <button
@@ -353,14 +358,14 @@ export function TestsView({
               className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 hover:text-slate-900 mb-1"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
-              Testten shıǵıw
+              {t.tests.exitTest}
             </button>
             <h1 className="text-base font-semibold text-slate-900 truncate">{activeTest.title}</h1>
           </div>
 
           <div className="flex items-center gap-5 shrink-0">
             <div className="text-right">
-              <div className="text-[11px] text-slate-500">Juwap berildi</div>
+              <div className="text-[11px] text-slate-500">{t.tests.answeredLabel}</div>
               <div className="font-mono tabular-nums text-sm font-semibold text-slate-900">
                 {answeredCount} / {activeTest.questions.length}
               </div>
@@ -379,14 +384,13 @@ export function TestsView({
               type="button"
               onClick={handleSubmitTest}
               disabled={submitting}
-              className="px-4 py-2 text-sm font-medium text-white bg-[#0F4C81] hover:bg-[#0B3B66] disabled:opacity-60 rounded-lg transition-colors whitespace-nowrap"
+              className="px-4 py-2 text-sm font-medium text-white bg-[#0B3D91] hover:bg-[#082E6E] disabled:opacity-60 rounded-lg transition-colors whitespace-nowrap"
             >
-              {submitting ? 'Saqlanbaqta...' : 'Testti juwmaqlaw'}
+              {submitting ? t.tests.savingBtn : t.tests.finishTestBtn}
             </button>
           </div>
         </div>
 
-        {/* Question Navigator Strip */}
         <div className="bg-white border border-slate-200 rounded-xl p-4">
           <div className="flex flex-wrap gap-2">
             {activeTest.questions.map((item, idx) => {
@@ -400,7 +404,7 @@ export function TestsView({
                   onClick={() => setCurrentIdx(idx)}
                   className={`w-9 h-9 rounded-lg font-mono tabular-nums text-xs font-medium border transition-colors relative ${
                     isCurrent
-                      ? 'bg-[#0F4C81] text-white border-[#0F4C81]'
+                      ? 'bg-[#0B3D91] text-white border-[#0B3D91]'
                       : isDone
                         ? 'bg-slate-900 text-white border-slate-900'
                         : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
@@ -410,7 +414,7 @@ export function TestsView({
                   {isFlagged && (
                     <span
                       className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-amber-500 border border-white"
-                      title="Belgilep qoyılǵan"
+                      title={t.tests.flaggedTitle}
                     />
                   )}
                 </button>
@@ -419,12 +423,12 @@ export function TestsView({
           </div>
         </div>
 
-        {/* Active Question Card */}
         {q && (
           <div className="bg-white border border-slate-200 rounded-xl p-6 sm:p-8">
             <div className="flex items-center justify-between gap-4 mb-5">
               <span className="text-xs text-slate-500">
-                Soraw {currentIdx + 1} / {activeTest.questions.length} · {TOPIC_LABELS[q.topic]}
+                {t.tests.questionWord} {currentIdx + 1} / {activeTest.questions.length} ·{' '}
+                {t.topics[q.topic]}
               </span>
               <button
                 type="button"
@@ -438,7 +442,7 @@ export function TestsView({
                 }`}
               >
                 <Flag className="w-3.5 h-3.5" />
-                {flagged[currentIdx] ? 'Belgilengen' : 'Keyinirek tekseriw'}
+                {flagged[currentIdx] ? t.tests.flaggedBtn : t.tests.flagLaterBtn}
               </button>
             </div>
 
@@ -456,14 +460,14 @@ export function TestsView({
                     onClick={() => setAnswers((prev) => ({ ...prev, [currentIdx]: oIdx }))}
                     className={`w-full text-left px-4 py-3.5 rounded-lg border transition-colors flex items-center gap-3.5 ${
                       selected
-                        ? 'border-[#0F4C81] bg-[#0F4C81]/5 text-slate-900 font-medium'
+                        ? 'border-[#0B3D91] bg-[#0B3D91]/5 text-slate-900 font-medium'
                         : 'border-slate-200 hover:border-slate-300 hover:bg-slate-50 text-slate-800'
                     }`}
                   >
                     <span
                       className={`w-7 h-7 rounded-md font-mono text-xs font-semibold flex items-center justify-center shrink-0 border ${
                         selected
-                          ? 'bg-[#0F4C81] text-white border-[#0F4C81]'
+                          ? 'bg-[#0B3D91] text-white border-[#0B3D91]'
                           : 'bg-slate-50 text-slate-600 border-slate-200'
                       }`}
                     >
@@ -483,7 +487,7 @@ export function TestsView({
                 className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-slate-700 border border-slate-200 rounded-lg hover:bg-slate-50 disabled:opacity-40 transition-colors whitespace-nowrap"
               >
                 <ArrowLeft className="w-4 h-4" />
-                Aldınǵı
+                {t.tests.prevBtn}
               </button>
 
               {currentIdx < activeTest.questions.length - 1 ? (
@@ -494,7 +498,7 @@ export function TestsView({
                   }
                   className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-slate-900 hover:bg-slate-800 rounded-lg transition-colors whitespace-nowrap"
                 >
-                  Keyingi soraw
+                  {t.tests.nextBtn}
                   <ArrowRight className="w-4 h-4" />
                 </button>
               ) : (
@@ -502,9 +506,9 @@ export function TestsView({
                   type="button"
                   onClick={handleSubmitTest}
                   disabled={submitting}
-                  className="inline-flex items-center gap-2 px-5 py-2 text-sm font-medium text-white bg-[#0F4C81] hover:bg-[#0B3B66] disabled:opacity-60 rounded-lg transition-colors whitespace-nowrap"
+                  className="inline-flex items-center gap-2 px-5 py-2 text-sm font-medium text-white bg-[#0B3D91] hover:bg-[#082E6E] disabled:opacity-60 rounded-lg transition-colors whitespace-nowrap"
                 >
-                  {submitting ? 'Esaplanbaqta...' : 'Nátiyjeni kóriw'}
+                  {submitting ? t.tests.calculatingBtn : t.tests.seeResultBtn}
                 </button>
               )}
             </div>
@@ -518,21 +522,18 @@ export function TestsView({
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-slate-900 tracking-tight">Atestaciya testleri</h1>
-        <p className="text-sm text-slate-600 mt-1">
-          Kúnlik qısqa shınıǵıwlar, háptelik baqlaw testleri hám 6 tiykarǵı bólim boyınsha sınaqlar.
-        </p>
+        <h1 className="text-2xl font-bold text-slate-900 tracking-tight">{t.tests.title}</h1>
+        <p className="text-sm text-slate-600 mt-1">{t.tests.subtitle}</p>
       </div>
 
-      {/* Filter Bar */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="inline-flex items-center gap-1 p-1 bg-slate-100 rounded-lg self-start">
           {(
             [
-              ['all', 'Barlıǵı'],
-              ['daily', 'Kúnlik'],
-              ['weekly', 'Háptelik'],
-              ['full', 'Tolıq sınaq'],
+              ['all', t.cadence.all],
+              ['daily', t.cadence.daily],
+              ['weekly', t.cadence.weekly],
+              ['full', t.cadence.full],
             ] as const
           ).map(([key, label]) => (
             <button
@@ -553,54 +554,55 @@ export function TestsView({
         <select
           value={topicFilter}
           onChange={(e) => setTopicFilter(e.target.value as TestTopicFilter)}
-          aria-label="Bólim boyınsha filtrlew"
-          className="px-3.5 py-2 text-sm bg-white border border-slate-200 rounded-lg text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#0F4C81]/30 focus:border-[#0F4C81] self-start md:self-auto"
+          aria-label={t.tests.filterTopicAria}
+          className="px-3.5 py-2 text-sm bg-white border border-slate-200 rounded-lg text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#0B3D91]/30 focus:border-[#0B3D91] self-start md:self-auto"
         >
-          <option value="all">Barlıq bólimler</option>
-          {ALL_TOPICS.map((t) => (
-            <option key={t} value={t}>
-              {TOPIC_LABELS[t]}
+          <option value="all">{t.tests.allTopics}</option>
+          {ALL_TOPICS.map((topicKey) => (
+            <option key={topicKey} value={topicKey}>
+              {t.topics[topicKey]}
             </option>
           ))}
         </select>
       </div>
 
-      {/* Test Cards Grid */}
       {filteredTests.length > 0 ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {filteredTests.map((t) => (
+          {filteredTests.map((item) => (
             <div
-              key={t.id}
+              key={item.id}
               className="bg-white border border-slate-200 rounded-xl p-6 flex flex-col justify-between gap-5"
             >
               <div>
                 <div className="flex items-center justify-between gap-2 text-xs text-slate-500">
                   <span>
-                    {t.cadence === 'daily'
-                      ? 'Kúnlik'
-                      : t.cadence === 'weekly'
-                        ? 'Háptelik'
-                        : 'Tolıq sınaq'}{' '}
-                    · {t.isBuiltIn ? 'Tiykarǵı baza' : 'Metodist testi'}
+                    {item.cadence === 'daily'
+                      ? t.cadence.daily
+                      : item.cadence === 'weekly'
+                        ? t.cadence.weekly
+                        : t.cadence.full}{' '}
+                    · {item.isBuiltIn ? t.tests.builtInSource : t.tests.methodistSource}
                   </span>
-                  <span className="font-mono tabular-nums">{t.durationMin} min</span>
+                  <span className="font-mono tabular-nums">
+                    {item.durationMin} {t.dashboard.minUnit}
+                  </span>
                 </div>
-                <h2 className="text-base font-semibold text-slate-900 mt-2">{t.title}</h2>
-                <p className="text-sm text-slate-600 mt-1.5 leading-relaxed">{t.description}</p>
+                <h2 className="text-base font-semibold text-slate-900 mt-2">{item.title}</h2>
+                <p className="text-sm text-slate-600 mt-1.5 leading-relaxed">{item.description}</p>
               </div>
 
               <div className="pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
                 <span className="text-xs font-mono tabular-nums text-slate-500">
-                  {t.questions.length} soraw ·{' '}
-                  {t.topic === 'all' ? 'Aralas' : TOPIC_SHORT_LABELS[t.topic]}
+                  {item.questions.length} {t.dashboard.questionsUnit} ·{' '}
+                  {item.topic === 'all' ? t.tests.mixedTopic : t.topicsShort[item.topic]}
                 </span>
                 <button
                   type="button"
-                  onClick={() => onSelectTest(t)}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium text-white bg-[#0F4C81] hover:bg-[#0B3B66] rounded-lg transition-colors whitespace-nowrap shrink-0"
+                  onClick={() => onSelectTest(item)}
+                  className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium text-white bg-[#0B3D91] hover:bg-[#082E6E] rounded-lg transition-colors whitespace-nowrap shrink-0"
                 >
                   <Play className="w-3.5 h-3.5" />
-                  Baslaw
+                  {t.tests.startBtn}
                 </button>
               </div>
             </div>
@@ -608,16 +610,16 @@ export function TestsView({
         </div>
       ) : (
         <div className="bg-white border border-slate-200 rounded-xl p-10 text-center">
-          <p className="text-sm font-medium text-slate-800">Tańlanǵan filtr boyınsha test tabılmadı</p>
+          <p className="text-sm font-medium text-slate-800">{t.tests.emptyFilter}</p>
           <button
             type="button"
             onClick={() => {
               setCadenceFilter('all');
               setTopicFilter('all');
             }}
-            className="mt-3 text-xs font-medium text-[#0F4C81] hover:underline"
+            className="mt-3 text-xs font-medium text-[#0B3D91] hover:underline"
           >
-            Filtrlerdi tazalaw
+            {t.tests.clearFilters}
           </button>
         </div>
       )}

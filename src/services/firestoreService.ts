@@ -381,12 +381,12 @@ export async function fetchUserAttempts(
       ? query(
           collection(db, 'attempts'),
           where('cohortGroup', '==', COHORT_GROUP),
-          limit(200)
+          limit(300)
         )
       : query(
           collection(db, 'attempts'),
           where('uid', '==', uid),
-          limit(100)
+          limit(150)
         );
     const snap = await getDocs(q);
     const rows = snap.docs.map((d) => ({
@@ -435,7 +435,7 @@ export async function seedStarterCohortData(adminProfile: TeacherProfile): Promi
     // 2. Sample Methodist custom weekly test
     batch.set(doc(db, 'tests', 'methodist_week1_diag'), {
       title: '1-hápte diagnostikalıq atestaciya testi',
-      description: 'Tómen ball toplaǵan 25 muǵallim ushın baslanǵısh diagnostika: logarifm, tuwındı, planimetriya hám metodika.',
+      description: 'Matematika muǵallimleri ushın baslanǵısh diagnostika: logarifm, tuwındı, planimetriya hám metodika.',
       topic: 'all',
       cadence: 'weekly',
       durationMin: 15,
