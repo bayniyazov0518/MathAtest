@@ -12,6 +12,7 @@ import {
   Trophy,
 } from 'lucide-react';
 import { AppShell } from './AppShell';
+import { ContestBanner } from './ContestBanner';
 import { HeroBoard } from './HeroBoard';
 import { IconTile } from './IconTile';
 import { useLanguage } from '../i18n/LanguageContext';
@@ -67,7 +68,9 @@ export function WelcomeAuth({ onSignIn, onLookAround, authError, signingIn }: We
         </button>
       }
     >
-      <section id="home" className="mk-hero scroll-mt-24">
+      <ContestBanner />
+
+      <section id="home" className="mk-hero mt-4 scroll-mt-24">
         <div>
           <p className="mk-hero-eyebrow">{t.welcome.bannerSubtitle}</p>
           <h1 className="mk-hero-title">{t.welcome.heroTitle}</h1>

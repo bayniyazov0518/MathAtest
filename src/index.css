@@ -369,6 +369,33 @@
   }
   .mk-board { display: block; width: 100%; border: 1px solid var(--border-color); border-radius: 8px; }
 
+  /* Announcement of the monthly contest */
+  .mk-contest {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 1rem 1.35rem;
+    border: 1px solid var(--color-warn-line);
+    border-radius: 16px;
+    background: linear-gradient(118deg, var(--amber-bg), var(--bg-surface) 70%);
+    box-shadow: var(--mk-shadow-sm);
+  }
+  .mk-contest-text { flex: 1; min-width: 0; }
+  .mk-contest-picture { width: 104px; flex-shrink: 0; }
+  .mk-contest-page { fill: var(--bg-surface); stroke: var(--border-strong); stroke-width: 1.5; }
+  .mk-contest-head { fill: var(--accent-fill); }
+  .mk-contest-ring { stroke: var(--border-strong); stroke-width: 4; stroke-linecap: round; }
+  .mk-contest-day { fill: var(--border-color); }
+  .mk-contest-last {
+    fill: var(--mk-amber);
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: mk-contest-last 2.4s ease-in-out infinite;
+  }
+  @keyframes mk-contest-last {
+    50% { transform: scale(1.45); }
+  }
+
   .mk-stats-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -449,6 +476,9 @@
     .mk-header { gap: 0.35rem; padding: 0 0.6rem; }
     .mk-header .btn-sm { padding-inline: 0.6rem; font-size: 0.78rem; }
     .mk-hero { padding: 1rem; }
+    .mk-contest { flex-wrap: wrap; align-items: flex-start; gap: 0.9rem; padding: 1rem; }
+    .mk-contest-picture { width: 72px; }
+    .mk-contest .btn { width: 100%; }
     .mk-tiles-grid, .mk-stats-grid { grid-template-columns: minmax(0, 1fr); }
     .lang-btn { padding: 0.25rem 0.45rem; font-size: 0.72rem; }
   }

@@ -25,6 +25,7 @@ import {
 } from 'lucide-react';
 import type { AppSection, CustomTest, MathTopic, TeacherProfile, TestAttempt } from '../types';
 import { ALL_TOPICS } from '../data/mathQuestionBank';
+import { ContestBanner } from './ContestBanner';
 import { IconTile } from './IconTile';
 import { useLanguage } from '../i18n/LanguageContext';
 import {
@@ -200,6 +201,8 @@ export function DashboardView({
           </button>
         )}
       </div>
+
+      <ContestBanner onPrepare={isMethodist ? undefined : () => onNavigate('tests')} />
 
       {/* Optional one-time starter data seeder for Methodist */}
       {isMethodist && canSeedDemo && (
