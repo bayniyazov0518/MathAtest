@@ -11,9 +11,17 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="icon" type="image/svg+xml" href="/src/assets/images/mathkaa-logo.svg" />
+    <script>
+      // Set the theme before the first paint. "vm_theme" is MathKAA's own key: it is only read here.
+      try {
+        const theme = localStorage.getItem('kaaatest_theme') || localStorage.getItem('vm_theme');
+        document.documentElement.dataset.theme = theme === 'dark' ? 'dark' : 'light';
+      } catch {}
+    </script>
   </head>
-  <body class="bg-[#F7F9FC] text-[#0F172A] antialiased selection:bg-[#0B3D91]/15 selection:text-[#0B3D91]">
+  <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

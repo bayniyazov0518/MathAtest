@@ -181,16 +181,16 @@ export function DiscussionsView({
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900 tracking-tight">
+          <h1 className="text-[1.68rem] leading-tight font-extrabold text-heading tracking-tight">
             {t.discussions.title}
           </h1>
-          <p className="text-sm text-slate-600 mt-1">{t.discussions.subtitle}</p>
+          <p className="text-sm text-secondary mt-1">{t.discussions.subtitle}</p>
         </div>
 
         <button
           type="button"
           onClick={() => setShowComposer((v) => !v)}
-          className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-[#0B3D91] hover:bg-[#082E6E] rounded-lg transition-colors whitespace-nowrap shrink-0 self-start sm:self-auto"
+          className="inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold text-white bg-accent hover:bg-accent-hover rounded-lg transition-colors whitespace-nowrap shrink-0 self-start sm:self-auto"
         >
           <Plus className="w-4 h-4" />
           {showComposer ? t.discussions.closeComposer : t.discussions.newThreadBtn}
@@ -201,12 +201,12 @@ export function DiscussionsView({
       {showComposer && (
         <form
           onSubmit={handleCreateThread}
-          className="bg-white border border-slate-200 rounded-xl p-6 space-y-4"
+          className="bg-surface border border-line rounded-xl shadow-sm p-6 space-y-4"
         >
-          <h2 className="text-base font-semibold text-slate-900">{t.discussions.composerTitle}</h2>
+          <h2 className="text-base font-extrabold text-heading">{t.discussions.composerTitle}</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div className="md:col-span-2">
-              <label className="block text-xs font-medium text-slate-700 mb-1.5">
+              <label className="block text-xs font-medium text-secondary mb-1.5">
                 {t.discussions.topicTitleLabel}
               </label>
               <input
@@ -216,18 +216,18 @@ export function DiscussionsView({
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder={t.discussions.topicTitlePlaceholder}
-                className="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0B3D91]/30 focus:border-[#0B3D91]"
+                className="w-full px-3.5 py-2 text-sm border border-line-strong rounded-lg focus:outline-none focus:ring-2 focus:ring-accent-soft focus:border-accent"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-slate-700 mb-1.5">
+              <label className="block text-xs font-medium text-secondary mb-1.5">
                 {t.discussions.categoryLabel}
               </label>
               <select
                 value={topic}
                 onChange={(e) => setTopic(e.target.value as DiscussionTopic)}
-                className="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-[#0B3D91]/30 focus:border-[#0B3D91]"
+                className="w-full px-3.5 py-2 text-sm border border-line-strong rounded-lg bg-surface focus:outline-none focus:ring-2 focus:ring-accent-soft focus:border-accent"
               >
                 {DISCUSSION_TOPIC_KEYS.map((k) => (
                   <option key={k} value={k}>
@@ -240,7 +240,7 @@ export function DiscussionsView({
 
           <div>
             <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-              <label className="text-xs font-medium text-slate-700">
+              <label className="text-xs font-medium text-secondary">
                 {t.discussions.bodyLabel}
               </label>
               <div className="flex flex-wrap items-center gap-1">
@@ -249,7 +249,7 @@ export function DiscussionsView({
                     key={sym}
                     type="button"
                     onClick={() => setBody((prev) => prev + sym)}
-                    className="w-6 h-6 text-xs font-mono text-slate-700 bg-slate-100 hover:bg-slate-200 rounded transition-colors"
+                    className="w-6 h-6 text-xs text-secondary bg-subtle hover:bg-line rounded transition-colors"
                   >
                     {sym}
                   </button>
@@ -263,12 +263,12 @@ export function DiscussionsView({
               value={body}
               onChange={(e) => setBody(e.target.value)}
               placeholder={t.discussions.bodyPlaceholder}
-              className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0B3D91]/30 focus:border-[#0B3D91]"
+              className="w-full px-3.5 py-2.5 text-sm border border-line-strong rounded-lg focus:outline-none focus:ring-2 focus:ring-accent-soft focus:border-accent"
             />
           </div>
 
           {formError && (
-            <p className="text-xs text-red-700 bg-red-50 border border-red-200 rounded-lg px-3 py-2">
+            <p className="text-xs text-bad bg-bad-soft border border-bad-line rounded-lg px-3 py-2">
               {formError}
             </p>
           )}
@@ -277,14 +277,14 @@ export function DiscussionsView({
             <button
               type="button"
               onClick={() => setShowComposer(false)}
-              className="px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 rounded-lg transition-colors whitespace-nowrap"
+              className="px-4 py-2 text-sm font-semibold text-secondary hover:bg-subtle rounded-lg transition-colors whitespace-nowrap"
             >
               {t.discussions.cancelBtn}
             </button>
             <button
               type="submit"
               disabled={creating}
-              className="px-4 py-2 text-sm font-medium text-white bg-[#0B3D91] hover:bg-[#082E6E] disabled:opacity-60 rounded-lg transition-colors whitespace-nowrap"
+              className="px-4 py-2 text-sm font-semibold text-white bg-accent hover:bg-accent-hover disabled:opacity-60 rounded-lg transition-colors whitespace-nowrap"
             >
               {creating ? t.discussions.publishingBtn : t.discussions.publishBtn}
             </button>
@@ -298,10 +298,10 @@ export function DiscussionsView({
           <button
             type="button"
             onClick={() => setTopicFilter('all')}
-            className={`px-3 py-1.5 text-xs font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 ${
+            className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 ${
               topicFilter === 'all'
-                ? 'bg-slate-900 text-white'
-                : 'bg-white border border-slate-200 text-slate-600 hover:text-slate-900'
+                ? 'bg-accent text-white'
+                : 'bg-surface border border-line text-secondary hover:text-heading'
             }`}
           >
             {t.discussions.allFilter} ({discussions.length})
@@ -311,10 +311,10 @@ export function DiscussionsView({
               key={key}
               type="button"
               onClick={() => setTopicFilter(key)}
-              className={`px-3 py-1.5 text-xs font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 ${
+              className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 ${
                 topicFilter === key
-                  ? 'bg-slate-900 text-white'
-                  : 'bg-white border border-slate-200 text-slate-600 hover:text-slate-900'
+                  ? 'bg-accent text-white'
+                  : 'bg-surface border border-line text-secondary hover:text-heading'
               }`}
             >
               {t.discussionTopics[key]}
@@ -323,13 +323,13 @@ export function DiscussionsView({
         </div>
 
         <div className="relative w-full md:w-60 shrink-0">
-          <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-muted absolute left-3 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder={t.discussions.searchPlaceholder}
-            className="w-full pl-9 pr-3 py-1.5 text-sm bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0B3D91]/30 focus:border-[#0B3D91]"
+            className="w-full pl-9 pr-3 py-1.5 text-sm bg-surface border border-line rounded-lg focus:outline-none focus:ring-2 focus:ring-accent-soft focus:border-accent"
           />
         </div>
       </div>
@@ -337,7 +337,7 @@ export function DiscussionsView({
       {/* Split Forum Layout */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Thread List */}
-        <div className="lg:col-span-5 bg-white border border-slate-200 rounded-xl divide-y divide-slate-100 overflow-hidden">
+        <div className="lg:col-span-5 bg-surface border border-line rounded-xl shadow-sm divide-y divide-line overflow-hidden">
           {filteredDiscussions.length > 0 ? (
             filteredDiscussions.map((item) => {
               const isSelected = activeThread?.id === item.id;
@@ -347,34 +347,34 @@ export function DiscussionsView({
                   type="button"
                   onClick={() => setSelectedId(item.id)}
                   className={`w-full text-left p-4 transition-colors block ${
-                    isSelected ? 'bg-[#0B3D91]/[0.06]' : 'hover:bg-slate-50'
+                    isSelected ? 'bg-accent-soft' : 'hover:bg-page'
                   }`}
                 >
-                  <div className="flex items-center justify-between gap-2 text-xs text-slate-500 mb-1">
+                  <div className="flex items-center justify-between gap-2 text-xs text-muted mb-1">
                     <span className="truncate">
                       {t.discussionTopics[item.topic]} · {item.authorName}
                     </span>
                     <div className="flex items-center gap-2 shrink-0">
                       {item.isPinned && (
                         <Pin
-                          className="w-3.5 h-3.5 text-[#0B3D91]"
+                          className="w-3.5 h-3.5 text-accent-ink"
                           aria-label={t.discussions.pinnedAria}
                         />
                       )}
                       {item.isResolved && (
                         <CheckCircle2
-                          className="w-3.5 h-3.5 text-emerald-600"
+                          className="w-3.5 h-3.5 text-ok"
                           aria-label={t.discussions.resolvedAria}
                         />
                       )}
                     </div>
                   </div>
-                  <h3 className="text-sm font-semibold text-slate-900 line-clamp-2">
+                  <h3 className="text-sm font-extrabold text-heading line-clamp-2">
                     {item.title}
                   </h3>
-                  <div className="mt-2 flex items-center justify-between text-xs text-slate-500">
+                  <div className="mt-2 flex items-center justify-between text-xs text-muted">
                     <span>{formatTimestamp(item.updatedAt, t.discussions.nowLabel)}</span>
-                    <span className="font-mono tabular-nums">
+                    <span className="tabular-nums">
                       {item.replyCount} {t.discussions.repliesUnit}
                     </span>
                   </div>
@@ -383,19 +383,19 @@ export function DiscussionsView({
             })
           ) : (
             <div className="p-8 text-center">
-              <MessageSquare className="w-6 h-6 text-slate-300 mx-auto mb-2" />
-              <p className="text-sm font-medium text-slate-700">{t.discussions.emptyListTitle}</p>
-              <p className="text-xs text-slate-500 mt-1">{t.discussions.emptyListDesc}</p>
+              <MessageSquare className="w-6 h-6 text-muted mx-auto mb-2" />
+              <p className="text-sm font-medium text-secondary">{t.discussions.emptyListTitle}</p>
+              <p className="text-xs text-muted mt-1">{t.discussions.emptyListDesc}</p>
             </div>
           )}
         </div>
 
         {/* Active Thread Detail + Live Replies */}
-        <div className="lg:col-span-7 bg-white border border-slate-200 rounded-xl p-6">
+        <div className="lg:col-span-7 bg-surface border border-line rounded-xl shadow-sm p-6">
           {activeThread ? (
             <div className="space-y-6">
               <div>
-                <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-slate-500 mb-2">
+                <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-muted mb-2">
                   <span>
                     {t.discussionTopics[activeThread.topic]} · {activeThread.authorName}
                     {activeThread.authorRole === 'methodist'
@@ -411,7 +411,7 @@ export function DiscussionsView({
                         onClick={() =>
                           togglePinDiscussion(activeThread.id, !activeThread.isPinned)
                         }
-                        className="inline-flex items-center gap-1 text-xs font-medium text-slate-600 hover:text-[#0B3D91] whitespace-nowrap"
+                        className="inline-flex items-center gap-1 text-xs font-medium text-secondary hover:text-accent-ink whitespace-nowrap"
                       >
                         <Pin className="w-3.5 h-3.5" />
                         {activeThread.isPinned ? t.discussions.unpinBtn : t.discussions.pinBtn}
@@ -423,7 +423,7 @@ export function DiscussionsView({
                         <button
                           type="button"
                           onClick={() => markDiscussionResolved(activeThread.id)}
-                          className="inline-flex items-center gap-1 text-xs font-medium text-emerald-700 hover:underline whitespace-nowrap"
+                          className="inline-flex items-center gap-1 text-xs font-medium text-ok hover:underline whitespace-nowrap"
                         >
                           <CheckCircle2 className="w-3.5 h-3.5" />
                           {t.discussions.markResolvedBtn}
@@ -437,7 +437,7 @@ export function DiscussionsView({
                           deleteDiscussionThread(activeThread.id);
                           setSelectedId(null);
                         }}
-                        className="inline-flex items-center gap-1 text-xs font-medium text-red-700 hover:underline whitespace-nowrap"
+                        className="inline-flex items-center gap-1 text-xs font-medium text-bad hover:underline whitespace-nowrap"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                         {t.discussions.deleteBtn}
@@ -446,22 +446,22 @@ export function DiscussionsView({
                   </div>
                 </div>
 
-                <h2 className="text-lg font-bold text-slate-900">{activeThread.title}</h2>
+                <h2 className="text-lg font-extrabold text-heading">{activeThread.title}</h2>
                 {activeThread.isResolved && (
-                  <p className="mt-1.5 inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700">
+                  <p className="mt-1.5 inline-flex items-center gap-1.5 text-xs font-medium text-ok">
                     <CheckCircle2 className="w-3.5 h-3.5" />
                     {t.discussions.resolvedNotice}
                   </p>
                 )}
 
-                <p className="mt-4 text-sm text-slate-700 leading-relaxed whitespace-pre-wrap">
+                <p className="mt-4 text-sm text-secondary leading-relaxed whitespace-pre-wrap">
                   {activeThread.body}
                 </p>
               </div>
 
               {/* Replies List */}
-              <div className="pt-5 border-t border-slate-200 space-y-4">
-                <h3 className="text-xs font-semibold text-slate-500">
+              <div className="pt-5 border-t border-line space-y-4">
+                <h3 className="text-xs font-extrabold text-muted">
                   {t.discussions.repliesHeading(replies.length)}
                 </h3>
 
@@ -472,26 +472,26 @@ export function DiscussionsView({
                         key={rep.id}
                         className={`p-4 rounded-lg border ${
                           rep.isVerifiedSolution
-                            ? 'border-emerald-300 bg-emerald-50/40'
-                            : 'border-slate-200 bg-slate-50/50'
+                            ? 'border-ok-line bg-ok-soft'
+                            : 'border-line bg-page'
                         }`}
                       >
                         <div className="flex flex-wrap items-center justify-between gap-2 mb-2 text-xs">
-                          <span className="font-medium text-slate-900">
+                          <span className="font-medium text-heading">
                             {rep.authorName}
                             {rep.authorRole === 'methodist' && (
-                              <span className="ml-1.5 text-[#0B3D91] font-normal">
+                              <span className="ml-1.5 text-accent-ink font-normal">
                                 {t.leaderboard.methodistTag}
                               </span>
                             )}
-                            <span className="ml-2 text-slate-400 font-normal">
+                            <span className="ml-2 text-muted font-normal">
                               {formatTimestamp(rep.createdAt, t.discussions.nowLabel)}
                             </span>
                           </span>
 
                           <div className="flex items-center gap-3">
                             {rep.isVerifiedSolution && (
-                              <span className="inline-flex items-center gap-1 text-emerald-700 font-medium">
+                              <span className="inline-flex items-center gap-1 text-ok font-medium">
                                 <ShieldCheck className="w-3.5 h-3.5" />
                                 {t.discussions.verifiedBadge}
                               </span>
@@ -506,7 +506,7 @@ export function DiscussionsView({
                                     !rep.isVerifiedSolution
                                   )
                                 }
-                                className="text-xs font-medium text-[#0B3D91] hover:underline whitespace-nowrap"
+                                className="text-xs font-medium text-accent-ink hover:underline whitespace-nowrap"
                               >
                                 {rep.isVerifiedSolution
                                   ? t.discussions.unverifyBtn
@@ -515,14 +515,14 @@ export function DiscussionsView({
                             )}
                           </div>
                         </div>
-                        <p className="text-sm text-slate-700 leading-relaxed whitespace-pre-wrap">
+                        <p className="text-sm text-secondary leading-relaxed whitespace-pre-wrap">
                           {rep.body}
                         </p>
                       </div>
                     ))}
                   </div>
                 ) : (
-                  <p className="text-sm text-slate-500">{t.discussions.noRepliesYet}</p>
+                  <p className="text-sm text-muted">{t.discussions.noRepliesYet}</p>
                 )}
 
                 {/* Reply Form */}
@@ -533,7 +533,7 @@ export function DiscussionsView({
                         key={sym}
                         type="button"
                         onClick={() => setReplyText((prev) => prev + sym)}
-                        className="w-6 h-6 text-xs font-mono text-slate-700 bg-slate-100 hover:bg-slate-200 rounded transition-colors"
+                        className="w-6 h-6 text-xs text-secondary bg-subtle hover:bg-line rounded transition-colors"
                       >
                         {sym}
                       </button>
@@ -546,12 +546,12 @@ export function DiscussionsView({
                       value={replyText}
                       onChange={(e) => setReplyText(e.target.value)}
                       placeholder={t.discussions.replyPlaceholder}
-                      className="flex-1 px-3.5 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0B3D91]/30 focus:border-[#0B3D91]"
+                      className="flex-1 px-3.5 py-2 text-sm border border-line-strong rounded-lg focus:outline-none focus:ring-2 focus:ring-accent-soft focus:border-accent"
                     />
                     <button
                       type="submit"
                       disabled={sendingReply || replyText.trim().length < 2}
-                      className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium text-white bg-[#0B3D91] hover:bg-[#082E6E] disabled:opacity-50 rounded-lg transition-colors self-end whitespace-nowrap shrink-0"
+                      className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold text-white bg-accent hover:bg-accent-hover disabled:opacity-50 rounded-lg transition-colors self-end whitespace-nowrap shrink-0"
                     >
                       <Send className="w-4 h-4" />
                       {t.discussions.sendBtn}
@@ -561,7 +561,7 @@ export function DiscussionsView({
               </div>
             </div>
           ) : (
-            <div className="py-12 text-center text-sm text-slate-500">
+            <div className="py-12 text-center text-sm text-muted">
               {t.discussions.selectThreadHint}
             </div>
           )}

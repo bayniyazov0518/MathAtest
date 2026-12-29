@@ -1,9 +1,20 @@
-import { useState } from 'react';
-import { ArrowRight, BarChart3, BookOpenCheck, MessageSquare, Trophy } from 'lucide-react';
-import { BrandMark } from './BrandMark';
-import { LanguageSwitcher } from './LanguageSwitcher';
+import {
+  ArrowRight,
+  BarChart3,
+  BookOpenCheck,
+  Boxes,
+  Infinity as InfinityIcon,
+  LayoutDashboard,
+  Library,
+  ListChecks,
+  MessageSquare,
+  Target,
+  Trophy,
+} from 'lucide-react';
+import { AppShell } from './AppShell';
+import { HeroBoard } from './HeroBoard';
+import { IconTile } from './IconTile';
 import { useLanguage } from '../i18n/LanguageContext';
-import bannerUrl from '../assets/images/math_attestation_banner_1798461602254.jpg';
 
 interface WelcomeAuthProps {
   onSignIn: () => Promise<void>;
@@ -11,204 +22,137 @@ interface WelcomeAuthProps {
   signingIn: boolean;
 }
 
-const FEATURE_ICONS = [BookOpenCheck, BarChart3, Trophy, MessageSquare];
+const FEATURE_TILES = [
+  { icon: BookOpenCheck, color: '#EA580C' },
+  { icon: BarChart3, color: '#0D9488' },
+  { icon: Trophy, color: '#F59E0B' },
+  { icon: MessageSquare, color: '#8B5CF6' },
+];
 
 export function WelcomeAuth({ onSignIn, authError, signingIn }: WelcomeAuthProps) {
   const { t } = useLanguage();
-  const [imgFailed, setImgFailed] = useState(false);
+
+  const goTo = (id: string) => () => document.getElementById(id)?.scrollIntoView();
+  const navItems = [
+    { id: 'home', label: t.nav.dashboard, icon: LayoutDashboard, color: '#2563EB', active: true },
+    { id: 'modules', label: t.welcome.navFeatures, icon: Boxes, color: '#EA580C' },
+    { id: 'topics', label: t.welcome.navTopics, icon: Library, color: '#0D9488' },
+    { id: 'ecosystem', label: t.welcome.navEcosystem, icon: ListChecks, color: '#8B5CF6' },
+  ].map((item) => ({ ...item, onSelect: goTo(item.id) }));
+
+  const stats = [
+    { icon: InfinityIcon, color: '#2563EB', value: '∞', label: t.welcome.statUnlimited },
+    { icon: Library, color: '#0D9488', value: '6', label: t.welcome.statTopics },
+    { icon: Target, color: '#F59E0B', value: '70%', label: t.welcome.statThreshold },
+  ];
 
   return (
-    <div className="min-h-screen bg-[#F7F9FC] flex flex-col">
-      {/* Top Bar Contract: 3 zones */}
-      <header className="w-full bg-white border-b border-slate-200">
-        <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between gap-8">
-          <BrandMark />
-
-          <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
-            <a href="#modules" className="hover:text-slate-900 transition-colors whitespace-nowrap shrink-0">
-              {t.welcome.navFeatures}
-            </a>
-            <a href="#topics" className="hover:text-slate-900 transition-colors whitespace-nowrap shrink-0">
-              {t.welcome.navTopics}
-            </a>
-            <a href="#workflow" className="hover:text-slate-900 transition-colors whitespace-nowrap shrink-0">
-              {t.welcome.navWorkflow}
-            </a>
-            <a href="#ecosystem" className="hover:text-slate-900 transition-colors whitespace-nowrap shrink-0">
-              {t.welcome.navEcosystem}
-            </a>
-          </nav>
-
-          <button
-            type="button"
-            onClick={onSignIn}
-            disabled={signingIn}
-            className="px-4 py-2 text-sm font-medium text-white bg-[#0B3D91] hover:bg-[#082E6E] disabled:opacity-60 rounded-lg transition-colors whitespace-nowrap shrink-0"
-          >
-            {signingIn ? t.welcome.signingIn : t.welcome.signInGoogle}
-          </button>
-        </div>
-      </header>
-
-      <main className="flex-1 max-w-7xl w-full mx-auto px-6 py-10 lg:py-14">
-        {/* Hero Split */}
-        <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
-          <div className="lg:col-span-7 flex flex-col justify-between py-2">
-            <div>
-              <div className="mb-5">
-                <LanguageSwitcher />
-              </div>
-
-              <p className="text-sm font-medium text-[#0B3D91] mb-3">{t.welcome.eyebrow}</p>
-              <h1
-                className="text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-tight text-slate-900 leading-[1.15] mb-5"
-                style={{ textWrap: 'balance' }}
-              >
-                {t.welcome.heroTitle}
-              </h1>
-              <p className="text-base text-slate-600 leading-relaxed max-w-2xl mb-8">
-                {t.welcome.heroDesc}
-              </p>
-
-              <div className="flex flex-wrap items-center gap-4">
-                <button
-                  type="button"
-                  onClick={onSignIn}
-                  disabled={signingIn}
-                  className="inline-flex items-center gap-2.5 px-6 py-3 text-sm font-semibold text-white bg-[#0B3D91] hover:bg-[#082E6E] disabled:opacity-60 rounded-lg transition-colors whitespace-nowrap shrink-0"
-                >
-                  <span>{signingIn ? t.welcome.signingInLong : t.welcome.primaryCta}</span>
-                  <ArrowRight className="w-4 h-4" />
-                </button>
-                <span className="text-sm text-slate-500">{t.welcome.googleNote}</span>
-              </div>
-
-              {authError && (
-                <div className="mt-5 p-3.5 bg-red-50 border border-red-200 rounded-lg text-sm text-red-700">
-                  {authError}
-                </div>
-              )}
-            </div>
-
-            <div className="mt-10 pt-6 border-t border-slate-200 grid grid-cols-3 gap-6">
-              <div>
-                <div className="font-mono tabular-nums text-2xl font-semibold text-slate-900">∞</div>
-                <div className="text-xs text-slate-500 mt-0.5">{t.welcome.statUnlimited}</div>
-              </div>
-              <div>
-                <div className="font-mono tabular-nums text-2xl font-semibold text-slate-900">6</div>
-                <div className="text-xs text-slate-500 mt-0.5">{t.welcome.statTopics}</div>
-              </div>
-              <div>
-                <div className="font-mono tabular-nums text-2xl font-semibold text-slate-900">70%</div>
-                <div className="text-xs text-slate-500 mt-0.5">{t.welcome.statThreshold}</div>
-              </div>
-            </div>
-          </div>
-
-          <div className="lg:col-span-5">
-            <div className="h-full min-h-[280px] rounded-xl overflow-hidden border border-slate-200 bg-slate-900 relative">
-              {!imgFailed ? (
-                <img
-                  src={bannerUrl}
-                  alt={t.welcome.bannerAlt}
-                  referrerPolicy="no-referrer"
-                  onError={() => setImgFailed(true)}
-                  className="w-full h-full object-cover"
-                />
-              ) : (
-                <div className="w-full h-full flex flex-col items-center justify-center p-8 text-slate-200 bg-gradient-to-br from-slate-900 to-[#0B3D91]">
-                  <span className="font-mono text-4xl font-semibold mb-3">∑ KAAAtest</span>
-                  <span className="text-sm text-slate-300">{t.meta.title}</span>
-                </div>
-              )}
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/90 via-slate-950/50 to-transparent p-6">
-                <p className="text-xs font-mono text-amber-300">{t.welcome.bannerSubtitle}</p>
-                <p className="text-sm font-medium text-white mt-1">{t.welcome.bannerCaption}</p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* 4 Core Modules */}
-        <section id="modules" className="mt-16 pt-12 border-t border-slate-200">
-          <div className="mb-8">
-            <h2 className="text-2xl font-bold text-slate-900 tracking-tight">
-              {t.welcome.modulesTitle}
-            </h2>
-            <p className="text-sm text-slate-600 mt-1">{t.welcome.modulesDesc}</p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {t.welcome.features.map((item, idx) => {
-              const Icon = FEATURE_ICONS[idx] || BookOpenCheck;
-              return (
-                <div
-                  key={item.index}
-                  className="bg-white border border-slate-200 rounded-xl p-6 flex flex-col justify-between"
-                >
-                  <div>
-                    <div className="flex items-center justify-between mb-4">
-                      <span className="font-mono text-xs text-slate-400">{item.index}.</span>
-                      <Icon className="w-5 h-5 text-[#0B3D91]" />
-                    </div>
-                    <h3 className="text-base font-semibold text-slate-900 mb-2">{item.title}</h3>
-                    <p className="text-sm text-slate-600 leading-relaxed">{item.description}</p>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </section>
-
-        {/* Topics + MathKAA Ecosystem Integration */}
-        <section
-          id="workflow"
-          className="mt-14 pt-12 border-t border-slate-200 grid grid-cols-1 lg:grid-cols-12 gap-10"
+    <AppShell
+      navItems={navItems}
+      crumb={t.nav.dashboard}
+      action={
+        <button
+          type="button"
+          onClick={onSignIn}
+          disabled={signingIn}
+          className="btn btn-sm btn-primary"
         >
-          <div className="lg:col-span-6" id="topics">
-            <h2 className="text-xl font-bold text-slate-900 mb-4">{t.welcome.topicsTitle}</h2>
-            <div className="bg-white border border-slate-200 rounded-xl divide-y divide-slate-200">
-              {t.welcome.topicDetails.map(([name, desc]) => (
-                <div
-                  key={name}
-                  className="px-5 py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1"
-                >
-                  <span className="text-sm font-medium text-slate-900">{name}</span>
-                  <span className="text-xs text-slate-500">{desc}</span>
-                </div>
-              ))}
-            </div>
+          {signingIn ? t.welcome.signingIn : t.welcome.signInGoogle}
+        </button>
+      }
+    >
+      <section id="home" className="mk-hero scroll-mt-24">
+        <div>
+          <p className="mk-hero-eyebrow">{t.welcome.bannerSubtitle}</p>
+          <h1 className="mk-hero-title">{t.welcome.heroTitle}</h1>
+          <p className="mk-hero-desc">{t.welcome.heroDesc}</p>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2.5">
+            <button
+              type="button"
+              onClick={onSignIn}
+              disabled={signingIn}
+              className="btn btn-primary"
+            >
+              {signingIn ? t.welcome.signingInLong : t.welcome.primaryCta}
+              <ArrowRight className="w-4 h-4" />
+            </button>
+            <span className="text-sm text-muted">{t.welcome.googleNote}</span>
           </div>
-
-          <div className="lg:col-span-6" id="ecosystem">
-            <h2 className="text-xl font-bold text-slate-900 mb-4">{t.welcome.ecosystemTitle}</h2>
-            <div className="bg-white border border-slate-200 rounded-xl p-6 space-y-5">
-              {t.welcome.ecosystemSteps.map((step, idx) => (
-                <div
-                  key={step.index}
-                  className={`${idx > 0 ? 'border-t border-slate-100 pt-5' : ''} flex gap-4`}
-                >
-                  <span className="font-mono text-sm font-semibold text-[#0B3D91] shrink-0">
-                    {step.index}
-                  </span>
-                  <div>
-                    <h3 className="text-sm font-semibold text-slate-900">{step.title}</h3>
-                    <p className="text-sm text-slate-600 mt-0.5">{step.description}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-      </main>
-
-      <footer className="border-t border-slate-200 bg-white">
-        <div className="max-w-7xl mx-auto px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
-          <span>{t.welcome.footerLeft}</span>
-          <span>{t.welcome.footerRight}</span>
+          {authError && (
+            <p
+              role="alert"
+              className="mt-4 p-3.5 bg-bad-soft border border-bad-line rounded-lg text-sm text-bad"
+            >
+              {authError}
+            </p>
+          )}
         </div>
-      </footer>
-    </div>
+
+        <div className="mk-showcase">
+          <HeroBoard label={t.welcome.bannerAlt} />
+          <p className="mt-2.5 text-[0.82rem] text-secondary">{t.welcome.bannerCaption}</p>
+        </div>
+      </section>
+
+      <div className="mk-stats-grid">
+        {stats.map((item) => (
+          <div key={item.label} className="mk-stat-card">
+            <IconTile icon={item.icon} color={item.color} />
+            <div>
+              <div className="mk-stat-val">{item.value}</div>
+              <div className="mk-stat-lbl">{item.label}</div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <section id="modules" className="scroll-mt-24">
+        <h2 className="mk-section-title">{t.welcome.modulesTitle}</h2>
+        <p className="mt-1 mb-4 text-sm text-secondary">{t.welcome.modulesDesc}</p>
+        <div className="mk-tiles-grid">
+          {t.welcome.features.map((item, idx) => (
+            <div key={item.index} className="mk-tile-card">
+              <IconTile {...(FEATURE_TILES[idx] ?? FEATURE_TILES[0])} />
+              <h3 className="mk-tile-title">{item.title}</h3>
+              <p className="mk-tile-desc">{item.description}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <div className="mt-7 grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
+        <section id="topics" className="mk-showcase scroll-mt-24">
+          <h2 className="mk-section-title">{t.welcome.topicsTitle}</h2>
+          <ul className="mt-3 space-y-2">
+            {t.welcome.topicDetails.map(([name, desc]) => (
+              <li key={name} className="px-3.5 py-2.5 rounded-lg border border-line bg-page">
+                <p className="text-sm font-bold text-heading">{name}</p>
+                <p className="mt-0.5 text-[0.82rem] text-secondary">{desc}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section id="ecosystem" className="mk-showcase scroll-mt-24">
+          <h2 className="mk-section-title">{t.welcome.ecosystemTitle}</h2>
+          <ol className="mt-3 space-y-2">
+            {t.welcome.ecosystemSteps.map((step) => (
+              <li
+                key={step.index}
+                className="flex gap-3.5 px-3.5 py-2.5 rounded-lg border border-line bg-page"
+              >
+                <span className="text-sm font-extrabold text-accent-ink">{step.index}</span>
+                <div>
+                  <h3 className="text-sm font-bold text-heading">{step.title}</h3>
+                  <p className="mt-0.5 text-[0.82rem] leading-relaxed text-secondary">
+                    {step.description}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+      </div>
+    </AppShell>
   );
 }
