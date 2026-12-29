@@ -1,0 +1,2632 @@
+{
+  "id": "shinigiw-1",
+  "spec": "matematika-2026",
+  "title": {
+    "kaa": "Shınıǵıw 1",
+    "uz": "Mashq 1",
+    "ru": "Тренировка 1"
+  },
+  "use": "practice",
+  "status": "draft",
+  "questions": [
+    {
+      "id": "p1-001",
+      "section": "numbers",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "easy",
+      "prompt": {
+        "kaa": "0,(27) sheksiz dáwirli onlıq bólshekti ápiwayı bólshek túrinde jazıń.",
+        "uz": "0,(27) cheksiz davriy o‘nli kasrni oddiy kasr ko‘rinishida yozing.",
+        "ru": "Запишите бесконечную периодическую дробь 0,(27) в виде обыкновенной."
+      },
+      "correct": "3/11",
+      "wrong": [
+        "27/100",
+        "3/10",
+        "2/7"
+      ],
+      "solution": "x = 0,(27) ⇒ 100x − x = 27 ⇒ x = 27/99 = 3/11."
+    },
+    {
+      "id": "p1-002",
+      "section": "numbers",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "easy",
+      "prompt": {
+        "kaa": "360 sanınıń neshe natural bóliwshisi bar?",
+        "uz": "360 sonining nechta natural bo‘luvchisi bor?",
+        "ru": "Сколько натуральных делителей у числа 360?"
+      },
+      "correct": "24",
+      "wrong": [
+        "12",
+        "18",
+        "20"
+      ],
+      "solution": "360 = 2³ · 3² · 5 ⇒ (3 + 1)(2 + 1)(1 + 1) = 24."
+    },
+    {
+      "id": "p1-003",
+      "section": "numbers",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "easy",
+      "prompt": {
+        "kaa": "Tovar bahası aldın 20% qımbatladı, keyin 20% arzanladı. Aqırǵı baha dáslepki bahanıń neshe procentine teń?",
+        "uz": "Tovar narxi avval 20% oshdi, keyin 20% arzonlashdi. Oxirgi narx dastlabki narxning necha foiziga teng?",
+        "ru": "Цена товара сначала выросла на 20%, затем снизилась на 20%. Сколько процентов от первоначальной составляет последняя цена?"
+      },
+      "correct": "96",
+      "wrong": [
+        "100",
+        "98",
+        "104"
+      ],
+      "solution": "1,2 · 0,8 = 0,96 = 96%."
+    },
+    {
+      "id": "p1-004",
+      "section": "numbers",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "easy",
+      "prompt": {
+        "kaa": "180 sanı 2 : 3 : 4 qatnasında úsh bólekke bólindi. Eń úlken bólekti tabıń.",
+        "uz": "180 soni 2 : 3 : 4 nisbatda uch qismga bo‘lindi. Eng katta qismni toping.",
+        "ru": "Число 180 разделили на три части в отношении 2 : 3 : 4. Найдите наибольшую часть."
+      },
+      "correct": "80",
+      "wrong": [
+        "60",
+        "90",
+        "45"
+      ],
+      "solution": "180 : (2 + 3 + 4) = 20, 20 · 4 = 80."
+    },
+    {
+      "id": "p1-005",
+      "section": "numbers",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "medium",
+      "prompt": {
+        "kaa": "7²⁰²⁶ sanınıń aqırǵı cifrın tabıń.",
+        "uz": "7²⁰²⁶ sonining oxirgi raqamini toping.",
+        "ru": "Найдите последнюю цифру числа 7²⁰²⁶."
+      },
+      "correct": "9",
+      "wrong": [
+        "1",
+        "3",
+        "7"
+      ],
+      "solution": {
+        "kaa": "7 niń dárejeleriniń aqırǵı cifrı 7, 9, 3, 1 bolıp qaytalanadı. 2026 = 4 · 506 + 2, demek aqırǵı cifr 9.",
+        "uz": "7 darajalarining oxirgi raqami 7, 9, 3, 1 bo‘lib takrorlanadi. 2026 = 4 · 506 + 2, demak oxirgi raqam 9.",
+        "ru": "Последние цифры степеней числа 7 повторяются: 7, 9, 3, 1. 2026 = 4 · 506 + 2, значит последняя цифра 9."
+      }
+    },
+    {
+      "id": "p1-006",
+      "section": "numbers",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "medium",
+      "prompt": {
+        "kaa": "2¹⁰⁰ sanın 7 ge bólgendegi qaldıqtı tabıń.",
+        "uz": "2¹⁰⁰ sonini 7 ga bo‘lgandagi qoldiqni toping.",
+        "ru": "Найдите остаток от деления 2¹⁰⁰ на 7."
+      },
+      "correct": "2",
+      "wrong": [
+        "1",
+        "4",
+        "6"
+      ],
+      "solution": {
+        "kaa": "2³ = 8 di 7 ge bólgende qaldıq 1. 2¹⁰⁰ = (2³)³³ · 2, demek qaldıq 2.",
+        "uz": "2³ = 8 ni 7 ga bo‘lganda qoldiq 1. 2¹⁰⁰ = (2³)³³ · 2, demak qoldiq 2.",
+        "ru": "2³ = 8 даёт при делении на 7 остаток 1. 2¹⁰⁰ = (2³)³³ · 2, значит остаток 2."
+      }
+    },
+    {
+      "id": "p1-007",
+      "section": "numbers",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "medium",
+      "prompt": {
+        "kaa": "√12 + √27 − √48 ańlatpasınıń mánisin tabıń.",
+        "uz": "√12 + √27 − √48 ifodaning qiymatini toping.",
+        "ru": "Найдите значение выражения √12 + √27 − √48."
+      },
+      "correct": "√3",
+      "wrong": [
+        "3",
+        "2√3",
+        "−√3"
+      ],
+      "solution": "2√3 + 3√3 − 4√3 = √3."
+    },
+    {
+      "id": "p1-008",
+      "section": "numbers",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "medium",
+      "prompt": {
+        "kaa": "1/(√5 − 2) − √5 ańlatpasınıń mánisin tabıń.",
+        "uz": "1/(√5 − 2) − √5 ifodaning qiymatini toping.",
+        "ru": "Найдите значение выражения 1/(√5 − 2) − √5."
+      },
+      "correct": "2",
+      "wrong": [
+        "−2",
+        "√5",
+        "2√5"
+      ],
+      "solution": "1/(√5 − 2) = √5 + 2 ⇒ √5 + 2 − √5 = 2."
+    },
+    {
+      "id": "p1-009",
+      "section": "numbers",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "medium",
+      "prompt": {
+        "kaa": "4 ke, 5 ke hám 6 ǵa bólgende qaldıqta 1 qalatuǵın, 1 den úlken eń kishi natural sandı tabıń.",
+        "uz": "4 ga, 5 ga va 6 ga bo‘lganda qoldiqda 1 qoladigan, 1 dan katta eng kichik natural sonni toping.",
+        "ru": "Найдите наименьшее натуральное число, большее 1, которое при делении на 4, 5 и 6 даёт остаток 1."
+      },
+      "correct": "61",
+      "wrong": [
+        "31",
+        "121",
+        "59"
+      ],
+      "solution": {
+        "kaa": "4, 5 hám 6 sanlarınıń eń kishi ulıwma eselisi 60. 60 + 1 = 61.",
+        "uz": "4, 5 va 6 sonlarining EKUKi 60. 60 + 1 = 61.",
+        "ru": "НОК чисел 4, 5 и 6 равно 60. 60 + 1 = 61."
+      }
+    },
+    {
+      "id": "p1-010",
+      "section": "numbers",
+      "type": "Y1",
+      "level": "reason",
+      "difficulty": "hard",
+      "prompt": {
+        "kaa": "50! sanı neshe nol menen tamamlanadı?",
+        "uz": "50! soni nechta nol bilan tugaydi?",
+        "ru": "Сколькими нулями оканчивается число 50!?"
+      },
+      "correct": "12",
+      "wrong": [
+        "10",
+        "11",
+        "5"
+      ],
+      "solution": {
+        "kaa": "Nollerdiń sanı 5 kóbeytiwshisiniń sanına teń: 50 : 5 = 10 hám 50 : 25 = 2. Jámi 10 + 2 = 12.",
+        "uz": "Nollar soni 5 ko‘paytuvchisining soniga teng: 50 : 5 = 10 va 50 : 25 = 2. Jami 10 + 2 = 12.",
+        "ru": "Число нулей равно числу множителей 5: 50 : 5 = 10 и 50 : 25 = 2. Всего 10 + 2 = 12."
+      }
+    },
+    {
+      "id": "p1-011",
+      "section": "numbers",
+      "type": "Y1",
+      "level": "reason",
+      "difficulty": "hard",
+      "prompt": {
+        "kaa": "6 ǵa bólinetuǵın, biraq 4 ke bólinbeytuǵın eki xanalı natural sanlar neshew?",
+        "uz": "6 ga bo‘linadigan, lekin 4 ga bo‘linmaydigan ikki xonali natural sonlar nechta?",
+        "ru": "Сколько двузначных натуральных чисел делятся на 6, но не делятся на 4?"
+      },
+      "correct": "7",
+      "wrong": [
+        "8",
+        "15",
+        "9"
+      ],
+      "solution": {
+        "kaa": "6 ǵa bólinetuǵını 15, olardan 12 ge bólinetuǵını 8. 15 − 8 = 7.",
+        "uz": "6 ga bo‘linadigani 15 ta, ulardan 12 ga bo‘linadigani 8 ta. 15 − 8 = 7.",
+        "ru": "На 6 делятся 15 чисел, из них на 12 делятся 8. 15 − 8 = 7."
+      }
+    },
+    {
+      "id": "p1-012",
+      "section": "numbers",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "hard",
+      "prompt": {
+        "kaa": "√(9 + 4√5) + √(9 − 4√5) ańlatpasınıń mánisin tabıń.",
+        "uz": "√(9 + 4√5) + √(9 − 4√5) ifodaning qiymatini toping.",
+        "ru": "Найдите значение выражения √(9 + 4√5) + √(9 − 4√5)."
+      },
+      "correct": "2√5",
+      "wrong": [
+        "4",
+        "6",
+        "√5"
+      ],
+      "solution": "9 ± 4√5 = (√5 ± 2)² ⇒ (√5 + 2) + (√5 − 2) = 2√5."
+    },
+    {
+      "id": "p1-013",
+      "section": "expressions",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "easy",
+      "prompt": {
+        "kaa": "(a² − 9) / (a² + 3a) ańlatpasın ápiwayılastırıń.",
+        "uz": "(a² − 9) / (a² + 3a) ifodani soddalashtiring.",
+        "ru": "Упростите выражение (a² − 9) / (a² + 3a)."
+      },
+      "correct": "(a − 3)/a",
+      "wrong": [
+        "(a + 3)/a",
+        "−3/a",
+        "a − 3"
+      ],
+      "solution": "(a − 3)(a + 3) / (a(a + 3)) = (a − 3)/a."
+    },
+    {
+      "id": "p1-014",
+      "section": "expressions",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "easy",
+      "prompt": {
+        "kaa": "log₂12 − log₂3 ańlatpasınıń mánisin tabıń.",
+        "uz": "log₂12 − log₂3 ifodaning qiymatini toping.",
+        "ru": "Найдите значение выражения log₂12 − log₂3."
+      },
+      "correct": "2",
+      "wrong": [
+        "4",
+        "3",
+        "log₂9"
+      ],
+      "solution": "log₂12 − log₂3 = log₂(12/3) = log₂4 = 2."
+    },
+    {
+      "id": "p1-015",
+      "section": "expressions",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "medium",
+      "prompt": {
+        "kaa": "x + 1/x = 5 bolsa, x² + 1/x² ańlatpasınıń mánisin tabıń.",
+        "uz": "x + 1/x = 5 bo‘lsa, x² + 1/x² ifodaning qiymatini toping.",
+        "ru": "Известно, что x + 1/x = 5. Найдите значение x² + 1/x²."
+      },
+      "correct": "23",
+      "wrong": [
+        "25",
+        "27",
+        "10"
+      ],
+      "solution": "(x + 1/x)² = x² + 2 + 1/x² = 25 ⇒ x² + 1/x² = 23."
+    },
+    {
+      "id": "p1-016",
+      "section": "expressions",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "medium",
+      "prompt": {
+        "kaa": "27^(2/3) − 16^(3/4) ańlatpasınıń mánisin tabıń.",
+        "uz": "27^(2/3) − 16^(3/4) ifodaning qiymatini toping.",
+        "ru": "Найдите значение выражения 27^(2/3) − 16^(3/4)."
+      },
+      "correct": "1",
+      "wrong": [
+        "−1",
+        "17",
+        "2"
+      ],
+      "solution": "27^(2/3) = 3² = 9, 16^(3/4) = 2³ = 8. 9 − 8 = 1."
+    },
+    {
+      "id": "p1-017",
+      "section": "expressions",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "medium",
+      "prompt": {
+        "kaa": "tg α = 2 bolsa, (3sin α − cos α) / (sin α + cos α) ańlatpasınıń mánisin tabıń.",
+        "uz": "tg α = 2 bo‘lsa, (3sin α − cos α) / (sin α + cos α) ifodaning qiymatini toping.",
+        "ru": "Известно, что tg α = 2. Найдите значение выражения (3sin α − cos α) / (sin α + cos α)."
+      },
+      "correct": "5/3",
+      "wrong": [
+        "7/3",
+        "5/2",
+        "1"
+      ],
+      "solution": {
+        "kaa": "Alımın hám bólimin cos α ǵa bólemiz: (3tg α − 1) / (tg α + 1) = 5/3.",
+        "uz": "Surat va maxrajni cos α ga bo‘lamiz: (3tg α − 1) / (tg α + 1) = 5/3.",
+        "ru": "Разделим числитель и знаменатель на cos α: (3tg α − 1) / (tg α + 1) = 5/3."
+      }
+    },
+    {
+      "id": "p1-018",
+      "section": "expressions",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "medium",
+      "prompt": {
+        "kaa": "log₃5 · log₅27 ańlatpasınıń mánisin tabıń.",
+        "uz": "log₃5 · log₅27 ifodaning qiymatini toping.",
+        "ru": "Найдите значение выражения log₃5 · log₅27."
+      },
+      "correct": "3",
+      "wrong": [
+        "9",
+        "5",
+        "1/3"
+      ],
+      "solution": "log₃5 · log₅27 = log₃27 = 3."
+    },
+    {
+      "id": "p1-019",
+      "section": "expressions",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "hard",
+      "prompt": {
+        "kaa": "sin 15° · cos 15° ańlatpasınıń mánisin tabıń.",
+        "uz": "sin 15° · cos 15° ifodaning qiymatini toping.",
+        "ru": "Найдите значение выражения sin 15° · cos 15°."
+      },
+      "correct": "1/4",
+      "wrong": [
+        "1/2",
+        "√3/4",
+        "1/8"
+      ],
+      "solution": "sin 15° · cos 15° = ½ · sin 30° = 1/4."
+    },
+    {
+      "id": "p1-020",
+      "section": "expressions",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "hard",
+      "prompt": {
+        "kaa": "sin α + cos α = 1/2 bolsa, sin 2α nıń mánisin tabıń.",
+        "uz": "sin α + cos α = 1/2 bo‘lsa, sin 2α ning qiymatini toping.",
+        "ru": "Известно, что sin α + cos α = 1/2. Найдите sin 2α."
+      },
+      "correct": "−3/4",
+      "wrong": [
+        "3/4",
+        "−1/2",
+        "1/4"
+      ],
+      "solution": "(sin α + cos α)² = 1 + sin 2α = 1/4 ⇒ sin 2α = −3/4."
+    },
+    {
+      "id": "p1-021",
+      "section": "progressions",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "easy",
+      "prompt": {
+        "kaa": "Arifmetikalıq progressiyada a₃ = 7 hám a₇ = 19. Onıń ayırmasın (d) tabıń.",
+        "uz": "Arifmetik progressiyada a₃ = 7 va a₇ = 19. Uning ayirmasini (d) toping.",
+        "ru": "В арифметической прогрессии a₃ = 7 и a₇ = 19. Найдите разность d."
+      },
+      "correct": "3",
+      "wrong": [
+        "4",
+        "2",
+        "12"
+      ],
+      "solution": "a₇ − a₃ = 4d = 12 ⇒ d = 3."
+    },
+    {
+      "id": "p1-022",
+      "section": "progressions",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "easy",
+      "prompt": {
+        "kaa": "Geometriyalıq progressiyada b₁ = 3 hám q = 2. b₆ nı tabıń.",
+        "uz": "Geometrik progressiyada b₁ = 3 va q = 2. b₆ ni toping.",
+        "ru": "В геометрической прогрессии b₁ = 3 и q = 2. Найдите b₆."
+      },
+      "correct": "96",
+      "wrong": [
+        "48",
+        "192",
+        "36"
+      ],
+      "solution": "b₆ = b₁ · q⁵ = 3 · 32 = 96."
+    },
+    {
+      "id": "p1-023",
+      "section": "progressions",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "medium",
+      "prompt": {
+        "kaa": "Arifmetikalıq progressiyada a₄ + a₁₇ = 20. Dáslepki 20 aǵzasınıń qosındısın tabıń.",
+        "uz": "Arifmetik progressiyada a₄ + a₁₇ = 20. Dastlabki 20 ta hadining yig‘indisini toping.",
+        "ru": "В арифметической прогрессии a₄ + a₁₇ = 20. Найдите сумму первых 20 членов."
+      },
+      "correct": "200",
+      "wrong": [
+        "400",
+        "100",
+        "210"
+      ],
+      "solution": "a₁ + a₂₀ = a₄ + a₁₇ = 20 ⇒ S₂₀ = 20 · 20 / 2 = 200."
+    },
+    {
+      "id": "p1-024",
+      "section": "progressions",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "medium",
+      "prompt": {
+        "kaa": "2 + 6 + 18 + … + 486 ańlatpasınıń mánisin tabıń.",
+        "uz": "2 + 6 + 18 + … + 486 ifodaning qiymatini toping.",
+        "ru": "Найдите значение выражения 2 + 6 + 18 + … + 486."
+      },
+      "correct": "728",
+      "wrong": [
+        "726",
+        "1458",
+        "364"
+      ],
+      "solution": "b₁ = 2, q = 3, 486 = 2 · 3⁵ ⇒ n = 6. S₆ = 2(3⁶ − 1)/(3 − 1) = 728."
+    },
+    {
+      "id": "p1-025",
+      "section": "progressions",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "medium",
+      "prompt": {
+        "kaa": "7 ge bólinetuǵın eki xanalı natural sanlar neshew?",
+        "uz": "7 ga bo‘linadigan ikki xonali natural sonlar nechta?",
+        "ru": "Сколько двузначных натуральных чисел делятся на 7?"
+      },
+      "correct": "13",
+      "wrong": [
+        "12",
+        "14",
+        "15"
+      ],
+      "solution": "14, 21, …, 98: 14 + 7(n − 1) = 98 ⇒ n = 13."
+    },
+    {
+      "id": "p1-026",
+      "section": "progressions",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "medium",
+      "prompt": {
+        "kaa": "Arifmetikalıq progressiyanıń dáslepki n aǵzasınıń qosındısı Sₙ = 2n² + 3n. a₁₀ dı tabıń.",
+        "uz": "Arifmetik progressiyaning dastlabki n ta hadi yig‘indisi Sₙ = 2n² + 3n. a₁₀ ni toping.",
+        "ru": "Сумма первых n членов арифметической прогрессии Sₙ = 2n² + 3n. Найдите a₁₀."
+      },
+      "correct": "41",
+      "wrong": [
+        "43",
+        "230",
+        "39"
+      ],
+      "solution": "a₁₀ = S₁₀ − S₉ = 230 − 189 = 41."
+    },
+    {
+      "id": "p1-027",
+      "section": "progressions",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "hard",
+      "prompt": {
+        "kaa": "Ósiwshi arifmetikalıq progressiya dúziwshi úsh sannıń qosındısı 15. Olarǵa sáykes túrde 1, 1 hám 4 qosılsa, geometriyalıq progressiya payda boladı. Eń úlken sandı tabıń.",
+        "uz": "O‘suvchi arifmetik progressiya tashkil etuvchi uch sonning yig‘indisi 15. Ularga mos ravishda 1, 1 va 4 qo‘shilsa, geometrik progressiya hosil bo‘ladi. Eng katta sonni toping.",
+        "ru": "Сумма трёх чисел, образующих возрастающую арифметическую прогрессию, равна 15. Если прибавить к ним соответственно 1, 1 и 4, получится геометрическая прогрессия. Найдите наибольшее число."
+      },
+      "correct": "8",
+      "wrong": [
+        "5",
+        "11",
+        "9"
+      ],
+      "solution": "5 − d, 5, 5 + d ⇒ (6 − d)(9 + d) = 6² ⇒ d² + 3d − 18 = 0 ⇒ d = 3 (d > 0). 5 + 3 = 8."
+    },
+    {
+      "id": "p1-028",
+      "section": "equations",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "easy",
+      "prompt": {
+        "kaa": "(x − 2)/(x + 3) ≤ 0 teńsizligin sheshiń.",
+        "uz": "(x − 2)/(x + 3) ≤ 0 tengsizlikni yeching.",
+        "ru": "Решите неравенство (x − 2)/(x + 3) ≤ 0."
+      },
+      "correct": "(−3; 2]",
+      "wrong": [
+        "[−3; 2]",
+        "(−∞; −3) ∪ [2; +∞)",
+        "(−3; 2)"
+      ],
+      "solution": {
+        "kaa": "x = 2 de bólshek nolge teń, x = −3 te anıqlanbaǵan. Intervallar usılı menen −3 < x ≤ 2.",
+        "uz": "x = 2 da kasr nolga teng, x = −3 da aniqlanmagan. Intervallar usuli bilan −3 < x ≤ 2.",
+        "ru": "При x = 2 дробь равна нулю, при x = −3 не определена. Методом интервалов −3 < x ≤ 2."
+      }
+    },
+    {
+      "id": "p1-029",
+      "section": "equations",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "easy",
+      "prompt": {
+        "kaa": "|x − 3| = 5 teńlemesi korenleriniń qosındısın tabıń.",
+        "uz": "|x − 3| = 5 tenglama ildizlarining yig‘indisini toping.",
+        "ru": "Найдите сумму корней уравнения |x − 3| = 5."
+      },
+      "correct": "6",
+      "wrong": [
+        "8",
+        "10",
+        "−2"
+      ],
+      "solution": "x − 3 = ±5 ⇒ x₁ = 8, x₂ = −2. 8 + (−2) = 6."
+    },
+    {
+      "id": "p1-030",
+      "section": "equations",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "medium",
+      "prompt": {
+        "kaa": "4^x − 5 · 2^x + 4 = 0 teńlemesi korenleriniń qosındısın tabıń.",
+        "uz": "4^x − 5 · 2^x + 4 = 0 tenglama ildizlarining yig‘indisini toping.",
+        "ru": "Найдите сумму корней уравнения 4^x − 5 · 2^x + 4 = 0."
+      },
+      "correct": "2",
+      "wrong": [
+        "5",
+        "4",
+        "0"
+      ],
+      "solution": "t = 2^x: t² − 5t + 4 = 0 ⇒ t = 1, t = 4 ⇒ x = 0, x = 2. 0 + 2 = 2."
+    },
+    {
+      "id": "p1-031",
+      "section": "equations",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "medium",
+      "prompt": {
+        "kaa": "Bir jumıstı birinshi usta 6 saatta, ekinshisi 12 saatta orınlaydı. Ekewi birge islese, jumıs neshe saatta pitedi?",
+        "uz": "Bir ishni birinchi usta 6 soatda, ikkinchisi 12 soatda bajaradi. Ikkalasi birga ishlasa, ish necha soatda tugaydi?",
+        "ru": "Первый мастер выполняет работу за 6 часов, второй — за 12 часов. За сколько часов они выполнят её вместе?"
+      },
+      "correct": "4",
+      "wrong": [
+        "9",
+        "3",
+        "5"
+      ],
+      "solution": "1/6 + 1/12 = 1/4 ⇒ t = 4."
+    },
+    {
+      "id": "p1-032",
+      "section": "equations",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "medium",
+      "prompt": {
+        "kaa": "log₃(2x − 1) < 2 teńsizliginiń pútin sheshimleri neshew?",
+        "uz": "log₃(2x − 1) < 2 tengsizlikning butun yechimlari nechta?",
+        "ru": "Сколько целых решений имеет неравенство log₃(2x − 1) < 2?"
+      },
+      "correct": "4",
+      "wrong": [
+        "5",
+        "3",
+        "8"
+      ],
+      "solution": "0 < 2x − 1 < 9 ⇒ 1/2 < x < 5 ⇒ x = 1, 2, 3, 4."
+    },
+    {
+      "id": "p1-033",
+      "section": "equations",
+      "type": "Y1",
+      "level": "reason",
+      "difficulty": "hard",
+      "prompt": {
+        "kaa": "a nıń qanday mánislerinde x² + (a − 1)x + 4 > 0 teńsizligi barlıq x ushın orınlı?",
+        "uz": "a ning qanday qiymatlarida x² + (a − 1)x + 4 > 0 tengsizlik barcha x uchun o‘rinli?",
+        "ru": "При каких значениях a неравенство x² + (a − 1)x + 4 > 0 верно для всех x?"
+      },
+      "correct": "(−3; 5)",
+      "wrong": [
+        "[−3; 5]",
+        "(−5; 3)",
+        "(−∞; −3) ∪ (5; +∞)"
+      ],
+      "solution": "D < 0: (a − 1)² < 16 ⇒ −4 < a − 1 < 4 ⇒ −3 < a < 5."
+    },
+    {
+      "id": "p1-034",
+      "section": "combinatorics",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "easy",
+      "prompt": {
+        "kaa": "5 túrli kitaptı tekshege neshe usıl menen qoyıp shıǵıwǵa boladı?",
+        "uz": "5 ta turli kitobni javonga necha usulda terib chiqish mumkin?",
+        "ru": "Сколькими способами можно расставить на полке 5 разных книг?"
+      },
+      "correct": "120",
+      "wrong": [
+        "25",
+        "60",
+        "24"
+      ],
+      "solution": "5! = 5 · 4 · 3 · 2 · 1 = 120."
+    },
+    {
+      "id": "p1-035",
+      "section": "combinatorics",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "easy",
+      "prompt": {
+        "kaa": "1, 2, 3, 4, 5 cifrlarınan cifrları qaytalanbaytuǵın neshe úsh xanalı san dúziwge boladı?",
+        "uz": "1, 2, 3, 4, 5 raqamlaridan raqamlari takrorlanmaydigan nechta uch xonali son tuzish mumkin?",
+        "ru": "Сколько трёхзначных чисел с неповторяющимися цифрами можно составить из цифр 1, 2, 3, 4, 5?"
+      },
+      "correct": "60",
+      "wrong": [
+        "125",
+        "10",
+        "120"
+      ],
+      "solution": "5 · 4 · 3 = 60."
+    },
+    {
+      "id": "p1-036",
+      "section": "combinatorics",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "easy",
+      "prompt": {
+        "kaa": "10 oqıwshıdan 2 náwbetshi neshe usıl menen saylanadı?",
+        "uz": "10 o‘quvchidan 2 navbatchi necha usulda saylanadi?",
+        "ru": "Сколькими способами из 10 учеников можно выбрать двух дежурных?"
+      },
+      "correct": "45",
+      "wrong": [
+        "90",
+        "20",
+        "100"
+      ],
+      "solution": "$C_{10}^2 = \\frac{10 \\cdot 9}{2} = 45$."
+    },
+    {
+      "id": "p1-037",
+      "section": "combinatorics",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "medium",
+      "prompt": {
+        "kaa": "Ushırasıwda hár kim hár kim menen bir márte qol alısıp kóristi, jámi 66 qol alısıw boldı. Ushırasıwǵa neshe adam qatnasqan?",
+        "uz": "Uchrashuvda har kim har kim bilan bir marta qo‘l berib ko‘rishdi, jami 66 ta qo‘l berish bo‘ldi. Uchrashuvda necha kishi qatnashgan?",
+        "ru": "На встрече каждый пожал руку каждому один раз, всего было 66 рукопожатий. Сколько человек было на встрече?"
+      },
+      "correct": "12",
+      "wrong": [
+        "11",
+        "33",
+        "13"
+      ],
+      "solution": "n(n − 1)/2 = 66 ⇒ n(n − 1) = 132 = 12 · 11 ⇒ n = 12."
+    },
+    {
+      "id": "p1-038",
+      "section": "combinatorics",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "medium",
+      "prompt": {
+        "kaa": "ALGEBRA sóziniń háriplerin orın almastırıp, neshe túrli hárip izbe-izligin dúziwge boladı?",
+        "uz": "ALGEBRA so‘zining harflarini o‘rin almashtirib, nechta turli harflar ketma-ketligini tuzish mumkin?",
+        "ru": "Сколько различных последовательностей букв можно получить перестановкой букв слова ALGEBRA?"
+      },
+      "correct": "2520",
+      "wrong": [
+        "5040",
+        "720",
+        "1260"
+      ],
+      "solution": {
+        "kaa": "7 hárip bar, A eki márte qaytalanadı: 7!/2! = 2520.",
+        "uz": "7 ta harf bor, A ikki marta takrorlanadi: 7!/2! = 2520.",
+        "ru": "Букв 7, буква A повторяется дважды: 7!/2! = 2520."
+      }
+    },
+    {
+      "id": "p1-039",
+      "section": "combinatorics",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "medium",
+      "prompt": {
+        "kaa": "Klassta 5 ul hám 4 qız bar. 2 ul hám 1 qızdan ibarat komanda neshe usıl menen dúziledi?",
+        "uz": "Sinfda 5 o‘g‘il va 4 qiz bor. 2 o‘g‘il va 1 qizdan iborat jamoa necha usulda tuziladi?",
+        "ru": "В классе 5 мальчиков и 4 девочки. Сколькими способами можно составить команду из 2 мальчиков и 1 девочки?"
+      },
+      "correct": "40",
+      "wrong": [
+        "14",
+        "80",
+        "84"
+      ],
+      "solution": "$C_5^2 \\cdot C_4^1 = 10 \\cdot 4 = 40$."
+    },
+    {
+      "id": "p1-040",
+      "section": "combinatorics",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "medium",
+      "prompt": {
+        "kaa": "6 oqıwshı bir qatarǵa turadı. Belgili eki oqıwshı qatar turatuǵın jaǵdaylar neshew?",
+        "uz": "6 o‘quvchi bir qatorga turadi. Ma’lum ikki o‘quvchi yonma-yon turadigan holatlar nechta?",
+        "ru": "6 учеников встают в ряд. Сколько расстановок, в которых два определённых ученика стоят рядом?"
+      },
+      "correct": "240",
+      "wrong": [
+        "120",
+        "720",
+        "48"
+      ],
+      "solution": {
+        "kaa": "Ekewin bir «blok» dep esaplaymız: 5! · 2! = 240.",
+        "uz": "Ikkalasini bitta «blok» deb hisoblaymiz: 5! · 2! = 240.",
+        "ru": "Считаем этих двоих одним «блоком»: 5! · 2! = 240."
+      }
+    },
+    {
+      "id": "p1-041",
+      "section": "combinatorics",
+      "type": "Y1",
+      "level": "reason",
+      "difficulty": "hard",
+      "prompt": {
+        "kaa": "0, 1, 2, 3, 4 cifrlarınan cifrları qaytalanbaytuǵın neshe tórt xanalı jup san dúziwge boladı?",
+        "uz": "0, 1, 2, 3, 4 raqamlaridan raqamlari takrorlanmaydigan nechta to‘rt xonali juft son tuzish mumkin?",
+        "ru": "Сколько четырёхзначных чётных чисел с неповторяющимися цифрами можно составить из цифр 0, 1, 2, 3, 4?"
+      },
+      "correct": "60",
+      "wrong": [
+        "72",
+        "96",
+        "48"
+      ],
+      "solution": {
+        "kaa": "0 menen tamamlansa: 4 · 3 · 2 = 24. 2 yamasa 4 penen tamamlansa: 2 · 3 · 3 · 2 = 36. Jámi 60.",
+        "uz": "0 bilan tugasa: 4 · 3 · 2 = 24. 2 yoki 4 bilan tugasa: 2 · 3 · 3 · 2 = 36. Jami 60.",
+        "ru": "Оканчиваются на 0: 4 · 3 · 2 = 24. Оканчиваются на 2 или 4: 2 · 3 · 3 · 2 = 36. Всего 60."
+      }
+    },
+    {
+      "id": "p1-042",
+      "section": "probability",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "easy",
+      "prompt": {
+        "kaa": "Oyın kubigi bir márte taslandı. 4 ten úlken ochko túsiw itimallıǵın tabıń.",
+        "uz": "O‘yin kubigi bir marta tashlandi. 4 dan katta ochko tushish ehtimolini toping.",
+        "ru": "Игральный кубик бросили один раз. Найдите вероятность того, что выпадет больше 4 очков."
+      },
+      "correct": "1/3",
+      "wrong": [
+        "1/2",
+        "1/6",
+        "2/3"
+      ],
+      "solution": {
+        "kaa": "Qolaylı nátiyjeler 5 hám 6: 2/6 = 1/3.",
+        "uz": "Qulay natijalar 5 va 6: 2/6 = 1/3.",
+        "ru": "Благоприятные исходы 5 и 6: 2/6 = 1/3."
+      }
+    },
+    {
+      "id": "p1-043",
+      "section": "probability",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "easy",
+      "prompt": {
+        "kaa": "Qutıda 4 aq hám 6 qızıl shar bar. Tosınnan alınǵan shardıń aq bolıw itimallıǵın tabıń.",
+        "uz": "Qutida 4 ta oq va 6 ta qizil shar bor. Tasodifiy olingan sharning oq bo‘lish ehtimolini toping.",
+        "ru": "В коробке 4 белых и 6 красных шаров. Найдите вероятность того, что случайно взятый шар белый."
+      },
+      "correct": "0,4",
+      "wrong": [
+        "0,6",
+        "2/3",
+        "0,25"
+      ],
+      "solution": "4/(4 + 6) = 0,4."
+    },
+    {
+      "id": "p1-044",
+      "section": "probability",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "easy",
+      "prompt": {
+        "kaa": "Teńge úsh márte taslandı. Dál eki márte gerb túsiw itimallıǵın tabıń.",
+        "uz": "Tanga uch marta tashlandi. Roppa-rosa ikki marta gerb tushish ehtimolini toping.",
+        "ru": "Монету бросили три раза. Найдите вероятность того, что герб выпадет ровно два раза."
+      },
+      "correct": "3/8",
+      "wrong": [
+        "1/4",
+        "2/3",
+        "1/2"
+      ],
+      "solution": {
+        "kaa": "8 teń itimallı nátiyjeden 3 ewi qolaylı: 3/8.",
+        "uz": "8 ta teng ehtimolli natijadan 3 tasi qulay: 3/8.",
+        "ru": "Из 8 равновозможных исходов благоприятны 3: 3/8."
+      }
+    },
+    {
+      "id": "p1-045",
+      "section": "probability",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "medium",
+      "prompt": {
+        "kaa": "Eki oyın kubigi taslandı. Ochkolar qosındısı 8 ge teń bolıw itimallıǵın tabıń.",
+        "uz": "Ikkita o‘yin kubigi tashlandi. Ochkolar yig‘indisi 8 ga teng bo‘lish ehtimolini toping.",
+        "ru": "Бросили два игральных кубика. Найдите вероятность того, что сумма очков равна 8."
+      },
+      "correct": "5/36",
+      "wrong": [
+        "1/6",
+        "1/9",
+        "7/36"
+      ],
+      "solution": {
+        "kaa": "Qolaylı juplıqlar: (2; 6), (3; 5), (4; 4), (5; 3), (6; 2). 5/36.",
+        "uz": "Qulay juftliklar: (2; 6), (3; 5), (4; 4), (5; 3), (6; 2). 5/36.",
+        "ru": "Благоприятные пары: (2; 6), (3; 5), (4; 4), (5; 3), (6; 2). 5/36."
+      }
+    },
+    {
+      "id": "p1-046",
+      "section": "probability",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "medium",
+      "prompt": {
+        "kaa": "Qutıda 5 aq hám 3 qara shar bar. Bir waqıtta 2 shar alındı. Ekewiniń de aq bolıw itimallıǵın tabıń.",
+        "uz": "Qutida 5 ta oq va 3 ta qora shar bor. Bir vaqtda 2 ta shar olindi. Ikkalasining ham oq bo‘lish ehtimolini toping.",
+        "ru": "В коробке 5 белых и 3 чёрных шара. Одновременно взяли 2 шара. Найдите вероятность того, что оба белые."
+      },
+      "correct": "5/14",
+      "wrong": [
+        "25/64",
+        "5/8",
+        "5/28"
+      ],
+      "solution": "$\\frac{C_5^2}{C_8^2} = \\frac{10}{28} = \\frac{5}{14}$."
+    },
+    {
+      "id": "p1-047",
+      "section": "probability",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "medium",
+      "prompt": {
+        "kaa": "Eki mergenniń nıshanaǵa tiygiziw itimallıqları 0,8 hám 0,7. Hár biri bir márteden atsa, keminde birewiniń tiygiziw itimallıǵın tabıń.",
+        "uz": "Ikki merganning nishonga tekkizish ehtimollari 0,8 va 0,7. Har biri bir martadan otsa, kamida bittasining tekkizish ehtimolini toping.",
+        "ru": "Вероятности попадания двух стрелков равны 0,8 и 0,7. Каждый стреляет один раз. Найдите вероятность хотя бы одного попадания."
+      },
+      "correct": "0,94",
+      "wrong": [
+        "0,56",
+        "0,75",
+        "0,96"
+      ],
+      "solution": "1 − 0,2 · 0,3 = 0,94."
+    },
+    {
+      "id": "p1-048",
+      "section": "probability",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "medium",
+      "prompt": {
+        "kaa": "1 den 100 ge shekemgi natural sanlardan birewi tosınnan alındı. Onıń 2 ge yamasa 5 ke bóliniw itimallıǵın tabıń.",
+        "uz": "1 dan 100 gacha natural sonlardan biri tasodifiy olindi. Uning 2 ga yoki 5 ga bo‘linish ehtimolini toping.",
+        "ru": "Из натуральных чисел от 1 до 100 случайно выбрали одно. Найдите вероятность того, что оно делится на 2 или на 5."
+      },
+      "correct": "0,6",
+      "wrong": [
+        "0,7",
+        "0,5",
+        "0,1"
+      ],
+      "solution": "50 + 20 − 10 = 60 ⇒ 60/100 = 0,6."
+    },
+    {
+      "id": "p1-049",
+      "section": "probability",
+      "type": "Y1",
+      "level": "reason",
+      "difficulty": "hard",
+      "prompt": {
+        "kaa": "Kvadratqa sheńber ishley sızılǵan. Kvadrattan tosınnan alınǵan noqattıń usı sheńber menen shegaralanǵan dóńgelekke túsiw itimallıǵın tabıń.",
+        "uz": "Kvadratga aylana ichki chizilgan. Kvadratdan tasodifiy olingan nuqtaning shu aylana bilan chegaralangan doiraga tushish ehtimolini toping.",
+        "ru": "В квадрат вписана окружность. Найдите вероятность того, что случайная точка квадрата попадёт в круг, ограниченный этой окружностью."
+      },
+      "correct": "π/4",
+      "wrong": [
+        "π/2",
+        "1/2",
+        "1/π"
+      ],
+      "solution": "S₁ = πr², S₂ = (2r)² = 4r² ⇒ P = πr²/(4r²) = π/4."
+    },
+    {
+      "id": "p1-050",
+      "section": "binomial",
+      "type": "Y1",
+      "level": "know",
+      "difficulty": "easy",
+      "prompt": {
+        "kaa": "(a + b)¹² jayılmasında neshe aǵza bar?",
+        "uz": "(a + b)¹² yoyilmasida nechta had bor?",
+        "ru": "Сколько членов в разложении (a + b)¹²?"
+      },
+      "correct": "13",
+      "wrong": [
+        "12",
+        "24",
+        "11"
+      ],
+      "solution": "n + 1 = 12 + 1 = 13."
+    },
+    {
+      "id": "p1-051",
+      "section": "binomial",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "easy",
+      "prompt": {
+        "kaa": "(a + b)⁸ jayılmasındaǵı barlıq binomial koefficientlerdiń qosındısın tabıń.",
+        "uz": "(a + b)⁸ yoyilmasidagi barcha binomial koeffitsiyentlar yig‘indisini toping.",
+        "ru": "Найдите сумму всех биномиальных коэффициентов в разложении (a + b)⁸."
+      },
+      "correct": "256",
+      "wrong": [
+        "128",
+        "64",
+        "512"
+      ],
+      "solution": "a = b = 1 ⇒ 2⁸ = 256."
+    },
+    {
+      "id": "p1-052",
+      "section": "binomial",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "easy",
+      "prompt": {
+        "kaa": "(1 + x)⁷ jayılmasında x³ tıń koefficientin tabıń.",
+        "uz": "(1 + x)⁷ yoyilmasida x³ ning koeffitsiyentini toping.",
+        "ru": "Найдите коэффициент при x³ в разложении (1 + x)⁷."
+      },
+      "correct": "35",
+      "wrong": [
+        "21",
+        "7",
+        "70"
+      ],
+      "solution": "$C_7^3 = \\frac{7 \\cdot 6 \\cdot 5}{6} = 35$."
+    },
+    {
+      "id": "p1-053",
+      "section": "binomial",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "medium",
+      "prompt": {
+        "kaa": "(2x + 3)⁴ jayılmasında x² tıń koefficientin tabıń.",
+        "uz": "(2x + 3)⁴ yoyilmasida x² ning koeffitsiyentini toping.",
+        "ru": "Найдите коэффициент при x² в разложении (2x + 3)⁴."
+      },
+      "correct": "216",
+      "wrong": [
+        "36",
+        "54",
+        "108"
+      ],
+      "solution": "$C_4^2 \\cdot 2^2 \\cdot 3^2 = 6 \\cdot 4 \\cdot 9 = 216$."
+    },
+    {
+      "id": "p1-054",
+      "section": "binomial",
+      "type": "Y1",
+      "level": "reason",
+      "difficulty": "medium",
+      "prompt": {
+        "kaa": "(3x − 2)¹⁰ kópaǵzalısınıń barlıq koefficientleriniń qosındısın tabıń.",
+        "uz": "(3x − 2)¹⁰ ko‘phadning barcha koeffitsiyentlari yig‘indisini toping.",
+        "ru": "Найдите сумму всех коэффициентов многочлена (3x − 2)¹⁰."
+      },
+      "correct": "1",
+      "wrong": [
+        "1024",
+        "0",
+        "−1"
+      ],
+      "solution": "x = 1 ⇒ (3 − 2)¹⁰ = 1."
+    },
+    {
+      "id": "p1-055",
+      "section": "binomial",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "medium",
+      "prompt": {
+        "kaa": "(a + b)ⁿ jayılmasında úshinshi aǵzanıń binomial koefficienti 28 ge teń. n di tabıń.",
+        "uz": "(a + b)ⁿ yoyilmasida uchinchi hadning binomial koeffitsiyenti 28 ga teng. n ni toping.",
+        "ru": "В разложении (a + b)ⁿ биномиальный коэффициент третьего члена равен 28. Найдите n."
+      },
+      "correct": "8",
+      "wrong": [
+        "7",
+        "14",
+        "9"
+      ],
+      "solution": "$C_n^2 = \\frac{n(n-1)}{2} = 28 \\Rightarrow n = 8$."
+    },
+    {
+      "id": "p1-056",
+      "section": "binomial",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "hard",
+      "prompt": {
+        "kaa": "(2x − 1/x)⁷ jayılmasında x⁵ tiń koefficientin tabıń.",
+        "uz": "(2x − 1/x)⁷ yoyilmasida x⁵ ning koeffitsiyentini toping.",
+        "ru": "Найдите коэффициент при x⁵ в разложении (2x − 1/x)⁷."
+      },
+      "correct": "−448",
+      "wrong": [
+        "448",
+        "−64",
+        "672"
+      ],
+      "solution": "$T_{k+1} = C_7^k (2x)^{7-k} \\left(-\\frac{1}{x}\\right)^k$. $7 - 2k = 5 \\Rightarrow k = 1$: $-7 \\cdot 2^6 = -448$."
+    },
+    {
+      "id": "p1-057",
+      "section": "binomial",
+      "type": "Y1",
+      "level": "reason",
+      "difficulty": "hard",
+      "prompt": {
+        "kaa": "$(\\sqrt{2} + \\sqrt[3]{3})^{12}$ jayılmasında neshe racional aǵza bar?",
+        "uz": "$(\\sqrt{2} + \\sqrt[3]{3})^{12}$ yoyilmasida nechta ratsional had bor?",
+        "ru": "Сколько рациональных членов в разложении $(\\sqrt{2} + \\sqrt[3]{3})^{12}$?"
+      },
+      "correct": "3",
+      "wrong": [
+        "2",
+        "4",
+        "5"
+      ],
+      "solution": {
+        "kaa": "k 3 ke, al 12 − k 2 ge bóliniwi kerek: k = 0, 6, 12. Jámi 3 aǵza.",
+        "uz": "k 3 ga, 12 − k esa 2 ga bo‘linishi kerak: k = 0, 6, 12. Jami 3 ta had.",
+        "ru": "k должно делиться на 3, а 12 − k — на 2: k = 0, 6, 12. Всего 3 члена."
+      }
+    },
+    {
+      "id": "p1-058",
+      "section": "analysis",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "easy",
+      "prompt": {
+        "kaa": "f(x) = x⁴ − 2x funkciyası ushın f′(1) di tabıń.",
+        "uz": "f(x) = x⁴ − 2x funksiya uchun f′(1) ni toping.",
+        "ru": "Для функции f(x) = x⁴ − 2x найдите f′(1)."
+      },
+      "correct": "2",
+      "wrong": [
+        "−1",
+        "4",
+        "1"
+      ],
+      "solution": "f′(x) = 4x³ − 2 ⇒ f′(1) = 2."
+    },
+    {
+      "id": "p1-059",
+      "section": "analysis",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "medium",
+      "prompt": {
+        "kaa": "x → ∞ bolǵanda (3x² − x)/(2x² + 5) ańlatpasınıń shegin tabıń.",
+        "uz": "x → ∞ da (3x² − x)/(2x² + 5) ifodaning limitini toping.",
+        "ru": "Найдите предел выражения (3x² − x)/(2x² + 5) при x → ∞."
+      },
+      "correct": "3/2",
+      "wrong": [
+        "0",
+        "3/5",
+        "1"
+      ],
+      "solution": {
+        "kaa": "Alımın hám bólimin x² qa bólemiz: (3 − 1/x)/(2 + 5/x²) → 3/2.",
+        "uz": "Surat va maxrajni x² ga bo‘lamiz: (3 − 1/x)/(2 + 5/x²) → 3/2.",
+        "ru": "Разделим числитель и знаменатель на x²: (3 − 1/x)/(2 + 5/x²) → 3/2."
+      }
+    },
+    {
+      "id": "p1-060",
+      "section": "analysis",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "medium",
+      "prompt": {
+        "kaa": "f(x) = x³ − 12x funkciyasınıń [−3; 3] kesindisindegi eń úlken mánisin tabıń.",
+        "uz": "f(x) = x³ − 12x funksiyaning [−3; 3] kesmadagi eng katta qiymatini toping.",
+        "ru": "Найдите наибольшее значение функции f(x) = x³ − 12x на отрезке [−3; 3]."
+      },
+      "correct": "16",
+      "wrong": [
+        "9",
+        "−16",
+        "12"
+      ],
+      "solution": "f′(x) = 3x² − 12 = 0 ⇒ x = ±2. f(−3) = 9, f(−2) = 16, f(2) = −16, f(3) = −9."
+    },
+    {
+      "id": "p1-061",
+      "section": "analysis",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "medium",
+      "prompt": {
+        "kaa": "∫₀^π sin x dx integralın esaplań.",
+        "uz": "∫₀^π sin x dx integralni hisoblang.",
+        "ru": "Вычислите интеграл ∫₀^π sin x dx."
+      },
+      "correct": "2",
+      "wrong": [
+        "0",
+        "1",
+        "π"
+      ],
+      "solution": "−cos π + cos 0 = 1 + 1 = 2."
+    },
+    {
+      "id": "p1-062",
+      "section": "analysis",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "hard",
+      "prompt": {
+        "kaa": "y = 4 − x² parabolası hám abscissa kósheri menen shegaralanǵan figuranıń maydanın tabıń.",
+        "uz": "y = 4 − x² parabola va abssissalar o‘qi bilan chegaralangan figuraning yuzini toping.",
+        "ru": "Найдите площадь фигуры, ограниченной параболой y = 4 − x² и осью абсцисс."
+      },
+      "correct": "32/3",
+      "wrong": [
+        "16/3",
+        "8",
+        "16"
+      ],
+      "solution": "∫₋₂² (4 − x²) dx = 2(8 − 8/3) = 32/3."
+    },
+    {
+      "id": "p1-063",
+      "section": "planimetry",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "easy",
+      "prompt": {
+        "kaa": "Dóńes kópmúyeshliktiń ishki múyeshleriniń qosındısı 1080°. Onıń neshe tárepi bar?",
+        "uz": "Qavariq ko‘pburchakning ichki burchaklari yig‘indisi 1080°. Uning nechta tomoni bor?",
+        "ru": "Сумма внутренних углов выпуклого многоугольника равна 1080°. Сколько у него сторон?"
+      },
+      "correct": "8",
+      "wrong": [
+        "6",
+        "7",
+        "10"
+      ],
+      "solution": "180°(n − 2) = 1080° ⇒ n = 8."
+    },
+    {
+      "id": "p1-064",
+      "section": "planimetry",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "easy",
+      "prompt": {
+        "kaa": "Sheńberge ishley sızılǵan múyesh 35°. Ol tirelgen doǵanıń graduslıq ólshemin tabıń.",
+        "uz": "Aylanaga ichki chizilgan burchak 35°. U tiralgan yoyning gradus o‘lchovini toping.",
+        "ru": "Вписанный угол равен 35°. Найдите градусную меру дуги, на которую он опирается."
+      },
+      "correct": "70°",
+      "wrong": [
+        "35°",
+        "17,5°",
+        "105°"
+      ],
+      "solution": {
+        "kaa": "Ishley sızılǵan múyesh ózi tirelgen doǵanıń yarımına teń: 2 · 35° = 70°.",
+        "uz": "Ichki chizilgan burchak o‘zi tiralgan yoyning yarmiga teng: 2 · 35° = 70°.",
+        "ru": "Вписанный угол равен половине дуги: 2 · 35° = 70°."
+      }
+    },
+    {
+      "id": "p1-065",
+      "section": "planimetry",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "medium",
+      "prompt": {
+        "kaa": "Uqsas eki úshmúyeshlik maydanlarınıń qatnası 4 : 9. Kishisiniń perimetri 12 sm. Úlkeniniń perimetrin tabıń.",
+        "uz": "O‘xshash ikki uchburchak yuzlarining nisbati 4 : 9. Kichigining perimetri 12 sm. Kattasining perimetrini toping.",
+        "ru": "Площади двух подобных треугольников относятся как 4 : 9. Периметр меньшего 12 см. Найдите периметр большего."
+      },
+      "correct": {
+        "kaa": "18 sm",
+        "uz": "18 sm",
+        "ru": "18 см"
+      },
+      "wrong": [
+        {
+          "kaa": "27 sm",
+          "uz": "27 sm",
+          "ru": "27 см"
+        },
+        {
+          "kaa": "24 sm",
+          "uz": "24 sm",
+          "ru": "24 см"
+        },
+        {
+          "kaa": "16 sm",
+          "uz": "16 sm",
+          "ru": "16 см"
+        }
+      ],
+      "solution": "k = √(9/4) = 3/2 ⇒ P = 12 · 3/2 = 18."
+    },
+    {
+      "id": "p1-066",
+      "section": "planimetry",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "medium",
+      "prompt": {
+        "kaa": "Katetleri 6 sm hám 8 sm bolǵan tik múyeshli úshmúyeshlikke ishley sızılǵan sheńberdiń radiusın tabıń.",
+        "uz": "Katetlari 6 sm va 8 sm bo‘lgan to‘g‘ri burchakli uchburchakka ichki chizilgan aylananing radiusini toping.",
+        "ru": "Найдите радиус окружности, вписанной в прямоугольный треугольник с катетами 6 см и 8 см."
+      },
+      "correct": {
+        "kaa": "2 sm",
+        "uz": "2 sm",
+        "ru": "2 см"
+      },
+      "wrong": [
+        {
+          "kaa": "3 sm",
+          "uz": "3 sm",
+          "ru": "3 см"
+        },
+        {
+          "kaa": "4 sm",
+          "uz": "4 sm",
+          "ru": "4 см"
+        },
+        {
+          "kaa": "5 sm",
+          "uz": "5 sm",
+          "ru": "5 см"
+        }
+      ],
+      "solution": "c = 10 ⇒ r = (6 + 8 − 10)/2 = 2."
+    },
+    {
+      "id": "p1-067",
+      "section": "planimetry",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "medium",
+      "prompt": {
+        "kaa": "Radiusı 6 sm bolǵan dóńgelektiń 60° lı sektorınıń maydanın tabıń.",
+        "uz": "Radiusi 6 sm bo‘lgan doiraning 60° li sektori yuzini toping.",
+        "ru": "Найдите площадь сектора с углом 60° в круге радиуса 6 см."
+      },
+      "correct": {
+        "kaa": "6π sm²",
+        "uz": "6π sm²",
+        "ru": "6π см²"
+      },
+      "wrong": [
+        {
+          "kaa": "12π sm²",
+          "uz": "12π sm²",
+          "ru": "12π см²"
+        },
+        {
+          "kaa": "2π sm²",
+          "uz": "2π sm²",
+          "ru": "2π см²"
+        },
+        {
+          "kaa": "36π sm²",
+          "uz": "36π sm²",
+          "ru": "36π см²"
+        }
+      ],
+      "solution": "S = π · 6² · 60°/360° = 6π."
+    },
+    {
+      "id": "p1-068",
+      "section": "planimetry",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "medium",
+      "prompt": {
+        "kaa": "Sheńberdiń AB hám CD xordaları P noqatında kesilisedi. AP = 3 sm, PB = 8 sm, CP = 4 sm. PD nı tabıń.",
+        "uz": "Aylananing AB va CD vatarlari P nuqtada kesishadi. AP = 3 sm, PB = 8 sm, CP = 4 sm. PD ni toping.",
+        "ru": "Хорды AB и CD окружности пересекаются в точке P. AP = 3 см, PB = 8 см, CP = 4 см. Найдите PD."
+      },
+      "correct": {
+        "kaa": "6 sm",
+        "uz": "6 sm",
+        "ru": "6 см"
+      },
+      "wrong": [
+        {
+          "kaa": "7 sm",
+          "uz": "7 sm",
+          "ru": "7 см"
+        },
+        {
+          "kaa": "12 sm",
+          "uz": "12 sm",
+          "ru": "12 см"
+        },
+        {
+          "kaa": "9 sm",
+          "uz": "9 sm",
+          "ru": "9 см"
+        }
+      ],
+      "solution": "AP · PB = CP · PD ⇒ 24 = 4 · PD ⇒ PD = 6."
+    },
+    {
+      "id": "p1-069",
+      "section": "planimetry",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "hard",
+      "prompt": {
+        "kaa": "ABC úshmúyeshliginde AB = 6 sm, AC = 9 sm, BC = 10 sm. A múyeshiniń bissektrisası BC tárepin D noqatında kesedi. BD nı tabıń.",
+        "uz": "ABC uchburchakda AB = 6 sm, AC = 9 sm, BC = 10 sm. A burchakning bissektrisasi BC tomonni D nuqtada kesadi. BD ni toping.",
+        "ru": "В треугольнике ABC AB = 6 см, AC = 9 см, BC = 10 см. Биссектриса угла A пересекает BC в точке D. Найдите BD."
+      },
+      "correct": {
+        "kaa": "4 sm",
+        "uz": "4 sm",
+        "ru": "4 см"
+      },
+      "wrong": [
+        {
+          "kaa": "5 sm",
+          "uz": "5 sm",
+          "ru": "5 см"
+        },
+        {
+          "kaa": "6 sm",
+          "uz": "6 sm",
+          "ru": "6 см"
+        },
+        {
+          "kaa": "3 sm",
+          "uz": "3 sm",
+          "ru": "3 см"
+        }
+      ],
+      "solution": "BD : DC = AB : AC = 2 : 3 ⇒ BD = 10 · 2/5 = 4."
+    },
+    {
+      "id": "p1-070",
+      "section": "stereometry",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "easy",
+      "prompt": {
+        "kaa": "Tik múyeshli parallelepipedtiń ólshemleri 3 sm, 4 sm hám 12 sm. Onıń diagonalın tabıń.",
+        "uz": "To‘g‘ri burchakli parallelepipedning o‘lchamlari 3 sm, 4 sm va 12 sm. Uning diagonalini toping.",
+        "ru": "Измерения прямоугольного параллелепипеда 3 см, 4 см и 12 см. Найдите его диагональ."
+      },
+      "correct": {
+        "kaa": "13 sm",
+        "uz": "13 sm",
+        "ru": "13 см"
+      },
+      "wrong": [
+        {
+          "kaa": "19 sm",
+          "uz": "19 sm",
+          "ru": "19 см"
+        },
+        {
+          "kaa": "15 sm",
+          "uz": "15 sm",
+          "ru": "15 см"
+        },
+        {
+          "kaa": "12,5 sm",
+          "uz": "12,5 sm",
+          "ru": "12,5 см"
+        }
+      ],
+      "solution": "d = √(3² + 4² + 12²) = √169 = 13."
+    },
+    {
+      "id": "p1-071",
+      "section": "stereometry",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "easy",
+      "prompt": {
+        "kaa": "a⃗ = (2; −3; 6) vektorınıń uzınlıǵın tabıń.",
+        "uz": "a⃗ = (2; −3; 6) vektorning uzunligini toping.",
+        "ru": "Найдите длину вектора a⃗ = (2; −3; 6)."
+      },
+      "correct": "7",
+      "wrong": [
+        "5",
+        "49",
+        "11"
+      ],
+      "solution": "|a⃗| = √(4 + 9 + 36) = √49 = 7."
+    },
+    {
+      "id": "p1-072",
+      "section": "stereometry",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "easy",
+      "prompt": {
+        "kaa": "Cilindr menen konustıń tiykarları hám biyiklikleri birdey. Cilindrdiń kólemi 27 sm³. Konustıń kólemin tabıń.",
+        "uz": "Silindr bilan konusning asoslari va balandliklari bir xil. Silindrning hajmi 27 sm³. Konusning hajmini toping.",
+        "ru": "У цилиндра и конуса одинаковые основания и высоты. Объём цилиндра 27 см³. Найдите объём конуса."
+      },
+      "correct": {
+        "kaa": "9 sm³",
+        "uz": "9 sm³",
+        "ru": "9 см³"
+      },
+      "wrong": [
+        {
+          "kaa": "13,5 sm³",
+          "uz": "13,5 sm³",
+          "ru": "13,5 см³"
+        },
+        {
+          "kaa": "18 sm³",
+          "uz": "18 sm³",
+          "ru": "18 см³"
+        },
+        {
+          "kaa": "81 sm³",
+          "uz": "81 sm³",
+          "ru": "81 см³"
+        }
+      ],
+      "solution": "V = 27/3 = 9."
+    },
+    {
+      "id": "p1-073",
+      "section": "stereometry",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "medium",
+      "prompt": {
+        "kaa": "Radiusı 10 sm bolǵan shar orayınan 6 sm aralıqtaǵı tegislik penen kesilgen. Kesimniń maydanın tabıń.",
+        "uz": "Radiusi 10 sm bo‘lgan shar markazidan 6 sm masofadagi tekislik bilan kesilgan. Kesim yuzini toping.",
+        "ru": "Шар радиуса 10 см пересечён плоскостью на расстоянии 6 см от центра. Найдите площадь сечения."
+      },
+      "correct": {
+        "kaa": "64π sm²",
+        "uz": "64π sm²",
+        "ru": "64π см²"
+      },
+      "wrong": [
+        {
+          "kaa": "16π sm²",
+          "uz": "16π sm²",
+          "ru": "16π см²"
+        },
+        {
+          "kaa": "36π sm²",
+          "uz": "36π sm²",
+          "ru": "36π см²"
+        },
+        {
+          "kaa": "100π sm²",
+          "uz": "100π sm²",
+          "ru": "100π см²"
+        }
+      ],
+      "solution": "r² = 10² − 6² = 64 ⇒ S = 64π."
+    },
+    {
+      "id": "p1-074",
+      "section": "stereometry",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "medium",
+      "prompt": {
+        "kaa": "a⃗ = (1; 1; 0) hám b⃗ = (0; 1; 1) vektorları arasındaǵı múyeshti tabıń.",
+        "uz": "a⃗ = (1; 1; 0) va b⃗ = (0; 1; 1) vektorlar orasidagi burchakni toping.",
+        "ru": "Найдите угол между векторами a⃗ = (1; 1; 0) и b⃗ = (0; 1; 1)."
+      },
+      "correct": "60°",
+      "wrong": [
+        "30°",
+        "45°",
+        "90°"
+      ],
+      "solution": "cos φ = 1/(√2 · √2) = 1/2 ⇒ φ = 60°."
+    },
+    {
+      "id": "p1-075",
+      "section": "stereometry",
+      "type": "Y1",
+      "level": "apply",
+      "difficulty": "hard",
+      "prompt": {
+        "kaa": "Qabırǵası 6 sm bolǵan durıs tetraedrdiń kólemin tabıń.",
+        "uz": "Qirrasi 6 sm bo‘lgan muntazam tetraedrning hajmini toping.",
+        "ru": "Найдите объём правильного тетраэдра с ребром 6 см."
+      },
+      "correct": {
+        "kaa": "18√2 sm³",
+        "uz": "18√2 sm³",
+        "ru": "18√2 см³"
+      },
+      "wrong": [
+        {
+          "kaa": "36√2 sm³",
+          "uz": "36√2 sm³",
+          "ru": "36√2 см³"
+        },
+        {
+          "kaa": "54√2 sm³",
+          "uz": "54√2 sm³",
+          "ru": "54√2 см³"
+        },
+        {
+          "kaa": "18√3 sm³",
+          "uz": "18√3 sm³",
+          "ru": "18√3 см³"
+        }
+      ],
+      "solution": "V = a³√2/12 = 216√2/12 = 18√2."
+    },
+    {
+      "id": "p1-076",
+      "section": "standards",
+      "level": "know",
+      "difficulty": "easy",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "Muǵallimniń úzliksiz kásiplik rawajlanıwı degen ne?",
+        "uz": "O‘qituvchining uzluksiz kasbiy rivojlanishi nima?",
+        "ru": "Что такое непрерывное профессиональное развитие учителя?"
+      },
+      "correct": {
+        "kaa": "Bilim hám kónlikpelerin jumıs dawamında turaqlı jańalap barıw",
+        "uz": "Bilim va ko‘nikmalarini ish davomida muntazam yangilab borish",
+        "ru": "Постоянное обновление знаний и умений на протяжении всей работы"
+      },
+      "wrong": [
+        {
+          "kaa": "Hár jılı sınalǵan bir sabaq jobasın hesh ózgerissiz paydalanıp barıw",
+          "uz": "Har yili sinalgan bitta dars rejasini hech o‘zgarishsiz qo‘llab borish",
+          "ru": "Ежегодное использование одного проверенного плана урока без изменений"
+        },
+        {
+          "kaa": "Tek atestaciya aldınan qosımsha ádebiyat oqıw",
+          "uz": "Faqat attestatsiya oldidan qo‘shimcha adabiyot o‘qish",
+          "ru": "Чтение дополнительной литературы только перед аттестацией"
+        },
+        {
+          "kaa": "Jumıs stajınıń artıwı menen sabaq saatların kóbeytiw",
+          "uz": "Ish staji ortishi bilan dars soatlarini ko‘paytirish",
+          "ru": "Увеличение числа уроков с ростом стажа"
+        }
+      ],
+      "solution": {
+        "kaa": "Úzliksiz rawajlanıw bir mártelik tayarlıq emes, turaqlı process: ózin bahalaw, úyreniw hám ámelde qollanıw.",
+        "uz": "Uzluksiz rivojlanish bir martalik tayyorgarlik emas, doimiy jarayon: o‘zini baholash, o‘rganish va amalda qo‘llash.",
+        "ru": "Непрерывное развитие — не разовая подготовка, а постоянный процесс: самооценка, обучение и применение на практике."
+      }
+    },
+    {
+      "id": "p1-077",
+      "section": "standards",
+      "level": "know",
+      "difficulty": "easy",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "Inklyuziv oqıtıwdıń tiykarǵı ideyası qaysı?",
+        "uz": "Inklyuziv ta’limning asosiy g‘oyasi qaysi?",
+        "ru": "В чём основная идея инклюзивного обучения?"
+      },
+      "correct": {
+        "kaa": "Hár túrli mútájligi bar balalar birge oqıydı, sharayat olarǵa beyimlestiriledi",
+        "uz": "Turli ehtiyojli bolalar birga o‘qiydi, sharoit ularga moslashtiriladi",
+        "ru": "Дети с разными потребностями учатся вместе, а условия подстраиваются под них"
+      },
+      "wrong": [
+        {
+          "kaa": "Ózgeshe mútájligi bar balalar ushın bólek klass ashıladı",
+          "uz": "Alohida ehtiyojli bolalar uchun alohida sinf ochiladi",
+          "ru": "Для детей с особыми потребностями открывают отдельный класс"
+        },
+        {
+          "kaa": "Balalar bir klassta oqıydı, hámmesine birdey tapsırma hám birdey waqıt beriledi",
+          "uz": "Bolalar bir sinfda o‘qiydi, hammasiga bir xil topshiriq va bir xil vaqt beriladi",
+          "ru": "Дети учатся в одном классе, всем дают одинаковые задания и одинаковое время"
+        },
+        {
+          "kaa": "Klassqa tek joqarı nátiyjeli oqıwshılar qabıl etiledi",
+          "uz": "Sinfga faqat yuqori natijali o‘quvchilar qabul qilinadi",
+          "ru": "В класс принимают только учеников с высокими результатами"
+        }
+      ],
+      "solution": {
+        "kaa": "Inklyuziyada bala sharayatqa emes, al sharayat balaǵa beyimlesedi.",
+        "uz": "Inklyuziyada bola sharoitga emas, sharoit bolaga moslashadi.",
+        "ru": "При инклюзии не ребёнок подстраивается под условия, а условия под ребёнка."
+      }
+    },
+    {
+      "id": "p1-078",
+      "section": "standards",
+      "level": "apply",
+      "difficulty": "easy",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "Oqıwshı muǵallimge óz shańaraǵındaǵı qıyınshılıqtı isenip ayttı. Muǵallimniń qaysı háreketi kásiplik etikaǵa sáykes?",
+        "uz": "O‘quvchi o‘qituvchiga oilasidagi qiyinchilikni ishonib aytdi. O‘qituvchining qaysi harakati kasbiy etikaga mos?",
+        "ru": "Ученик доверил учителю сведения о трудностях в семье. Какое действие учителя отвечает профессиональной этике?"
+      },
+      "correct": {
+        "kaa": "Sırdı saqlaw, qáwip bolsa, tek juwapker qánigege xabarlaw",
+        "uz": "Sirni saqlash, xavf bo‘lsa, faqat mas’ul mutaxassisga xabar berish",
+        "ru": "Сохранить тайну, а при угрозе сообщить только ответственному специалисту"
+      },
+      "wrong": [
+        {
+          "kaa": "Oqıwshıǵa járdem beriw ushın bul haqqında klassqa aytıp beriw",
+          "uz": "O‘quvchiga yordam berish uchun bu haqda sinfga aytib berish",
+          "ru": "Рассказать об этом классу, чтобы ученику помогли"
+        },
+        {
+          "kaa": "Basqa muǵallimler menen úzilis waqtında talqılaw",
+          "uz": "Boshqa o‘qituvchilar bilan tanaffusda muhokama qilish",
+          "ru": "Обсудить это с другими учителями на перемене"
+        },
+        {
+          "kaa": "Sóylesiwdi toqtatıp, tek sabaq haqqında aytıwdı soraw",
+          "uz": "Suhbatni to‘xtatib, faqat dars haqida gapirishni so‘rash",
+          "ru": "Прервать разговор и попросить говорить только об уроке"
+        }
+      ],
+      "solution": {
+        "kaa": "Jeke maǵlıwmat qupıya saqlanadı. Balanıń qáwipsizligine qáwip tuwsa, ol tek járdem bere alatuǵın juwapker adamǵa aytıladı.",
+        "uz": "Shaxsiy ma’lumot sir saqlanadi. Bolaning xavfsizligiga tahdid bo‘lsa, u faqat yordam bera oladigan mas’ul shaxsga aytiladi.",
+        "ru": "Личные сведения хранятся в тайне. При угрозе безопасности ребёнка о них сообщают только тому, кто может помочь."
+      }
+    },
+    {
+      "id": "p1-079",
+      "section": "standards",
+      "level": "apply",
+      "difficulty": "medium",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "Muǵallim klasstıń bir bólegi temanı tez, bir bólegi áste ózlestiretuǵının kórdi. Kelesi sabaqtı jobalawda qaysı sheshim orınlı?",
+        "uz": "O‘qituvchi sinfning bir qismi mavzuni tez, bir qismi sekin o‘zlashtirayotganini ko‘rdi. Keyingi darsni rejalashtirishda qaysi yechim o‘rinli?",
+        "ru": "Учитель видит, что часть класса усваивает тему быстро, а часть медленно. Какое решение уместно при планировании следующего урока?"
+      },
+      "correct": {
+        "kaa": "Bir maqset boyınsha hár túrli dárejedegi tapsırmalar tayarlaw",
+        "uz": "Bitta maqsad bo‘yicha turli darajadagi topshiriqlar tayyorlash",
+        "ru": "Подготовить задания разного уровня для одной и той же цели"
+      },
+      "wrong": [
+        {
+          "kaa": "Pútkil sabaqtı tez ózlestiretuǵın oqıwshılarǵa qarap qurıw",
+          "uz": "Butun darsni tez o‘zlashtiradigan o‘quvchilarga qarab qurish",
+          "ru": "Построить весь урок в расчёте на быстрых учеников"
+        },
+        {
+          "kaa": "Temanı hámme tolıq ózlestirgenshe jańa sabaqtı toqtatıp turıw",
+          "uz": "Mavzuni hamma to‘liq o‘zlashtirguncha yangi darsni to‘xtatib turish",
+          "ru": "Не начинать новый урок, пока тему полностью не усвоят все"
+        },
+        {
+          "kaa": "Áste ózlestiretuǵın oqıwshılarǵa tek kóshiriw tapsırmasın beriw",
+          "uz": "Sekin o‘zlashtiradigan o‘quvchilarga faqat ko‘chirish topshirig‘ini berish",
+          "ru": "Давать медленным ученикам только задания на списывание"
+        }
+      ],
+      "solution": {
+        "kaa": "Maqset hámmege ortaq, al oǵan jetiw jolı hám járdem dárejesi hár túrli boladı.",
+        "uz": "Maqsad hammaga umumiy, unga yetish yo‘li va yordam darajasi esa har xil bo‘ladi.",
+        "ru": "Цель общая для всех, а путь к ней и мера помощи различаются."
+      }
+    },
+    {
+      "id": "p1-080",
+      "section": "standards",
+      "level": "apply",
+      "difficulty": "medium",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "Muǵallim internetten tayar prezentaciya tawıp aldı. Onı sabaqta paydalanıwdan aldın birinshi gezekte ne islewi kerek?",
+        "uz": "O‘qituvchi internetdan tayyor taqdimot topdi. Uni darsda qo‘llashdan oldin birinchi navbatda nima qilishi kerak?",
+        "ru": "Учитель нашёл в интернете готовую презентацию. Что нужно сделать в первую очередь перед использованием на уроке?"
+      },
+      "correct": {
+        "kaa": "Mazmunınıń durıslıǵın hám sabaq maqsetine sáykesligin tekseriw",
+        "uz": "Mazmunining to‘g‘riligini va dars maqsadiga mosligini tekshirish",
+        "ru": "Проверить верность содержания и соответствие цели урока"
+      },
+      "wrong": [
+        {
+          "kaa": "Slaydlardıń reńin hám animaciyasın kóbeytiw",
+          "uz": "Slaydlarning rangi va animatsiyasini ko‘paytirish",
+          "ru": "Добавить слайдам цвета и анимации"
+        },
+        {
+          "kaa": "Avtorın óshirip, óz atın jazıp qoyıw",
+          "uz": "Muallifini o‘chirib, o‘z ismini yozib qo‘yish",
+          "ru": "Стереть автора и вписать своё имя"
+        },
+        {
+          "kaa": "Ózgerissiz oqıwshılarǵa jiberip, óz betinshe oqıp shıǵıwdı tapsırıw",
+          "uz": "O‘zgarishsiz o‘quvchilarga yuborib, mustaqil o‘qib chiqishni topshirish",
+          "ru": "Без изменений отправить ученикам и поручить прочитать самостоятельно"
+        }
+      ],
+      "solution": {
+        "kaa": "Cifrlı material aldın mazmunı hám maqseti boyınsha bahalanadı, avtorlıq huqıqı da saqlanadı.",
+        "uz": "Raqamli material avval mazmuni va maqsadi bo‘yicha baholanadi, mualliflik huquqi ham saqlanadi.",
+        "ru": "Цифровой материал сначала оценивают по содержанию и цели, соблюдая авторское право."
+      }
+    },
+    {
+      "id": "p1-081",
+      "section": "standards",
+      "level": "apply",
+      "difficulty": "medium",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "Baqlaw jumısı bahalarınıń ádil bolıwın qaysı háreket eń jaqsı támiyinleydi?",
+        "uz": "Nazorat ishi baholarining adolatli bo‘lishini qaysi harakat eng yaxshi ta’minlaydi?",
+        "ru": "Какое действие лучше всего обеспечивает справедливость оценок за контрольную работу?"
+      },
+      "correct": {
+        "kaa": "Bahalaw kriteriyaların jumıstan aldın oqıwshılarǵa tanıstırıw",
+        "uz": "Baholash mezonlarini ishdan oldin o‘quvchilarga tanishtirish",
+        "ru": "Ознакомить учеников с критериями оценивания до работы"
+      },
+      "wrong": [
+        {
+          "kaa": "Bahanı oqıwshınıń ótken shereklerdegi bahalarına qarap qoyıw",
+          "uz": "Bahoni o‘quvchining o‘tgan choraklardagi baholariga qarab qo‘yish",
+          "ru": "Ставить оценку с учётом отметок за прошлые четверти"
+        },
+        {
+          "kaa": "Kriteriyalardı jumıs tekserilgennen keyin belgilew",
+          "uz": "Mezonlarni ish tekshirilgandan keyin belgilash",
+          "ru": "Определить критерии после проверки работ"
+        },
+        {
+          "kaa": "Sabaqtaǵı tártibi ushın bahanı kóteriw yamasa túsiriw",
+          "uz": "Darsdagi intizomi uchun bahoni ko‘tarish yoki tushirish",
+          "ru": "Повышать или снижать оценку за поведение на уроке"
+        }
+      ],
+      "solution": {
+        "kaa": "Aldınnan belgili bolǵan birdey kriteriyalar bahalawdı ashıq hám ádil etedi.",
+        "uz": "Oldindan ma’lum bo‘lgan bir xil mezonlar baholashni ochiq va adolatli qiladi.",
+        "ru": "Единые критерии, известные заранее, делают оценивание открытым и справедливым."
+      }
+    },
+    {
+      "id": "p1-082",
+      "section": "standards",
+      "level": "know",
+      "difficulty": "medium",
+      "type": "Y2",
+      "prompt": {
+        "kaa": "Bahalaw túrin onıń wazıypası menen sáykeslendiriń.",
+        "uz": "Baholash turini uning vazifasi bilan moslashtiring.",
+        "ru": "Сопоставьте вид оценивания с его задачей."
+      },
+      "pairs": [
+        {
+          "left": {
+            "kaa": "Diagnostikalıq",
+            "uz": "Diagnostik",
+            "ru": "Диагностическое"
+          },
+          "right": {
+            "kaa": "Tema baslanbastan aldın bar bilimdi anıqlaw",
+            "uz": "Mavzu boshlanishidan oldin mavjud bilimni aniqlash",
+            "ru": "Выявить имеющиеся знания до начала темы"
+          }
+        },
+        {
+          "left": {
+            "kaa": "Formativ",
+            "uz": "Formativ",
+            "ru": "Формирующее"
+          },
+          "right": {
+            "kaa": "Oqıw barısında keri baylanıs berip, oqıtıwdı dúzetiw",
+            "uz": "O‘qish jarayonida qayta aloqa berib, o‘qitishni tuzatish",
+            "ru": "Давать обратную связь по ходу учёбы и корректировать обучение"
+          }
+        },
+        {
+          "left": {
+            "kaa": "Summativ",
+            "uz": "Summativ",
+            "ru": "Суммативное"
+          },
+          "right": {
+            "kaa": "Bólim yamasa sherek sońında nátiyjeni juwmaqlaw",
+            "uz": "Bo‘lim yoki chorak oxirida natijani yakunlash",
+            "ru": "Подвести итог в конце раздела или четверти"
+          }
+        }
+      ],
+      "extra": [
+        {
+          "kaa": "Oqıwshılardıń sabaqqa qatnasın dizimge alıw",
+          "uz": "O‘quvchilarning darsga qatnashishini ro‘yxatga olish",
+          "ru": "Вести учёт посещаемости уроков"
+        }
+      ],
+      "solution": {
+        "kaa": "Qatnastı dizimge alıw bilimdi bahalaw túrine kirmeydi.",
+        "uz": "Davomatni ro‘yxatga olish bilimni baholash turiga kirmaydi.",
+        "ru": "Учёт посещаемости не является видом оценивания знаний."
+      }
+    },
+    {
+      "id": "p1-083",
+      "section": "standards",
+      "level": "apply",
+      "difficulty": "medium",
+      "type": "Y3",
+      "prompt": {
+        "kaa": "Sabaq izertlew (Lesson Study) basqıshların durıs izbe-izlikke qoyıń.",
+        "uz": "Darsni tadqiq etish (Lesson Study) bosqichlarini to‘g‘ri ketma-ketlikda joylashtiring.",
+        "ru": "Расположите этапы исследования урока (Lesson Study) в правильном порядке."
+      },
+      "steps": [
+        {
+          "kaa": "Muǵallimler toparı izertlew maqsetin belgileydi",
+          "uz": "O‘qituvchilar guruhi tadqiqot maqsadini belgilaydi",
+          "ru": "Группа учителей определяет цель исследования"
+        },
+        {
+          "kaa": "Maqsetke sáykes sabaqtı birge jobalaydı",
+          "uz": "Maqsadga mos darsni birga rejalashtiradi",
+          "ru": "Вместе планирует урок под эту цель"
+        },
+        {
+          "kaa": "Birewi sabaqtı ótedi, qalǵanları oqıwshılardı baqlaydı",
+          "uz": "Biri darsni o‘tadi, qolganlari o‘quvchilarni kuzatadi",
+          "ru": "Один ведёт урок, остальные наблюдают за учениками"
+        },
+        {
+          "kaa": "Baqlaw nátiyjelerin birge talqılaydı",
+          "uz": "Kuzatuv natijalarini birga muhokama qiladi",
+          "ru": "Вместе обсуждает результаты наблюдения"
+        },
+        {
+          "kaa": "Talqılaw tiykarında jobanı jaqsılap, qayta qollanadı",
+          "uz": "Muhokama asosida rejani yaxshilab, qayta qo‘llaydi",
+          "ru": "По итогам обсуждения улучшает план и применяет его снова"
+        }
+      ],
+      "solution": {
+        "kaa": "Sabaq izertlewde maqset, birge jobalaw, baqlaw, talqılaw hám jaqsılaw izbe-iz keledi.",
+        "uz": "Darsni tadqiq etishda maqsad, birga rejalashtirish, kuzatish, muhokama va yaxshilash ketma-ket keladi.",
+        "ru": "В исследовании урока следуют цель, совместное планирование, наблюдение, обсуждение и улучшение."
+      }
+    },
+    {
+      "id": "p1-084",
+      "section": "standards",
+      "level": "reason",
+      "difficulty": "hard",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "Muǵallim eki parallel klassta bir temanı eki túrli usıl menen ótti. A klassta ortasha ball 78, B klassta 70 boldı. Qaysı juwmaq eń tiykarlı?",
+        "uz": "O‘qituvchi ikki parallel sinfda bir mavzuni ikki xil usulda o‘tdi. A sinfda o‘rtacha ball 78, B sinfda 70 bo‘ldi. Qaysi xulosa eng asosli?",
+        "ru": "Учитель провёл одну тему в двух параллельных классах разными методами. Средний балл в классе А — 78, в классе Б — 70. Какой вывод наиболее обоснован?"
+      },
+      "correct": {
+        "kaa": "Klasslardıń dáslepki dárejesin bilmey turıp, usıldı bahalawǵa bolmaydı",
+        "uz": "Sinflarning boshlang‘ich darajasini bilmay turib, usulni baholab bo‘lmaydi",
+        "ru": "Нельзя оценить метод, не зная исходного уровня классов"
+      },
+      "wrong": [
+        {
+          "kaa": "A klasstaǵı usıl jaqsıraq eken, endi onı barlıq klasslarda qollanıw kerek",
+          "uz": "A sinfdagi usul yaxshiroq ekan, endi uni barcha sinflarda qo‘llash kerek",
+          "ru": "Метод в классе А оказался лучше, теперь его нужно применять во всех классах"
+        },
+        {
+          "kaa": "B klasstıń oqıwshıları matematikaǵa qábiletsiz",
+          "uz": "B sinf o‘quvchilari matematikaga qobiliyatsiz",
+          "ru": "Ученики класса Б не способны к математике"
+        },
+        {
+          "kaa": "Eki usıl da birdey, sebebi tema birdey bolǵan",
+          "uz": "Ikkala usul ham bir xil, chunki mavzu bir xil bo‘lgan",
+          "ru": "Методы равноценны, так как тема была одна"
+        }
+      ],
+      "solution": {
+        "kaa": "Ayırmashılıq usıldan emes, klasslardıń dáslepki dárejesinen de bolıwı múmkin. Sonlıqtan aldın hám keyin ólshew kerek.",
+        "uz": "Farq usuldan emas, sinflarning boshlang‘ich darajasidan ham bo‘lishi mumkin. Shuning uchun oldin va keyin o‘lchash kerak.",
+        "ru": "Разница могла возникнуть и из-за исходного уровня классов. Поэтому нужны измерения до и после."
+      }
+    },
+    {
+      "id": "p1-085",
+      "section": "standards",
+      "level": "reason",
+      "difficulty": "hard",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "Kásiplesi muǵallimniń sabaǵın baqlap, «oqıwshılar az sóyledi» dep jazdı. Muǵallimniń qaysı juwabı refleksiyanı kórsetedi?",
+        "uz": "Hamkasbi o‘qituvchining darsini kuzatib, «o‘quvchilar kam gapirdi» deb yozdi. O‘qituvchining qaysi javobi refleksiyani ko‘rsatadi?",
+        "ru": "Коллега посетил урок и записал: «Ученики мало говорили». Какой ответ учителя показывает рефлексию?"
+      },
+      "correct": {
+        "kaa": "«Kelesi sabaqta juplıqta talqılaw qosaman, nátiyjesin birge salıstırayıq»",
+        "uz": "«Keyingi darsda juftlikda muhokama qo‘shaman, natijasini birga solishtiraylik»",
+        "ru": "«На следующем уроке добавлю обсуждение в парах, давайте вместе сравним результат»"
+      },
+      "wrong": [
+        {
+          "kaa": "«Bul klass ózi únsiz, olar menen basqasha islew múmkin emes»",
+          "uz": "«Bu sinf o‘zi jim, ular bilan boshqacha ishlab bo‘lmaydi»",
+          "ru": "«Этот класс сам по себе тихий, с ним иначе работать нельзя»"
+        },
+        {
+          "kaa": "«Siz tek bir sabaqtı kórdińiz, sonlıqtan pikirińiz esapqa alınbaydı»",
+          "uz": "«Siz faqat bitta darsni ko‘rdingiz, shuning uchun fikringiz hisobga olinmaydi»",
+          "ru": "«Вы видели только один урок, поэтому ваше мнение не учитывается»"
+        },
+        {
+          "kaa": "«Jaqsı, kelesi sapar siz kelgende kóbirek sóyletemen»",
+          "uz": "«Yaxshi, keyingi safar siz kelganda ko‘proq gapirtiraman»",
+          "ru": "«Хорошо, в следующий ваш визит они будут говорить больше»"
+        }
+      ],
+      "solution": {
+        "kaa": "Refleksiyada muǵallim dálildi qabıllap, anıq ózgeris jobalaydı hám onıń nátiyjesin tekseredi.",
+        "uz": "Refleksiyada o‘qituvchi dalilni qabul qilib, aniq o‘zgarishni rejalashtiradi va uning natijasini tekshiradi.",
+        "ru": "При рефлексии учитель принимает факт, планирует конкретное изменение и проверяет его результат."
+      }
+    },
+    {
+      "id": "p1-086",
+      "section": "pedagogy",
+      "level": "know",
+      "difficulty": "easy",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "Didaktika neni úyrenedi?",
+        "uz": "Didaktika nimani o‘rganadi?",
+        "ru": "Что изучает дидактика?"
+      },
+      "correct": {
+        "kaa": "Oqıtıwdıń nızamlıqların, mazmunın hám usılların",
+        "uz": "O‘qitishning qonuniyatlari, mazmuni va usullarini",
+        "ru": "Закономерности, содержание и методы обучения"
+      },
+      "wrong": [
+        {
+          "kaa": "Balanıń dene rawajlanıwın hám densawlıǵın",
+          "uz": "Bolaning jismoniy rivojlanishi va sog‘lig‘ini",
+          "ru": "Физическое развитие и здоровье ребёнка"
+        },
+        {
+          "kaa": "Mekteptiń xojalıq jumısların hám quralların basqarıwdı",
+          "uz": "Maktabning xo‘jalik ishlari va jihozlarini boshqarishni",
+          "ru": "Управление хозяйством и оборудованием школы"
+        },
+        {
+          "kaa": "Tek tárbiya jumısınıń tariyxın",
+          "uz": "Faqat tarbiya ishining tarixini",
+          "ru": "Только историю воспитательной работы"
+        }
+      ],
+      "solution": {
+        "kaa": "Didaktika — pedagogikanıń oqıtıw teoriyası bólimi: neni, qalay hám ne ushın oqıtıw kerekligin izertleydi.",
+        "uz": "Didaktika — pedagogikaning ta’lim nazariyasi bo‘limi: nimani, qanday va nima uchun o‘qitishni tadqiq etadi.",
+        "ru": "Дидактика — раздел педагогики, теория обучения: чему, как и зачем учить."
+      }
+    },
+    {
+      "id": "p1-087",
+      "section": "pedagogy",
+      "level": "know",
+      "difficulty": "easy",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "Ishki motivaciyaǵa qaysı mısal sáykes keledi?",
+        "uz": "Ichki motivatsiyaga qaysi misol mos keladi?",
+        "ru": "Какой пример соответствует внутренней мотивации?"
+      },
+      "correct": {
+        "kaa": "Oqıwshı máseleni qızıqlı bolǵanı ushın sheshedi",
+        "uz": "O‘quvchi masalani qiziqarli bo‘lgani uchun yechadi",
+        "ru": "Ученик решает задачу, потому что ему интересно"
+      },
+      "wrong": [
+        {
+          "kaa": "Oqıwshı máseleni bes baha alıw ushın sheshedi",
+          "uz": "O‘quvchi masalani besh baho olish uchun yechadi",
+          "ru": "Ученик решает задачу ради пятёрки"
+        },
+        {
+          "kaa": "Oqıwshı máseleni ata-anası sıylıq bergeni ushın sheshedi",
+          "uz": "O‘quvchi masalani ota-onasi sovg‘a bergani uchun yechadi",
+          "ru": "Ученик решает задачу, потому что родители дарят подарки"
+        },
+        {
+          "kaa": "Oqıwshı máseleni eskertiw almaw ushın sheshedi",
+          "uz": "O‘quvchi masalani tanbeh olmaslik uchun yechadi",
+          "ru": "Ученик решает задачу, чтобы не получить замечание"
+        }
+      ],
+      "solution": {
+        "kaa": "Ishki motivaciya iskerliktiń ózine qızıǵıwdan tuwadı, baha, sıylıq hám jaza — sırtqı motivler.",
+        "uz": "Ichki motivatsiya faoliyatning o‘ziga qiziqishdan tug‘iladi, baho, sovg‘a va jazo — tashqi motivlar.",
+        "ru": "Внутренняя мотивация идёт от интереса к самому делу, а оценка, подарок и наказание — внешние мотивы."
+      }
+    },
+    {
+      "id": "p1-088",
+      "section": "pedagogy",
+      "level": "know",
+      "difficulty": "medium",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "L. S. Vigotskiy boyınsha «jaqın rawajlanıw zonası» degen ne?",
+        "uz": "L. S. Vigotskiy bo‘yicha «yaqin rivojlanish zonasi» nima?",
+        "ru": "Что такое «зона ближайшего развития» по Л. С. Выготскому?"
+      },
+      "correct": {
+        "kaa": "Bala házirshe tek járdem menen orınlay alatuǵın tapsırmalar oblastı",
+        "uz": "Bola hozircha faqat yordam bilan bajara oladigan topshiriqlar sohasi",
+        "ru": "Область заданий, которые ребёнок пока выполняет только с помощью"
+      },
+      "wrong": [
+        {
+          "kaa": "Bala óz betinshe erkin orınlaytuǵın tapsırmalar oblastı",
+          "uz": "Bola mustaqil erkin bajaradigan topshiriqlar sohasi",
+          "ru": "Область заданий, которые ребёнок легко выполняет сам"
+        },
+        {
+          "kaa": "Bala muǵallimniń járdemi menen de orınlay almaytuǵın tapsırmalar oblastı",
+          "uz": "Bola o‘qituvchining yordami bilan ham bajara olmaydigan topshiriqlar sohasi",
+          "ru": "Область заданий, которые ребёнок не выполнит даже с помощью учителя"
+        },
+        {
+          "kaa": "Bala jasaytuǵın jerge jaqın oqıw orınları",
+          "uz": "Bola yashaydigan joyga yaqin o‘quv yurtlari",
+          "ru": "Учебные заведения рядом с домом ребёнка"
+        }
+      ],
+      "solution": {
+        "kaa": "Bul zona balanıń óz betinshe isley alatuǵını menen járdem alıp isley alatuǵını arasındaǵı aralıq. Oqıtıw usı zonada nátiyjeli boladı.",
+        "uz": "Bu zona bolaning mustaqil qila oladigani bilan yordam olib qila oladigani orasidagi masofa. O‘qitish shu zonada samarali bo‘ladi.",
+        "ru": "Это расстояние между тем, что ребёнок делает сам, и тем, что может с помощью. Обучение эффективно именно в этой зоне."
+      }
+    },
+    {
+      "id": "p1-089",
+      "section": "pedagogy",
+      "level": "know",
+      "difficulty": "medium",
+      "type": "Y2",
+      "prompt": {
+        "kaa": "Oqıtıw usılın oǵan sáykes jaǵday menen sáykeslendiriń.",
+        "uz": "O‘qitish usulini unga mos vaziyat bilan moslashtiring.",
+        "ru": "Сопоставьте метод обучения с соответствующей ситуацией."
+      },
+      "pairs": [
+        {
+          "left": {
+            "kaa": "Reproduktiv",
+            "uz": "Reproduktiv",
+            "ru": "Репродуктивный"
+          },
+          "right": {
+            "kaa": "Oqıwshılar úlgi boyınsha birdey mısallardı orınlaydı",
+            "uz": "O‘quvchilar namuna bo‘yicha bir xil misollarni bajaradi",
+            "ru": "Ученики выполняют однотипные примеры по образцу"
+          }
+        },
+        {
+          "left": {
+            "kaa": "Evristikalıq sáwbet",
+            "uz": "Evristik suhbat",
+            "ru": "Эвристическая беседа"
+          },
+          "right": {
+            "kaa": "Muǵallim izbe-iz sorawlar menen oqıwshını qaǵıydaǵa alıp keledi",
+            "uz": "O‘qituvchi ketma-ket savollar bilan o‘quvchini qoidaga olib keladi",
+            "ru": "Учитель цепочкой вопросов подводит учеников к правилу"
+          }
+        },
+        {
+          "left": {
+            "kaa": "Izertlewshilik",
+            "uz": "Tadqiqotchilik",
+            "ru": "Исследовательский"
+          },
+          "right": {
+            "kaa": "Oqıwshılar boljawdı ózleri qoyıp, ózleri tekseredi",
+            "uz": "O‘quvchilar farazni o‘zlari qo‘yib, o‘zlari tekshiradi",
+            "ru": "Ученики сами выдвигают гипотезу и сами её проверяют"
+          }
+        }
+      ],
+      "extra": [
+        {
+          "kaa": "Muǵallim jurnalǵa tema atın jazadı",
+          "uz": "O‘qituvchi jurnalga mavzu nomini yozadi",
+          "ru": "Учитель записывает тему в журнал"
+        }
+      ],
+      "solution": {
+        "kaa": "Usıllar oqıwshınıń óz betinshelik dárejesi boyınsha ayırıladı: úlgi, baǵdarlawshı soraw, erkin izertlew.",
+        "uz": "Usullar o‘quvchining mustaqillik darajasi bo‘yicha farqlanadi: namuna, yo‘naltiruvchi savol, erkin tadqiqot.",
+        "ru": "Методы различаются степенью самостоятельности ученика: образец, наводящие вопросы, свободное исследование."
+      }
+    },
+    {
+      "id": "p1-090",
+      "section": "pedagogy",
+      "level": "know",
+      "difficulty": "medium",
+      "type": "Y3",
+      "prompt": {
+        "kaa": "Blum taksonomiyasınıń (dáslepki túri) basqıshların ápiwayıdan quramalıǵa qarap qoyıń.",
+        "uz": "Blum taksonomiyasining (dastlabki varianti) bosqichlarini oddiydan murakkabga qarab joylashtiring.",
+        "ru": "Расположите уровни таксономии Блума (исходный вариант) от простого к сложному."
+      },
+      "steps": [
+        {
+          "kaa": "Biliw",
+          "uz": "Bilish",
+          "ru": "Знание"
+        },
+        {
+          "kaa": "Túsiniw",
+          "uz": "Tushunish",
+          "ru": "Понимание"
+        },
+        {
+          "kaa": "Qollanıw",
+          "uz": "Qo‘llash",
+          "ru": "Применение"
+        },
+        {
+          "kaa": "Analiz",
+          "uz": "Analiz",
+          "ru": "Анализ"
+        },
+        {
+          "kaa": "Sintez",
+          "uz": "Sintez",
+          "ru": "Синтез"
+        },
+        {
+          "kaa": "Bahalaw",
+          "uz": "Baholash",
+          "ru": "Оценка"
+        }
+      ],
+      "solution": {
+        "kaa": "1956-jılǵı dáslepki túrinde izbe-izlik usınday. Keyingi jańalanǵan túrinde eń joqarı basqısh — jaratıw.",
+        "uz": "1956-yilgi dastlabki variantda ketma-ketlik shunday. Keyingi yangilangan variantda eng yuqori bosqich — yaratish.",
+        "ru": "Таков порядок в исходном варианте 1956 года. В обновлённой версии высший уровень — создание."
+      }
+    },
+    {
+      "id": "p1-091",
+      "section": "pedagogy",
+      "level": "apply",
+      "difficulty": "medium",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "Topar jumısında bir oqıwshı hámmesin islep, qalǵanları qarap otır. Qaysı ózgeris járdem beredi?",
+        "uz": "Guruh ishida bir o‘quvchi hammasini qilib, qolganlari qarab o‘tiribdi. Qaysi o‘zgarish yordam beradi?",
+        "ru": "В групповой работе один ученик делает всё, остальные смотрят. Какое изменение поможет?"
+      },
+      "correct": {
+        "kaa": "Hár bir aǵzaǵa óz wazıypasın hám jeke juwapkershiligin beriw",
+        "uz": "Har bir a’zoga o‘z vazifasi va shaxsiy mas’uliyatini berish",
+        "ru": "Дать каждому участнику свою роль и личную ответственность"
+      },
+      "wrong": [
+        {
+          "kaa": "Toparǵa berilgen ulıwma waqıttı eki ese kóbeytiw",
+          "uz": "Guruhga berilgan umumiy vaqtni ikki barobar ko‘paytirish",
+          "ru": "Увеличить общее время группы вдвое"
+        },
+        {
+          "kaa": "Belsendi oqıwshını topardan shıǵarıp qoyıw",
+          "uz": "Faol o‘quvchini guruhdan chiqarib qo‘yish",
+          "ru": "Исключить активного ученика из группы"
+        },
+        {
+          "kaa": "Jumıs sońında toparǵa bir ulıwma baha qoyılatuǵının qayta eskertiw",
+          "uz": "Ish oxirida guruhga bitta umumiy baho qo‘yilishini qayta eslatish",
+          "ru": "Ещё раз напомнить, что в конце группа получит одну общую оценку"
+        }
+      ],
+      "solution": {
+        "kaa": "Birge islesip oqıtıwda anıq wazıypa hám jeke juwapkershilik hár kimniń qatnasıwın támiyinleydi.",
+        "uz": "Hamkorlikda o‘qitishda aniq vazifa va shaxsiy mas’uliyat har kimning ishtirokini ta’minlaydi.",
+        "ru": "В обучении в сотрудничестве чёткая роль и личная ответственность обеспечивают участие каждого."
+      }
+    },
+    {
+      "id": "p1-092",
+      "section": "pedagogy",
+      "level": "apply",
+      "difficulty": "medium",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "Oqıwshı soraw berilgende dárhal juwap bere almaydı, biraq birazdan keyin durıs aytadı. Muǵallim ne islegeni maqul?",
+        "uz": "O‘quvchi savol berilganda darhol javob bera olmaydi, lekin birozdan keyin to‘g‘ri aytadi. O‘qituvchi nima qilgani ma’qul?",
+        "ru": "Ученик не отвечает сразу, но чуть позже говорит верно. Как лучше поступить учителю?"
+      },
+      "correct": {
+        "kaa": "Sorawdan keyin oylanıwǵa bir neshe sekund waqıt beriw",
+        "uz": "Savoldan keyin o‘ylashga bir necha soniya vaqt berish",
+        "ru": "Давать после вопроса несколько секунд на размышление"
+      },
+      "wrong": [
+        {
+          "kaa": "Sorawdı dárhal basqa oqıwshıǵa ótkeriw",
+          "uz": "Savolni darhol boshqa o‘quvchiga o‘tkazish",
+          "ru": "Сразу передавать вопрос другому ученику"
+        },
+        {
+          "kaa": "Oqıwshıǵa tek jazba tapsırma beriw",
+          "uz": "O‘quvchiga faqat yozma topshiriq berish",
+          "ru": "Давать ученику только письменные задания"
+        },
+        {
+          "kaa": "Waqıttı únemlew ushın juwaptı ózi aytıp, sabaqtı dawam ettiriw",
+          "uz": "Vaqtni tejash uchun javobni o‘zi aytib, darsni davom ettirish",
+          "ru": "Ради экономии времени самому назвать ответ и продолжить урок"
+        }
+      ],
+      "solution": {
+        "kaa": "Oylanıw waqtı berilse, oqıwshılardıń juwabı tolıǵıraq boladı hám kóbirek oqıwshı qatnasadı.",
+        "uz": "O‘ylash vaqti berilsa, o‘quvchilarning javobi to‘laroq bo‘ladi va ko‘proq o‘quvchi qatnashadi.",
+        "ru": "Если дать время подумать, ответы полнее и участвует больше учеников."
+      }
+    },
+    {
+      "id": "p1-093",
+      "section": "pedagogy",
+      "level": "reason",
+      "difficulty": "hard",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "Muǵallim hár durıs juwap ushın sıylıq bere basladı. Bir aydan keyin sıylıq toqtaǵanda, oqıwshılardıń qatnası burınǵıdan da azaydı. Qaysı túsindirme eń tiykarlı?",
+        "uz": "O‘qituvchi har to‘g‘ri javob uchun sovg‘a bera boshladi. Bir oydan keyin sovg‘a to‘xtaganda, o‘quvchilarning ishtiroki avvalgidan ham kamaydi. Qaysi izoh eng asosli?",
+        "ru": "Учитель начал давать призы за каждый верный ответ. Через месяц призы прекратились, и активность стала ниже прежней. Какое объяснение наиболее обоснованно?"
+      },
+      "correct": {
+        "kaa": "Sırtqı sıylıq ishki qızıǵıwshılıqtıń ornın basıp qoyǵan",
+        "uz": "Tashqi sovg‘a ichki qiziqishning o‘rnini bosib qo‘ygan",
+        "ru": "Внешняя награда вытеснила внутренний интерес"
+      },
+      "wrong": [
+        {
+          "kaa": "Oqıwshılar bir ayda temanı umıtıp qoyǵan",
+          "uz": "O‘quvchilar bir oyda mavzuni unutib qo‘ygan",
+          "ru": "За месяц ученики забыли тему"
+        },
+        {
+          "kaa": "Sıylıqlar oqıwshılar kútkendey dárejede qımbat hám qızıqlı bolmaǵan",
+          "uz": "Sovg‘alar o‘quvchilar kutganidek qimmat va qiziqarli bo‘lmagan",
+          "ru": "Призы были не такими дорогими и интересными, как ждали ученики"
+        },
+        {
+          "kaa": "Sorawlar sıylıq toqtaǵan kúni qıyınlasqan",
+          "uz": "Savollar sovg‘a to‘xtagan kuni qiyinlashgan",
+          "ru": "Вопросы усложнились в день отмены призов"
+        }
+      ],
+      "solution": {
+        "kaa": "Iskerlik tek sıylıq ushın islense, sıylıq joǵalǵanda motiv te joǵaladı. Sonlıqtan qızıǵıwshılıqtı mazmunnıń ózi arqalı qollaw kerek.",
+        "uz": "Faoliyat faqat sovg‘a uchun qilinsa, sovg‘a yo‘qolganda motiv ham yo‘qoladi. Shuning uchun qiziqishni mazmunning o‘zi orqali qo‘llab-quvvatlash kerak.",
+        "ru": "Если работать только ради приза, то с его исчезновением исчезает и мотив. Поэтому интерес нужно поддерживать самим содержанием."
+      }
+    },
+    {
+      "id": "p1-094",
+      "section": "method",
+      "level": "know",
+      "difficulty": "easy",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "Oqıwshılar bir neshe úshmúyeshliktiń múyeshlerin ólshep, qosındısı 180° degen boljawǵa keldi. Bul qaysı pikirlew usılı?",
+        "uz": "O‘quvchilar bir nechta uchburchakning burchaklarini o‘lchab, yig‘indisi 180° degan farazga keldi. Bu qaysi fikrlash usuli?",
+        "ru": "Ученики измерили углы нескольких треугольников и предположили, что их сумма равна 180°. Какой это способ рассуждения?"
+      },
+      "correct": {
+        "kaa": "Induktiv",
+        "uz": "Induktiv",
+        "ru": "Индуктивный"
+      },
+      "wrong": [
+        {
+          "kaa": "Deduktiv",
+          "uz": "Deduktiv",
+          "ru": "Дедуктивный"
+        },
+        {
+          "kaa": "Kerisinshe shamalaw",
+          "uz": "Teskarisini faraz qilish",
+          "ru": "От противного"
+        },
+        {
+          "kaa": "Aksiomatikalıq",
+          "uz": "Aksiomatik",
+          "ru": "Аксиоматический"
+        }
+      ],
+      "solution": {
+        "kaa": "Jeke jaǵdaylardan ulıwma juwmaqqa ótiw — indukciya. Boljaw sońınan deduktiv túrde dálilleniwi kerek.",
+        "uz": "Xususiy hollardan umumiy xulosaga o‘tish — induksiya. Faraz keyin deduktiv yo‘l bilan isbotlanishi kerak.",
+        "ru": "Переход от частных случаев к общему выводу — индукция. Затем предположение нужно доказать дедуктивно."
+      }
+    },
+    {
+      "id": "p1-095",
+      "section": "method",
+      "level": "apply",
+      "difficulty": "medium",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "Oqıwshı −3² = 9 dep jazdı. Qaysı soraw qáteniń sebebin eń jaqsı ashadı?",
+        "uz": "O‘quvchi −3² = 9 deb yozdi. Qaysi savol xatoning sababini eng yaxshi ochadi?",
+        "ru": "Ученик записал −3² = 9. Какой вопрос лучше всего раскроет причину ошибки?"
+      },
+      "correct": {
+        "kaa": "«Bul jerde dáreje qaysı sanǵa tiyisli: 3 ke me yamasa −3 ke me?»",
+        "uz": "«Bu yerda daraja qaysi songa tegishli: 3 gami yoki −3 gami?»",
+        "ru": "«К какому числу здесь относится степень: к 3 или к −3?»"
+      },
+      "wrong": [
+        {
+          "kaa": "«Kóbeytiw kestesin jaqsı bilesiz be?»",
+          "uz": "«Ko‘paytirish jadvalini yaxshi bilasizmi?»",
+          "ru": "«Хорошо ли вы знаете таблицу умножения?»"
+        },
+        {
+          "kaa": "«Usınday ápiwayı mısalda nege taǵı da itibarlı bolmay, qáte jiberdińiz?»",
+          "uz": "«Shunday oddiy misolda nega yana e’tiborli bo‘lmay, xato qildingiz?»",
+          "ru": "«Почему в таком простом примере вы снова были невнимательны и ошиблись?»"
+        },
+        {
+          "kaa": "«Juwap −9 ekenin kórip turısız ba?»",
+          "uz": "«Javob −9 ekanini ko‘ryapsizmi?»",
+          "ru": "«Видите, что ответ −9?»"
+        }
+      ],
+      "solution": {
+        "kaa": "−3² = −(3²) = −9, al (−3)² = 9. Qáte dárejeniń tiykarın durıs anıqlamawdan shıǵadı.",
+        "uz": "−3² = −(3²) = −9, (−3)² esa 9. Xato daraja asosini to‘g‘ri aniqlamaslikdan chiqadi.",
+        "ru": "−3² = −(3²) = −9, а (−3)² = 9. Ошибка в неверном определении основания степени."
+      }
+    },
+    {
+      "id": "p1-096",
+      "section": "method",
+      "level": "apply",
+      "difficulty": "medium",
+      "type": "Y3",
+      "prompt": {
+        "kaa": "Teorema menen islew basqıshların durıs izbe-izlikke qoyıń.",
+        "uz": "Teorema bilan ishlash bosqichlarini to‘g‘ri ketma-ketlikda joylashtiring.",
+        "ru": "Расположите этапы работы с теоремой в правильном порядке."
+      },
+      "steps": [
+        {
+          "kaa": "Mısallar arqalı nızamlıqtı baqlap, boljaw aytıw",
+          "uz": "Misollar orqali qonuniyatni kuzatib, faraz aytish",
+          "ru": "Заметить закономерность на примерах и выдвинуть гипотезу"
+        },
+        {
+          "kaa": "Teoremanı anıq tujırımlap, shárti menen juwmaǵın ajıratıw",
+          "uz": "Teoremani aniq ifodalab, sharti bilan xulosasini ajratish",
+          "ru": "Точно сформулировать теорему, выделив условие и заключение"
+        },
+        {
+          "kaa": "Shárt penen juwmaqqa súyenip, dálillew jobasın dúziw",
+          "uz": "Shart va xulosaga tayanib, isbotlash rejasini tuzish",
+          "ru": "Опираясь на условие и заключение, составить план доказательства"
+        },
+        {
+          "kaa": "Joba boyınsha dálillewdi orınlaw",
+          "uz": "Reja bo‘yicha isbotni bajarish",
+          "ru": "Провести доказательство по плану"
+        },
+        {
+          "kaa": "Dálillengen teoremanı máselelerde qollanıw",
+          "uz": "Isbotlangan teoremani masalalarda qo‘llash",
+          "ru": "Применить доказанную теорему в задачах"
+        }
+      ],
+      "solution": {
+        "kaa": "Boljaw tujırımǵa, tujırım dálillewge, al dálillengen teorema qollanıwǵa alıp keledi.",
+        "uz": "Faraz ifodalashga, ifodalash isbotga, isbotlangan teorema esa qo‘llashga olib keladi.",
+        "ru": "Гипотеза ведёт к формулировке, формулировка к доказательству, а доказанная теорема — к применению."
+      }
+    },
+    {
+      "id": "p1-097",
+      "section": "method",
+      "level": "apply",
+      "difficulty": "medium",
+      "type": "Y2",
+      "prompt": {
+        "kaa": "Matematikalıq túsinikti onı kirgiziwge qolaylı turmıslıq jaǵday menen sáykeslendiriń.",
+        "uz": "Matematik tushunchani uni kiritishga qulay hayotiy vaziyat bilan moslashtiring.",
+        "ru": "Сопоставьте математическое понятие с жизненной ситуацией, удобной для его введения."
+      },
+      "pairs": [
+        {
+          "left": {
+            "kaa": "Sızıqlı funkciya",
+            "uz": "Chiziqli funksiya",
+            "ru": "Линейная функция"
+          },
+          "right": {
+            "kaa": "Taksi haqı: baslanǵısh tólem hám hár kilometr ushın birdey qosımsha",
+            "uz": "Taksi haqi: boshlang‘ich to‘lov va har kilometr uchun bir xil qo‘shimcha",
+            "ru": "Плата за такси: посадка и одинаковая доплата за каждый километр"
+          }
+        },
+        {
+          "left": {
+            "kaa": "Kórsetkishli funkciya",
+            "uz": "Ko‘rsatkichli funksiya",
+            "ru": "Показательная функция"
+          },
+          "right": {
+            "kaa": "Bakteriyalar sanı hár saatta eki ese kóbeyedi",
+            "uz": "Bakteriyalar soni har soatda ikki barobar ko‘payadi",
+            "ru": "Число бактерий удваивается каждый час"
+          }
+        },
+        {
+          "left": {
+            "kaa": "Kvadrat funkciya",
+            "uz": "Kvadrat funksiya",
+            "ru": "Квадратичная функция"
+          },
+          "right": {
+            "kaa": "Joqarıǵa ılaqtırılǵan toptıń biyikligi waqıtqa baylanıslı ózgeredi",
+            "uz": "Yuqoriga otilgan to‘pning balandligi vaqtga bog‘liq o‘zgaradi",
+            "ru": "Высота подброшенного мяча меняется со временем"
+          }
+        }
+      ],
+      "extra": [
+        {
+          "kaa": "Klasstaǵı oqıwshılardıń boyı dizimge jazıladı",
+          "uz": "Sinfdagi o‘quvchilarning bo‘yi ro‘yxatga yoziladi",
+          "ru": "Рост учеников класса записывают в список"
+        }
+      ],
+      "solution": {
+        "kaa": "Birdey qosılıw — sızıqlı, birdey ese ósiw — kórsetkishli, erkin túsiw qozǵalısı — kvadrat baylanıs.",
+        "uz": "Bir xil qo‘shilish — chiziqli, bir xil marta o‘sish — ko‘rsatkichli, erkin tushish harakati — kvadrat bog‘lanish.",
+        "ru": "Равные прибавки — линейная, рост в одно и то же число раз — показательная, свободное падение — квадратичная зависимость."
+      }
+    },
+    {
+      "id": "p1-098",
+      "section": "method",
+      "level": "reason",
+      "difficulty": "hard",
+      "type": "Y1",
+      "prompt": {
+        "kaa": "Oqıwshı x² = 5x teńlemesin x ke bólip, x = 5 juwabın aldı. Qaysı baha hám háreket eń durıs?",
+        "uz": "O‘quvchi x² = 5x tenglamani x ga bo‘lib, x = 5 javobini oldi. Qaysi baho va harakat eng to‘g‘ri?",
+        "ru": "Ученик разделил уравнение x² = 5x на x и получил x = 5. Какая оценка и какое действие наиболее верны?"
+      },
+      "correct": {
+        "kaa": "x = 0 koreni joǵalǵan: onı qoyıp tekseriwdi hám kóbeytiwshilerge ajıratıwdı usınıw",
+        "uz": "x = 0 ildizi yo‘qolgan: uni qo‘yib tekshirishni va ko‘paytuvchilarga ajratishni taklif qilish",
+        "ru": "Потерян корень x = 0: предложить проверить его подстановкой и разложить на множители"
+      },
+      "wrong": [
+        {
+          "kaa": "Sheshim tolıq durıs: joqarı bahalap, kelesi teńlemege ótiw",
+          "uz": "Yechim to‘liq to‘g‘ri: yuqori baholab, keyingi tenglamaga o‘tish",
+          "ru": "Решение полностью верно: похвалить и перейти к следующему уравнению"
+        },
+        {
+          "kaa": "x = 5 koren emes: sheshimdi óshirip, qaytadan baslawdı aytıw",
+          "uz": "x = 5 ildiz emas: yechimni o‘chirib, qaytadan boshlashni aytish",
+          "ru": "x = 5 не корень: стереть решение и велеть начать заново"
+        },
+        {
+          "kaa": "Teńlemeniń eki tárepin bóliwge hesh qashan bolmaydı: qaǵıydanı yadlap keliwdi tapsırıw",
+          "uz": "Tenglamaning ikki tomonini bo‘lish hech qachon mumkin emas: qoidani yodlab kelishni topshirish",
+          "ru": "Делить обе части уравнения нельзя никогда: велеть выучить это правило наизусть"
+        }
+      ],
+      "solution": {
+        "kaa": "x(x − 5) = 0 ⇒ x = 0 yamasa x = 5. x ke bóliw x ≠ 0 bolǵanda ǵana durıs, sonlıqtan bir koren joǵaladı.",
+        "uz": "x(x − 5) = 0 ⇒ x = 0 yoki x = 5. x ga bo‘lish faqat x ≠ 0 da to‘g‘ri, shuning uchun bitta ildiz yo‘qoladi.",
+        "ru": "x(x − 5) = 0 ⇒ x = 0 или x = 5. Делить на x можно лишь при x ≠ 0, поэтому один корень теряется."
+      }
+    }
+  ]
+}

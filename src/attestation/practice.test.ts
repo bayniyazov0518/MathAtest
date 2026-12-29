@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { test } from 'node:test';
 import { getStarterPracticeBank } from '../data/mathQuestionBank';
 import { validateBanks, type BankQuestion, type QuestionBank } from './bank';
@@ -17,6 +19,8 @@ import {
 } from './practice';
 import { SECTION_IDS } from './spec2026';
 
+const bankFile = join(import.meta.dirname, 'banks/shinigiw-1.json');
+const written: QuestionBank = JSON.parse(readFileSync(bankFile, 'utf8'));
 const starter = getStarterPracticeBank();
 const pass: PracticePass = {
   section: 'planimetry',
@@ -40,6 +44,13 @@ const bankOf = (count: number): QuestionBank => ({
 test('the starter practice bank is valid and keeps every question', () => {
   assert.deepEqual(validateBanks([starter]), []);
   assert.equal(starter.questions.length, 35);
+});
+
+test('every section has at least two stages to unlock', () => {
+  assert.equal(written.use, 'practice');
+  assert.deepEqual(validateBanks([starter, written]), []);
+  const stages = buildStages([starter, written]);
+  for (const id of SECTION_IDS) assert.ok((stages[id]?.length ?? 0) >= 2, id);
 });
 
 test('stages hold 3 to 5 questions, from easy to hard, and lose none', () => {
