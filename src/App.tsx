@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { onAuthStateChanged, signInWithPopup, signOut, type User } from 'firebase/auth';
-import { collection, limit, onSnapshot, query, where } from 'firebase/firestore';
+import { collection, doc, limit, onSnapshot, query, where } from 'firebase/firestore';
 import {
   ArrowLeft,
   BarChart3,
@@ -45,7 +45,9 @@ import {
   updateOwnProfileDetails,
 } from './services/firestoreService';
 import { fetchTestQuestions, isPermissionError } from './services/manageService';
+import { fetchCohort, fetchStanding, watchCohort } from './services/cohortService';
 import { phaseOf } from './utils/schedule';
+import { rankOf, type Standing } from './utils/ranking';
 import { useNow } from './utils/useNow';
 import { watchReset } from './services/adminService';
 import { forgetResultsBefore } from './utils/resetResults';
@@ -86,7 +88,9 @@ function KAAAtestWorkspace({
   const [lookingAround, setLookingAround] = useState(false);
 
   const [profile, setProfile] = useState<TeacherProfile | null>(null);
-  const [profiles, setProfiles] = useState<TeacherProfile[]>([]);
+  /** Null until a page that shows everybody asks for them. */
+  const [profiles, setProfiles] = useState<TeacherProfile[] | null>(null);
+  const [countedStanding, setCountedStanding] = useState<Standing | null>(null);
   const [publishedTests, setPublishedTests] = useState<CustomTest[]>([]);
   /** Questions of the scheduled tests opened so far; the tests themselves come without them. */
   const [openedQuestions, setOpenedQuestions] = useState<Record<string, MathQuestion[]>>({});
@@ -100,9 +104,10 @@ function KAAAtestWorkspace({
   const customTests = useTestsInLanguage(testsWithQuestions, lang);
   const contentEdits = useContentEdits();
   const [attempts, setAttempts] = useState<TestAttempt[]>([]);
-  const [discussions, setDiscussions] = useState<DiscussionThread[]>([]);
+  const [discussions, setDiscussions] = useState<DiscussionThread[] | null>(null);
 
   const [section, setSection] = useState<AppSection>('dashboard');
+  const [discussionsOpened, setDiscussionsOpened] = useState(false);
   const [activeTest, setActiveTest] = useState<CustomTest | null>(null);
   const [startError, setStartError] = useState<'upcoming' | 'closed' | 'load' | null>(null);
   const [resetCount, setResetCount] = useState(0);
@@ -145,11 +150,13 @@ function KAAAtestWorkspace({
       setUser(nextUser);
       if (!nextUser) {
         setProfile(null);
-        setProfiles([]);
+        setProfiles(null);
+        setCountedStanding(null);
         setPublishedTests([]);
         setOpenedQuestions({});
         setAttempts([]);
-        setDiscussions([]);
+        setDiscussions(null);
+        setDiscussionsOpened(false);
         setAuthReady(true);
         return;
       }
@@ -202,25 +209,66 @@ function KAAAtestWorkspace({
     });
   }, [authReady, uid, isMethodist]);
 
-  // 3. Real-time listeners (scaled up for unlimited cohort growth, bounded for quota efficiency)
+  // 3. Real-time listeners. Every document read counts towards the free daily limit, so the
+  // lists of people and discussions are read only for the pages that show them.
   useEffect(() => {
     if (!authReady || !uid) return;
-
-    const profilesQuery = query(
-      collection(db, 'profiles'),
-      where('cohortGroup', '==', COHORT_GROUP),
-      limit(250)
-    );
-    const unsubProfiles = onSnapshot(
-      profilesQuery,
+    return onSnapshot(
+      doc(db, 'profiles', uid),
       (snap) => {
-        const list = snap.docs.map((d) => correctProfile(d.data() as TeacherProfile));
-        setProfiles(list);
-        const own = list.find((p) => p.uid === uid);
-        if (own) setProfile(own);
+        if (snap.exists()) setProfile(correctProfile(snap.data() as TeacherProfile));
       },
-      (error) => handleFirestoreError(error, OperationType.LIST, 'profiles')
+      (error) => handleFirestoreError(error, OperationType.GET, `profiles/${uid}`)
     );
+  }, [authReady, uid]);
+
+  const hasProfile = profile !== null;
+  const showsEverybody = section === 'leaderboard';
+  useEffect(() => {
+    if (!authReady || !uid || !hasProfile) return;
+    const failed = (error: unknown) => {
+      setProfiles((list) => list ?? []);
+      console.error('The list of people was not loaded', error);
+    };
+    if (isMethodist) return watchCohort(setProfiles, failed);
+    if (!showsEverybody) return;
+    let left = false;
+    fetchCohort(uid).then((list) => !left && setProfiles(list), (error) => !left && failed(error));
+    return () => {
+      left = true;
+    };
+  }, [authReady, uid, hasProfile, isMethodist, showsEverybody]);
+
+  const weeklyPoints = profile?.weeklyPoints;
+  const avgScore = profile?.avgScore;
+  useEffect(() => {
+    if (!uid || isMethodist || weeklyPoints === undefined || avgScore === undefined) return;
+    let left = false;
+    fetchStanding({ uid, weeklyPoints, avgScore }).then(
+      (next) => !left && setCountedStanding(next),
+      (error) => console.error('The place was not counted', error)
+    );
+    return () => {
+      left = true;
+    };
+  }, [uid, isMethodist, weeklyPoints, avgScore]);
+
+  /** The person's own row is always the newest one, also in a list read a few minutes ago. */
+  const everybody = useMemo(
+    () => {
+      if (!profile) return [];
+      return profiles ? profiles.map((p) => (p.uid === profile.uid ? profile : p)) : [profile];
+    },
+    [profiles, profile]
+  );
+  const standing = isMethodist && profiles && profile ? rankOf(everybody, profile) : countedStanding;
+
+  useEffect(() => {
+    if (section === 'discussions') setDiscussionsOpened(true);
+  }, [section]);
+
+  useEffect(() => {
+    if (!authReady || !uid) return;
 
     const testsQuery = query(
       collection(db, 'tests'),
@@ -240,12 +288,18 @@ function KAAAtestWorkspace({
       (error) => handleFirestoreError(error, OperationType.LIST, 'tests')
     );
 
+    return unsubTests;
+  }, [authReady, uid]);
+
+  useEffect(() => {
+    if (!authReady || !uid || !discussionsOpened) return;
+
     const discQuery = query(
       collection(db, 'discussions'),
       where('cohortGroup', '==', COHORT_GROUP),
       limit(100)
     );
-    const unsubDisc = onSnapshot(
+    return onSnapshot(
       discQuery,
       (snap) => {
         const list = snap.docs.map((d) => ({
@@ -254,15 +308,12 @@ function KAAAtestWorkspace({
         }));
         setDiscussions(list);
       },
-      (error) => handleFirestoreError(error, OperationType.LIST, 'discussions')
+      (error) => {
+        setDiscussions((list) => list ?? []);
+        handleFirestoreError(error, OperationType.LIST, 'discussions');
+      }
     );
-
-    return () => {
-      unsubProfiles();
-      unsubTests();
-      unsubDisc();
-    };
-  }, [authReady, uid]);
+  }, [authReady, uid, discussionsOpened]);
 
   const handleSignIn = async () => {
     setAuthErrorKey(null);
@@ -444,7 +495,8 @@ function KAAAtestWorkspace({
       {section === 'dashboard' && (
         <DashboardView
           profile={profile}
-          profiles={profiles}
+          profiles={everybody}
+          standing={standing}
           attempts={attempts}
           tests={openTests}
           contestStartsAt={nextContest ? new Date(nextContest).toISOString() : undefined}
@@ -475,17 +527,21 @@ function KAAAtestWorkspace({
       {section === 'analytics' && (
         <AnalyticsView
           profile={profile}
-          profiles={profiles}
+          profiles={everybody}
           attempts={attempts}
           isMethodist={isMethodist}
         />
       )}
 
-      {section === 'leaderboard' && (
-        <LeaderboardView profiles={profiles} currentUid={profile.uid} />
+      {((section === 'leaderboard' && !profiles) || (section === 'discussions' && !discussions)) && (
+        <p className="text-sm text-muted text-center py-16">{t.meta.loading}</p>
       )}
 
-      {section === 'discussions' && (
+      {section === 'leaderboard' && profiles && (
+        <LeaderboardView profiles={everybody} currentUid={profile.uid} />
+      )}
+
+      {section === 'discussions' && discussions && (
         <DiscussionsView
           profile={profile}
           discussions={discussions}
@@ -498,7 +554,7 @@ function KAAAtestWorkspace({
       {section === 'methodist' && isMethodist && (
         <MethodistPanel
           profile={profile}
-          profiles={profiles}
+          profiles={everybody}
           customTests={customTests}
           isMainAdmin={isMethodistEmail(user)}
           onResultsReset={reloadAttempts}
