@@ -178,7 +178,7 @@ export function figureProblems(figure: Figure): string[] {
     const real =
       'line' in el ? size(sub(points[el.line[0]], points[el.line[el.line.length - 1]])) : degrees(points, el.angle);
     for (const label of typeof el.label === 'string' ? [el.label] : Object.values(el.label)) {
-      const stated = exactValue(label.replace(/°$| (sm|см|m|м)$/, ''));
+      const stated = exactValue(label.replace(/°$| (cm|sm|см|m|м)$/, ''));
       if (stated !== null && Math.abs(stated - real) > 1e-6 * Math.max(1, real)) {
         problems.push(`${el.id}: label ${label}, but the drawing has ${real.toFixed(3)}`);
       }

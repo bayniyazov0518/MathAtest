@@ -864,7 +864,7 @@
       "level": "apply",
       "difficulty": "medium",
       "prompt": {
-        "kaa": "Radiusı 10 sm bolǵan dóńgelek nıshananıń ortasında radiusı 4 sm bolǵan dóńgelek belgilengen. Oq nıshanaǵa tosınnan tiydi. Onıń belgilengen dóńgelekke tiyiw itimallıǵın tabıń.",
+        "kaa": "Radiusı 10 cm bolǵan dóńgelek nıshananıń ortasında radiusı 4 cm bolǵan dóńgelek belgilengen. Oq nıshanaǵa tosınnan tiydi. Onıń belgilengen dóńgelekke tiyiw itimallıǵın tabıń.",
         "uz": "Radiusi 10 sm bo‘lgan doira nishonning o‘rtasida radiusi 4 sm bo‘lgan doira belgilangan. O‘q nishonga tavakkaliga tegdi. Uning belgilangan doiraga tegish ehtimolini toping.",
         "ru": "В центре круглой мишени радиусом 10 см отмечен круг радиусом 4 см. Пуля попала в случайную точку мишени. Найдите вероятность того, что она попала в отмеченный круг."
       },
@@ -1317,7 +1317,7 @@
         "ru": "Ученики выучили формулу площади. Какое задание лучше покажет, понимают ли они разницу между площадью и периметром?"
       },
       "correct": {
-        "kaa": "Perimetri 20 sm bolǵan eki túrli tuwrımúyeshlik sızıp, maydanların salıstırıw",
+        "kaa": "Perimetri 20 cm bolǵan eki túrli tuwrımúyeshlik sızıp, maydanların salıstırıw",
         "uz": "Perimetri 20 sm bo‘lgan ikki xil to‘g‘ri to‘rtburchak chizib, yuzlarini solishtirish",
         "ru": "Начертить два разных прямоугольника с периметром 20 см и сравнить их площади"
       },
@@ -1328,7 +1328,7 @@
           "ru": "Трижды переписать формулы площади и периметра"
         },
         {
-          "kaa": "Tárepleri 4 sm hám 6 sm bolǵan tuwrımúyeshliktiń maydanın formula boyınsha esaplaw",
+          "kaa": "Tárepleri 4 cm hám 6 cm bolǵan tuwrımúyeshliktiń maydanın formula boyınsha esaplaw",
           "uz": "Tomonlari 4 sm va 6 sm bo‘lgan to‘g‘ri to‘rtburchak yuzini formula bo‘yicha hisoblash",
           "ru": "Вычислить по формуле площадь прямоугольника со сторонами 4 см и 6 см"
         },

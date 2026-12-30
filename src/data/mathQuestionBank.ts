@@ -338,9 +338,9 @@ const TRILINGUAL_BANK: TrilingualQuestion[] = [
     correctIndex: 0,
     text: {
       kaa: {
-        prompt: 'Terepleri 13 sm, 14 sm hám 15 sm bolǵan úshmúyeshliktiń maydanın tabıń.',
-        options: ['84 sm²', '78 sm²', '91 sm²', '72 sm²'],
-        explanation: 'p = 21. Geron formulası: S = √(21·8·7·6) = 84 sm².',
+        prompt: 'Tárepleri 13 cm, 14 cm hám 15 cm bolǵan úshmúyeshliktiń maydanın tabıń.',
+        options: ['84 cm²', '78 cm²', '91 cm²', '72 cm²'],
+        explanation: 'p = 21. Geron formulası: S = √(21·8·7·6) = 84 cm².',
       },
       uz: {
         prompt: 'Tomonlari 13 sm, 14 sm va 15 sm bo‘lgan uchburchakning yuzini toping.',
@@ -361,9 +361,9 @@ const TRILINGUAL_BANK: TrilingualQuestion[] = [
     correctIndex: 1,
     text: {
       kaa: {
-        prompt: 'Radiusı R = 10 sm bolǵan sheńberge ishley sızılǵan 60° múyeshke qarsı xorda uzınlıǵın tabıń.',
-        options: ['10 sm', '10√3 sm', '5√3 sm', '20 sm'],
-        explanation: 'Sinuslar teoreması: a = 2R·sin 60° = 20·(√3/2) = 10√3 sm.',
+        prompt: 'Radiusı R = 10 cm bolǵan sheńberge ishley sızılǵan 60° múyeshke qarsı xorda uzınlıǵın tabıń.',
+        options: ['10 cm', '10√3 cm', '5√3 cm', '20 cm'],
+        explanation: 'Sinuslar teoreması: a = 2R·sin 60° = 20·(√3/2) = 10√3 cm.',
       },
       uz: {
         prompt: 'Radiusi R = 10 sm bo‘lgan aylanaga ichki chizilgan 60° burchak qarshisidagi vatar uzunligini toping.',
@@ -384,9 +384,9 @@ const TRILINGUAL_BANK: TrilingualQuestion[] = [
     correctIndex: 0,
     text: {
       kaa: {
-        prompt: 'Teń qaptallı trapeciyanıń tiykarları 8 sm hám 18 sm, biyikligi 12 sm. Qaptal tárepin tabıń.',
-        options: ['13 sm', '14 sm', '15 sm', '12.5 sm'],
-        explanation: 'Proekciyası (18 − 8)/2 = 5 sm. Pifagor teoreması: c = √(12² + 5²) = 13 sm.',
+        prompt: 'Teń qaptallı trapeciyanıń tiykarları 8 cm hám 18 cm, biyikligi 12 cm. Qaptal tárepin tabıń.',
+        options: ['13 cm', '14 cm', '15 cm', '12.5 cm'],
+        explanation: 'Proekciyası (18 − 8)/2 = 5 cm. Pifagor teoreması: c = √(12² + 5²) = 13 cm.',
       },
       uz: {
         prompt: 'Teng yonli trapetsiyaning asoslari 8 sm va 18 sm, balandligi 12 sm. Yon tomonini toping.',
@@ -430,9 +430,9 @@ const TRILINGUAL_BANK: TrilingualQuestion[] = [
     correctIndex: 0,
     text: {
       kaa: {
-        prompt: 'Rombtiń diagonalları 10 sm hám 24 sm. Onıń perimetrin tabıń.',
-        options: ['52 sm', '48 sm', '60 sm', '56 sm'],
-        explanation: 'Yarım diagonallar 5 hám 12 sm. Tárepi a = √(5² + 12²) = 13 sm. P = 4·13 = 52 sm.',
+        prompt: 'Rombtiń diagonalları 10 cm hám 24 cm. Onıń perimetrin tabıń.',
+        options: ['52 cm', '48 cm', '60 cm', '56 cm'],
+        explanation: 'Yarım diagonallar 5 hám 12 cm. Tárepi a = √(5² + 12²) = 13 cm. P = 4·13 = 52 cm.',
       },
       uz: {
         prompt: 'Rombning diagonallari 10 sm va 24 sm. Uning perimetrini toping.',
@@ -453,9 +453,9 @@ const TRILINGUAL_BANK: TrilingualQuestion[] = [
     correctIndex: 0,
     text: {
       kaa: {
-        prompt: 'Tuwrı múyeshli úshmúyeshliktiń gipotenuzasına túsirilgen medianası 7.5 sm bolsa, gipotenuza uzınlıǵı neshe sm?',
-        options: ['15 sm', '12 sm', '14 sm', '10 sm'],
-        explanation: 'Mediana gipotenuzanıń yarımına teń: c = 2·7.5 = 15 sm.',
+        prompt: 'Tuwrı múyeshli úshmúyeshliktiń gipotenuzasına túsirilgen medianası 7.5 cm bolsa, gipotenuza uzınlıǵı neshe cm?',
+        options: ['15 cm', '12 cm', '14 cm', '10 cm'],
+        explanation: 'Mediana gipotenuzanıń yarımına teń: c = 2·7.5 = 15 cm.',
       },
       uz: {
         prompt: 'To‘g‘ri burchakli uchburchak gipotenuzasiga tushirilgan mediana 7.5 sm bo‘lsa, gipotenuza uzunligi necha sm?',
@@ -478,9 +478,9 @@ const TRILINGUAL_BANK: TrilingualQuestion[] = [
     correctIndex: 0,
     text: {
       kaa: {
-        prompt: 'Kubtıń tolıq betiniń maydanı 150 sm² bolsa, onıń kólemin (V) tabıń.',
-        options: ['125 sm³', '100 sm³', '216 sm³', '64 sm³'],
-        explanation: '6a² = 150 ⇒ a = 5 sm. V = a³ = 125 sm³.',
+        prompt: 'Kubtıń tolıq betiniń maydanı 150 cm² bolsa, onıń kólemin (V) tabıń.',
+        options: ['125 cm³', '100 cm³', '216 cm³', '64 cm³'],
+        explanation: '6a² = 150 ⇒ a = 5 cm. V = a³ = 125 cm³.',
       },
       uz: {
         prompt: 'Kubning to‘la sirti yuzi 150 sm² bo‘lsa, uning hajmini (V) toping.',
@@ -501,9 +501,9 @@ const TRILINGUAL_BANK: TrilingualQuestion[] = [
     correctIndex: 1,
     text: {
       kaa: {
-        prompt: 'Konustıń tiykar radiusı R = 6 sm, biyikligi h = 8 sm. Qaptal betiniń maydanın tabıń.',
-        options: ['48π sm²', '60π sm²', '80π sm²', '96π sm²'],
-        explanation: 'l = √(6² + 8²) = 10 sm. S = πRl = 60π sm².',
+        prompt: 'Konustıń tiykar radiusı R = 6 cm, biyikligi h = 8 cm. Qaptal betiniń maydanın tabıń.',
+        options: ['48π cm²', '60π cm²', '80π cm²', '96π cm²'],
+        explanation: 'l = √(6² + 8²) = 10 cm. S = πRl = 60π cm².',
       },
       uz: {
         prompt: 'Konus asosining radiusi R = 6 sm, balandligi h = 8 sm. Yon sirti yuzini toping.',
@@ -524,9 +524,9 @@ const TRILINGUAL_BANK: TrilingualQuestion[] = [
     correctIndex: 0,
     text: {
       kaa: {
-        prompt: 'Durıs tórtmúyeshli piramidanıń tiykar tárepi 6 sm, biyikligi 4 sm. Kólemin tabıń.',
-        options: ['48 sm³', '72 sm³', '36 sm³', '96 sm³'],
-        explanation: 'S = 6² = 36 sm². V = (1/3)·36·4 = 48 sm³.',
+        prompt: 'Durıs tórtmúyeshli piramidanıń tiykar tárepi 6 cm, biyikligi 4 cm. Kólemin tabıń.',
+        options: ['48 cm³', '72 cm³', '36 cm³', '96 cm³'],
+        explanation: 'S = 6² = 36 cm². V = (1/3)·36·4 = 48 cm³.',
       },
       uz: {
         prompt: 'Muntazam to‘rtburchakli piramida asosining tomoni 6 sm, balandligi 4 sm. Hajmini toping.',
@@ -570,9 +570,9 @@ const TRILINGUAL_BANK: TrilingualQuestion[] = [
     correctIndex: 1,
     text: {
       kaa: {
-        prompt: 'Cilindrdiń tiykar radiusı 4 sm hám biyikligi 5 sm bolsa, kólemin tabıń.',
-        options: ['40π sm³', '80π sm³', '20π sm³', '60π sm³'],
-        explanation: 'V = πR²h = π·16·5 = 80π sm³.',
+        prompt: 'Cilindrdiń tiykar radiusı 4 cm hám biyikligi 5 cm bolsa, kólemin tabıń.',
+        options: ['40π cm³', '80π cm³', '20π cm³', '60π cm³'],
+        explanation: 'V = πR²h = π·16·5 = 80π cm³.',
       },
       uz: {
         prompt: 'Silindr asosining radiusi 4 sm va balandligi 5 sm bo‘lsa, hajmini toping.',

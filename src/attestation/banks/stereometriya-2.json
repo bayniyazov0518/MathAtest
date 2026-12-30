@@ -16,28 +16,28 @@
       "level": "apply",
       "difficulty": "easy",
       "prompt": {
-        "kaa": "Kubtıń qabırǵası 3 sm. Onıń tolıq betiniń maydanın tabıń.",
+        "kaa": "Kubtıń qabırǵası 3 cm. Onıń tolıq betiniń maydanın tabıń.",
         "uz": "Kubning qirrasi 3 sm. Uning to‘la sirti yuzini toping.",
         "ru": "Ребро куба равно 3 см. Найдите площадь его полной поверхности."
       },
       "correct": {
-        "kaa": "54 sm²",
+        "kaa": "54 cm²",
         "uz": "54 sm²",
         "ru": "54 см²"
       },
       "wrong": [
         {
-          "kaa": "27 sm²",
+          "kaa": "27 cm²",
           "uz": "27 sm²",
           "ru": "27 см²"
         },
         {
-          "kaa": "36 sm²",
+          "kaa": "36 cm²",
           "uz": "36 sm²",
           "ru": "36 см²"
         },
         {
-          "kaa": "45 sm²",
+          "kaa": "45 cm²",
           "uz": "45 sm²",
           "ru": "45 см²"
         }
@@ -100,28 +100,28 @@
       "level": "apply",
       "difficulty": "easy",
       "prompt": {
-        "kaa": "Radiusı 3 sm bolǵan shar betiniń maydanın tabıń.",
+        "kaa": "Radiusı 3 cm bolǵan shar betiniń maydanın tabıń.",
         "uz": "Radiusi 3 sm bo‘lgan shar sirtining yuzini toping.",
         "ru": "Найдите площадь поверхности шара радиусом 3 см."
       },
       "correct": {
-        "kaa": "36π sm²",
+        "kaa": "36π cm²",
         "uz": "36π sm²",
         "ru": "36π см²"
       },
       "wrong": [
         {
-          "kaa": "9π sm²",
+          "kaa": "9π cm²",
           "uz": "9π sm²",
           "ru": "9π см²"
         },
         {
-          "kaa": "12π sm²",
+          "kaa": "12π cm²",
           "uz": "12π sm²",
           "ru": "12π см²"
         },
         {
-          "kaa": "27π sm²",
+          "kaa": "27π cm²",
           "uz": "27π sm²",
           "ru": "27π см²"
         }
@@ -187,28 +187,28 @@
       "level": "apply",
       "difficulty": "hard",
       "prompt": {
-        "kaa": "ABCDA₁B₁C₁D₁ kubınıń qabırǵası 6 sm. A tóbesinen A₁BD tegisligine shekemgi aralıqtı tabıń.",
+        "kaa": "ABCDA₁B₁C₁D₁ kubınıń qabırǵası 6 cm. A tóbesinen A₁BD tegisligine shekemgi aralıqtı tabıń.",
         "uz": "ABCDA₁B₁C₁D₁ kubning qirrasi 6 sm. A uchidan A₁BD tekislikkacha bo‘lgan masofani toping.",
         "ru": "Ребро куба ABCDA₁B₁C₁D₁ равно 6 см. Найдите расстояние от вершины A до плоскости A₁BD."
       },
       "correct": {
-        "kaa": "2√3 sm",
+        "kaa": "2√3 cm",
         "uz": "2√3 sm",
         "ru": "2√3 см"
       },
       "wrong": [
         {
-          "kaa": "√6 sm",
+          "kaa": "√6 cm",
           "uz": "√6 sm",
           "ru": "√6 см"
         },
         {
-          "kaa": "3√2 sm",
+          "kaa": "3√2 cm",
           "uz": "3√2 sm",
           "ru": "3√2 см"
         },
         {
-          "kaa": "3√3 sm",
+          "kaa": "3√3 cm",
           "uz": "3√3 sm",
           "ru": "3√3 см"
         }
@@ -217,7 +217,7 @@
       "figures": {
         "main": {
           "alt": {
-            "kaa": "Qabırǵası 6 sm bolǵan ABCDA₁B₁C₁D₁ kubı, A₁B, BD hám A₁D diagonalları sızılǵan.",
+            "kaa": "Qabırǵası 6 cm bolǵan ABCDA₁B₁C₁D₁ kubı, A₁B, BD hám A₁D diagonalları sızılǵan.",
             "uz": "Qirrasi 6 sm bo‘lgan ABCDA₁B₁C₁D₁ kub, A₁B, BD va A₁D diagonallari chizilgan.",
             "ru": "Куб ABCDA₁B₁C₁D₁ с ребром 6 см, проведены диагонали A₁B, BD и A₁D."
           },
@@ -344,7 +344,7 @@
                 "B"
               ],
               "label": {
-                "kaa": "6 sm",
+                "kaa": "6 cm",
                 "uz": "6 sm",
                 "ru": "6 см"
               }
@@ -414,7 +414,7 @@
             "ru": "Находим площадь треугольника A₁BD."
           },
           "reason": {
-            "kaa": "Onıń tárepleri — kub jaqlarınıń diagonalları, hár biri 6√2 sm.",
+            "kaa": "Onıń tárepleri — kub jaqlarınıń diagonalları, hár biri 6√2 cm.",
             "uz": "Uning tomonlari — kub yoqlarining diagonallari, har biri 6√2 sm.",
             "ru": "Его стороны — диагонали граней куба, каждая равна 6√2 см."
           },
@@ -454,28 +454,28 @@
       "level": "apply",
       "difficulty": "hard",
       "prompt": {
-        "kaa": "Konustıń tiykar radiusı 6 sm, biyikligi 8 sm. Konusqa ishley sızılǵan shardıń radiusın tabıń.",
+        "kaa": "Konustıń tiykar radiusı 6 cm, biyikligi 8 cm. Konusqa ishley sızılǵan shardıń radiusın tabıń.",
         "uz": "Konusning asos radiusi 6 sm, balandligi 8 sm. Konusga ichki chizilgan sharning radiusini toping.",
         "ru": "Радиус основания конуса 6 см, высота 8 см. Найдите радиус шара, вписанного в конус."
       },
       "correct": {
-        "kaa": "3 sm",
+        "kaa": "3 cm",
         "uz": "3 sm",
         "ru": "3 см"
       },
       "wrong": [
         {
-          "kaa": "2 sm",
+          "kaa": "2 cm",
           "uz": "2 sm",
           "ru": "2 см"
         },
         {
-          "kaa": "4 sm",
+          "kaa": "4 cm",
           "uz": "4 sm",
           "ru": "4 см"
         },
         {
-          "kaa": "5 sm",
+          "kaa": "5 cm",
           "uz": "5 sm",
           "ru": "5 см"
         }
@@ -546,7 +546,7 @@
                 "B"
               ],
               "label": {
-                "kaa": "6 sm",
+                "kaa": "6 cm",
                 "uz": "6 sm",
                 "ru": "6 см"
               }
@@ -642,28 +642,28 @@
       "level": "reason",
       "difficulty": "hard",
       "prompt": {
-        "kaa": "Tiykar radiusı 6 sm, biyikligi 9 sm bolǵan konusqa cilindr ishley sızılǵan. Cilindrdiń eń úlken kólemin tabıń.",
+        "kaa": "Tiykar radiusı 6 cm, biyikligi 9 cm bolǵan konusqa cilindr ishley sızılǵan. Cilindrdiń eń úlken kólemin tabıń.",
         "uz": "Asos radiusi 6 sm, balandligi 9 sm bo‘lgan konusga silindr ichki chizilgan. Silindrning eng katta hajmini toping.",
         "ru": "В конус с радиусом основания 6 см и высотой 9 см вписан цилиндр. Найдите наибольший объём цилиндра."
       },
       "correct": {
-        "kaa": "48π sm³",
+        "kaa": "48π cm³",
         "uz": "48π sm³",
         "ru": "48π см³"
       },
       "wrong": [
         {
-          "kaa": "36π sm³",
+          "kaa": "36π cm³",
           "uz": "36π sm³",
           "ru": "36π см³"
         },
         {
-          "kaa": "54π sm³",
+          "kaa": "54π cm³",
           "uz": "54π sm³",
           "ru": "54π см³"
         },
         {
-          "kaa": "64π sm³",
+          "kaa": "64π cm³",
           "uz": "64π sm³",
           "ru": "64π см³"
         }
@@ -838,28 +838,28 @@
       "level": "apply",
       "difficulty": "hard",
       "prompt": {
-        "kaa": "Durıs tórtmúyeshli SABCD piramidasınıń tiykar diagonalı 6 sm, qaptal qabırǵası 5 sm. Piramidanıń kólemin tabıń.",
+        "kaa": "Durıs tórtmúyeshli SABCD piramidasınıń tiykar diagonalı 6 cm, qaptal qabırǵası 5 cm. Piramidanıń kólemin tabıń.",
         "uz": "Muntazam to‘rtburchakli SABCD piramidaning asos diagonali 6 sm, yon qirrasi 5 sm. Piramidaning hajmini toping.",
         "ru": "Диагональ основания правильной четырёхугольной пирамиды SABCD равна 6 см, боковое ребро — 5 см. Найдите объём пирамиды."
       },
       "correct": {
-        "kaa": "24 sm³",
+        "kaa": "24 cm³",
         "uz": "24 sm³",
         "ru": "24 см³"
       },
       "wrong": [
         {
-          "kaa": "30 sm³",
+          "kaa": "30 cm³",
           "uz": "30 sm³",
           "ru": "30 см³"
         },
         {
-          "kaa": "48 sm³",
+          "kaa": "48 cm³",
           "uz": "48 sm³",
           "ru": "48 см³"
         },
         {
-          "kaa": "72 sm³",
+          "kaa": "72 cm³",
           "uz": "72 sm³",
           "ru": "72 см³"
         }
@@ -868,7 +868,7 @@
       "figures": {
         "main": {
           "alt": {
-            "kaa": "SABCD durıs tórtmúyeshli piramidası, AC = 6 sm, SC = 5 sm.",
+            "kaa": "SABCD durıs tórtmúyeshli piramidası, AC = 6 cm, SC = 5 cm.",
             "uz": "SABCD muntazam to‘rtburchakli piramida, AC = 6 sm, SC = 5 sm.",
             "ru": "Правильная четырёхугольная пирамида SABCD, AC = 6 см, SC = 5 см."
           },
@@ -974,7 +974,7 @@
                 "C"
               ],
               "label": {
-                "kaa": "5 sm",
+                "kaa": "5 cm",
                 "uz": "5 sm",
                 "ru": "5 см"
               }
@@ -1390,28 +1390,28 @@
       "level": "apply",
       "difficulty": "hard",
       "prompt": {
-        "kaa": "Kólemi 54 sm³ bolǵan piramidanıń biyikligi tóbesinen baslap 2 : 1 qatnasta bólinip, sol noqat arqalı tiykarına parallel tegislik ótkerildi. Payda bolǵan kesik piramidanıń kólemin tabıń.",
+        "kaa": "Kólemi 54 cm³ bolǵan piramidanıń biyikligi tóbesinen baslap 2 : 1 qatnasta bólinip, sol noqat arqalı tiykarına parallel tegislik ótkerildi. Payda bolǵan kesik piramidanıń kólemin tabıń.",
         "uz": "Hajmi 54 sm³ bo‘lgan piramidaning balandligi uchidan boshlab 2 : 1 nisbatda bo‘linib, shu nuqta orqali asosiga parallel tekislik o‘tkazildi. Hosil bo‘lgan kesik piramidaning hajmini toping.",
         "ru": "Высоту пирамиды объёмом 54 см³ разделили в отношении 2 : 1, считая от вершины, и через эту точку провели плоскость, параллельную основанию. Найдите объём полученной усечённой пирамиды."
       },
       "correct": {
-        "kaa": "38 sm³",
+        "kaa": "38 cm³",
         "uz": "38 sm³",
         "ru": "38 см³"
       },
       "wrong": [
         {
-          "kaa": "16 sm³",
+          "kaa": "16 cm³",
           "uz": "16 sm³",
           "ru": "16 см³"
         },
         {
-          "kaa": "18 sm³",
+          "kaa": "18 cm³",
           "uz": "18 sm³",
           "ru": "18 см³"
         },
         {
-          "kaa": "36 sm³",
+          "kaa": "36 cm³",
           "uz": "36 sm³",
           "ru": "36 см³"
         }
@@ -1611,28 +1611,28 @@
       "level": "apply",
       "difficulty": "hard",
       "prompt": {
-        "kaa": "Ólshemleri 2 sm, 4 sm hám 4 sm bolǵan tuwrı múyeshli parallelepipedke shar sırtlay sızılǵan. Shardıń kólemin tabıń.",
+        "kaa": "Ólshemleri 2 cm, 4 cm hám 4 cm bolǵan tuwrı múyeshli parallelepipedke shar sırtlay sızılǵan. Shardıń kólemin tabıń.",
         "uz": "O‘lchamlari 2 sm, 4 sm va 4 sm bo‘lgan to‘g‘ri burchakli parallelepipedga shar tashqi chizilgan. Sharning hajmini toping.",
         "ru": "Около прямоугольного параллелепипеда с измерениями 2 см, 4 см и 4 см описан шар. Найдите объём шара."
       },
       "correct": {
-        "kaa": "36π sm³",
+        "kaa": "36π cm³",
         "uz": "36π sm³",
         "ru": "36π см³"
       },
       "wrong": [
         {
-          "kaa": "12π sm³",
+          "kaa": "12π cm³",
           "uz": "12π sm³",
           "ru": "12π см³"
         },
         {
-          "kaa": "27π sm³",
+          "kaa": "27π cm³",
           "uz": "27π sm³",
           "ru": "27π см³"
         },
         {
-          "kaa": "288π sm³",
+          "kaa": "288π cm³",
           "uz": "288π sm³",
           "ru": "288π см³"
         }

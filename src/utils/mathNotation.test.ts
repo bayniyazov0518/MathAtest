@@ -30,6 +30,7 @@ const cases: [string, string][] = [
   ['1/2x', '⟦1/2x⟧'],
   // A line without words is all maths; in a sentence plain numbers stay text.
   ['13 sm', '⟦13\\,\\text{sm}⟧'],
+  ['30√3 cm²', '⟦30\\sqrt{3}\\,\\text{cm}^2⟧'],
 ];
 
 test('one-line notation becomes LaTeX', () => {

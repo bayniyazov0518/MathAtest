@@ -4,8 +4,9 @@ import { dirname, join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { MATH_QUESTION_BANK } from '../data/mathQuestionBank';
-import type { TeacherProfile } from '../types';
+import type { MathQuestion, TeacherProfile } from '../types';
 import {
+  correctKaaUnits,
   correctProfile,
   correctQuestionTerms,
   correctTerms,
@@ -30,6 +31,23 @@ test('texts saved with the retired terms are corrected, suffixes kept', () => {
   assert.equal(correctTerms('Dáslepki sınaqlarda'), 'Dáslepki sınawlarda');
   assert.equal(correctTerms('mánisler tarawın tabıń'), 'mánisler oblastın tabıń');
   assert.equal(correctTerms('Tik múyeshli úshmúyeshlik, tik múyeshi C'), 'Tuwrı múyeshli úshmúyeshlik, tuwrı múyeshi C');
+});
+
+test('the centimetre is "cm" in Karakalpak and "sm" in Uzbek', () => {
+  const text = { kaa: 'Radiusı 3 sm, maydanı 9π sm²', uz: 'Radiusi 3 sm', ru: 'Радиус 3 см' };
+  assert.deepEqual(correctKaaUnits({ prompt: text }).prompt, { ...text, kaa: 'Radiusı 3 cm, maydanı 9π cm²' });
+
+  const typed = (prompt: string) =>
+    correctQuestionTerms({ prompt, options: ['1 sm', '2 sm', '3 sm', '4 sm'], explanation: '' } as unknown as MathQuestion);
+  assert.equal(typed('Uzınlıǵın tabıń').options[0], '1 cm');
+  assert.equal(typed('Uzunligini toping').options[0], '1 sm');
+});
+
+test('no Karakalpak text in the banks says "sm"', () => {
+  for (const f of readdirSync(src, { recursive: true, encoding: 'utf8' }).filter((f) => f.endsWith('.json'))) {
+    const bank = JSON.parse(readFileSync(join(src, f), 'utf8'));
+    assert.deepEqual(correctKaaUnits(bank), bank, f);
+  }
 });
 
 test('a question that is already correct does not change', () => {

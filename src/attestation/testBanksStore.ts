@@ -3,6 +3,7 @@ import { collection, onSnapshot } from 'firebase/firestore';
 import { db } from '../firebase';
 import type { QuestionBank } from './bank';
 import type { ContentEdits } from './contentEdits';
+import { correctKaaUnits } from '../utils/terminology';
 
 /**
  * The banks tests are made from. They are only in the database, where the rules open them to
@@ -33,8 +34,8 @@ function subscribe(listener: () => void) {
       const docs = snap.docs.map((d) => d.data() as { json: string; edits?: ContentEdits });
       set({
         state: 'ready',
-        banks: docs.map((d) => JSON.parse(d.json) as QuestionBank),
-        edits: Object.assign({}, ...docs.map((d) => d.edits ?? {})),
+        banks: docs.map((d) => correctKaaUnits(JSON.parse(d.json) as QuestionBank)),
+        edits: correctKaaUnits(Object.assign({}, ...docs.map((d) => d.edits ?? {})) as ContentEdits),
       });
     },
     (error) => {

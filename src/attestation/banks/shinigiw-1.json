@@ -3661,28 +3661,28 @@
       "level": "apply",
       "difficulty": "medium",
       "prompt": {
-        "kaa": "Uqsas eki úshmúyeshlik maydanlarınıń qatnası 4 : 9. Kishisiniń perimetri 12 sm. Úlkeniniń perimetrin tabıń.",
+        "kaa": "Uqsas eki úshmúyeshlik maydanlarınıń qatnası 4 : 9. Kishisiniń perimetri 12 cm. Úlkeniniń perimetrin tabıń.",
         "uz": "O‘xshash ikki uchburchak yuzlarining nisbati 4 : 9. Kichigining perimetri 12 sm. Kattasining perimetrini toping.",
         "ru": "Площади двух подобных треугольников относятся как 4 : 9. Периметр меньшего 12 см. Найдите периметр большего."
       },
       "correct": {
-        "kaa": "18 sm",
+        "kaa": "18 cm",
         "uz": "18 sm",
         "ru": "18 см"
       },
       "wrong": [
         {
-          "kaa": "27 sm",
+          "kaa": "27 cm",
           "uz": "27 sm",
           "ru": "27 см"
         },
         {
-          "kaa": "24 sm",
+          "kaa": "24 cm",
           "uz": "24 sm",
           "ru": "24 см"
         },
         {
-          "kaa": "16 sm",
+          "kaa": "16 cm",
           "uz": "16 sm",
           "ru": "16 см"
         }
@@ -3724,28 +3724,28 @@
       "level": "apply",
       "difficulty": "medium",
       "prompt": {
-        "kaa": "Katetleri 6 sm hám 8 sm bolǵan tuwrı múyeshli úshmúyeshlikke ishley sızılǵan sheńberdiń radiusın tabıń.",
+        "kaa": "Katetleri 6 cm hám 8 cm bolǵan tuwrı múyeshli úshmúyeshlikke ishley sızılǵan sheńberdiń radiusın tabıń.",
         "uz": "Katetlari 6 sm va 8 sm bo‘lgan to‘g‘ri burchakli uchburchakka ichki chizilgan aylananing radiusini toping.",
         "ru": "Найдите радиус окружности, вписанной в прямоугольный треугольник с катетами 6 см и 8 см."
       },
       "correct": {
-        "kaa": "2 sm",
+        "kaa": "2 cm",
         "uz": "2 sm",
         "ru": "2 см"
       },
       "wrong": [
         {
-          "kaa": "3 sm",
+          "kaa": "3 cm",
           "uz": "3 sm",
           "ru": "3 см"
         },
         {
-          "kaa": "4 sm",
+          "kaa": "4 cm",
           "uz": "4 sm",
           "ru": "4 см"
         },
         {
-          "kaa": "5 sm",
+          "kaa": "5 cm",
           "uz": "5 sm",
           "ru": "5 см"
         }
@@ -3754,7 +3754,7 @@
       "figures": {
         "g": {
           "alt": {
-            "kaa": "Katetleri 6 sm hám 8 sm bolǵan ABC úshmúyeshligi hám oǵan ishley sızılǵan sheńber.",
+            "kaa": "Katetleri 6 cm hám 8 cm bolǵan ABC úshmúyeshligi hám oǵan ishley sızılǵan sheńber.",
             "uz": "Katetlari 6 sm va 8 sm bo‘lgan ABC uchburchak va unga ichki chizilgan aylana.",
             "ru": "Треугольник ABC с катетами 6 см и 8 см и вписанная окружность."
           },
@@ -3797,7 +3797,7 @@
                 "A"
               ],
               "label": {
-                "kaa": "6 sm",
+                "kaa": "6 cm",
                 "uz": "6 sm",
                 "ru": "6 см"
               }
@@ -3809,7 +3809,7 @@
                 "B"
               ],
               "label": {
-                "kaa": "8 sm",
+                "kaa": "8 cm",
                 "uz": "8 sm",
                 "ru": "8 см"
               }
@@ -3956,28 +3956,28 @@
       "level": "apply",
       "difficulty": "medium",
       "prompt": {
-        "kaa": "Radiusı 6 sm bolǵan dóńgelektiń 60° lı sektorınıń maydanın tabıń.",
+        "kaa": "Radiusı 6 cm bolǵan dóńgelektiń 60° lı sektorınıń maydanın tabıń.",
         "uz": "Radiusi 6 sm bo‘lgan doiraning 60° li sektori yuzini toping.",
         "ru": "Найдите площадь сектора с углом 60° в круге радиуса 6 см."
       },
       "correct": {
-        "kaa": "6π sm²",
+        "kaa": "6π cm²",
         "uz": "6π sm²",
         "ru": "6π см²"
       },
       "wrong": [
         {
-          "kaa": "12π sm²",
+          "kaa": "12π cm²",
           "uz": "12π sm²",
           "ru": "12π см²"
         },
         {
-          "kaa": "2π sm²",
+          "kaa": "2π cm²",
           "uz": "2π sm²",
           "ru": "2π см²"
         },
         {
-          "kaa": "36π sm²",
+          "kaa": "36π cm²",
           "uz": "36π sm²",
           "ru": "36π см²"
         }
@@ -3986,7 +3986,7 @@
       "figures": {
         "g": {
           "alt": {
-            "kaa": "Radiusı 6 sm bolǵan dóńgelek hám onıń 60° lı AOB sektorı.",
+            "kaa": "Radiusı 6 cm bolǵan dóńgelek hám onıń 60° lı AOB sektorı.",
             "uz": "Radiusi 6 sm bo‘lgan doira va uning 60° li AOB sektori.",
             "ru": "Круг радиуса 6 см и его сектор AOB с углом 60°."
           },
@@ -4028,7 +4028,7 @@
                 "A"
               ],
               "label": {
-                "kaa": "6 sm",
+                "kaa": "6 cm",
                 "uz": "6 sm",
                 "ru": "6 см"
               }
@@ -4121,28 +4121,28 @@
       "level": "apply",
       "difficulty": "medium",
       "prompt": {
-        "kaa": "Sheńberdiń AB hám CD xordaları P noqatında kesilisedi. AP = 3 sm, PB = 8 sm, CP = 4 sm. PD nı tabıń.",
+        "kaa": "Sheńberdiń AB hám CD xordaları P noqatında kesilisedi. AP = 3 cm, PB = 8 cm, CP = 4 cm. PD nı tabıń.",
         "uz": "Aylananing AB va CD vatarlari P nuqtada kesishadi. AP = 3 sm, PB = 8 sm, CP = 4 sm. PD ni toping.",
         "ru": "Хорды AB и CD окружности пересекаются в точке P. AP = 3 см, PB = 8 см, CP = 4 см. Найдите PD."
       },
       "correct": {
-        "kaa": "6 sm",
+        "kaa": "6 cm",
         "uz": "6 sm",
         "ru": "6 см"
       },
       "wrong": [
         {
-          "kaa": "7 sm",
+          "kaa": "7 cm",
           "uz": "7 sm",
           "ru": "7 см"
         },
         {
-          "kaa": "12 sm",
+          "kaa": "12 cm",
           "uz": "12 sm",
           "ru": "12 см"
         },
         {
-          "kaa": "9 sm",
+          "kaa": "9 cm",
           "uz": "9 sm",
           "ru": "9 см"
         }
@@ -4151,7 +4151,7 @@
       "figures": {
         "g": {
           "alt": {
-            "kaa": "AB hám CD xordaları P noqatında kesilisedi: AP = 3 sm, PB = 8 sm, CP = 4 sm.",
+            "kaa": "AB hám CD xordaları P noqatında kesilisedi: AP = 3 cm, PB = 8 cm, CP = 4 cm.",
             "uz": "AB va CD vatarlar P nuqtada kesishadi: AP = 3 sm, PB = 8 sm, CP = 4 sm.",
             "ru": "Хорды AB и CD пересекаются в точке P: AP = 3 см, PB = 8 см, CP = 4 см."
           },
@@ -4213,7 +4213,7 @@
                 "P"
               ],
               "label": {
-                "kaa": "3 sm",
+                "kaa": "3 cm",
                 "uz": "3 sm",
                 "ru": "3 см"
               }
@@ -4225,7 +4225,7 @@
                 "B"
               ],
               "label": {
-                "kaa": "8 sm",
+                "kaa": "8 cm",
                 "uz": "8 sm",
                 "ru": "8 см"
               }
@@ -4238,7 +4238,7 @@
               ],
               "inside": true,
               "label": {
-                "kaa": "4 sm",
+                "kaa": "4 cm",
                 "uz": "4 sm",
                 "ru": "4 см"
               }
@@ -4342,28 +4342,28 @@
       "level": "apply",
       "difficulty": "hard",
       "prompt": {
-        "kaa": "ABC úshmúyeshliginde AB = 6 sm, AC = 9 sm, BC = 10 sm. A múyeshiniń bissektrisası BC tárepin D noqatında kesedi. BD nı tabıń.",
+        "kaa": "ABC úshmúyeshliginde AB = 6 cm, AC = 9 cm, BC = 10 cm. A múyeshiniń bissektrisası BC tárepin D noqatında kesedi. BD nı tabıń.",
         "uz": "ABC uchburchakda AB = 6 sm, AC = 9 sm, BC = 10 sm. A burchakning bissektrisasi BC tomonni D nuqtada kesadi. BD ni toping.",
         "ru": "В треугольнике ABC AB = 6 см, AC = 9 см, BC = 10 см. Биссектриса угла A пересекает BC в точке D. Найдите BD."
       },
       "correct": {
-        "kaa": "4 sm",
+        "kaa": "4 cm",
         "uz": "4 sm",
         "ru": "4 см"
       },
       "wrong": [
         {
-          "kaa": "5 sm",
+          "kaa": "5 cm",
           "uz": "5 sm",
           "ru": "5 см"
         },
         {
-          "kaa": "6 sm",
+          "kaa": "6 cm",
           "uz": "6 sm",
           "ru": "6 см"
         },
         {
-          "kaa": "3 sm",
+          "kaa": "3 cm",
           "uz": "3 sm",
           "ru": "3 см"
         }
@@ -4372,7 +4372,7 @@
       "figures": {
         "g": {
           "alt": {
-            "kaa": "ABC úshmúyeshligi: AB = 6 sm, AC = 9 sm, BC = 10 sm, AD — bissektrisa.",
+            "kaa": "ABC úshmúyeshligi: AB = 6 cm, AC = 9 cm, BC = 10 cm, AD — bissektrisa.",
             "uz": "ABC uchburchak: AB = 6 sm, AC = 9 sm, BC = 10 sm, AD — bissektrisa.",
             "ru": "Треугольник ABC: AB = 6 см, AC = 9 см, BC = 10 см, AD — биссектриса."
           },
@@ -4419,7 +4419,7 @@
                 "B"
               ],
               "label": {
-                "kaa": "6 sm",
+                "kaa": "6 cm",
                 "uz": "6 sm",
                 "ru": "6 см"
               }
@@ -4431,7 +4431,7 @@
                 "C"
               ],
               "label": {
-                "kaa": "9 sm",
+                "kaa": "9 cm",
                 "uz": "9 sm",
                 "ru": "9 см"
               }
@@ -4537,28 +4537,28 @@
       "level": "apply",
       "difficulty": "easy",
       "prompt": {
-        "kaa": "Tuwrı múyeshli parallelepipedtiń ólshemleri 3 sm, 4 sm hám 12 sm. Onıń diagonalın tabıń.",
+        "kaa": "Tuwrı múyeshli parallelepipedtiń ólshemleri 3 cm, 4 cm hám 12 cm. Onıń diagonalın tabıń.",
         "uz": "To‘g‘ri burchakli parallelepipedning o‘lchamlari 3 sm, 4 sm va 12 sm. Uning diagonalini toping.",
         "ru": "Измерения прямоугольного параллелепипеда 3 см, 4 см и 12 см. Найдите его диагональ."
       },
       "correct": {
-        "kaa": "13 sm",
+        "kaa": "13 cm",
         "uz": "13 sm",
         "ru": "13 см"
       },
       "wrong": [
         {
-          "kaa": "19 sm",
+          "kaa": "19 cm",
           "uz": "19 sm",
           "ru": "19 см"
         },
         {
-          "kaa": "15 sm",
+          "kaa": "15 cm",
           "uz": "15 sm",
           "ru": "15 см"
         },
         {
-          "kaa": "12,5 sm",
+          "kaa": "12,5 cm",
           "uz": "12,5 sm",
           "ru": "12,5 см"
         }
@@ -4567,7 +4567,7 @@
       "figures": {
         "g": {
           "alt": {
-            "kaa": "Tuwrı múyeshli parallelepiped, ólshemleri 3 sm, 4 sm hám 12 sm, diagonalı BD₁.",
+            "kaa": "Tuwrı múyeshli parallelepiped, ólshemleri 3 cm, 4 cm hám 12 cm, diagonalı BD₁.",
             "uz": "To‘g‘ri burchakli parallelepiped, o‘lchamlari 3 sm, 4 sm va 12 sm, diagonali BD₁.",
             "ru": "Прямоугольный параллелепипед с измерениями 3 см, 4 см и 12 см, диагональ BD₁."
           },
@@ -4664,7 +4664,7 @@
                 "C"
               ],
               "label": {
-                "kaa": "4 sm",
+                "kaa": "4 cm",
                 "uz": "4 sm",
                 "ru": "4 см"
               }
@@ -4676,7 +4676,7 @@
                 "D"
               ],
               "label": {
-                "kaa": "3 sm",
+                "kaa": "3 cm",
                 "uz": "3 sm",
                 "ru": "3 см"
               }
@@ -4688,7 +4688,7 @@
                 "B₁"
               ],
               "label": {
-                "kaa": "12 sm",
+                "kaa": "12 cm",
                 "uz": "12 sm",
                 "ru": "12 см"
               }
@@ -4847,28 +4847,28 @@
       "level": "apply",
       "difficulty": "easy",
       "prompt": {
-        "kaa": "Cilindr menen konustıń tiykarları hám biyiklikleri birdey. Cilindrdiń kólemi 27 sm³. Konustıń kólemin tabıń.",
+        "kaa": "Cilindr menen konustıń tiykarları hám biyiklikleri birdey. Cilindrdiń kólemi 27 cm³. Konustıń kólemin tabıń.",
         "uz": "Silindr bilan konusning asoslari va balandliklari bir xil. Silindrning hajmi 27 sm³. Konusning hajmini toping.",
         "ru": "У цилиндра и конуса одинаковые основания и высоты. Объём цилиндра 27 см³. Найдите объём конуса."
       },
       "correct": {
-        "kaa": "9 sm³",
+        "kaa": "9 cm³",
         "uz": "9 sm³",
         "ru": "9 см³"
       },
       "wrong": [
         {
-          "kaa": "13,5 sm³",
+          "kaa": "13,5 cm³",
           "uz": "13,5 sm³",
           "ru": "13,5 см³"
         },
         {
-          "kaa": "18 sm³",
+          "kaa": "18 cm³",
           "uz": "18 sm³",
           "ru": "18 см³"
         },
         {
-          "kaa": "81 sm³",
+          "kaa": "81 cm³",
           "uz": "81 sm³",
           "ru": "81 см³"
         }
@@ -4905,28 +4905,28 @@
       "level": "apply",
       "difficulty": "medium",
       "prompt": {
-        "kaa": "Radiusı 10 sm bolǵan shar orayınan 6 sm aralıqtaǵı tegislik penen kesilgen. Kesimniń maydanın tabıń.",
+        "kaa": "Radiusı 10 cm bolǵan shar orayınan 6 cm aralıqtaǵı tegislik penen kesilgen. Kesimniń maydanın tabıń.",
         "uz": "Radiusi 10 sm bo‘lgan shar markazidan 6 sm masofadagi tekislik bilan kesilgan. Kesim yuzini toping.",
         "ru": "Шар радиуса 10 см пересечён плоскостью на расстоянии 6 см от центра. Найдите площадь сечения."
       },
       "correct": {
-        "kaa": "64π sm²",
+        "kaa": "64π cm²",
         "uz": "64π sm²",
         "ru": "64π см²"
       },
       "wrong": [
         {
-          "kaa": "16π sm²",
+          "kaa": "16π cm²",
           "uz": "16π sm²",
           "ru": "16π см²"
         },
         {
-          "kaa": "36π sm²",
+          "kaa": "36π cm²",
           "uz": "36π sm²",
           "ru": "36π см²"
         },
         {
-          "kaa": "100π sm²",
+          "kaa": "100π cm²",
           "uz": "100π sm²",
           "ru": "100π см²"
         }
@@ -4935,7 +4935,7 @@
       "figures": {
         "g": {
           "alt": {
-            "kaa": "O oraylı shar, orayınan 6 sm aralıqtaǵı tegislik penen kesilgen, kesimniń orayı K.",
+            "kaa": "O oraylı shar, orayınan 6 cm aralıqtaǵı tegislik penen kesilgen, kesimniń orayı K.",
             "uz": "O markazli shar, markazidan 6 sm masofadagi tekislik bilan kesilgan, kesimning markazi K.",
             "ru": "Шар с центром O, пересечённый плоскостью на расстоянии 6 см от центра, центр сечения K."
           },
@@ -4994,7 +4994,7 @@
               "dashed": true,
               "inside": true,
               "label": {
-                "kaa": "6 sm",
+                "kaa": "6 cm",
                 "uz": "6 sm",
                 "ru": "6 см"
               }
@@ -5007,7 +5007,7 @@
               ],
               "dashed": true,
               "label": {
-                "kaa": "10 sm",
+                "kaa": "10 cm",
                 "uz": "10 sm",
                 "ru": "10 см"
               }
@@ -5162,28 +5162,28 @@
       "level": "apply",
       "difficulty": "hard",
       "prompt": {
-        "kaa": "Qabırǵası 6 sm bolǵan durıs tetraedrdiń kólemin tabıń.",
+        "kaa": "Qabırǵası 6 cm bolǵan durıs tetraedrdiń kólemin tabıń.",
         "uz": "Qirrasi 6 sm bo‘lgan muntazam tetraedrning hajmini toping.",
         "ru": "Найдите объём правильного тетраэдра с ребром 6 см."
       },
       "correct": {
-        "kaa": "18√2 sm³",
+        "kaa": "18√2 cm³",
         "uz": "18√2 sm³",
         "ru": "18√2 см³"
       },
       "wrong": [
         {
-          "kaa": "36√2 sm³",
+          "kaa": "36√2 cm³",
           "uz": "36√2 sm³",
           "ru": "36√2 см³"
         },
         {
-          "kaa": "54√2 sm³",
+          "kaa": "54√2 cm³",
           "uz": "54√2 sm³",
           "ru": "54√2 см³"
         },
         {
-          "kaa": "18√3 sm³",
+          "kaa": "18√3 cm³",
           "uz": "18√3 sm³",
           "ru": "18√3 см³"
         }
@@ -5192,7 +5192,7 @@
       "figures": {
         "g": {
           "alt": {
-            "kaa": "Qabırǵası 6 sm bolǵan durıs tetraedr SABC, O — tiykarınıń orayı.",
+            "kaa": "Qabırǵası 6 cm bolǵan durıs tetraedr SABC, O — tiykarınıń orayı.",
             "uz": "Qirrasi 6 sm bo‘lgan muntazam tetraedr SABC, O — asosining markazi.",
             "ru": "Правильный тетраэдр SABC с ребром 6 см, O — центр основания."
           },
@@ -5272,7 +5272,7 @@
                 "C"
               ],
               "label": {
-                "kaa": "6 sm",
+                "kaa": "6 cm",
                 "uz": "6 sm",
                 "ru": "6 см"
               }
@@ -5333,7 +5333,7 @@
             "ru": "Находим площадь основания."
           },
           "reason": {
-            "kaa": "Tiykarı — tárepi 6 sm bolǵan teń tárepli úshmúyeshlik.",
+            "kaa": "Tiykarı — tárepi 6 cm bolǵan teń tárepli úshmúyeshlik.",
             "uz": "Asosi — tomoni 6 sm bo‘lgan teng tomonli uchburchak.",
             "ru": "Основание — равносторонний треугольник со стороной 6 см."
           },

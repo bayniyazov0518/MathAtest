@@ -593,7 +593,7 @@
     "figures": {
       "g": {
         "alt": {
-          "kaa": "ABC úshmúyeshligi: AB = 13 sm, AC = 14 sm, BC = 15 sm.",
+          "kaa": "ABC úshmúyeshligi: AB = 13 cm, AC = 14 cm, BC = 15 cm.",
           "uz": "ABC uchburchak: AB = 13 sm, AC = 14 sm, BC = 15 sm.",
           "ru": "Треугольник ABC: AB = 13 см, AC = 14 см, BC = 15 см."
         },
@@ -634,7 +634,7 @@
               "B"
             ],
             "label": {
-              "kaa": "13 sm",
+              "kaa": "13 cm",
               "uz": "13 sm",
               "ru": "13 см"
             }
@@ -646,7 +646,7 @@
               "C"
             ],
             "label": {
-              "kaa": "15 sm",
+              "kaa": "15 cm",
               "uz": "15 sm",
               "ru": "15 см"
             }
@@ -658,7 +658,7 @@
               "C"
             ],
             "label": {
-              "kaa": "14 sm",
+              "kaa": "14 cm",
               "uz": "14 sm",
               "ru": "14 см"
             }
@@ -738,7 +738,7 @@
           "ru": "Проверяем через высоту."
         },
         "reason": {
-          "kaa": "BH biyikligi AC nı 5 sm hám 9 sm ge bóledi.",
+          "kaa": "BH biyikligi AC nı 5 cm hám 9 cm ge bóledi.",
           "uz": "BH balandlik AC ni 5 sm va 9 sm ga bo‘ladi.",
           "ru": "Высота BH делит AC на 5 см и 9 см."
         },
@@ -761,7 +761,7 @@
     "figures": {
       "g": {
         "alt": {
-          "kaa": "Radiusı 10 sm bolǵan sheńberge ishley sızılǵan ABC úshmúyeshligi, A múyeshi 60°.",
+          "kaa": "Radiusı 10 cm bolǵan sheńberge ishley sızılǵan ABC úshmúyeshligi, A múyeshi 60°.",
           "uz": "Radiusi 10 sm bo‘lgan aylanaga ichki chizilgan ABC uchburchak, A burchagi 60°.",
           "ru": "Треугольник ABC, вписанный в окружность радиуса 10 см, угол A равен 60°."
         },
@@ -821,7 +821,7 @@
             ],
             "dashed": true,
             "label": {
-              "kaa": "10 sm",
+              "kaa": "10 cm",
               "uz": "10 sm",
               "ru": "10 см"
             }
@@ -890,7 +890,7 @@
     "figures": {
       "g": {
         "alt": {
-          "kaa": "Teń qaptallı ABCD trapeciyası: tiykarları 8 sm hám 18 sm, biyikligi 12 sm.",
+          "kaa": "Teń qaptallı ABCD trapeciyası: tiykarları 8 cm hám 18 cm, biyikligi 12 cm.",
           "uz": "Teng yonli ABCD trapetsiya: asoslari 8 sm va 18 sm, balandligi 12 sm.",
           "ru": "Равнобедренная трапеция ABCD: основания 8 см и 18 см, высота 12 см."
         },
@@ -934,7 +934,7 @@
               "C"
             ],
             "label": {
-              "kaa": "8 sm",
+              "kaa": "8 cm",
               "uz": "8 sm",
               "ru": "8 см"
             }
@@ -953,7 +953,7 @@
               "D"
             ],
             "label": {
-              "kaa": "18 sm",
+              "kaa": "18 cm",
               "uz": "18 sm",
               "ru": "18 см"
             }
@@ -967,7 +967,7 @@
             "dashed": true,
             "inside": true,
             "label": {
-              "kaa": "12 sm",
+              "kaa": "12 cm",
               "uz": "12 sm",
               "ru": "12 см"
             }
@@ -1166,7 +1166,7 @@
     "figures": {
       "g": {
         "alt": {
-          "kaa": "Diagonalları 10 sm hám 24 sm bolǵan ABCD rombı.",
+          "kaa": "Diagonalları 10 cm hám 24 cm bolǵan ABCD rombı.",
           "uz": "Diagonallari 10 sm va 24 sm bo‘lgan ABCD romb.",
           "ru": "Ромб ABCD с диагоналями 10 см и 24 см."
         },
@@ -1228,7 +1228,7 @@
               "A"
             ],
             "label": {
-              "kaa": "12 sm",
+              "kaa": "12 cm",
               "uz": "12 sm",
               "ru": "12 см"
             }
@@ -1240,7 +1240,7 @@
               "B"
             ],
             "label": {
-              "kaa": "5 sm",
+              "kaa": "5 cm",
               "uz": "5 sm",
               "ru": "5 см"
             }
@@ -1344,7 +1344,7 @@
     "figures": {
       "g": {
         "alt": {
-          "kaa": "C múyeshi tuwrı bolǵan ABC úshmúyeshligi, CM medianası 7,5 sm.",
+          "kaa": "C múyeshi tuwrı bolǵan ABC úshmúyeshligi, CM medianası 7,5 cm.",
           "uz": "C burchagi to‘g‘ri bo‘lgan ABC uchburchak, CM mediana 7,5 sm.",
           "ru": "Треугольник ABC с прямым углом C, медиана CM равна 7,5 см."
         },
@@ -1412,7 +1412,7 @@
               "M"
             ],
             "label": {
-              "kaa": "7,5 sm",
+              "kaa": "7,5 cm",
               "uz": "7,5 sm",
               "ru": "7,5 см"
             }
@@ -1678,7 +1678,7 @@
     "figures": {
       "g": {
         "alt": {
-          "kaa": "Konus: radiusı 6 sm, biyikligi 8 sm.",
+          "kaa": "Konus: radiusı 6 cm, biyikligi 8 cm.",
           "uz": "Konus: radiusi 6 sm, balandligi 8 sm.",
           "ru": "Конус: радиус 6 см, высота 8 см."
         },
@@ -1749,7 +1749,7 @@
             ],
             "dashed": true,
             "label": {
-              "kaa": "8 sm",
+              "kaa": "8 cm",
               "uz": "8 sm",
               "ru": "8 см"
             }
@@ -1762,7 +1762,7 @@
             ],
             "dashed": true,
             "label": {
-              "kaa": "6 sm",
+              "kaa": "6 cm",
               "uz": "6 sm",
               "ru": "6 см"
             }
@@ -1836,7 +1836,7 @@
     "figures": {
       "g": {
         "alt": {
-          "kaa": "Durıs tórtmúyeshli piramida SABCD: tiykar tárepi 6 sm, biyikligi SO = 4 sm.",
+          "kaa": "Durıs tórtmúyeshli piramida SABCD: tiykar tárepi 6 cm, biyikligi SO = 4 cm.",
           "uz": "Muntazam to‘rtburchakli piramida SABCD: asos tomoni 6 sm, balandligi SO = 4 sm.",
           "ru": "Правильная четырёхугольная пирамида SABCD: сторона основания 6 см, высота SO = 4 см."
         },
@@ -1922,7 +1922,7 @@
               "C"
             ],
             "label": {
-              "kaa": "6 sm",
+              "kaa": "6 cm",
               "uz": "6 sm",
               "ru": "6 см"
             }
@@ -2052,7 +2052,7 @@
     "figures": {
       "g": {
         "alt": {
-          "kaa": "Cilindr: tiykar radiusı 4 sm, biyikligi 5 sm.",
+          "kaa": "Cilindr: tiykar radiusı 4 cm, biyikligi 5 cm.",
           "uz": "Silindr: asos radiusi 4 sm, balandligi 5 sm.",
           "ru": "Цилиндр: радиус основания 4 см, высота 5 см."
         },
@@ -2123,7 +2123,7 @@
               "D"
             ],
             "label": {
-              "kaa": "5 sm",
+              "kaa": "5 cm",
               "uz": "5 sm",
               "ru": "5 см"
             }
@@ -2136,7 +2136,7 @@
             ],
             "dashed": true,
             "label": {
-              "kaa": "4 sm",
+              "kaa": "4 cm",
               "uz": "4 sm",
               "ru": "4 см"
             }

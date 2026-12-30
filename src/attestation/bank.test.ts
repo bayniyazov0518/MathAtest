@@ -71,7 +71,7 @@ test('gaps are reported, not hidden', () => {
 /** Parses the numeric answers used in the bank, e.g. "125√3π/3 sm³", "4/3", "0,5". */
 function numeric(text: string): number {
   const m = text
-    .replace(/ (sm|см)[²³]?$/, '')
+    .replace(/ (cm|sm|см)[²³]?$/, '')
     .replace(/°$/, '')
     .replace('−', '-')
     .replace(',', '.')
