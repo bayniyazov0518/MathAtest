@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
-import { RotateCcw, ShieldCheck, ShieldOff } from 'lucide-react';
+import { RotateCcw, ShieldCheck, ShieldOff, Trash2 } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
-import { fetchEmail, resetResults, setAdmin } from '../services/adminService';
+import { deletePerson, fetchEmail, resetResults, setAdmin } from '../services/adminService';
 import type { TeacherProfile } from '../types';
 
-type Action = 'make' | 'remove' | 'reset';
+type Action = 'make' | 'remove' | 'reset' | 'delete';
 
 interface AdminToolsProps {
   ownUid: string;
@@ -100,6 +100,16 @@ export function AdminTools({ ownUid, profiles, isMainAdmin, onResultsReset }: Ad
                   <RotateCcw className="w-3.5 h-3.5" />
                   {a.resetBtn}
                 </button>
+                {!isAdmin && person.uid !== ownUid && (
+                  <button
+                    type="button"
+                    onClick={() => open('delete', person)}
+                    className="btn btn-sm btn-outline text-bad"
+                  >
+                    <Trash2 className="w-3.5 h-3.5" />
+                    {a.deleteBtn}
+                  </button>
+                )}
               </div>
             </li>
           );
@@ -116,10 +126,10 @@ export function AdminTools({ ownUid, profiles, isMainAdmin, onResultsReset }: Ad
           onDone={() => {
             const { action, person } = pending;
             setPending(null);
-            const text = { make: a.made, remove: a.removed, reset: a.resetDone }[action];
+            const text = { make: a.made, remove: a.removed, reset: a.resetDone, delete: a.deleteDone }[action];
             setDone(text(person.displayName));
             // The work is done by now; a failed refresh of the list must not say otherwise.
-            if (action === 'reset') onResultsReset().catch(() => undefined);
+            if (action === 'reset' || action === 'delete') onResultsReset().catch(() => undefined);
           }}
         />
       )}
@@ -156,15 +166,18 @@ function ConfirmDialog({
     make: { title: a.makeTitle, desc: a.makeDesc, button: a.makeAdminBtn },
     remove: { title: a.removeTitle, desc: a.removeDesc, button: a.removeAdminBtn },
     reset: { title: a.resetTitle, desc: a.resetDesc, button: a.resetBtn },
+    delete: { title: a.deleteTitle, desc: a.deleteDesc, button: a.deleteBtn },
   }[action];
+  const erases = action === 'reset' || action === 'delete';
   // Names are typed by their owners, so nobody becomes an admin before their address is shown.
-  const allowed = action === 'make' ? Boolean(email) : action === 'reset' ? understood : true;
+  const allowed = action === 'make' ? Boolean(email) : erases ? understood : true;
 
   const confirm = async () => {
     setWorking(true);
     setFailed(false);
     try {
       if (action === 'reset') await resetResults(person);
+      else if (action === 'delete') await deletePerson(person);
       else await setAdmin(person.uid, action === 'make');
     } catch {
       setFailed(true);
@@ -196,7 +209,7 @@ function ConfirmDialog({
       </div>
       <p className="mt-3 text-sm leading-relaxed">{text.desc}</p>
       {action === 'make' && email === null && <p className="mt-3 text-sm text-bad">{a.noEmail}</p>}
-      {action === 'reset' && (
+      {erases && (
         <label className="mt-4 flex items-start gap-2.5 text-sm text-heading">
           <input
             type="checkbox"
@@ -204,7 +217,7 @@ function ConfirmDialog({
             onChange={(e) => setUnderstood(e.target.checked)}
             className="mt-0.5 w-4 h-4 shrink-0"
           />
-          {a.resetConfirm}
+          {action === 'delete' ? a.deleteConfirm : a.resetConfirm}
         </label>
       )}
       {failed && (
@@ -220,7 +233,7 @@ function ConfirmDialog({
           type="button"
           onClick={confirm}
           disabled={!allowed || working}
-          className={`btn btn-sm ${action === 'reset' ? 'bg-bad-soft text-bad border-bad-line' : 'btn-primary'}`}
+          className={`btn btn-sm ${erases ? 'bg-bad-soft text-bad border-bad-line' : 'btn-primary'}`}
         >
           {working ? a.working : text.button}
         </button>
