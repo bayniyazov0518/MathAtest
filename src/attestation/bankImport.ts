@@ -1,3 +1,4 @@
+import { correctKaaUnits } from '../utils/terminology';
 import { bankUse, validateBanks, type QuestionBank } from './bank';
 
 /** Firestore refuses a list inside a list, and tests keep a copy of the drawing. */
@@ -12,7 +13,7 @@ function hasNestedList(value: unknown, inList = false): boolean {
  * `others` are the banks already in use: the same id twice would mix up two questions.
  */
 export function parseTestBanks(text: string, others: QuestionBank[]): QuestionBank[] {
-  const parsed: unknown = JSON.parse(text);
+  const parsed: unknown = correctKaaUnits(JSON.parse(text));
   const banks = (Array.isArray(parsed) ? parsed : [parsed]) as QuestionBank[];
   const replaced = new Set(banks.map((bank) => bank.id));
   const problems = validateBanks([...others.filter((bank) => !replaced.has(bank.id)), ...banks]);

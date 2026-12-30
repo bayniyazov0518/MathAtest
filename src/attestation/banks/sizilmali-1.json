@@ -16,21 +16,21 @@
         "uz": "Chizmada ABCD — kvadrat, M nuqta BC tomonning o‘rtasi. Bo‘yalgan NMCD to‘rtburchakning yuzini toping.",
         "ru": "На чертеже ABCD — квадрат, точка M — середина стороны BC. Найдите площадь закрашенного четырёхугольника NMCD."
       },
-      "correct": { "kaa": "60 sm²", "uz": "60 sm²", "ru": "60 см²" },
+      "correct": { "kaa": "60 cm²", "uz": "60 sm²", "ru": "60 см²" },
       "wrong": [
-        { "kaa": "48 sm²", "uz": "48 sm²", "ru": "48 см²" },
-        { "kaa": "54 sm²", "uz": "54 sm²", "ru": "54 см²" },
-        { "kaa": "72 sm²", "uz": "72 sm²", "ru": "72 см²" }
+        { "kaa": "48 cm²", "uz": "48 sm²", "ru": "48 см²" },
+        { "kaa": "54 cm²", "uz": "54 sm²", "ru": "54 см²" },
+        { "kaa": "72 cm²", "uz": "72 sm²", "ru": "72 см²" }
       ],
       "solution": {
-        "kaa": "BNM hám DNA úshmúyeshlikleri uqsas, BM : DA = 1 : 2, sonlıqtan N noqatınan BC ǵa shekemgi aralıq 12/3 = 4 sm. 72 − 12 = 60.",
+        "kaa": "BNM hám DNA úshmúyeshlikleri uqsas, BM : DA = 1 : 2, sonlıqtan N noqatınan BC ǵa shekemgi aralıq 12/3 = 4 cm. 72 − 12 = 60.",
         "uz": "BNM va DNA uchburchaklar o‘xshash, BM : DA = 1 : 2, shuning uchun N nuqtadan BC gacha masofa 12/3 = 4 sm. 72 − 12 = 60.",
         "ru": "Треугольники BNM и DNA подобны, BM : DA = 1 : 2, поэтому расстояние от N до BC равно 12/3 = 4 см. 72 − 12 = 60."
       },
       "figures": {
         "main": {
           "alt": {
-            "kaa": "ABCD kvadratı, tárepi 12 sm. M — BC nıń ortası. AM hám BD kesindileri N noqatında kesilisedi, NMCD boyalǵan.",
+            "kaa": "ABCD kvadratı, tárepi 12 cm. M — BC nıń ortası. AM hám BD kesindileri N noqatında kesilisedi, NMCD boyalǵan.",
             "uz": "ABCD kvadrat, tomoni 12 sm. M — BC ning o‘rtasi. AM va BD kesmalar N nuqtada kesishadi, NMCD bo‘yalgan.",
             "ru": "Квадрат ABCD со стороной 12 см. M — середина BC. Отрезки AM и BD пересекаются в точке N, NMCD закрашен."
           },
@@ -50,7 +50,7 @@
             { "id": "BNM", "area": ["B", "N", "M"] },
             { "id": "DNA", "area": ["D", "N", "A"] },
             { "id": "square", "line": ["A", "B", "C", "D"], "closed": true },
-            { "id": "side", "line": ["C", "D"], "label": { "kaa": "12 sm", "uz": "12 sm", "ru": "12 см" } },
+            { "id": "side", "line": ["C", "D"], "label": { "kaa": "12 cm", "uz": "12 sm", "ru": "12 см" } },
             { "id": "BM", "line": ["B", "M"], "ticks": 1 },
             { "id": "MC", "line": ["M", "C"], "ticks": 1 },
             { "id": "AD", "line": ["A", "D"] },
@@ -73,7 +73,7 @@
             "ru": "Замечаем подобие треугольников BNM и DNA."
           },
           "reason": {
-            "kaa": "BC ∥ AD, sonlıqtan ayqas múyeshler teń: úshmúyeshlikler eki múyeshi boyınsha uqsas. M — BC nıń ortası, demek BM = 6 sm.",
+            "kaa": "BC ∥ AD, sonlıqtan ayqas múyeshler teń: úshmúyeshlikler eki múyeshi boyınsha uqsas. M — BC nıń ortası, demek BM = 6 cm.",
             "uz": "BC ∥ AD, shuning uchun almashinuvchi burchaklar teng: uchburchaklar ikki burchagi bo‘yicha o‘xshash. M — BC ning o‘rtasi, demak BM = 6 sm.",
             "ru": "BC ∥ AD, поэтому накрест лежащие углы равны: треугольники подобны по двум углам. M — середина BC, значит BM = 6 см."
           },
@@ -137,21 +137,21 @@
         "uz": "Chizmada SABCD — muntazam to‘rtburchakli piramida. Uning asosidagi ikki yoqli burchaklari 60° ga teng. Piramidaga ichki chizilgan sharning radiusini toping.",
         "ru": "На чертеже SABCD — правильная четырёхугольная пирамида. Её двугранные углы при основании равны 60°. Найдите радиус шара, вписанного в пирамиду."
       },
-      "correct": { "kaa": "√3 sm", "uz": "√3 sm", "ru": "√3 см" },
+      "correct": { "kaa": "√3 cm", "uz": "√3 sm", "ru": "√3 см" },
       "wrong": [
-        { "kaa": "3 sm", "uz": "3 sm", "ru": "3 см" },
-        { "kaa": "2√3 sm", "uz": "2√3 sm", "ru": "2√3 см" },
-        { "kaa": "3√3 sm", "uz": "3√3 sm", "ru": "3√3 см" }
+        { "kaa": "3 cm", "uz": "3 sm", "ru": "3 см" },
+        { "kaa": "2√3 cm", "uz": "2√3 sm", "ru": "2√3 см" },
+        { "kaa": "3√3 cm", "uz": "3√3 sm", "ru": "3√3 см" }
       ],
       "solution": {
-        "kaa": "Apofemalar arqalı ótken kesim — tárepi 6 sm bolǵan teń tárepli úshmúyeshlik. Shardıń radiusı oǵan ishley sızılǵan sheńberdiń radiusına teń: r = 3 · tg 30° = √3.",
+        "kaa": "Apofemalar arqalı ótken kesim — tárepi 6 cm bolǵan teń tárepli úshmúyeshlik. Shardıń radiusı oǵan ishley sızılǵan sheńberdiń radiusına teń: r = 3 · tg 30° = √3.",
         "uz": "Apofemalar orqali o‘tgan kesim — tomoni 6 sm bo‘lgan teng tomonli uchburchak. Sharning radiusi unga ichki chizilgan aylananing radiusiga teng: r = 3 · tg 30° = √3.",
         "ru": "Сечение через апофемы — равносторонний треугольник со стороной 6 см. Радиус шара равен радиусу вписанной в него окружности: r = 3 · tg 30° = √3."
       },
       "figures": {
         "main": {
           "alt": {
-            "kaa": "SABCD durıs tórtmúyeshli piramidası, tiykarınıń tárepi 6 sm.",
+            "kaa": "SABCD durıs tórtmúyeshli piramidası, tiykarınıń tárepi 6 cm.",
             "uz": "SABCD muntazam to‘rtburchakli piramida, asosining tomoni 6 sm.",
             "ru": "Правильная четырёхугольная пирамида SABCD, сторона основания 6 см."
           },
@@ -173,7 +173,7 @@
             { "id": "hidden", "line": ["B", "A", "D"], "dashed": true },
             { "id": "SA", "line": ["S", "A"], "dashed": true },
             { "id": "front", "line": ["B", "C", "D"] },
-            { "id": "side", "line": ["B", "C"], "label": { "kaa": "6 sm", "uz": "6 sm", "ru": "6 см" } },
+            { "id": "side", "line": ["B", "C"], "label": { "kaa": "6 cm", "uz": "6 sm", "ru": "6 см" } },
             { "id": "CD", "line": ["C", "D"] },
             { "id": "SB", "line": ["S", "B"] },
             { "id": "SC", "line": ["S", "C"] },
@@ -209,7 +209,7 @@
             { "id": "circle", "circle": "I", "radius": "√3" },
             { "id": "SI", "line": ["S", "I"], "dashed": true },
             { "id": "IO", "line": ["I", "O"], "label": "r" },
-            { "id": "OK", "line": ["O", "K"], "label": { "kaa": "3 sm", "uz": "3 sm", "ru": "3 см" } },
+            { "id": "OK", "line": ["O", "K"], "label": { "kaa": "3 cm", "uz": "3 sm", "ru": "3 см" } },
             { "id": "KI", "line": ["K", "I"] },
             { "id": "angleK", "angle": ["I", "K", "O"], "label": "30°" },
             { "id": "right", "angle": ["I", "O", "K"] },

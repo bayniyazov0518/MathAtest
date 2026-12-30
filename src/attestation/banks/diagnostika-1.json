@@ -1692,28 +1692,28 @@
       "level": "apply",
       "difficulty": "easy",
       "prompt": {
-        "kaa": "Parallelogrammnıń tárepleri 6 sm hám 10 sm, olar arasındaǵı múyesh 30°. Maydanın tabıń.",
+        "kaa": "Parallelogrammnıń tárepleri 6 cm hám 10 cm, olar arasındaǵı múyesh 30°. Maydanın tabıń.",
         "uz": "Parallelogrammning tomonlari 6 sm va 10 sm, ular orasidagi burchak 30°. Yuzini toping.",
         "ru": "Стороны параллелограмма 6 см и 10 см, угол между ними 30°. Найдите площадь."
       },
       "correct": {
-        "kaa": "30 sm²",
+        "kaa": "30 cm²",
         "uz": "30 sm²",
         "ru": "30 см²"
       },
       "wrong": [
         {
-          "kaa": "15 sm²",
+          "kaa": "15 cm²",
           "uz": "15 sm²",
           "ru": "15 см²"
         },
         {
-          "kaa": "60 sm²",
+          "kaa": "60 cm²",
           "uz": "60 sm²",
           "ru": "60 см²"
         },
         {
-          "kaa": "30√3 sm²",
+          "kaa": "30√3 cm²",
           "uz": "30√3 sm²",
           "ru": "30√3 см²"
         }
@@ -1722,7 +1722,7 @@
       "figures": {
         "g": {
           "alt": {
-            "kaa": "ABCD parallelogramı: tárepleri 6 sm hám 10 sm, A múyeshi 30°.",
+            "kaa": "ABCD parallelogramı: tárepleri 6 cm hám 10 cm, A múyeshi 30°.",
             "uz": "ABCD parallelogramm: tomonlari 6 sm va 10 sm, A burchagi 30°.",
             "ru": "Параллелограмм ABCD: стороны 6 см и 10 см, угол A равен 30°."
           },
@@ -1762,7 +1762,7 @@
                 "B"
               ],
               "label": {
-                "kaa": "6 sm",
+                "kaa": "6 cm",
                 "uz": "6 sm",
                 "ru": "6 см"
               }
@@ -1774,7 +1774,7 @@
                 "C"
               ],
               "label": {
-                "kaa": "10 sm",
+                "kaa": "10 cm",
                 "uz": "10 sm",
                 "ru": "10 см"
               }
@@ -1902,41 +1902,41 @@
       "level": "apply",
       "difficulty": "hard",
       "prompt": {
-        "kaa": "Teń qaptallı trapeciyaǵa sheńber ishley sızılǵan. Tiykarları 4 sm hám 16 sm. Trapeciyanıń maydanın tabıń.",
+        "kaa": "Teń qaptallı trapeciyaǵa sheńber ishley sızılǵan. Tiykarları 4 cm hám 16 cm. Trapeciyanıń maydanın tabıń.",
         "uz": "Teng yonli trapetsiyaga aylana ichki chizilgan. Asoslari 4 sm va 16 sm. Trapetsiyaning yuzini toping.",
         "ru": "В равнобедренную трапецию вписана окружность. Основания 4 см и 16 см. Найдите площадь трапеции."
       },
       "correct": {
-        "kaa": "80 sm²",
+        "kaa": "80 cm²",
         "uz": "80 sm²",
         "ru": "80 см²"
       },
       "wrong": [
         {
-          "kaa": "64 sm²",
+          "kaa": "64 cm²",
           "uz": "64 sm²",
           "ru": "64 см²"
         },
         {
-          "kaa": "100 sm²",
+          "kaa": "100 cm²",
           "uz": "100 sm²",
           "ru": "100 см²"
         },
         {
-          "kaa": "160 sm²",
+          "kaa": "160 cm²",
           "uz": "160 sm²",
           "ru": "160 см²"
         }
       ],
       "solution": {
-        "kaa": "Qaptal tárepi (4 + 16) / 2 = 10 sm. Biyikligi √(10² − 6²) = 8 sm. S = 10 · 8 = 80 sm².",
+        "kaa": "Qaptal tárepi (4 + 16) / 2 = 10 cm. Biyikligi √(10² − 6²) = 8 cm. S = 10 · 8 = 80 cm².",
         "uz": "Yon tomoni (4 + 16) / 2 = 10 sm. Balandligi √(10² − 6²) = 8 sm. S = 10 · 8 = 80 sm².",
         "ru": "Боковая сторона (4 + 16) / 2 = 10 см. Высота √(10² − 6²) = 8 см. S = 10 · 8 = 80 см²."
       },
       "figures": {
         "g": {
           "alt": {
-            "kaa": "Teń qaptallı ABCD trapeciyası, oǵan sheńber ishley sızılǵan, tiykarları 4 sm hám 16 sm.",
+            "kaa": "Teń qaptallı ABCD trapeciyası, oǵan sheńber ishley sızılǵan, tiykarları 4 cm hám 16 cm.",
             "uz": "Teng yonli ABCD trapetsiya, unga aylana ichki chizilgan, asoslari 4 sm va 16 sm.",
             "ru": "Равнобедренная трапеция ABCD с вписанной окружностью, основания 4 см и 16 см."
           },
@@ -1996,7 +1996,7 @@
                 "C"
               ],
               "label": {
-                "kaa": "4 sm",
+                "kaa": "4 cm",
                 "uz": "4 sm",
                 "ru": "4 см"
               }
@@ -2015,7 +2015,7 @@
                 "D"
               ],
               "label": {
-                "kaa": "16 sm",
+                "kaa": "16 cm",
                 "uz": "16 sm",
                 "ru": "16 см"
               }
@@ -2160,28 +2160,28 @@
       "level": "apply",
       "difficulty": "medium",
       "prompt": {
-        "kaa": "Tuwrı múyeshli úshmúyeshliktiń gipotenuzasına túsirilgen biyiklik onı 4 sm hám 9 sm kesindilerge bóledi. Biyiklikti tabıń.",
+        "kaa": "Tuwrı múyeshli úshmúyeshliktiń gipotenuzasına túsirilgen biyiklik onı 4 cm hám 9 cm kesindilerge bóledi. Biyiklikti tabıń.",
         "uz": "To‘g‘ri burchakli uchburchakning gipotenuzasiga tushirilgan balandlik uni 4 sm va 9 sm kesmalarga bo‘ladi. Balandlikni toping.",
         "ru": "Высота, проведённая к гипотенузе прямоугольного треугольника, делит её на отрезки 4 см и 9 см. Найдите высоту."
       },
       "correct": {
-        "kaa": "6 sm",
+        "kaa": "6 cm",
         "uz": "6 sm",
         "ru": "6 см"
       },
       "wrong": [
         {
-          "kaa": "5 sm",
+          "kaa": "5 cm",
           "uz": "5 sm",
           "ru": "5 см"
         },
         {
-          "kaa": "6,5 sm",
+          "kaa": "6,5 cm",
           "uz": "6,5 sm",
           "ru": "6,5 см"
         },
         {
-          "kaa": "13 sm",
+          "kaa": "13 cm",
           "uz": "13 sm",
           "ru": "13 см"
         }
@@ -2190,7 +2190,7 @@
       "figures": {
         "g": {
           "alt": {
-            "kaa": "C múyeshi tuwrı bolǵan ABC úshmúyeshligi, CH biyikligi gipotenuzanı 4 sm hám 9 sm ge bóledi.",
+            "kaa": "C múyeshi tuwrı bolǵan ABC úshmúyeshligi, CH biyikligi gipotenuzanı 4 cm hám 9 cm ge bóledi.",
             "uz": "C burchagi to‘g‘ri bo‘lgan ABC uchburchak, CH balandlik gipotenuzani 4 sm va 9 sm ga bo‘ladi.",
             "ru": "Треугольник ABC с прямым углом C, высота CH делит гипотенузу на 4 см и 9 см."
           },
@@ -2253,7 +2253,7 @@
                 "H"
               ],
               "label": {
-                "kaa": "4 sm",
+                "kaa": "4 cm",
                 "uz": "4 sm",
                 "ru": "4 см"
               }
@@ -2265,7 +2265,7 @@
                 "B"
               ],
               "label": {
-                "kaa": "9 sm",
+                "kaa": "9 cm",
                 "uz": "9 sm",
                 "ru": "9 см"
               }
@@ -2363,28 +2363,28 @@
       "level": "apply",
       "difficulty": "medium",
       "prompt": {
-        "kaa": "Úshmúyeshliktiń eki tárepi 5 sm hám 8 sm, olar arasındaǵı múyesh 60°. Úshinshi tárepin tabıń.",
+        "kaa": "Úshmúyeshliktiń eki tárepi 5 cm hám 8 cm, olar arasındaǵı múyesh 60°. Úshinshi tárepin tabıń.",
         "uz": "Uchburchakning ikki tomoni 5 sm va 8 sm, ular orasidagi burchak 60°. Uchinchi tomonini toping.",
         "ru": "Две стороны треугольника 5 см и 8 см, угол между ними 60°. Найдите третью сторону."
       },
       "correct": {
-        "kaa": "7 sm",
+        "kaa": "7 cm",
         "uz": "7 sm",
         "ru": "7 см"
       },
       "wrong": [
         {
-          "kaa": "6 sm",
+          "kaa": "6 cm",
           "uz": "6 sm",
           "ru": "6 см"
         },
         {
-          "kaa": "√89 sm",
+          "kaa": "√89 cm",
           "uz": "√89 sm",
           "ru": "√89 см"
         },
         {
-          "kaa": "√129 sm",
+          "kaa": "√129 cm",
           "uz": "√129 sm",
           "ru": "√129 см"
         }
@@ -2393,7 +2393,7 @@
       "figures": {
         "g": {
           "alt": {
-            "kaa": "ABC úshmúyeshligi: AB = 5 sm, AC = 8 sm, A múyeshi 60°.",
+            "kaa": "ABC úshmúyeshligi: AB = 5 cm, AC = 8 cm, A múyeshi 60°.",
             "uz": "ABC uchburchak: AB = 5 sm, AC = 8 sm, A burchagi 60°.",
             "ru": "Треугольник ABC: AB = 5 см, AC = 8 см, угол A равен 60°."
           },
@@ -2419,7 +2419,7 @@
                 "B"
               ],
               "label": {
-                "kaa": "5 sm",
+                "kaa": "5 cm",
                 "uz": "5 sm",
                 "ru": "5 см"
               }
@@ -2431,7 +2431,7 @@
                 "C"
               ],
               "label": {
-                "kaa": "8 sm",
+                "kaa": "8 cm",
                 "uz": "8 sm",
                 "ru": "8 см"
               }
@@ -2516,28 +2516,28 @@
       "level": "apply",
       "difficulty": "medium",
       "prompt": {
-        "kaa": "Durıs altımúyeshlikke ishley sızılǵan sheńberdiń radiusı 3√3 sm. Altımúyeshliktiń perimetrin tabıń.",
+        "kaa": "Durıs altımúyeshlikke ishley sızılǵan sheńberdiń radiusı 3√3 cm. Altımúyeshliktiń perimetrin tabıń.",
         "uz": "Muntazam oltiburchakka ichki chizilgan aylananing radiusi 3√3 sm. Oltiburchakning perimetrini toping.",
         "ru": "Радиус окружности, вписанной в правильный шестиугольник, равен 3√3 см. Найдите периметр шестиугольника."
       },
       "correct": {
-        "kaa": "36 sm",
+        "kaa": "36 cm",
         "uz": "36 sm",
         "ru": "36 см"
       },
       "wrong": [
         {
-          "kaa": "18 sm",
+          "kaa": "18 cm",
           "uz": "18 sm",
           "ru": "18 см"
         },
         {
-          "kaa": "18√3 sm",
+          "kaa": "18√3 cm",
           "uz": "18√3 sm",
           "ru": "18√3 см"
         },
         {
-          "kaa": "36√3 sm",
+          "kaa": "36√3 cm",
           "uz": "36√3 sm",
           "ru": "36√3 см"
         }
@@ -2994,28 +2994,28 @@
       "level": "apply",
       "difficulty": "medium",
       "prompt": {
-        "kaa": "Durıs úshmúyeshli prizmanıń tiykar tárepi 4 sm, biyikligi 5√3 sm. Kólemin tabıń.",
+        "kaa": "Durıs úshmúyeshli prizmanıń tiykar tárepi 4 cm, biyikligi 5√3 cm. Kólemin tabıń.",
         "uz": "Muntazam uchburchakli prizma asosining tomoni 4 sm, balandligi 5√3 sm. Hajmini toping.",
         "ru": "Сторона основания правильной треугольной призмы 4 см, высота 5√3 см. Найдите объём."
       },
       "correct": {
-        "kaa": "60 sm³",
+        "kaa": "60 cm³",
         "uz": "60 sm³",
         "ru": "60 см³"
       },
       "wrong": [
         {
-          "kaa": "20 sm³",
+          "kaa": "20 cm³",
           "uz": "20 sm³",
           "ru": "20 см³"
         },
         {
-          "kaa": "120 sm³",
+          "kaa": "120 cm³",
           "uz": "120 sm³",
           "ru": "120 см³"
         },
         {
-          "kaa": "60√3 sm³",
+          "kaa": "60√3 cm³",
           "uz": "60√3 sm³",
           "ru": "60√3 см³"
         }
@@ -3024,7 +3024,7 @@
       "figures": {
         "g": {
           "alt": {
-            "kaa": "Durıs úshmúyeshli prizma ABCA₁B₁C₁: tiykar tárepi 4 sm, biyikligi 5√3 sm.",
+            "kaa": "Durıs úshmúyeshli prizma ABCA₁B₁C₁: tiykar tárepi 4 cm, biyikligi 5√3 cm.",
             "uz": "Muntazam uchburchakli prizma ABCA₁B₁C₁: asos tomoni 4 sm, balandligi 5√3 sm.",
             "ru": "Правильная треугольная призма ABCA₁B₁C₁: сторона основания 4 см, высота 5√3 см."
           },
@@ -3108,7 +3108,7 @@
                 "C"
               ],
               "label": {
-                "kaa": "4 sm",
+                "kaa": "4 cm",
                 "uz": "4 sm",
                 "ru": "4 см"
               }
@@ -3120,7 +3120,7 @@
                 "B₁"
               ],
               "label": {
-                "kaa": "5√3 sm",
+                "kaa": "5√3 cm",
                 "uz": "5√3 sm",
                 "ru": "5√3 см"
               }
@@ -3163,7 +3163,7 @@
             "ru": "Находим площадь основания."
           },
           "reason": {
-            "kaa": "Tiykarı — tárepi 4 sm bolǵan teń tárepli úshmúyeshlik.",
+            "kaa": "Tiykarı — tárepi 4 cm bolǵan teń tárepli úshmúyeshlik.",
             "uz": "Asosi — tomoni 4 sm bo‘lgan teng tomonli uchburchak.",
             "ru": "Основание — равносторонний треугольник со стороной 4 см."
           },
@@ -3202,28 +3202,28 @@
       "level": "apply",
       "difficulty": "medium",
       "prompt": {
-        "kaa": "Cilindrdiń kósher kesimi — maydanı 36 sm² bolǵan kvadrat. Qaptal betiniń maydanın tabıń.",
+        "kaa": "Cilindrdiń kósher kesimi — maydanı 36 cm² bolǵan kvadrat. Qaptal betiniń maydanın tabıń.",
         "uz": "Silindrning o‘q kesimi — yuzi 36 sm² bo‘lgan kvadrat. Yon sirtining yuzini toping.",
         "ru": "Осевое сечение цилиндра — квадрат площадью 36 см². Найдите площадь боковой поверхности."
       },
       "correct": {
-        "kaa": "36π sm²",
+        "kaa": "36π cm²",
         "uz": "36π sm²",
         "ru": "36π см²"
       },
       "wrong": [
         {
-          "kaa": "18π sm²",
+          "kaa": "18π cm²",
           "uz": "18π sm²",
           "ru": "18π см²"
         },
         {
-          "kaa": "54π sm²",
+          "kaa": "54π cm²",
           "uz": "54π sm²",
           "ru": "54π см²"
         },
         {
-          "kaa": "72π sm²",
+          "kaa": "72π cm²",
           "uz": "72π sm²",
           "ru": "72π см²"
         }
@@ -3402,28 +3402,28 @@
       "level": "apply",
       "difficulty": "hard",
       "prompt": {
-        "kaa": "Konustıń jasawshısı 10 sm, ol tiykar tegisligi menen 60° múyesh jasaydı. Konustıń kólemin tabıń.",
+        "kaa": "Konustıń jasawshısı 10 cm, ol tiykar tegisligi menen 60° múyesh jasaydı. Konustıń kólemin tabıń.",
         "uz": "Konusning yasovchisi 10 sm, u asos tekisligi bilan 60° burchak hosil qiladi. Konusning hajmini toping.",
         "ru": "Образующая конуса 10 см наклонена к плоскости основания под углом 60°. Найдите объём конуса."
       },
       "correct": {
-        "kaa": "125√3π/3 sm³",
+        "kaa": "125√3π/3 cm³",
         "uz": "125√3π/3 sm³",
         "ru": "125√3π/3 см³"
       },
       "wrong": [
         {
-          "kaa": "125π/3 sm³",
+          "kaa": "125π/3 cm³",
           "uz": "125π/3 sm³",
           "ru": "125π/3 см³"
         },
         {
-          "kaa": "125√3π sm³",
+          "kaa": "125√3π cm³",
           "uz": "125√3π sm³",
           "ru": "125√3π см³"
         },
         {
-          "kaa": "250π/3 sm³",
+          "kaa": "250π/3 cm³",
           "uz": "250π/3 sm³",
           "ru": "250π/3 см³"
         }
@@ -3432,7 +3432,7 @@
       "figures": {
         "g": {
           "alt": {
-            "kaa": "Konus: jasawshısı 10 sm, tiykar menen 60° múyesh jasaydı.",
+            "kaa": "Konus: jasawshısı 10 cm, tiykar menen 60° múyesh jasaydı.",
             "uz": "Konus: yasovchisi 10 sm, asos bilan 60° burchak hosil qiladi.",
             "ru": "Конус: образующая 10 см, угол с основанием 60°."
           },
@@ -3495,7 +3495,7 @@
                 "B"
               ],
               "label": {
-                "kaa": "10 sm",
+                "kaa": "10 cm",
                 "uz": "10 sm",
                 "ru": "10 см"
               }
@@ -3610,28 +3610,28 @@
       "level": "apply",
       "difficulty": "medium",
       "prompt": {
-        "kaa": "Durıs tórtmúyeshli piramidanıń tiykar tárepi 6 sm, apofeması 5 sm. Tolıq betiniń maydanın tabıń.",
+        "kaa": "Durıs tórtmúyeshli piramidanıń tiykar tárepi 6 cm, apofeması 5 cm. Tolıq betiniń maydanın tabıń.",
         "uz": "Muntazam to‘rtburchakli piramida asosining tomoni 6 sm, apofemasi 5 sm. To‘la sirtining yuzini toping.",
         "ru": "Сторона основания правильной четырёхугольной пирамиды 6 см, апофема 5 см. Найдите площадь полной поверхности."
       },
       "correct": {
-        "kaa": "96 sm²",
+        "kaa": "96 cm²",
         "uz": "96 sm²",
         "ru": "96 см²"
       },
       "wrong": [
         {
-          "kaa": "60 sm²",
+          "kaa": "60 cm²",
           "uz": "60 sm²",
           "ru": "60 см²"
         },
         {
-          "kaa": "84 sm²",
+          "kaa": "84 cm²",
           "uz": "84 sm²",
           "ru": "84 см²"
         },
         {
-          "kaa": "156 sm²",
+          "kaa": "156 cm²",
           "uz": "156 sm²",
           "ru": "156 см²"
         }
@@ -3640,7 +3640,7 @@
       "figures": {
         "g": {
           "alt": {
-            "kaa": "Durıs tórtmúyeshli piramida SABCD: tiykar tárepi 6 sm, SK apofeması 5 sm.",
+            "kaa": "Durıs tórtmúyeshli piramida SABCD: tiykar tárepi 6 cm, SK apofeması 5 cm.",
             "uz": "Muntazam to‘rtburchakli piramida SABCD: asos tomoni 6 sm, SK apofema 5 sm.",
             "ru": "Правильная четырёхугольная пирамида SABCD: сторона основания 6 см, апофема SK 5 см."
           },
@@ -3735,7 +3735,7 @@
                 "C"
               ],
               "label": {
-                "kaa": "6 sm",
+                "kaa": "6 cm",
                 "uz": "6 sm",
                 "ru": "6 см"
               }
@@ -3802,7 +3802,7 @@
             "ru": "Находим площадь основания."
           },
           "reason": {
-            "kaa": "Tiykarı — tárepi 6 sm bolǵan kvadrat.",
+            "kaa": "Tiykarı — tárepi 6 cm bolǵan kvadrat.",
             "uz": "Asosi — tomoni 6 sm bo‘lgan kvadrat.",
             "ru": "Основание — квадрат со стороной 6 см."
           },

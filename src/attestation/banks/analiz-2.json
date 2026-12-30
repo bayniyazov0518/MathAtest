@@ -448,28 +448,28 @@
       "level": "reason",
       "difficulty": "hard",
       "prompt": {
-        "kaa": "Tárepi 12 sm bolǵan kvadrat qańıltırdıń múyeshlerinen birdey kvadratlar kesip alınıp, shetleri búklenip, ústi ashıq qutı islendi. Qutınıń eń úlken kólemin tabıń.",
+        "kaa": "Tárepi 12 cm bolǵan kvadrat qańıltırdıń múyeshlerinen birdey kvadratlar kesip alınıp, shetleri búklenip, ústi ashıq qutı islendi. Qutınıń eń úlken kólemin tabıń.",
         "uz": "Tomoni 12 sm bo‘lgan kvadrat tunukaning burchaklaridan bir xil kvadratlar kesib olinib, chetlari bukilib, usti ochiq quti yasaldi. Qutining eng katta hajmini toping.",
         "ru": "Из углов квадратного листа жести со стороной 12 см вырезали одинаковые квадраты, загнули края и получили открытую сверху коробку. Найдите наибольший объём коробки."
       },
       "correct": {
-        "kaa": "128 sm³",
+        "kaa": "128 cm³",
         "uz": "128 sm³",
         "ru": "128 см³"
       },
       "wrong": [
         {
-          "kaa": "100 sm³",
+          "kaa": "100 cm³",
           "uz": "100 sm³",
           "ru": "100 см³"
         },
         {
-          "kaa": "108 sm³",
+          "kaa": "108 cm³",
           "uz": "108 sm³",
           "ru": "108 см³"
         },
         {
-          "kaa": "144 sm³",
+          "kaa": "144 cm³",
           "uz": "144 sm³",
           "ru": "144 см³"
         }
@@ -478,7 +478,7 @@
       "figures": {
         "main": {
           "alt": {
-            "kaa": "Tárepi 12 sm bolǵan kvadrat, múyeshlerinde birdey kishi kvadratlar.",
+            "kaa": "Tárepi 12 cm bolǵan kvadrat, múyeshlerinde birdey kishi kvadratlar.",
             "uz": "Tomoni 12 sm bo‘lgan kvadrat, burchaklarida bir xil kichik kvadratlar.",
             "ru": "Квадрат со стороной 12 см, в углах — одинаковые маленькие квадраты."
           },
@@ -575,7 +575,7 @@
                 "B"
               ],
               "label": {
-                "kaa": "12 sm",
+                "kaa": "12 cm",
                 "uz": "12 sm",
                 "ru": "12 см"
               }

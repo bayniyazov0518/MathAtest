@@ -399,28 +399,28 @@
       "level": "apply",
       "difficulty": "hard",
       "prompt": {
-        "kaa": "Tárepi 8 sm bolǵan kvadrat tárepleriniń ortaları tutastırılıp, ekinshi kvadrat, onıń tárepleriniń ortalarınan úshinshi kvadrat sızıldı, usılay sheksiz dawam etedi. Barlıq kvadratlar maydanlarınıń qosındısın tabıń.",
+        "kaa": "Tárepi 8 cm bolǵan kvadrat tárepleriniń ortaları tutastırılıp, ekinshi kvadrat, onıń tárepleriniń ortalarınan úshinshi kvadrat sızıldı, usılay sheksiz dawam etedi. Barlıq kvadratlar maydanlarınıń qosındısın tabıń.",
         "uz": "Tomoni 8 sm bo‘lgan kvadrat tomonlarining o‘rtalari tutashtirilib, ikkinchi kvadrat, uning tomonlari o‘rtalaridan uchinchi kvadrat chizildi, shu tarzda cheksiz davom etadi. Barcha kvadratlar yuzlarining yig‘indisini toping.",
         "ru": "Середины сторон квадрата со стороной 8 см соединили и получили второй квадрат, из середин его сторон — третий и так далее до бесконечности. Найдите сумму площадей всех квадратов."
       },
       "correct": {
-        "kaa": "128 sm²",
+        "kaa": "128 cm²",
         "uz": "128 sm²",
         "ru": "128 см²"
       },
       "wrong": [
         {
-          "kaa": "96 sm²",
+          "kaa": "96 cm²",
           "uz": "96 sm²",
           "ru": "96 см²"
         },
         {
-          "kaa": "112 sm²",
+          "kaa": "112 cm²",
           "uz": "112 sm²",
           "ru": "112 см²"
         },
         {
-          "kaa": "256 sm²",
+          "kaa": "256 cm²",
           "uz": "256 sm²",
           "ru": "256 см²"
         }
@@ -429,7 +429,7 @@
       "figures": {
         "main": {
           "alt": {
-            "kaa": "Tárepi 8 sm bolǵan kvadrat. Onıń tárepleriniń ortaları tutastırılıp, ishine jáne kvadratlar sızılǵan.",
+            "kaa": "Tárepi 8 cm bolǵan kvadrat. Onıń tárepleriniń ortaları tutastırılıp, ishine jáne kvadratlar sızılǵan.",
             "uz": "Tomoni 8 sm bo‘lgan kvadrat. Uning tomonlarining o‘rtalari tutashtirilib, ichiga yana kvadratlar chizilgan.",
             "ru": "Квадрат со стороной 8 см. Середины его сторон соединены, внутри построены следующие квадраты."
           },
@@ -541,7 +541,7 @@
                 "B"
               ],
               "label": {
-                "kaa": "8 sm",
+                "kaa": "8 cm",
                 "uz": "8 sm",
                 "ru": "8 см"
               }
@@ -607,7 +607,7 @@
             "ru": "Находим площадь второго квадрата."
           },
           "reason": {
-            "kaa": "Onıń tárepi — katetleri 4 sm bolǵan tuwrı múyeshli úshmúyeshliktiń gipotenuzası.",
+            "kaa": "Onıń tárepi — katetleri 4 cm bolǵan tuwrı múyeshli úshmúyeshliktiń gipotenuzası.",
             "uz": "Uning tomoni — katetlari 4 sm bo‘lgan to‘g‘ri burchakli uchburchakning gipotenuzasi.",
             "ru": "Его сторона — гипотенуза прямоугольного треугольника с катетами 4 см."
           },
@@ -737,28 +737,28 @@
       "level": "apply",
       "difficulty": "hard",
       "prompt": {
-        "kaa": "Tuwrı múyeshli úshmúyeshliktiń tárepleri arifmetikalıq progressiya dúzedi, maydanı 54 sm². Gipotenuzasın tabıń.",
+        "kaa": "Tuwrı múyeshli úshmúyeshliktiń tárepleri arifmetikalıq progressiya dúzedi, maydanı 54 cm². Gipotenuzasın tabıń.",
         "uz": "To‘g‘ri burchakli uchburchakning tomonlari arifmetik progressiya tashkil qiladi, yuzi 54 sm². Gipotenuzasini toping.",
         "ru": "Стороны прямоугольного треугольника образуют арифметическую прогрессию, его площадь равна 54 см². Найдите гипотенузу."
       },
       "correct": {
-        "kaa": "15 sm",
+        "kaa": "15 cm",
         "uz": "15 sm",
         "ru": "15 см"
       },
       "wrong": [
         {
-          "kaa": "12 sm",
+          "kaa": "12 cm",
           "uz": "12 sm",
           "ru": "12 см"
         },
         {
-          "kaa": "18 sm",
+          "kaa": "18 cm",
           "uz": "18 sm",
           "ru": "18 см"
         },
         {
-          "kaa": "20 sm",
+          "kaa": "20 cm",
           "uz": "20 sm",
           "ru": "20 см"
         }

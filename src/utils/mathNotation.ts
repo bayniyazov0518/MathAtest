@@ -13,7 +13,7 @@ const FUNCTIONS = [
   'arcsin', 'arccos', 'arcctg', 'arctg', 'sin', 'cos', 'ctg', 'cot', 'tan', 'tg', 'log', 'ln', 'lg',
 ];
 const FUNCTION_START = new RegExp(`^(${FUNCTIONS.join('|')})(?=$|[xytα-ω]$)`);
-const UNIT = /^( ?)(sm|mm|km|kg|m|см|мм|км|кг|м)((?:\/(?:s|h|saat|soat|с|ч))?)([²³]?)(?![\p{Lu}\p{Ll}\p{Lo}\p{M}\d'’‘ʻʼ/^=])/u;
+const UNIT = /^( ?)(cm|sm|mm|km|kg|m|см|мм|км|кг|м)((?:\/(?:s|h|saat|soat|с|ч))?)([²³]?)(?![\p{Lu}\p{Ll}\p{Lo}\p{M}\d'’‘ʻʼ/^=])/u;
 
 const GREEK: Record<string, string> = {
   α: '\\alpha', β: '\\beta', γ: '\\gamma', δ: '\\delta', ε: '\\varepsilon', θ: '\\theta',
@@ -534,7 +534,7 @@ class Parser {
       return { tex: `\\vec{${vector[1]}}`, kind: 'letters' };
     }
     if (!/^[a-zA-Zα-ωΔΣΩ]+$/.test(run)) return null;
-    if (/^(sm|mm|km|kg)$/.test(run)) return null;
+    if (/^(cm|sm|mm|km|kg)$/.test(run)) return null;
 
     const greek = /[α-ωΔΣΩ]/.test(run);
     if (run.length > 1 && !greek) {

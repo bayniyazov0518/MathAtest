@@ -155,28 +155,28 @@
       "level": "apply",
       "difficulty": "easy",
       "prompt": {
-        "kaa": "Trapeciyanıń orta sızıǵı 11 sm, kishi tiykarı 7 sm. Úlken tiykarın tabıń.",
+        "kaa": "Trapeciyanıń orta sızıǵı 11 cm, kishi tiykarı 7 cm. Úlken tiykarın tabıń.",
         "uz": "Trapetsiyaning o‘rta chizig‘i 11 sm, kichik asosi 7 sm. Katta asosini toping.",
         "ru": "Средняя линия трапеции равна 11 см, меньшее основание — 7 см. Найдите большее основание."
       },
       "correct": {
-        "kaa": "15 sm",
+        "kaa": "15 cm",
         "uz": "15 sm",
         "ru": "15 см"
       },
       "wrong": [
         {
-          "kaa": "9 sm",
+          "kaa": "9 cm",
           "uz": "9 sm",
           "ru": "9 см"
         },
         {
-          "kaa": "18 sm",
+          "kaa": "18 cm",
           "uz": "18 sm",
           "ru": "18 см"
         },
         {
-          "kaa": "22 sm",
+          "kaa": "22 cm",
           "uz": "22 sm",
           "ru": "22 см"
         }
@@ -213,28 +213,28 @@
       "level": "apply",
       "difficulty": "easy",
       "prompt": {
-        "kaa": "Sızılmada C múyeshi tuwrı, ∠A = 30°, AB = 14 sm. BC katetin tabıń.",
+        "kaa": "Sızılmada C múyeshi tuwrı, ∠A = 30°, AB = 14 cm. BC katetin tabıń.",
         "uz": "Chizmada C burchak to‘g‘ri, ∠A = 30°, AB = 14 sm. BC katetni toping.",
         "ru": "На чертеже угол C прямой, ∠A = 30°, AB = 14 см. Найдите катет BC."
       },
       "correct": {
-        "kaa": "7 sm",
+        "kaa": "7 cm",
         "uz": "7 sm",
         "ru": "7 см"
       },
       "wrong": [
         {
-          "kaa": "7√3 sm",
+          "kaa": "7√3 cm",
           "uz": "7√3 sm",
           "ru": "7√3 см"
         },
         {
-          "kaa": "7√2 sm",
+          "kaa": "7√2 cm",
           "uz": "7√2 sm",
           "ru": "7√2 см"
         },
         {
-          "kaa": "28 sm",
+          "kaa": "28 cm",
           "uz": "28 sm",
           "ru": "28 см"
         }
@@ -243,7 +243,7 @@
       "figures": {
         "main": {
           "alt": {
-            "kaa": "ABC tuwrı múyeshli úshmúyeshligi: ∠C = 90°, ∠A = 30°, AB = 14 sm.",
+            "kaa": "ABC tuwrı múyeshli úshmúyeshligi: ∠C = 90°, ∠A = 30°, AB = 14 cm.",
             "uz": "ABC to‘g‘ri burchakli uchburchak: ∠C = 90°, ∠A = 30°, AB = 14 sm.",
             "ru": "Прямоугольный треугольник ABC: ∠C = 90°, ∠A = 30°, AB = 14 см."
           },
@@ -283,7 +283,7 @@
                 "B"
               ],
               "label": {
-                "kaa": "14 sm",
+                "kaa": "14 cm",
                 "uz": "14 sm",
                 "ru": "14 см"
               }
@@ -354,28 +354,28 @@
       "level": "apply",
       "difficulty": "easy",
       "prompt": {
-        "kaa": "Sheńberdiń uzınlıǵı 10π sm. Usı sheńber menen shegaralanǵan dóńgelektiń maydanın tabıń.",
+        "kaa": "Sheńberdiń uzınlıǵı 10π cm. Usı sheńber menen shegaralanǵan dóńgelektiń maydanın tabıń.",
         "uz": "Aylananing uzunligi 10π sm. Shu aylana bilan chegaralangan doiraning yuzini toping.",
         "ru": "Длина окружности равна 10π см. Найдите площадь круга, ограниченного этой окружностью."
       },
       "correct": {
-        "kaa": "25π sm²",
+        "kaa": "25π cm²",
         "uz": "25π sm²",
         "ru": "25π см²"
       },
       "wrong": [
         {
-          "kaa": "10π sm²",
+          "kaa": "10π cm²",
           "uz": "10π sm²",
           "ru": "10π см²"
         },
         {
-          "kaa": "50π sm²",
+          "kaa": "50π cm²",
           "uz": "50π sm²",
           "ru": "50π см²"
         },
         {
-          "kaa": "100π sm²",
+          "kaa": "100π cm²",
           "uz": "100π sm²",
           "ru": "100π см²"
         }
@@ -417,28 +417,28 @@
       "level": "apply",
       "difficulty": "hard",
       "prompt": {
-        "kaa": "Tuwrı múyeshli ABC úshmúyeshligine ishley sızılǵan sheńber AB gipotenuzasına K noqatında tiyedi. AK = 5 sm, KB = 12 sm. Úshmúyeshliktiń maydanın tabıń.",
+        "kaa": "Tuwrı múyeshli ABC úshmúyeshligine ishley sızılǵan sheńber AB gipotenuzasına K noqatında tiyedi. AK = 5 cm, KB = 12 cm. Úshmúyeshliktiń maydanın tabıń.",
         "uz": "To‘g‘ri burchakli ABC uchburchakka ichki chizilgan aylana AB gipotenuzaga K nuqtada urinadi. AK = 5 sm, KB = 12 sm. Uchburchakning yuzini toping.",
         "ru": "Окружность, вписанная в прямоугольный треугольник ABC, касается гипотенузы AB в точке K. AK = 5 см, KB = 12 см. Найдите площадь треугольника."
       },
       "correct": {
-        "kaa": "60 sm²",
+        "kaa": "60 cm²",
         "uz": "60 sm²",
         "ru": "60 см²"
       },
       "wrong": [
         {
-          "kaa": "30 sm²",
+          "kaa": "30 cm²",
           "uz": "30 sm²",
           "ru": "30 см²"
         },
         {
-          "kaa": "68 sm²",
+          "kaa": "68 cm²",
           "uz": "68 sm²",
           "ru": "68 см²"
         },
         {
-          "kaa": "120 sm²",
+          "kaa": "120 cm²",
           "uz": "120 sm²",
           "ru": "120 см²"
         }
@@ -447,7 +447,7 @@
       "figures": {
         "main": {
           "alt": {
-            "kaa": "ABC tuwrı múyeshli úshmúyeshligi, C — tuwrı múyesh. Ishley sızılǵan sheńber AB ǵa K noqatında tiyedi, AK = 5 sm, KB = 12 sm.",
+            "kaa": "ABC tuwrı múyeshli úshmúyeshligi, C — tuwrı múyesh. Ishley sızılǵan sheńber AB ǵa K noqatında tiyedi, AK = 5 cm, KB = 12 cm.",
             "uz": "ABC to‘g‘ri burchakli uchburchak, C — to‘g‘ri burchak. Ichki chizilgan aylana AB ga K nuqtada urinadi, AK = 5 sm, KB = 12 sm.",
             "ru": "Прямоугольный треугольник ABC с прямым углом C. Вписанная окружность касается AB в точке K, AK = 5 см, KB = 12 см."
           },
@@ -518,7 +518,7 @@
                 "K"
               ],
               "label": {
-                "kaa": "5 sm",
+                "kaa": "5 cm",
                 "uz": "5 sm",
                 "ru": "5 см"
               },
@@ -531,7 +531,7 @@
                 "B"
               ],
               "label": {
-                "kaa": "12 sm",
+                "kaa": "12 cm",
                 "uz": "12 sm",
                 "ru": "12 см"
               },
@@ -618,7 +618,7 @@
             "ru": "Записываем теорему Пифагора."
           },
           "reason": {
-            "kaa": "Gipotenuza AB = 5 + 12 = 17 sm.",
+            "kaa": "Gipotenuza AB = 5 + 12 = 17 cm.",
             "uz": "Gipotenuza AB = 5 + 12 = 17 sm.",
             "ru": "Гипотенуза AB = 5 + 12 = 17 см."
           },
@@ -673,28 +673,28 @@
       "level": "apply",
       "difficulty": "hard",
       "prompt": {
-        "kaa": "Orayları O₁ hám O₂, radiusları 4 sm hám 9 sm bolǵan sheńberler bir-birine sırttan tiyedi. AB — olardıń ulıwma sırtqı urınbası, A hám B — urınıw noqatları. O₁ABO₂ tórtmúyeshliginiń maydanın tabıń.",
+        "kaa": "Orayları O₁ hám O₂, radiusları 4 cm hám 9 cm bolǵan sheńberler bir-birine sırttan tiyedi. AB — olardıń ulıwma sırtqı urınbası, A hám B — urınıw noqatları. O₁ABO₂ tórtmúyeshliginiń maydanın tabıń.",
         "uz": "Markazlari O₁ va O₂, radiuslari 4 sm va 9 sm bo‘lgan aylanalar bir-biriga tashqi urinadi. AB — ularning umumiy tashqi urinmasi, A va B — urinish nuqtalari. O₁ABO₂ to‘rtburchakning yuzini toping.",
         "ru": "Окружности с центрами O₁ и O₂ и радиусами 4 см и 9 см касаются внешним образом. AB — их общая внешняя касательная, A и B — точки касания. Найдите площадь четырёхугольника O₁ABO₂."
       },
       "correct": {
-        "kaa": "78 sm²",
+        "kaa": "78 cm²",
         "uz": "78 sm²",
         "ru": "78 см²"
       },
       "wrong": [
         {
-          "kaa": "84,5 sm²",
+          "kaa": "84,5 cm²",
           "uz": "84,5 sm²",
           "ru": "84,5 см²"
         },
         {
-          "kaa": "72 sm²",
+          "kaa": "72 cm²",
           "uz": "72 sm²",
           "ru": "72 см²"
         },
         {
-          "kaa": "156 sm²",
+          "kaa": "156 cm²",
           "uz": "156 sm²",
           "ru": "156 см²"
         }
@@ -703,7 +703,7 @@
       "figures": {
         "main": {
           "alt": {
-            "kaa": "Bir-birine sırttan tiygen eki sheńber hám olardıń ulıwma sırtqı urınbası AB. O₁ hám O₂ — oraylar, radiuslar 4 sm hám 9 sm.",
+            "kaa": "Bir-birine sırttan tiygen eki sheńber hám olardıń ulıwma sırtqı urınbası AB. O₁ hám O₂ — oraylar, radiuslar 4 cm hám 9 cm.",
             "uz": "Bir-biriga tashqi uringan ikki aylana va ularning umumiy tashqi urinmasi AB. O₁ va O₂ — markazlar, radiuslar 4 sm va 9 sm.",
             "ru": "Две окружности, касающиеся внешним образом, и их общая внешняя касательная AB. O₁ и O₂ — центры, радиусы 4 см и 9 см."
           },
@@ -773,7 +773,7 @@
                 "A"
               ],
               "label": {
-                "kaa": "4 sm",
+                "kaa": "4 cm",
                 "uz": "4 sm",
                 "ru": "4 см"
               },
@@ -786,7 +786,7 @@
                 "B"
               ],
               "label": {
-                "kaa": "9 sm",
+                "kaa": "9 cm",
                 "uz": "9 sm",
                 "ru": "9 см"
               }
@@ -1009,28 +1009,28 @@
       "level": "reason",
       "difficulty": "hard",
       "prompt": {
-        "kaa": "ABC úshmúyeshliginde AB = 12 sm, C tóbesinen túsirilgen biyiklik 8 sm. KLMN tuwrı tórtmúyeshliginiń KL tárepi AB da, M hám N tóbeleri BC hám AC táreplerinde jatadı. Tuwrı tórtmúyeshliktiń eń úlken maydanın tabıń.",
+        "kaa": "ABC úshmúyeshliginde AB = 12 cm, C tóbesinen túsirilgen biyiklik 8 cm. KLMN tuwrı tórtmúyeshliginiń KL tárepi AB da, M hám N tóbeleri BC hám AC táreplerinde jatadı. Tuwrı tórtmúyeshliktiń eń úlken maydanın tabıń.",
         "uz": "ABC uchburchakda AB = 12 sm, C uchidan tushirilgan balandlik 8 sm. KLMN to‘g‘ri to‘rtburchakning KL tomoni AB da, M va N uchlari BC va AC tomonlarda yotadi. To‘g‘ri to‘rtburchakning eng katta yuzini toping.",
         "ru": "В треугольнике ABC AB = 12 см, высота из вершины C равна 8 см. Сторона KL прямоугольника KLMN лежит на AB, вершины M и N — на сторонах BC и AC. Найдите наибольшую площадь прямоугольника."
       },
       "correct": {
-        "kaa": "24 sm²",
+        "kaa": "24 cm²",
         "uz": "24 sm²",
         "ru": "24 см²"
       },
       "wrong": [
         {
-          "kaa": "18 sm²",
+          "kaa": "18 cm²",
           "uz": "18 sm²",
           "ru": "18 см²"
         },
         {
-          "kaa": "32 sm²",
+          "kaa": "32 cm²",
           "uz": "32 sm²",
           "ru": "32 см²"
         },
         {
-          "kaa": "48 sm²",
+          "kaa": "48 cm²",
           "uz": "48 sm²",
           "ru": "48 см²"
         }
@@ -1039,7 +1039,7 @@
       "figures": {
         "main": {
           "alt": {
-            "kaa": "ABC úshmúyeshligi, AB = 12 sm, CH biyikligi 8 sm. KLMN tuwrı tórtmúyeshligi úshmúyeshliktiń ishinde, KL tárepi AB da.",
+            "kaa": "ABC úshmúyeshligi, AB = 12 cm, CH biyikligi 8 cm. KLMN tuwrı tórtmúyeshligi úshmúyeshliktiń ishinde, KL tárepi AB da.",
             "uz": "ABC uchburchak, AB = 12 sm, CH balandlik 8 sm. KLMN to‘g‘ri to‘rtburchak uchburchakning ichida, KL tomoni AB da.",
             "ru": "Треугольник ABC, AB = 12 см, высота CH = 8 см. Прямоугольник KLMN лежит внутри треугольника, сторона KL — на AB."
           },
@@ -1128,7 +1128,7 @@
                 "H"
               ],
               "label": {
-                "kaa": "8 sm",
+                "kaa": "8 cm",
                 "uz": "8 sm",
                 "ru": "8 см"
               },
@@ -1180,7 +1180,7 @@
         },
         "best": {
           "alt": {
-            "kaa": "Eń úlken maydanlı tuwrı tórtmúyeshlik: M hám N — BC hám AC táreplerdiń ortaları, NM = 6 sm, NK = 4 sm.",
+            "kaa": "Eń úlken maydanlı tuwrı tórtmúyeshlik: M hám N — BC hám AC táreplerdiń ortaları, NM = 6 cm, NK = 4 cm.",
             "uz": "Eng katta yuzli to‘g‘ri to‘rtburchak: M va N — BC va AC tomonlarning o‘rtalari, NM = 6 sm, NK = 4 sm.",
             "ru": "Прямоугольник наибольшей площади: M и N — середины сторон BC и AC, NM = 6 см, NK = 4 см."
           },
@@ -1259,7 +1259,7 @@
                 "K"
               ],
               "label": {
-                "kaa": "4 sm",
+                "kaa": "4 cm",
                 "uz": "4 sm",
                 "ru": "4 см"
               },
@@ -1279,7 +1279,7 @@
                 "M"
               ],
               "label": {
-                "kaa": "6 sm",
+                "kaa": "6 cm",
                 "uz": "6 sm",
                 "ru": "6 см"
               }
@@ -1561,28 +1561,28 @@
       "level": "apply",
       "difficulty": "hard",
       "prompt": {
-        "kaa": "Tárepi 6 sm bolǵan teń tárepli úshmúyeshliktiń tóbelerin oray etip, radiusı 3 sm bolǵan doǵalar sızılǵan. Úshmúyeshliktiń boyalmaǵan bóliminiń maydanın tabıń.",
+        "kaa": "Tárepi 6 cm bolǵan teń tárepli úshmúyeshliktiń tóbelerin oray etip, radiusı 3 cm bolǵan doǵalar sızılǵan. Úshmúyeshliktiń boyalmaǵan bóliminiń maydanın tabıń.",
         "uz": "Tomoni 6 sm bo‘lgan teng tomonli uchburchakning uchlarini markaz qilib, radiusi 3 sm bo‘lgan yoylar chizilgan. Uchburchakning bo‘yalmagan qismining yuzini toping.",
         "ru": "С центрами в вершинах равностороннего треугольника со стороной 6 см проведены дуги радиусом 3 см. Найдите площадь незакрашенной части треугольника."
       },
       "correct": {
-        "kaa": "(9√3 − 9π/2) sm²",
+        "kaa": "(9√3 − 9π/2) cm²",
         "uz": "(9√3 − 9π/2) sm²",
         "ru": "(9√3 − 9π/2) см²"
       },
       "wrong": [
         {
-          "kaa": "(9√3 − 3π) sm²",
+          "kaa": "(9√3 − 3π) cm²",
           "uz": "(9√3 − 3π) sm²",
           "ru": "(9√3 − 3π) см²"
         },
         {
-          "kaa": "(9√3 − 9π) sm²",
+          "kaa": "(9√3 − 9π) cm²",
           "uz": "(9√3 − 9π) sm²",
           "ru": "(9√3 − 9π) см²"
         },
         {
-          "kaa": "(18√3 − 9π/2) sm²",
+          "kaa": "(18√3 − 9π/2) cm²",
           "uz": "(18√3 − 9π/2) sm²",
           "ru": "(18√3 − 9π/2) см²"
         }
@@ -1591,7 +1591,7 @@
       "figures": {
         "main": {
           "alt": {
-            "kaa": "Tárepi 6 sm bolǵan teń tárepli ABC úshmúyeshligi. Tóbelerindegi radiusı 3 sm bolǵan úsh sektor boyalǵan.",
+            "kaa": "Tárepi 6 cm bolǵan teń tárepli ABC úshmúyeshligi. Tóbelerindegi radiusı 3 cm bolǵan úsh sektor boyalǵan.",
             "uz": "Tomoni 6 sm bo‘lgan teng tomonli ABC uchburchak. Uchlaridagi radiusi 3 sm bo‘lgan uchta sektor bo‘yalgan.",
             "ru": "Равносторонний треугольник ABC со стороной 6 см. Три сектора радиусом 3 см при вершинах закрашены."
           },
@@ -1668,7 +1668,7 @@
                 "B"
               ],
               "label": {
-                "kaa": "6 sm",
+                "kaa": "6 cm",
                 "uz": "6 sm",
                 "ru": "6 см"
               }
@@ -1744,28 +1744,28 @@
       "level": "apply",
       "difficulty": "hard",
       "prompt": {
-        "kaa": "ABCD parallelogrammında ∠A = 60°. A múyeshiniń bissektrisası BC tárepin E noqatında kesedi, BE = 6 sm, EC = 4 sm. Parallelogrammnıń maydanın tabıń.",
+        "kaa": "ABCD parallelogrammında ∠A = 60°. A múyeshiniń bissektrisası BC tárepin E noqatında kesedi, BE = 6 cm, EC = 4 cm. Parallelogrammnıń maydanın tabıń.",
         "uz": "ABCD parallelogrammda ∠A = 60°. A burchakning bissektrisasi BC tomonni E nuqtada kesadi, BE = 6 sm, EC = 4 sm. Parallelogrammning yuzini toping.",
         "ru": "В параллелограмме ABCD ∠A = 60°. Биссектриса угла A пересекает сторону BC в точке E, BE = 6 см, EC = 4 см. Найдите площадь параллелограмма."
       },
       "correct": {
-        "kaa": "30√3 sm²",
+        "kaa": "30√3 cm²",
         "uz": "30√3 sm²",
         "ru": "30√3 см²"
       },
       "wrong": [
         {
-          "kaa": "20√3 sm²",
+          "kaa": "20√3 cm²",
           "uz": "20√3 sm²",
           "ru": "20√3 см²"
         },
         {
-          "kaa": "18√3 sm²",
+          "kaa": "18√3 cm²",
           "uz": "18√3 sm²",
           "ru": "18√3 см²"
         },
         {
-          "kaa": "30 sm²",
+          "kaa": "30 cm²",
           "uz": "30 sm²",
           "ru": "30 см²"
         }
@@ -1774,7 +1774,7 @@
       "figures": {
         "main": {
           "alt": {
-            "kaa": "ABCD parallelogrammı hám A múyeshiniń AE bissektrisası. E noqatı BC da, BE = 6 sm, EC = 4 sm.",
+            "kaa": "ABCD parallelogrammı hám A múyeshiniń AE bissektrisası. E noqatı BC da, BE = 6 cm, EC = 4 cm.",
             "uz": "ABCD parallelogramm va A burchakning AE bissektrisasi. E nuqta BC da, BE = 6 sm, EC = 4 sm.",
             "ru": "Параллелограмм ABCD и биссектриса AE угла A. Точка E лежит на BC, BE = 6 см, EC = 4 см."
           },
@@ -1826,7 +1826,7 @@
                 "E"
               ],
               "label": {
-                "kaa": "6 sm",
+                "kaa": "6 cm",
                 "uz": "6 sm",
                 "ru": "6 см"
               }
@@ -1838,7 +1838,7 @@
                 "C"
               ],
               "label": {
-                "kaa": "4 sm",
+                "kaa": "4 cm",
                 "uz": "4 sm",
                 "ru": "4 см"
               }
@@ -1965,28 +1965,28 @@
       "level": "apply",
       "difficulty": "hard",
       "prompt": {
-        "kaa": "M noqatınan orayı O bolǵan sheńberge MT urınbası ótkerilgen, T — urınıw noqatı. MO tuwrısı sheńberdi A hám B noqatlarında kesedi. MT = 12 sm, MA = 8 sm. MTO úshmúyeshliginiń maydanın tabıń.",
+        "kaa": "M noqatınan orayı O bolǵan sheńberge MT urınbası ótkerilgen, T — urınıw noqatı. MO tuwrısı sheńberdi A hám B noqatlarında kesedi. MT = 12 cm, MA = 8 cm. MTO úshmúyeshliginiń maydanın tabıń.",
         "uz": "M nuqtadan markazi O bo‘lgan aylanaga MT urinma o‘tkazilgan, T — urinish nuqtasi. MO to‘g‘ri chiziq aylanani A va B nuqtalarda kesadi. MT = 12 sm, MA = 8 sm. MTO uchburchakning yuzini toping.",
         "ru": "Из точки M к окружности с центром O проведена касательная MT, T — точка касания. Прямая MO пересекает окружность в точках A и B. MT = 12 см, MA = 8 см. Найдите площадь треугольника MTO."
       },
       "correct": {
-        "kaa": "30 sm²",
+        "kaa": "30 cm²",
         "uz": "30 sm²",
         "ru": "30 см²"
       },
       "wrong": [
         {
-          "kaa": "48 sm²",
+          "kaa": "48 cm²",
           "uz": "48 sm²",
           "ru": "48 см²"
         },
         {
-          "kaa": "60 sm²",
+          "kaa": "60 cm²",
           "uz": "60 sm²",
           "ru": "60 см²"
         },
         {
-          "kaa": "78 sm²",
+          "kaa": "78 cm²",
           "uz": "78 sm²",
           "ru": "78 см²"
         }
@@ -1995,7 +1995,7 @@
       "figures": {
         "main": {
           "alt": {
-            "kaa": "Orayı O bolǵan sheńber, MT urınbası hám sheńberdi A hám B noqatlarında kesetuǵın MO tuwrısı. MT = 12 sm, MA = 8 sm.",
+            "kaa": "Orayı O bolǵan sheńber, MT urınbası hám sheńberdi A hám B noqatlarında kesetuǵın MO tuwrısı. MT = 12 cm, MA = 8 cm.",
             "uz": "Markazi O bo‘lgan aylana, MT urinma va aylanani A va B nuqtalarda kesuvchi MO to‘g‘ri chiziq. MT = 12 sm, MA = 8 sm.",
             "ru": "Окружность с центром O, касательная MT и прямая MO, пересекающая окружность в точках A и B. MT = 12 см, MA = 8 см."
           },
@@ -2049,7 +2049,7 @@
                 "T"
               ],
               "label": {
-                "kaa": "12 sm",
+                "kaa": "12 cm",
                 "uz": "12 sm",
                 "ru": "12 см"
               }
@@ -2061,7 +2061,7 @@
                 "A"
               ],
               "label": {
-                "kaa": "8 sm",
+                "kaa": "8 cm",
                 "uz": "8 sm",
                 "ru": "8 см"
               },
