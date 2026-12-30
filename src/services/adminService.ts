@@ -101,6 +101,25 @@ export async function resetResults(person: TeacherProfile): Promise<void> {
   }
 }
 
+/**
+ * Deletes a person's profile, address and results. Cannot be undone. Their discussion posts stay,
+ * and signing in again starts an empty account. Admins must first be made teachers.
+ */
+export async function deletePerson(person: TeacherProfile): Promise<void> {
+  const { uid } = person;
+  // Before the profile, so after a failure half way the person is still listed to try again. It
+  // also leaves the marker that makes the person's own browser forget its copy of the results.
+  await resetResults(person);
+  const batch = writeBatch(db);
+  batch.delete(doc(db, 'profiles', uid));
+  batch.delete(doc(db, 'userPrivate', uid));
+  try {
+    await batch.commit();
+  } catch (error) {
+    handleFirestoreError(error, OperationType.DELETE, `profiles/${uid}`);
+  }
+}
+
 /** Calls back with the time of the person's last reset, now and whenever a new one happens. */
 export function watchReset(uid: string, onReset: (at: number) => void): () => void {
   return onSnapshot(

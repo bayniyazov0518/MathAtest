@@ -428,6 +428,11 @@ export interface TranslationDictionary {
     resetTitle: string;
     resetDesc: string;
     resetConfirm: string;
+    deleteBtn: string;
+    deleteTitle: string;
+    deleteDesc: string;
+    deleteConfirm: string;
+    deleteDone: (name: string) => string;
     working: string;
     failed: string;
     made: (name: string) => string;
@@ -964,7 +969,7 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationDictionary> = {
     },
     adminTools: {
       title: 'Paydalanıwshılar hám adminler',
-      desc: 'Saylanǵan adamnıń barlıq nátiyjelerin nóllew.',
+      desc: 'Saylanǵan adamnıń nátiyjelerin nóllew yamasa akkauntın óshiriw.',
       howToAdd: 'Jańa admin qosıw ushın ol adam aldın saytqa Google akkauntı menen bir ret kiriwi kerek. Sońınan onı usı dizimnen tawıp, «Admin etiw» túymesin basıń.',
       searchLabel: 'Atı yamasa mektebi boyınsha izlew',
       noneFound: 'Bunday adam tabılmadı.',
@@ -984,6 +989,11 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationDictionary> = {
       resetTitle: 'Nátiyjelerin nóllew',
       resetDesc: 'Barlıq test hám diagnostika nátiyjeleri, ótken tapsırmaları, ortasha bahası hám reyting balları óshiriledi. Tapsırmalar birinshisinen qayta baslanadı. Atı, mektebi hám pikirleri qaladı.',
       resetConfirm: 'Óshirilgen nátiyjelerdi qaytarıp bolmaytuǵının túsindim',
+      deleteBtn: 'Óshiriw',
+      deleteTitle: 'Akkauntın óshiriw',
+      deleteDesc: 'Atı, mektebi, poshtası hám barlıq nátiyjeleri bazadan óshiriledi, reytingten shıǵadı. Pikirleri qaladı. Bul adam saytqa Google arqalı qaytadan kirse, jańa bos akkaunt ashıladı.',
+      deleteConfirm: 'Óshirilgen akkaunttı qaytarıp bolmaytuǵının túsindim',
+      deleteDone: (name) => `${name}: akkauntı óshirildi.`,
       working: 'Orınlanbaqta...',
       failed: 'Orınlanbadı. Internetti tekserip, qaytadan basıp kóriń.',
       made: (name) => `${name} endi admin.`,
@@ -1519,7 +1529,7 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationDictionary> = {
     },
     adminTools: {
       title: 'Foydalanuvchilar va adminlar',
-      desc: 'Tanlangan odamning barcha natijalarini nolga tushirish.',
+      desc: 'Tanlangan odamning natijalarini nollash yoki akkauntini o‘chirish.',
       howToAdd: 'Yangi admin qo‘shish uchun u avval saytga Google akkaunti bilan bir marta kirishi kerak. Keyin uni shu ro‘yxatdan topib, «Admin qilish» tugmasini bosing.',
       searchLabel: 'Ismi yoki maktabi bo‘yicha qidirish',
       noneFound: 'Bunday odam topilmadi.',
@@ -1539,6 +1549,11 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationDictionary> = {
       resetTitle: 'Natijalarini nollash',
       resetDesc: 'Barcha test va diagnostika natijalari, o‘tgan topshiriqlari, o‘rtacha bahosi va reyting ballari o‘chiriladi. Topshiriqlar birinchisidan qayta boshlanadi. Ismi, maktabi va fikrlari qoladi.',
       resetConfirm: 'O‘chirilgan natijalarni qaytarib bo‘lmasligini tushundim',
+      deleteBtn: 'O‘chirish',
+      deleteTitle: 'Akkauntini o‘chirish',
+      deleteDesc: 'Ismi, maktabi, pochtasi va barcha natijalari bazadan o‘chiriladi, reytingdan chiqadi. Fikrlari qoladi. Bu odam saytga Google orqali qayta kirsa, yangi bo‘sh akkaunt ochiladi.',
+      deleteConfirm: 'O‘chirilgan akkauntni qaytarib bo‘lmasligini tushundim',
+      deleteDone: (name) => `${name}: akkaunti o‘chirildi.`,
       working: 'Bajarilmoqda...',
       failed: 'Bajarilmadi. Internetni tekshirib, qayta bosib ko‘ring.',
       made: (name) => `${name} endi admin.`,
@@ -2074,7 +2089,7 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationDictionary> = {
     },
     adminTools: {
       title: 'Пользователи и администраторы',
-      desc: 'Обнуление всех результатов выбранного человека.',
+      desc: 'Обнуление результатов или удаление аккаунта выбранного человека.',
       howToAdd: 'Чтобы добавить администратора, этот человек должен сначала один раз войти на сайт через Google. Затем найдите его в списке и нажмите «Сделать админом».',
       searchLabel: 'Поиск по имени или школе',
       noneFound: 'Никого не найдено.',
@@ -2094,6 +2109,11 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationDictionary> = {
       resetTitle: 'Обнулить результаты',
       resetDesc: 'Будут удалены все результаты тестов и диагностики, пройденные задания, средняя оценка и баллы рейтинга. Задания начнутся с первого. Имя, школа и сообщения останутся.',
       resetConfirm: 'Я понимаю, что удалённые результаты нельзя вернуть',
+      deleteBtn: 'Удалить',
+      deleteTitle: 'Удалить аккаунт',
+      deleteDesc: 'Имя, школа, почта и все результаты будут удалены из базы, человек исчезнет из рейтинга. Его сообщения останутся. Если он снова войдёт через Google, откроется новый пустой аккаунт.',
+      deleteConfirm: 'Я понимаю, что удалённый аккаунт нельзя вернуть',
+      deleteDone: (name) => `${name}: аккаунт удалён.`,
       working: 'Выполняется...',
       failed: 'Не получилось. Проверьте интернет и попробуйте ещё раз.',
       made: (name) => `${name}: теперь админ.`,
