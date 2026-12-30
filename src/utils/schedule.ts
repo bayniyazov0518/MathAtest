@@ -44,6 +44,16 @@ export function phaseOf(test: Scheduled, now = Date.now()): TestPhase {
   return test.opensAt && now < test.opensAt.toMillis() ? 'upcoming' : 'open';
 }
 
+/** Open tests first, as they were; then those to open, soonest first; closed ones last, latest first. */
+export function byOpening<T extends Scheduled>(tests: T[], now = Date.now()): T[] {
+  const inPhase = (phase: TestPhase) => tests.filter((test) => phaseOf(test, now) === phase);
+  return [
+    ...inPhase('open'),
+    ...inPhase('upcoming').sort((a, b) => a.opensAt!.toMillis() - b.opensAt!.toMillis()),
+    ...inPhase('closed').sort((a, b) => b.closesAt!.toMillis() - a.closesAt!.toMillis()),
+  ];
+}
+
 /** When a test started now ends: at its time limit, or earlier if it closes before that. */
 export function deadlineOf(test: Scheduled & Pick<CustomTest, 'durationMin'>, startedAt: number): number {
   return Math.min(startedAt + test.durationMin * 60_000, test.closesAt?.toMillis() ?? Infinity);
