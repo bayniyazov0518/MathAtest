@@ -34,7 +34,7 @@ import { Celebration } from './Stars';
 import { MathText } from './MathText';
 import { ScheduleNote } from './ScheduleNote';
 import { SolutionSteps, TestFigure } from './SolutionSteps';
-import { deadlineOf, phaseOf, POINTS_FACTOR, questionCountOf } from '../utils/schedule';
+import { byOpening, deadlineOf, phaseOf, POINTS_FACTOR, questionCountOf } from '../utils/schedule';
 import { formatDuration, getReadinessStatus } from '../utils/dateUtils';
 import { isGuest } from '../utils/guest';
 import { submitTestAttempt } from '../services/firestoreService';
@@ -632,9 +632,7 @@ export function TestsView({
 
   // --- TEST CATALOG ---
   // A contest stands above everything else until it closes, so the list need not repeat it.
-  const contests = tests
-    .filter((item) => item.cadence === 'monthly' && phaseOf(item) !== 'closed')
-    .sort((a, b) => (a.opensAt?.toMillis() ?? 0) - (b.opensAt?.toMillis() ?? 0));
+  const contests = byOpening(tests).filter((item) => item.cadence === 'monthly' && phaseOf(item) !== 'closed');
   const listedTests =
     cadenceFilter === 'monthly' ? filteredTests : filteredTests.filter((item) => !contests.includes(item));
   return (
@@ -704,7 +702,7 @@ export function TestsView({
 
       {listedTests.length > 0 ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {listedTests.map((item) => (
+          {byOpening(listedTests).map((item) => (
             <div
               key={item.id}
               className="bg-surface border border-line rounded-xl shadow-sm p-6 flex flex-col justify-between gap-5 mk-lift"

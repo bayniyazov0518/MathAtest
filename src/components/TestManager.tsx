@@ -11,7 +11,7 @@ import {
   isPermissionError,
   saveContentEdit,
 } from '../services/manageService';
-import { questionCountOf } from '../utils/schedule';
+import { byOpening, questionCountOf } from '../utils/schedule';
 import { ConfirmDelete } from './ConfirmDelete';
 import { ScheduleNote } from './ScheduleNote';
 import { TestEditor } from './TestEditor';
@@ -102,7 +102,7 @@ export function TestManager({
           </p>
         )}
         <ul className="divide-y divide-line">
-          {tests.map((test) => (
+          {byOpening(tests).map((test) => (
             <li
               key={test.id}
               className="px-6 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-x-4 gap-y-2"
