@@ -2,7 +2,9 @@ import { useMemo, useState } from 'react';
 import { AlertCircle, CheckCircle2, Clock, Search } from 'lucide-react';
 import type { MathTopic, TeacherProfile } from '../types';
 import { getReadinessStatus } from '../utils/dateUtils';
+import { topPlaces } from '../utils/ranking';
 import { useLanguage } from '../i18n/LanguageContext';
+import { CrownBadge } from './CrownBadge';
 
 interface LeaderboardViewProps {
   profiles: TeacherProfile[];
@@ -56,6 +58,15 @@ export function LeaderboardView({ profiles, currentUid }: LeaderboardViewProps) 
     return { total: teachers.length, ready, mid, low };
   }, [profiles]);
 
+  /** Crowns are for places among everybody, so a filtered list has none. */
+  const everybodyShown = schoolFilter === 'all' && !search.trim();
+  const places = useMemo(
+    () =>
+      everybodyShown
+        ? topPlaces(ranked, (p) => [p[sortBy], sortBy === 'avgScore' ? p.testsCompleted : p.avgScore])
+        : [],
+    [ranked, everybodyShown, sortBy]
+  );
   const visibleRows = ranked.slice(0, visibleCount);
 
   return (
@@ -166,6 +177,29 @@ export function LeaderboardView({ profiles, currentUid }: LeaderboardViewProps) 
         </div>
       </div>
 
+      {places.length > 0 && (
+        <section className="mk-podium" aria-labelledby="podium-title">
+          <h2 id="podium-title" className="text-base font-extrabold text-heading text-center">
+            {t.leaderboard.podiumTitle}
+          </h2>
+          <ol key={sortBy} className="mk-podium-places">
+            {places.slice(0, 3).map((place, i) => (
+              <li key={ranked[i].uid} className="mk-podium-place">
+                <CrownBadge place={place} size={i === 0 ? 104 : 78} label={t.leaderboard.place(place)} />
+                <p className="mt-2 text-sm font-bold text-heading line-clamp-2 break-words">
+                  {ranked[i].displayName}
+                </p>
+                <p className="text-xs text-muted line-clamp-1">{ranked[i].school || t.dashboard.noSchool}</p>
+                <p className="mk-podium-step tabular-nums">
+                  {ranked[i][sortBy]}
+                  {sortBy === 'avgScore' && '%'}
+                </p>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
+
       {/* Leaderboard Table */}
       <div className="bg-surface border border-line rounded-xl shadow-sm overflow-hidden">
         <div className="overflow-x-auto">
@@ -193,7 +227,11 @@ export function LeaderboardView({ profiles, currentUid }: LeaderboardViewProps) 
                     }`}
                   >
                     <td className="py-3 px-5 tabular-nums font-semibold text-secondary">
-                      #{idx + 1}
+                      {places[idx] ? (
+                        <CrownBadge place={places[idx]} size={36} label={t.leaderboard.place(places[idx])} />
+                      ) : (
+                        `#${idx + 1}`
+                      )}
                     </td>
                     <td className="py-3 px-4">
                       <div className="font-medium text-heading">

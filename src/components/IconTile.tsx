@@ -1,8 +1,8 @@
 import type { CSSProperties } from 'react';
-import type { LucideIcon } from 'lucide-react';
+import type { IconType } from './ArtIcons';
 
 interface IconTileProps {
-  icon: LucideIcon;
+  icon: IconType;
   color: string;
   small?: boolean;
 }

@@ -17,6 +17,7 @@ import {
   PRACTICE_TEST_ID,
   progressOf,
   savedNumber,
+  starsOf,
   toPassBreakdown,
   type PracticePass,
   type StagePlans,
@@ -126,4 +127,10 @@ test('a passed stage survives saving and has a valid id', () => {
   assert.deepEqual(passOf(saved), { ...pass, finishedAt: 0 });
   assert.equal(passOf({ ...saved, testId: DIAGNOSTIC_TEST_ID }), null);
   assert.match(passAttemptId('Abc123XyZ', pass), /^[a-zA-Z0-9_-]{1,128}$/);
+});
+
+test('every passed task is one star, and saving it twice does not add another', () => {
+  const pass = (section: 'numbers' | 'method', stage: number) => ({ section, stage: savedNumber(stage) });
+  assert.equal(starsOf([]), 0);
+  assert.equal(starsOf([pass('numbers', 1), pass('numbers', 2), pass('numbers', 2), pass('method', 1)]), 3);
 });

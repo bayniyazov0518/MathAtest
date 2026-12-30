@@ -9,7 +9,6 @@ import {
   MessageSquarePlus,
   Play,
   RotateCcw,
-  Trophy,
   XCircle,
 } from 'lucide-react';
 import type {
@@ -29,7 +28,9 @@ import { localize, type BankQuestion } from '../attestation/bank';
 import { loadStarterBank } from '../attestation/loadBanks';
 import { DiagnosticCard, DiagnosticView } from './DiagnosticView';
 import { PracticeCard, PracticeView } from './PracticeView';
+import { TrophyArt } from './ArtIcons';
 import { IconTile } from './IconTile';
+import { Celebration } from './Stars';
 import { MathText } from './MathText';
 import { ScheduleNote } from './ScheduleNote';
 import { SolutionSteps, TestFigure } from './SolutionSteps';
@@ -236,7 +237,8 @@ export function TestsView({
         </div>
 
         <div className={`grid grid-cols-1 gap-4 ${guest ? 'sm:grid-cols-3' : 'sm:grid-cols-4'}`}>
-          <div className="bg-surface border border-line rounded-xl shadow-sm p-5">
+          <div className="relative bg-surface border border-line rounded-xl shadow-sm p-5">
+            {result.scorePercent >= 70 && <Celebration />}
             <p className="text-xs text-muted">{t.tests.totalScoreLabel}</p>
             <p className="tabular-nums text-[1.68rem] leading-tight font-extrabold text-accent-ink mt-1">
               {result.scorePercent}%
@@ -309,7 +311,7 @@ export function TestsView({
                   </div>
                   <div className="h-1.5 bg-subtle rounded-full overflow-hidden">
                     <div
-                      className={`h-full rounded-full ${
+                      className={`mk-grow h-full rounded-full ${
                         pct >= 70 ? 'bg-ok-fill' : pct >= 50 ? 'bg-warn-fill' : 'bg-bad-fill'
                       }`}
                       style={{ width: `${pct}%` }}
@@ -542,7 +544,7 @@ export function TestsView({
                     <span
                       className={`w-7 h-7 rounded-md text-xs font-semibold flex items-center justify-center shrink-0 border ${
                         selected
-                          ? 'bg-accent text-white border-accent'
+                          ? 'mk-pick bg-accent text-white border-accent'
                           : 'bg-page text-secondary border-line'
                       }`}
                     >
@@ -705,7 +707,7 @@ export function TestsView({
           {listedTests.map((item) => (
             <div
               key={item.id}
-              className="bg-surface border border-line rounded-xl shadow-sm p-6 flex flex-col justify-between gap-5"
+              className="bg-surface border border-line rounded-xl shadow-sm p-6 flex flex-col justify-between gap-5 mk-lift"
             >
               <div>
                 <div className="flex items-center justify-between gap-2 text-xs text-muted">
@@ -778,7 +780,7 @@ function ContestCard({ test, onStart }: { test: CustomTest; onStart: () => void 
   const { t } = useLanguage();
   return (
     <section className="bg-surface border border-warn-line rounded-xl shadow-sm p-6 flex flex-col md:flex-row md:items-center gap-5">
-      <IconTile icon={Trophy} color="#F59E0B" />
+      <IconTile icon={TrophyArt} color="#F59E0B" />
       <div className="flex-1 min-w-0">
         <p className="text-xs font-semibold text-warn">{t.cadence.monthlyLong}</p>
         <h2 className="text-base font-extrabold text-heading mt-0.5">{test.title}</h2>

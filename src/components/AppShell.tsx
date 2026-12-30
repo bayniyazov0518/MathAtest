@@ -1,6 +1,7 @@
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
-import { Menu, X, type LucideIcon } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
+import type { IconType } from './ArtIcons';
 import { BrandMark, KaaWord } from './BrandMark';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { ThemeToggle } from './ThemeToggle';
@@ -9,7 +10,7 @@ export interface ShellNavItem {
   id: string;
   label: string;
   sub?: string;
-  icon: LucideIcon;
+  icon: IconType;
   color: string;
   active?: boolean;
   onSelect: () => void;

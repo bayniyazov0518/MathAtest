@@ -259,6 +259,9 @@ export interface TranslationDictionary {
     done: string;
     locked: (previous: number) => string;
     sectionProgress: (done: number, total: number) => string;
+    starsCount: (stars: number) => string;
+    starsHint: string;
+    firstStar: string;
     notReady: string;
     loadProgressError: string;
     needed: (needed: number, total: number) => string;
@@ -317,6 +320,8 @@ export interface TranslationDictionary {
     allSchools: (count: number) => string;
     searchPlaceholder: string;
     colRank: string;
+    podiumTitle: string;
+    place: (place: number) => string;
     colTeacher: string;
     colWeakest: string;
     colTests: string;
@@ -820,6 +825,9 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationDictionary> = {
       done: 'Orınlandı',
       locked: (n) => `${n}-tapsırmadan keyin ashıladı`,
       sectionProgress: (done, total) => `${done}/${total} orınlandı`,
+      starsCount: (n) => `${n} juldızsha jıynadıńız`,
+      starsHint: 'Hár orınlanǵan tapsırma ushın bir juldızsha beriledi',
+      firstStar: 'Birinshi juldızshańızdı alıń',
       notReady: 'Bul bólimlerge tapsırmalar ele qosılmaǵan:',
       loadProgressError: 'Saqlanǵan nátiyjelerdi júklew múmkin bolmadı. Házir tek usı brauzerdegi nátiyjeler kórinip tur.',
       needed: (need, total) => `Orınlaw ushın ${total} sorawdan ${need} durıs juwap kerek`,
@@ -878,6 +886,8 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationDictionary> = {
       allSchools: (count) => `Barlıq mektepler (${count})`,
       searchPlaceholder: 'Muǵallim yamasa mektep izlew...',
       colRank: 'Orın',
+      podiumTitle: 'Eń joqarı nátiyjeler',
+      place: (n) => `${n}-orın`,
       colTeacher: 'Muǵallim',
       colWeakest: 'Bekkemlew bólimi',
       colTests: 'Testler',
@@ -1380,6 +1390,9 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationDictionary> = {
       done: 'Bajarildi',
       locked: (n) => `${n}-topshiriqdan keyin ochiladi`,
       sectionProgress: (done, total) => `${done}/${total} bajarildi`,
+      starsCount: (n) => `${n} ta yulduzcha to‘pladingiz`,
+      starsHint: 'Har bir bajarilgan topshiriq uchun bitta yulduzcha beriladi',
+      firstStar: 'Birinchi yulduzchangizni oling',
       notReady: 'Bu bo‘limlarga topshiriqlar hali qo‘shilmagan:',
       loadProgressError: 'Saqlangan natijalarni yuklab bo‘lmadi. Hozir faqat shu brauzerdagi natijalar ko‘rinib turibdi.',
       needed: (need, total) => `Bajarish uchun ${total} ta savoldan ${need} tasiga to‘g‘ri javob kerak`,
@@ -1438,6 +1451,8 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationDictionary> = {
       allSchools: (count) => `Barcha maktablar (${count})`,
       searchPlaceholder: 'O‘qituvchi yoki maktab qidirish...',
       colRank: 'O‘rin',
+      podiumTitle: 'Eng yuqori natijalar',
+      place: (n) => `${n}-o‘rin`,
       colTeacher: 'O‘qituvchi',
       colWeakest: 'Mustahkamlash bo‘limi',
       colTests: 'Testlar',
@@ -1940,6 +1955,9 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationDictionary> = {
       done: 'Выполнено',
       locked: (n) => `Откроется после задания ${n}`,
       sectionProgress: (done, total) => `Выполнено ${done}/${total}`,
+      starsCount: (n) => `Собрано звёздочек: ${n}`,
+      starsHint: 'За каждое выполненное задание даётся одна звёздочка',
+      firstStar: 'Получите первую звёздочку',
       notReady: 'В эти разделы задания ещё не добавлены:',
       loadProgressError: 'Не удалось загрузить сохранённые результаты. Сейчас видны только результаты из этого браузера.',
       needed: (need, total) => `Нужно верных ответов: ${need} из ${total}`,
@@ -1998,6 +2016,8 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationDictionary> = {
       allSchools: (count) => `Все школы (${count})`,
       searchPlaceholder: 'Поиск учителя или школы...',
       colRank: 'Место',
+      podiumTitle: 'Лучшие результаты',
+      place: (n) => `${n}-е место`,
       colTeacher: 'Учитель',
       colWeakest: 'Раздел для закрепления',
       colTests: 'Тесты',

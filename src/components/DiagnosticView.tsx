@@ -4,7 +4,6 @@ import {
   ArrowRight,
   CheckCircle2,
   Clock,
-  Compass,
   Flag,
   MessageSquarePlus,
   Play,
@@ -49,6 +48,7 @@ import { useLanguage } from '../i18n/LanguageContext';
 import { saveDiagnosticAttempt } from '../services/firestoreService';
 import { formatDuration } from '../utils/dateUtils';
 import { isGuest } from '../utils/guest';
+import { CompassArt } from './ArtIcons';
 import { IconTile } from './IconTile';
 import { MathText } from './MathText';
 import { SolutionSteps, StatementFigure } from './SolutionSteps';
@@ -99,7 +99,7 @@ export function DiagnosticCard({
 
   return (
     <div className={`${CARD} p-6 flex flex-col md:flex-row md:items-center gap-5`}>
-      <IconTile icon={Compass} color="#0D9488" />
+      <IconTile icon={CompassArt} color="#0D9488" />
       <div className="flex-1 min-w-0">
         <div className="flex flex-wrap items-center gap-2">
           <h2 className="text-base font-extrabold text-heading">{d.title}</h2>
@@ -680,7 +680,7 @@ function Result({
       </div>
 
       <div className={`${CARD} p-6 flex flex-col sm:flex-row sm:items-center gap-5`}>
-        <IconTile icon={Compass} color="#0D9488" />
+        <IconTile icon={CompassArt} color="#0D9488" />
         {start ? (
           <>
             <div className="flex-1 min-w-0">

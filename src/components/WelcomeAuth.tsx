@@ -1,17 +1,17 @@
-import {
-  ArrowRight,
-  BarChart3,
-  BookOpenCheck,
-  Boxes,
-  Infinity as InfinityIcon,
-  LayoutDashboard,
-  Library,
-  ListChecks,
-  MessageSquare,
-  Target,
-  Trophy,
-} from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { AppShell } from './AppShell';
+import {
+  BlocksArt,
+  BooksArt,
+  ChartArt,
+  ChatArt,
+  HomeArt,
+  InfinityArt,
+  StairsArt,
+  TargetArt,
+  TestsArt,
+  TrophyArt,
+} from './ArtIcons';
 import { ContestBanner } from './ContestBanner';
 import { HeroBoard } from './HeroBoard';
 import { IconTile } from './IconTile';
@@ -25,10 +25,10 @@ interface WelcomeAuthProps {
 }
 
 const FEATURE_TILES = [
-  { icon: BookOpenCheck, color: '#EA580C' },
-  { icon: BarChart3, color: '#0D9488' },
-  { icon: Trophy, color: '#F59E0B' },
-  { icon: MessageSquare, color: '#8B5CF6' },
+  { icon: TestsArt, color: '#EA580C' },
+  { icon: ChartArt, color: '#0D9488' },
+  { icon: TrophyArt, color: '#F59E0B' },
+  { icon: ChatArt, color: '#8B5CF6' },
 ];
 
 export function WelcomeAuth({ onSignIn, onLookAround, authError, signingIn }: WelcomeAuthProps) {
@@ -36,16 +36,16 @@ export function WelcomeAuth({ onSignIn, onLookAround, authError, signingIn }: We
 
   const goTo = (id: string) => () => document.getElementById(id)?.scrollIntoView();
   const navItems = [
-    { id: 'home', label: t.nav.dashboard, icon: LayoutDashboard, color: '#2563EB', active: true },
-    { id: 'modules', label: t.welcome.navFeatures, icon: Boxes, color: '#EA580C' },
-    { id: 'topics', label: t.welcome.navTopics, icon: Library, color: '#0D9488' },
-    { id: 'ecosystem', label: t.welcome.navEcosystem, icon: ListChecks, color: '#8B5CF6' },
+    { id: 'home', label: t.nav.dashboard, icon: HomeArt, color: '#2563EB', active: true },
+    { id: 'modules', label: t.welcome.navFeatures, icon: BlocksArt, color: '#EA580C' },
+    { id: 'topics', label: t.welcome.navTopics, icon: BooksArt, color: '#0D9488' },
+    { id: 'ecosystem', label: t.welcome.navEcosystem, icon: StairsArt, color: '#8B5CF6' },
   ].map((item) => ({ ...item, onSelect: goTo(item.id) }));
 
   const stats = [
-    { icon: InfinityIcon, color: '#2563EB', value: '∞', label: t.welcome.statUnlimited },
-    { icon: Library, color: '#0D9488', value: '6', label: t.welcome.statTopics },
-    { icon: Target, color: '#F59E0B', value: '70%', label: t.welcome.statThreshold },
+    { icon: InfinityArt, color: '#2563EB', value: '∞', label: t.welcome.statUnlimited },
+    { icon: BooksArt, color: '#0D9488', value: '6', label: t.welcome.statTopics },
+    { icon: TargetArt, color: '#F59E0B', value: '70%', label: t.welcome.statThreshold },
   ];
 
   return (
@@ -105,7 +105,7 @@ export function WelcomeAuth({ onSignIn, onLookAround, authError, signingIn }: We
 
       <div className="mk-stats-grid">
         {stats.map((item) => (
-          <div key={item.label} className="mk-stat-card">
+          <div key={item.label} className="mk-stat-card mk-lift">
             <IconTile icon={item.icon} color={item.color} />
             <div>
               <div className="mk-stat-val">{item.value}</div>
@@ -120,7 +120,7 @@ export function WelcomeAuth({ onSignIn, onLookAround, authError, signingIn }: We
         <p className="mt-1 mb-4 text-sm text-secondary">{t.welcome.modulesDesc}</p>
         <div className="mk-tiles-grid">
           {t.welcome.features.map((item, idx) => (
-            <div key={item.index} className="mk-tile-card">
+            <div key={item.index} className="mk-tile-card mk-lift">
               <IconTile {...(FEATURE_TILES[idx] ?? FEATURE_TILES[0])} />
               <h3 className="mk-tile-title">{item.title}</h3>
               <p className="mk-tile-desc">{item.description}</p>

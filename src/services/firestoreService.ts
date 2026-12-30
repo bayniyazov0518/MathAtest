@@ -439,10 +439,13 @@ export async function deleteDiscussionThread(discussionId: string): Promise<void
   }
 }
 
+const OWN_ATTEMPTS_LIMIT = 150;
+
+/** Test results, and apart from them the person's passed practice tasks (none for admins). */
 export async function fetchUserAttempts(
   uid: string,
   isAdmin: boolean
-): Promise<TestAttempt[]> {
+): Promise<{ attempts: TestAttempt[]; passes: PracticePass[] }> {
   try {
     const q = isAdmin
       ? query(
@@ -453,20 +456,27 @@ export async function fetchUserAttempts(
       : query(
           collection(db, 'attempts'),
           where('uid', '==', uid),
-          limit(150)
+          limit(OWN_ATTEMPTS_LIMIT)
         );
     const snap = await getDocs(q);
-    const rows = snap.docs.map((d) => ({
+    const all = snap.docs.map((d) => ({
       id: d.id,
       ...(d.data() as Omit<TestAttempt, 'id'>),
-    })).filter((row) => row.testId !== PRACTICE_TEST_ID && row.testId !== RESET_TEST_ID); // Not test results.
+    }));
+    const rows = all.filter((row) => row.testId !== PRACTICE_TEST_ID && row.testId !== RESET_TEST_ID); // Not test results.
     for (const row of rows) row.testTitle = correctTerms(row.testTitle);
     rows.sort((a, b) => {
       const ta = a.createdAt?.toMillis?.() ?? 0;
       const tb = b.createdAt?.toMillis?.() ?? 0;
       return tb - ta;
     });
-    return rows;
+    if (isAdmin) return { attempts: rows, passes: [] };
+    // A full page may have left some of the passes out, so then they are asked for by themselves.
+    const passes =
+      all.length < OWN_ATTEMPTS_LIMIT
+        ? all.map(passOf).filter((pass): pass is PracticePass => pass !== null)
+        : await fetchPracticePasses(uid);
+    return { attempts: rows, passes };
   } catch (error) {
     handleFirestoreError(error, OperationType.LIST, 'attempts');
   }

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { ArrowLeft, ArrowRight, Check, ListChecks, Lock, Play, RotateCcw } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Lock, Play, RotateCcw } from 'lucide-react';
 import type { DiscussionTopic, TeacherProfile, TestAttempt } from '../types';
 import { localize, promptText, type QuestionBank } from '../attestation/bank';
 import {
@@ -27,6 +27,7 @@ import {
   practiceOrder,
   progressOf,
   savedNumber,
+  starsOf,
   storePass,
   type PracticePass,
   type Stage,
@@ -36,16 +37,18 @@ import { useLanguage } from '../i18n/LanguageContext';
 import { fetchPracticePasses, savePracticePass } from '../services/firestoreService';
 import { isGuest } from '../utils/guest';
 import { AnswerInput, CARD, DraftBadge, ReviewCard } from './DiagnosticView';
+import { SECTION_ART, StairsArt } from './ArtIcons';
 import { IconTile } from './IconTile';
 import { MathText } from './MathText';
 import { StatementFigure } from './SolutionSteps';
+import { Celebration, Star, StarRow } from './Stars';
 
 /** The entry on the tests page. */
 export function PracticeCard({ onOpen }: { onOpen: () => void }) {
   const { t } = useLanguage();
   return (
     <div className={`${CARD} p-6 flex flex-col md:flex-row md:items-center gap-5`}>
-      <IconTile icon={ListChecks} color="#2563EB" />
+      <IconTile icon={StairsArt} color="#2563EB" />
       <div className="flex-1 min-w-0">
         <h2 className="text-base font-extrabold text-heading">{t.practice.title}</h2>
         <p className="text-sm text-secondary mt-1.5 leading-relaxed">{t.practice.cardDesc}</p>
@@ -188,6 +191,8 @@ export function PracticeView({
         section={section}
         stage={stage}
         next={next}
+        earned={stages[section]!.filter((item) => isPassed(progress, section, item)).length}
+        total={stages[section]!.length}
         draft={draft}
         onPassed={(pass) => {
           storePass(uid, pass);
@@ -201,6 +206,7 @@ export function PracticeView({
     );
   }
 
+  const stars = starsOf(passes);
   const order = practiceOrder(diagnostic ?? null);
   const ready = order.filter((id) => stages[id]);
   const notReady = SECTION_IDS.filter((id) => !stages[id]);
@@ -226,6 +232,10 @@ export function PracticeView({
           {draft && <DraftBadge />}
         </div>
         <p className="text-sm text-secondary mt-1">{p.subtitle}</p>
+        <p className="mk-star-chip mt-3 mb-2">
+          <Star className="w-6 h-6" earned={stars > 0} />
+          {stars > 0 ? p.starsCount(stars) : p.starsHint}
+        </p>
         <p className="text-xs text-muted mt-1">
           {t.diagnostic.freeNote} {draft && p.draftNote}
         </p>
@@ -258,16 +268,19 @@ export function PracticeView({
       <div className="space-y-4">
         {ready.map((id) => (
           <section key={id} className={`${CARD} p-5 sm:p-6 ${id === start ? 'border-accent' : ''}`}>
-            <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 mb-4">
-              <div>
+            <div className="flex flex-wrap items-center gap-x-3.5 gap-y-2 mb-4">
+              <IconTile icon={SECTION_ART[id]} color="#2563EB" />
+              <div className="flex-1 min-w-0">
                 {id === start && (
                   <p className="text-xs font-semibold text-ok">{t.diagnostic.startHere}</p>
                 )}
                 <h2 className="text-base font-extrabold text-heading">{t.diagnostic.sections[id]}</h2>
               </div>
-              <span className="text-xs text-muted tabular-nums">
-                {p.sectionProgress(doneIn(id), stages[id]!.length)}
-              </span>
+              <StarRow
+                earned={doneIn(id)}
+                total={stages[id]!.length}
+                label={p.sectionProgress(doneIn(id), stages[id]!.length)}
+              />
             </div>
             <ol className="grid grid-cols-1 md:grid-cols-5 gap-2 md:gap-3">
               {stages[id]!.map((item) => (
@@ -307,13 +320,13 @@ function StageButton({
 }) {
   const { t } = useLanguage();
   const p = t.practice;
-  const Icon = done ? Check : open ? Play : Lock;
+  const Icon = open ? Play : Lock;
   return (
     <button
       type="button"
       disabled={!open}
       onClick={onOpen}
-      className={`w-full h-full text-left px-4 py-3 rounded-lg border transition-colors flex items-center gap-3.5 ${
+      className={`w-full h-full text-left px-4 py-3 rounded-lg border transition-colors flex items-center gap-3.5 ${open ? 'mk-lift' : ''} ${
         done
           ? 'border-ok-line bg-ok-soft'
           : open
@@ -321,10 +334,14 @@ function StageButton({
             : 'border-line bg-page cursor-not-allowed'
       }`}
     >
-      <Icon
-        aria-hidden="true"
-        className={`w-4 h-4 shrink-0 ${done ? 'text-ok' : open ? 'text-accent-ink' : 'text-muted'}`}
-      />
+      {done ? (
+        <Star className="w-6 h-6 -mx-1 shrink-0" />
+      ) : (
+        <Icon
+          aria-hidden="true"
+          className={`w-4 h-4 shrink-0 ${open ? 'text-accent-ink' : 'text-muted'}`}
+        />
+      )}
       <span className="min-w-0">
         <span className={`block text-sm font-semibold ${open ? 'text-heading' : 'text-secondary'}`}>
           {p.task(item.number)}
@@ -341,6 +358,8 @@ function StageView({
   section,
   stage,
   next,
+  earned,
+  total,
   draft,
   onPassed,
   onNext,
@@ -351,6 +370,9 @@ function StageView({
   stage: Stage;
   /** What to do after this one; unknown until it is passed. */
   next: Stage | undefined;
+  /** Stars of the section. */
+  earned: number;
+  total: number;
   draft: boolean;
   onPassed: (pass: PracticePass) => Promise<void>;
   onNext: () => void;
@@ -402,7 +424,13 @@ function StageView({
     const { correct } = totals(gradeSections(questions, session.answers));
     return (
       <div className="space-y-6">
-        <div className={`${CARD} p-6 ${pass ? 'border-ok-line' : ''}`} role="status">
+        <div className={`${CARD} relative p-6 ${pass ? 'border-ok-line' : ''}`} role="status">
+          {pass && (
+            <div className="relative w-fit mb-4">
+              <Celebration />
+              <StarRow big earned={earned} total={total} label={p.sectionProgress(earned, total)} />
+            </div>
+          )}
           <p className="text-xs text-muted">{title}</p>
           <h1 className="text-xl font-extrabold text-heading mt-1">
             {pass ? p.passedTitle(stage.number) : p.againTitle}
