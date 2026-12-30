@@ -28,6 +28,7 @@ import { ALL_TOPICS } from '../data/mathQuestionBank';
 import { ContestBanner } from './ContestBanner';
 import { IconTile } from './IconTile';
 import { questionCountOf } from '../utils/schedule';
+import type { Standing } from '../utils/ranking';
 import { useLanguage } from '../i18n/LanguageContext';
 import {
   formatShortDay,
@@ -38,7 +39,10 @@ import {
 
 interface DashboardViewProps {
   profile: TeacherProfile;
+  /** Everybody, for admins; teachers' own cards need only their standing. */
   profiles: TeacherProfile[];
+  /** Null until it is counted. */
+  standing: Standing | null;
   attempts: TestAttempt[];
   tests: CustomTest[];
   isMethodist: boolean;
@@ -64,6 +68,7 @@ function KpiLabel({ icon, color, text }: { icon: LucideIcon; color: string; text
 export function DashboardView({
   profile,
   profiles,
+  standing,
   attempts,
   tests,
   isMethodist,
@@ -135,14 +140,6 @@ export function DashboardView({
       weakestCohortPct: lowestPct <= 100 ? Math.round(lowestPct) : null,
     };
   }, [teacherProfiles, attempts, todayKey]);
-
-  const personalRank = useMemo(() => {
-    const sorted = [...profiles].sort(
-      (a, b) => b.weeklyPoints - a.weeklyPoints || b.avgScore - a.avgScore
-    );
-    const idx = sorted.findIndex((p) => p.uid === profile.uid);
-    return idx >= 0 ? idx + 1 : 1;
-  }, [profiles, profile.uid]);
 
   const sevenDayData = useMemo(() => {
     const days = getLastNDays(7);
@@ -323,11 +320,11 @@ export function DashboardView({
               <KpiLabel icon={Trophy} color="#F59E0B" text={t.dashboard.kpiMyRank} />
               <div className="mt-2 flex items-baseline gap-1.5">
                 <span className="tabular-nums text-[1.68rem] leading-tight font-extrabold text-accent-ink">
-                  #{personalRank}
+                  {standing ? `#${standing.rank}` : '…'}
                 </span>
-                <span className="tabular-nums text-sm text-muted">
-                  / {Math.max(profiles.length, 1)}
-                </span>
+                {standing && (
+                  <span className="tabular-nums text-sm text-muted">/ {standing.total}</span>
+                )}
               </div>
               <p className="text-xs text-muted mt-2">
                 {t.dashboard.weeklyPoints}{' '}
