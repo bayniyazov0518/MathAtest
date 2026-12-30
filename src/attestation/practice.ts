@@ -110,6 +110,11 @@ export function progressOf(passes: Pick<PracticePass, 'section' | 'stage'>[]): P
   return progress;
 }
 
+/** One star for every passed task. A star stays earned even if an admin later deletes the task. */
+export function starsOf(passes: Pick<PracticePass, 'section' | 'stage'>[]): number {
+  return Object.values(progressOf(passes)).reduce((sum, passed) => sum + passed, 0);
+}
+
 /** Sections in the order the diagnostic result suggests, or in exam order without one. */
 export function practiceOrder(diagnostic: SectionResults | null): SectionId[] {
   const first = diagnostic ? studyOrder(diagnostic) : [];

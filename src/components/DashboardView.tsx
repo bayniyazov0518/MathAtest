@@ -12,23 +12,20 @@ import {
 import {
   AlertCircle,
   ArrowRight,
-  BookOpenCheck,
   CheckCircle2,
   Database,
-  Lightbulb,
   Play,
-  Target,
   TrendingUp,
-  Trophy,
-  Users,
-  type LucideIcon,
 } from 'lucide-react';
 import type { AppSection, CustomTest, MathTopic, TeacherProfile, TestAttempt } from '../types';
 import { ALL_TOPICS } from '../data/mathQuestionBank';
+import { BulbArt, PeopleArt, TargetArt, TestsArt, TrophyArt, type IconType } from './ArtIcons';
 import { ContestBanner } from './ContestBanner';
+import { CrownBadge } from './CrownBadge';
 import { IconTile } from './IconTile';
+import { Star } from './Stars';
 import { questionCountOf } from '../utils/schedule';
-import type { Standing } from '../utils/ranking';
+import type { Standing, TopPlace } from '../utils/ranking';
 import { useLanguage } from '../i18n/LanguageContext';
 import {
   formatShortDay,
@@ -43,6 +40,10 @@ interface DashboardViewProps {
   profiles: TeacherProfile[];
   /** Null until it is counted. */
   standing: Standing | null;
+  /** Set for a teacher in one of the first three places. */
+  crown: TopPlace | null;
+  /** Passed practice tasks. */
+  stars: number;
   attempts: TestAttempt[];
   tests: CustomTest[];
   isMethodist: boolean;
@@ -56,7 +57,7 @@ interface DashboardViewProps {
   onEditProfile: () => void;
 }
 
-function KpiLabel({ icon, color, text }: { icon: LucideIcon; color: string; text: string }) {
+function KpiLabel({ icon, color, text }: { icon: IconType; color: string; text: string }) {
   return (
     <div className="flex items-center gap-2.5">
       <IconTile icon={icon} color={color} small />
@@ -69,6 +70,8 @@ export function DashboardView({
   profile,
   profiles,
   standing,
+  crown,
+  stars,
   attempts,
   tests,
   isMethodist,
@@ -192,15 +195,23 @@ export function DashboardView({
           </p>
         </div>
 
-        {!profile.school && (
-          <button
-            type="button"
-            onClick={onEditProfile}
-            className="text-sm font-medium text-accent-ink hover:underline self-start md:self-auto whitespace-nowrap shrink-0"
-          >
-            {t.dashboard.addSchoolLink}
-          </button>
-        )}
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 shrink-0">
+          {!isMethodist && (
+            <button type="button" onClick={() => onNavigate('tests')} className="mk-star-chip">
+              <Star className="w-6 h-6" earned={stars > 0} />
+              {stars > 0 ? t.practice.starsCount(stars) : t.practice.firstStar}
+            </button>
+          )}
+          {!profile.school && (
+            <button
+              type="button"
+              onClick={onEditProfile}
+              className="text-sm font-medium text-accent-ink hover:underline self-start md:self-auto whitespace-nowrap shrink-0"
+            >
+              {t.dashboard.addSchoolLink}
+            </button>
+          )}
+        </div>
       </div>
 
       <ContestBanner startsAt={contestStartsAt} onPrepare={isMethodist ? undefined : () => onNavigate('tests')} />
@@ -229,7 +240,7 @@ export function DashboardView({
         {isMethodist ? (
           <>
             <div className="bg-surface border border-line rounded-xl shadow-sm p-5">
-              <KpiLabel icon={Users} color="#2563EB" text={t.dashboard.kpiTeachers} />
+              <KpiLabel icon={PeopleArt} color="#2563EB" text={t.dashboard.kpiTeachers} />
               <div className="mt-2 flex items-baseline gap-1.5">
                 <span className="tabular-nums text-[1.68rem] leading-tight font-extrabold text-accent-ink">
                   {cohortStats.activeCount}
@@ -250,7 +261,7 @@ export function DashboardView({
             </div>
 
             <div className="bg-surface border border-line rounded-xl shadow-sm p-5">
-              <KpiLabel icon={Target} color="#0D9488" text={t.dashboard.kpiAvgCohort} />
+              <KpiLabel icon={TargetArt} color="#0D9488" text={t.dashboard.kpiAvgCohort} />
               <div className="mt-2 flex items-baseline gap-2">
                 <span className="tabular-nums text-[1.68rem] leading-tight font-extrabold text-accent-ink">
                   {cohortStats.avgCohort}%
@@ -265,7 +276,7 @@ export function DashboardView({
             </div>
 
             <div className="bg-surface border border-line rounded-xl shadow-sm p-5">
-              <KpiLabel icon={BookOpenCheck} color="#EA580C" text={t.dashboard.kpiTodayTests} />
+              <KpiLabel icon={TestsArt} color="#EA580C" text={t.dashboard.kpiTodayTests} />
               <div className="mt-2 flex items-baseline gap-2">
                 <span className="tabular-nums text-[1.68rem] leading-tight font-extrabold text-accent-ink">
                   {cohortStats.todayTests}
@@ -279,7 +290,7 @@ export function DashboardView({
             </div>
 
             <div className="bg-surface border border-line rounded-xl shadow-sm p-5">
-              <KpiLabel icon={Lightbulb} color="#8B5CF6" text={t.dashboard.kpiWeakestCohort} />
+              <KpiLabel icon={BulbArt} color="#8B5CF6" text={t.dashboard.kpiWeakestCohort} />
               <div className="mt-2 text-lg font-semibold text-heading truncate">
                 {t.topicsShort[cohortStats.weakestCohortTopic]}
               </div>
@@ -294,7 +305,7 @@ export function DashboardView({
         ) : (
           <>
             <div className="bg-surface border border-line rounded-xl shadow-sm p-5">
-              <KpiLabel icon={Target} color="#2563EB" text={t.dashboard.kpiMyAvg} />
+              <KpiLabel icon={TargetArt} color="#2563EB" text={t.dashboard.kpiMyAvg} />
               <div className="mt-2 flex items-baseline gap-2">
                 <span className="tabular-nums text-[1.68rem] leading-tight font-extrabold text-accent-ink">
                   {profile.avgScore}%
@@ -316,8 +327,13 @@ export function DashboardView({
               </p>
             </div>
 
-            <div className="bg-surface border border-line rounded-xl shadow-sm p-5">
-              <KpiLabel icon={Trophy} color="#F59E0B" text={t.dashboard.kpiMyRank} />
+            <div className="relative bg-surface border border-line rounded-xl shadow-sm p-5">
+              {crown && (
+                <span className="absolute right-4 bottom-4">
+                  <CrownBadge place={crown} size={58} label={t.leaderboard.place(crown)} />
+                </span>
+              )}
+              <KpiLabel icon={TrophyArt} color="#F59E0B" text={t.dashboard.kpiMyRank} />
               <div className="mt-2 flex items-baseline gap-1.5">
                 <span className="tabular-nums text-[1.68rem] leading-tight font-extrabold text-accent-ink">
                   {standing ? `#${standing.rank}` : '…'}
@@ -335,7 +351,7 @@ export function DashboardView({
             </div>
 
             <div className="bg-surface border border-line rounded-xl shadow-sm p-5">
-              <KpiLabel icon={BookOpenCheck} color="#0D9488" text={t.dashboard.kpiTestsDone} />
+              <KpiLabel icon={TestsArt} color="#0D9488" text={t.dashboard.kpiTestsDone} />
               <div className="mt-2 flex items-baseline gap-2">
                 <span className="tabular-nums text-[1.68rem] leading-tight font-extrabold text-accent-ink">
                   {profile.testsCompleted}
@@ -350,7 +366,7 @@ export function DashboardView({
             </div>
 
             <div className="bg-surface border border-line rounded-xl shadow-sm p-5">
-              <KpiLabel icon={Lightbulb} color="#8B5CF6" text={t.dashboard.kpiWeakTopic} />
+              <KpiLabel icon={BulbArt} color="#8B5CF6" text={t.dashboard.kpiWeakTopic} />
               <div className="mt-2 text-lg font-semibold text-heading truncate">
                 {t.topicsShort[profile.weakestTopic as MathTopic] || t.topicsShort.algebra}
               </div>
@@ -533,7 +549,7 @@ export function DashboardView({
                       </div>
                       <div className="h-2 bg-subtle rounded-full overflow-hidden">
                         <div
-                          className={`h-full rounded-full transition-all ${
+                          className={`mk-grow h-full rounded-full transition-all ${
                             stat && stat.total > 0 ? barColor : 'bg-line'
                           }`}
                           style={{ width: `${stat && stat.total > 0 ? pct : 0}%` }}
@@ -564,7 +580,7 @@ export function DashboardView({
           {recommendedTests.map((item) => (
             <div
               key={item.id}
-              className="bg-surface border border-line rounded-xl shadow-sm p-5 flex flex-col justify-between gap-4"
+              className="bg-surface border border-line rounded-xl shadow-sm p-5 flex flex-col justify-between gap-4 mk-lift"
             >
               <div>
                 <p className="text-xs text-muted">

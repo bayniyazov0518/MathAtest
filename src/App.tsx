@@ -3,16 +3,9 @@ import { onAuthStateChanged, signInWithPopup, signOut, type User } from 'firebas
 import { collection, doc, limit, onSnapshot, query, where } from 'firebase/firestore';
 import {
   ArrowLeft,
-  BarChart3,
-  BookOpenCheck,
-  LayoutDashboard,
   LogOut,
-  MessageSquare,
   Play,
-  Settings2,
-  Trophy,
   UserPen,
-  type LucideIcon,
 } from 'lucide-react';
 import {
   auth,
@@ -35,6 +28,7 @@ import type {
 import { useTestsInLanguage } from './attestation/useTestsInLanguage';
 import { builtInTests } from './attestation/contentEdits';
 import { useContentEdits } from './attestation/editsStore';
+import { loadPasses, starsOf, type PracticePass } from './attestation/practice';
 import {
   checkSeedStatus,
   correctStarterDiscussion,
@@ -47,7 +41,7 @@ import {
 import { fetchTestQuestions, isPermissionError } from './services/manageService';
 import { fetchCohort, fetchStanding, watchCohort } from './services/cohortService';
 import { phaseOf } from './utils/schedule';
-import { rankOf, type Standing } from './utils/ranking';
+import { crownOf, rankOf, type Standing } from './utils/ranking';
 import { useNow } from './utils/useNow';
 import { watchReset } from './services/adminService';
 import { forgetResultsBefore } from './utils/resetResults';
@@ -55,6 +49,16 @@ import { correctProfile, correctQuestionTerms } from './utils/terminology';
 import { LanguageProvider, useLanguage } from './i18n/LanguageContext';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { AppShell } from './components/AppShell';
+import {
+  ChartArt,
+  ChatArt,
+  HomeArt,
+  TestsArt,
+  ToolsArt,
+  TrophyArt,
+  type IconType,
+} from './components/ArtIcons';
+import { CrownBadge } from './components/CrownBadge';
 import { WelcomeAuth } from './components/WelcomeAuth';
 import { GuestWorkspace } from './components/GuestWorkspace';
 import { DashboardView } from './components/DashboardView';
@@ -65,13 +69,13 @@ import { DiscussionsView } from './components/DiscussionsView';
 import { MethodistPanel } from './components/MethodistPanel';
 import { ProfileModal } from './components/ProfileModal';
 
-const NAV_STYLE: Record<AppSection, { icon: LucideIcon; color: string }> = {
-  dashboard: { icon: LayoutDashboard, color: '#2563EB' },
-  tests: { icon: BookOpenCheck, color: '#EA580C' },
-  analytics: { icon: BarChart3, color: '#0D9488' },
-  leaderboard: { icon: Trophy, color: '#F59E0B' },
-  discussions: { icon: MessageSquare, color: '#8B5CF6' },
-  methodist: { icon: Settings2, color: '#0284C7' },
+const NAV_STYLE: Record<AppSection, { icon: IconType; color: string }> = {
+  dashboard: { icon: HomeArt, color: '#2563EB' },
+  tests: { icon: TestsArt, color: '#EA580C' },
+  analytics: { icon: ChartArt, color: '#0D9488' },
+  leaderboard: { icon: TrophyArt, color: '#F59E0B' },
+  discussions: { icon: ChatArt, color: '#8B5CF6' },
+  methodist: { icon: ToolsArt, color: '#0284C7' },
 };
 
 function KAAAtestWorkspace({
@@ -104,6 +108,7 @@ function KAAAtestWorkspace({
   const customTests = useTestsInLanguage(testsWithQuestions, lang);
   const contentEdits = useContentEdits();
   const [attempts, setAttempts] = useState<TestAttempt[]>([]);
+  const [savedPasses, setSavedPasses] = useState<PracticePass[]>([]);
   const [discussions, setDiscussions] = useState<DiscussionThread[] | null>(null);
 
   const [section, setSection] = useState<AppSection>('dashboard');
@@ -155,6 +160,7 @@ function KAAAtestWorkspace({
         setPublishedTests([]);
         setOpenedQuestions({});
         setAttempts([]);
+        setSavedPasses([]);
         setDiscussions(null);
         setDiscussionsOpened(false);
         setAuthReady(true);
@@ -180,8 +186,9 @@ function KAAAtestWorkspace({
   // 2. Load one-time attempts & check demo seed status
   const reloadAttempts = useCallback(async () => {
     if (!uid) return;
-    const rows = await fetchUserAttempts(uid, isMethodist);
+    const { attempts: rows, passes } = await fetchUserAttempts(uid, isMethodist);
     setAttempts(rows);
+    setSavedPasses(passes);
   }, [uid, isMethodist]);
 
   useEffect(() => {
@@ -440,6 +447,7 @@ function KAAAtestWorkspace({
 
   const quickDailyTest = openTests.find((item) => item.cadence === 'daily') || openTests[0];
   const isEmbedded = mode === 'embedded';
+  const crown = isMethodist ? null : crownOf(standing, profile);
 
   return (
     <AppShell
@@ -469,11 +477,14 @@ function KAAAtestWorkspace({
       }
       sidebarFooter={
         <div className="mt-4 pt-3 px-1 border-t border-line space-y-2.5">
-          <div>
-            <p className="text-sm font-bold text-heading truncate">{profile.displayName}</p>
-            <p className="text-xs text-muted truncate">
-              {isMethodist ? t.shell.methodistRole : profile.school || t.shell.teacherRole}
-            </p>
+          <div className="flex items-center gap-2.5">
+            {crown && <CrownBadge place={crown} size={38} label={t.leaderboard.place(crown)} />}
+            <div className="min-w-0">
+              <p className="text-sm font-bold text-heading truncate">{profile.displayName}</p>
+              <p className="text-xs text-muted truncate">
+                {isMethodist ? t.shell.methodistRole : profile.school || t.shell.teacherRole}
+              </p>
+            </div>
           </div>
           <div className="flex items-center gap-2">
             <button
@@ -497,6 +508,8 @@ function KAAAtestWorkspace({
           profile={profile}
           profiles={everybody}
           standing={standing}
+          crown={crown}
+          stars={starsOf([...savedPasses, ...loadPasses(profile.uid)])}
           attempts={attempts}
           tests={openTests}
           contestStartsAt={nextContest ? new Date(nextContest).toISOString() : undefined}

@@ -1,11 +1,12 @@
 import { useMemo, useState } from 'react';
-import { BookOpenCheck, Eye, LayoutDashboard } from 'lucide-react';
+import { Eye } from 'lucide-react';
 import type { CustomTest } from '../types';
 import { builtInTests } from '../attestation/contentEdits';
 import { useContentEdits } from '../attestation/editsStore';
 import { useLanguage } from '../i18n/LanguageContext';
 import { guestProfile } from '../utils/guest';
 import { AppShell } from './AppShell';
+import { HomeArt, TestsArt } from './ArtIcons';
 import { TestsView } from './TestsView';
 
 interface GuestWorkspaceProps {
@@ -29,7 +30,7 @@ export function GuestWorkspace({ onSignIn, onExit, authError, signingIn }: Guest
         {
           id: 'dashboard',
           label: t.nav.dashboard,
-          icon: LayoutDashboard,
+          icon: HomeArt,
           color: '#2563EB',
           onSelect: onExit,
         },
@@ -37,7 +38,7 @@ export function GuestWorkspace({ onSignIn, onExit, authError, signingIn }: Guest
           id: 'tests',
           label: t.nav.tests,
           sub: t.navSub.tests,
-          icon: BookOpenCheck,
+          icon: TestsArt,
           color: '#EA580C',
           active: true,
           onSelect: () => setActiveTest(null),
