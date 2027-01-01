@@ -7,6 +7,7 @@ import { useLanguage } from '../i18n/LanguageContext';
 import { guestProfile } from '../utils/guest';
 import { AppShell } from './AppShell';
 import { HomeArt, TestsArt } from './ArtIcons';
+import { GoogleButton } from './GoogleButton';
 import { InAppBrowserNotice } from './InAppBrowserNotice';
 import { TestsView } from './TestsView';
 
@@ -46,16 +47,7 @@ export function GuestWorkspace({ onSignIn, onExit, authError, signingIn }: Guest
         },
       ]}
       crumb={t.nav.tests}
-      action={
-        <button
-          type="button"
-          onClick={onSignIn}
-          disabled={signingIn}
-          className="btn btn-sm btn-primary"
-        >
-          {signingIn ? t.welcome.signingIn : t.welcome.signInGoogle}
-        </button>
-      }
+      action={<GoogleButton onClick={onSignIn} busy={signingIn} />}
     >
       <InAppBrowserNotice />
       <div

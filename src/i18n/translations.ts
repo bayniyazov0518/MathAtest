@@ -57,6 +57,8 @@ export interface TranslationDictionary {
     navWorkflow: string;
     navEcosystem: string;
     signInGoogle: string;
+    /** Beside the Google sign, where the full text does not fit. */
+    signInShort: string;
     signingIn: string;
     eyebrow: string;
     heroTitle: string;
@@ -613,7 +615,7 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationDictionary> = {
       authSignInError: 'Google arqalı kiriwde qátelik júz berdi. Qayta urınıp kóriń.',
     },
     trailer: {
-      openBtn: 'Treylerdi kóriw',
+      openBtn: 'Platforma menen tanısıw',
       title: 'KAAAtest platforması haqqında',
       closeAria: 'Videonı jabıw',
       loadError: 'Video júklenbedi. Internetti tekserip, qaytadan ashıp kóriń.',
@@ -624,6 +626,7 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationDictionary> = {
       navWorkflow: 'Tayarlıq tártibi',
       navEcosystem: 'MathKAA ekosisteması',
       signInGoogle: 'Google arqalı kiriw',
+      signInShort: 'Kiriw',
       signingIn: 'Kiriwde...',
       eyebrow: 'MathKAA ekosisteması · Matematika muǵallimleri ushın atestaciya orayı',
       heroTitle: 'KAAAtest — matematika atestaciyasına sistemalı tayarlıq platforması',
@@ -1241,7 +1244,7 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationDictionary> = {
       authSignInError: 'Google orqali kirishda xatolik yuz berdi. Qayta urinib ko‘ring.',
     },
     trailer: {
-      openBtn: 'Treylerni ko‘rish',
+      openBtn: 'Platforma bilan tanishish',
       title: 'KAAAtest platformasi haqida',
       closeAria: 'Videoni yopish',
       loadError: 'Video yuklanmadi. Internetni tekshirib, qaytadan ochib ko‘ring.',
@@ -1252,6 +1255,7 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationDictionary> = {
       navWorkflow: 'Tayyorgarlik tartibi',
       navEcosystem: 'MathKAA ekotizimi',
       signInGoogle: 'Google orqali kirish',
+      signInShort: 'Kirish',
       signingIn: 'Kirilmoqda...',
       eyebrow: 'MathKAA ekotizimi · Matematika o‘qituvchilari uchun attestatsiya markazi',
       heroTitle: 'KAAAtest — matematika attestatsiyasiga tizimli tayyorgarlik platformasi',
@@ -1869,7 +1873,7 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationDictionary> = {
       authSignInError: 'Ошибка входа через Google. Попробуйте ещё раз.',
     },
     trailer: {
-      openBtn: 'Смотреть трейлер',
+      openBtn: 'Знакомство с платформой',
       title: 'О платформе KAAAtest',
       closeAria: 'Закрыть видео',
       loadError: 'Видео не загрузилось. Проверьте интернет и откройте ещё раз.',
@@ -1880,6 +1884,7 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationDictionary> = {
       navWorkflow: 'Порядок работы',
       navEcosystem: 'Экосистема MathKAA',
       signInGoogle: 'Войти через Google',
+      signInShort: 'Войти',
       signingIn: 'Вход...',
       eyebrow: 'Экосистема MathKAA · Центр подготовки учителей математики к аттестации',
       heroTitle: 'KAAAtest — системная платформа подготовки к аттестации по математике',
