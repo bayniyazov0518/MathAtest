@@ -7,6 +7,7 @@ import { useLanguage } from '../i18n/LanguageContext';
 import { guestProfile } from '../utils/guest';
 import { AppShell } from './AppShell';
 import { HomeArt, TestsArt } from './ArtIcons';
+import { InAppBrowserNotice } from './InAppBrowserNotice';
 import { TestsView } from './TestsView';
 
 interface GuestWorkspaceProps {
@@ -56,6 +57,7 @@ export function GuestWorkspace({ onSignIn, onExit, authError, signingIn }: Guest
         </button>
       }
     >
+      <InAppBrowserNotice />
       <div
         role="note"
         className="mb-6 px-4 py-3 flex items-start gap-3 rounded-xl border border-accent bg-accent-soft"

@@ -15,6 +15,7 @@ import {
 import { ContestBanner } from './ContestBanner';
 import { HeroBoard } from './HeroBoard';
 import { IconTile } from './IconTile';
+import { InAppBrowserNotice } from './InAppBrowserNotice';
 import { useLanguage } from '../i18n/LanguageContext';
 
 interface WelcomeAuthProps {
@@ -68,6 +69,7 @@ export function WelcomeAuth({ onSignIn, onLookAround, authError, signingIn }: We
         </button>
       }
     >
+      <InAppBrowserNotice />
       <ContestBanner />
 
       <section id="home" className="mk-hero mt-4 scroll-mt-24">
