@@ -81,6 +81,8 @@ export interface TranslationDictionary {
     footerRight: string;
     footerCredit: string;
   };
+  /** The video about the platform on the start page. */
+  trailer: { openBtn: string; title: string; closeAria: string; loadError: string };
   /** The announcement of the monthly contest; its date is set in src/config/contest.ts. */
   contest: {
     title: string;
@@ -609,6 +611,12 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationDictionary> = {
       themeDark: 'Qarańǵı tema',
       authLoadError: 'Profil maǵlıwmatların júklewde qátelik júz berdi.',
       authSignInError: 'Google arqalı kiriwde qátelik júz berdi. Qayta urınıp kóriń.',
+    },
+    trailer: {
+      openBtn: 'Treylerdi kóriw',
+      title: 'KAAAtest platforması haqqında',
+      closeAria: 'Videonı jabıw',
+      loadError: 'Video júklenbedi. Internetti tekserip, qaytadan ashıp kóriń.',
     },
     welcome: {
       navFeatures: 'Imkaniyatlar',
@@ -1232,6 +1240,12 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationDictionary> = {
       authLoadError: 'Profil ma’lumotlarini yuklashda xatolik yuz berdi.',
       authSignInError: 'Google orqali kirishda xatolik yuz berdi. Qayta urinib ko‘ring.',
     },
+    trailer: {
+      openBtn: 'Treylerni ko‘rish',
+      title: 'KAAAtest platformasi haqida',
+      closeAria: 'Videoni yopish',
+      loadError: 'Video yuklanmadi. Internetni tekshirib, qaytadan ochib ko‘ring.',
+    },
     welcome: {
       navFeatures: 'Imkoniyatlar',
       navTopics: 'Fan bo‘limlari',
@@ -1853,6 +1867,12 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationDictionary> = {
       themeDark: 'Тёмная тема',
       authLoadError: 'Ошибка при загрузке данных профиля.',
       authSignInError: 'Ошибка входа через Google. Попробуйте ещё раз.',
+    },
+    trailer: {
+      openBtn: 'Смотреть трейлер',
+      title: 'О платформе KAAAtest',
+      closeAria: 'Закрыть видео',
+      loadError: 'Видео не загрузилось. Проверьте интернет и откройте ещё раз.',
     },
     welcome: {
       navFeatures: 'Возможности',
