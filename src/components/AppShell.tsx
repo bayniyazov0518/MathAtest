@@ -6,6 +6,7 @@ import { BrandMark, KaaWord } from './BrandMark';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { TelegramGroupNavLink } from './TelegramGroup';
 import { ThemeToggle } from './ThemeToggle';
+import { TrialBadge, TrialStrip, useTrialNotice } from './TrialNotice';
 
 export interface ShellNavItem {
   id: string;
@@ -43,6 +44,7 @@ export function AppShell({
   const { t } = useLanguage();
   const [collapsed, setCollapsed] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const trial = useTrialNotice();
 
   useEffect(() => {
     if (!drawerOpen) return;
@@ -103,6 +105,7 @@ export function AppShell({
       </aside>
 
       <div className="mk-main-area">
+        {trial.open && <TrialStrip onClose={trial.close} />}
         <header className="mk-header">
           <button
             type="button"
@@ -124,6 +127,7 @@ export function AppShell({
           <div className="mk-header-crumb mk-desktop-only">
             <KaaWord suffix="Atest" /> <small>· {crumb}</small>
           </div>
+          {!trial.open && <TrialBadge onOpen={trial.show} />}
           <div className="ml-auto flex items-center gap-1.5 sm:gap-2 shrink-0">
             {action}
             <LanguageSwitcher />
