@@ -26,6 +26,7 @@ import { ALL_TOPICS } from '../data/mathQuestionBank';
 import { useLanguage } from '../i18n/LanguageContext';
 import { localize, type BankQuestion } from '../attestation/bank';
 import { loadStarterBank } from '../attestation/loadBanks';
+import { AdaptiveCard, AdaptiveView } from './AdaptiveView';
 import { DiagnosticCard, DiagnosticView } from './DiagnosticView';
 import { PracticeCard, PracticeView } from './PracticeView';
 import { TrophyArt } from './ArtIcons';
@@ -37,6 +38,8 @@ import { SolutionSteps, TestFigure } from './SolutionSteps';
 import { byOpening, deadlineOf, phaseOf, POINTS_FACTOR, questionCountOf } from '../utils/schedule';
 import { formatDuration, getReadinessStatus } from '../utils/dateUtils';
 import { isGuest } from '../utils/guest';
+import { reviewCardId, TimeAnalysis } from './TimeAnalysis';
+import { useTiming } from '../utils/useTiming';
 import { submitTestAttempt } from '../services/firestoreService';
 
 interface TestsViewProps {
@@ -90,6 +93,7 @@ export function TestsView({
   useEffect(() => onDiagnosticOpened?.(), []);
 
   const [practice, setPractice] = useState(false);
+  const [adaptive, setAdaptive] = useState(false);
 
   const [currentIdx, setCurrentIdx] = useState(0);
   const [answers, setAnswers] = useState<Record<number, number>>({});
@@ -108,6 +112,8 @@ export function TestsView({
     answers: Record<number, number>;
     test: CustomTest;
   } | null>(null);
+  // Counted by place, and only while a test is under way.
+  const [timing, resetTiming] = useTiming(activeTest && !result ? String(currentIdx) : null);
   const [worked, setWorked] = useState<BankQuestion[]>([]);
 
   // Worked solutions are needed only once a test is finished; without them the short ones remain.
@@ -119,6 +125,8 @@ export function TestsView({
     if (chosenTest) {
       setDiagnostic(null);
       setPractice(false);
+      setAdaptive(false);
+      resetTiming();
       setCurrentIdx(0);
       setAnswers({});
       setFlagged({});
@@ -330,6 +338,14 @@ export function TestsView({
           </div>
         </div>
 
+        <TimeAnalysis
+          timing={timing}
+          questions={resultTest.questions.map((q, idx) => ({
+            id: String(idx),
+            correct: result.answers[idx] === q.correctIndex,
+          }))}
+        />
+
         <div className="space-y-4">
           <h2 className="text-base font-extrabold text-heading">
             {t.tests.questionsSolutionsTitle} ({resultTest.questions.length})
@@ -341,7 +357,11 @@ export function TestsView({
             // A saved test keeps its own copy of a question, which may since have been edited.
             const solution = worked.find((item) => item.id === q.id && localize(item.prompt, lang) === q.prompt);
             return (
-              <div key={q.id + idx} className="bg-surface border border-line rounded-xl shadow-sm p-6">
+              <div
+                key={q.id + idx}
+                id={reviewCardId(idx + 1)}
+                className="bg-surface border border-line rounded-xl shadow-sm p-6 scroll-mt-20"
+              >
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                   <span className="text-xs text-muted">
                     {t.tests.questionWord} #{idx + 1} · {t.topics[q.topic]}
@@ -637,6 +657,13 @@ export function TestsView({
     );
   }
 
+  // --- ADAPTIVE PRACTICE ---
+  if (adaptive) {
+    return (
+      <AdaptiveView uid={profile.uid} onClose={() => setAdaptive(false)} onAskInDiscussion={onAskInDiscussion} />
+    );
+  }
+
   // --- TEST CATALOG ---
   // A contest stands above everything else until it closes, so the list need not repeat it.
   const contests = byOpening(tests).filter((item) => item.cadence === 'monthly' && phaseOf(item) !== 'closed');
@@ -665,6 +692,7 @@ export function TestsView({
         onOpen={(restart) => setDiagnostic({ restart })}
       />
       <PracticeCard onOpen={() => setPractice(true)} />
+      <AdaptiveCard onOpen={() => setAdaptive(true)} />
 
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="inline-flex flex-wrap items-center gap-1 p-[3px] bg-subtle border border-line rounded-[10px] self-start">

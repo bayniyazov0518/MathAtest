@@ -46,12 +46,15 @@ import { loadBanks } from '../attestation/loadBanks';
 import { SECTION_IDS, SPEC_2026 } from '../attestation/spec2026';
 import { useLanguage } from '../i18n/LanguageContext';
 import { saveDiagnosticAttempt } from '../services/firestoreService';
+import { NO_TIMING, settle, type Timing } from '../attestation/timing';
 import { formatDuration } from '../utils/dateUtils';
 import { isGuest } from '../utils/guest';
+import { useTimingOf } from '../utils/useTiming';
 import { CompassArt } from './ArtIcons';
 import { IconTile } from './IconTile';
 import { MathText } from './MathText';
 import { SolutionSteps, StatementFigure } from './SolutionSteps';
+import { reviewCardId, TimeAnalysis } from './TimeAnalysis';
 
 const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
 const POINTS = SPEC_2026.pointsPerQuestion;
@@ -278,12 +281,26 @@ function Runner({
   }, [session.startedAt, onChange]);
 
   const q = questions[index];
+  const updateTiming = useCallback(
+    (change: (timing: Timing) => Timing) =>
+      onChange((prev) => (prev && !prev.finishedAt ? { ...prev, timing: change(prev.timing ?? NO_TIMING) } : prev)),
+    [onChange]
+  );
+  useTimingOf(q.id, updateTiming);
   const answered = questions.filter((item) => isAnswered(item, session.answers[item.id])).length;
   const isFlagged = session.flagged.includes(q.id);
   const last = index === questions.length - 1;
 
   const setAnswer = (answer: Answer) =>
-    onChange((prev) => prev && { ...prev, answers: { ...prev.answers, [q.id]: answer } });
+    onChange(
+      (prev) =>
+        prev && {
+          ...prev,
+          answers: { ...prev.answers, [q.id]: answer },
+          // Stored now, so that leaving the page after an answer does not lose its time.
+          timing: prev.timing && settle(prev.timing),
+        }
+    );
   const toggleFlag = () =>
     onChange(
       (prev) =>
@@ -740,6 +757,11 @@ function Result({
         </div>
       </div>
 
+      <TimeAnalysis
+        timing={session.timing}
+        questions={questions.map((q) => ({ id: q.id, correct: isCorrect(q, session.answers[q.id]) }))}
+      />
+
       <div className="space-y-4">
         <h2 className="text-base font-extrabold text-heading">
           {t.tests.questionsSolutionsTitle} ({questions.length})
@@ -788,7 +810,7 @@ export function ReviewCard({
   const wrong = 'border-bad-line bg-bad-soft text-bad';
 
   return (
-    <div className={`${CARD} p-5 sm:p-6`}>
+    <div id={reviewCardId(number)} className={`${CARD} p-5 sm:p-6 scroll-mt-20`}>
       <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
         <span className="text-xs text-muted">
           {t.tests.questionWord} #{number} · {d.sections[q.section]}

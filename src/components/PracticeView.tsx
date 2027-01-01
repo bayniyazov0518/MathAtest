@@ -8,6 +8,7 @@ import {
   durationSec,
   gradeSections,
   isAnswered,
+  isCorrect,
   loadSession,
   SECTION_TOPIC,
   sectionResultsOf,
@@ -36,12 +37,14 @@ import { SECTION_IDS, type SectionId } from '../attestation/spec2026';
 import { useLanguage } from '../i18n/LanguageContext';
 import { fetchPracticePasses, savePracticePass } from '../services/firestoreService';
 import { isGuest } from '../utils/guest';
+import { useTiming } from '../utils/useTiming';
 import { AnswerInput, CARD, DraftBadge, ReviewCard } from './DiagnosticView';
 import { SECTION_ART, StairsArt } from './ArtIcons';
 import { IconTile } from './IconTile';
 import { MathText } from './MathText';
 import { StatementFigure } from './SolutionSteps';
 import { Celebration, Star, StarRow } from './Stars';
+import { TimeAnalysis } from './TimeAnalysis';
 
 /** The entry on the tests page. */
 export function PracticeCard({ onOpen }: { onOpen: () => void }) {
@@ -384,6 +387,7 @@ function StageView({
   const { questions } = stage;
   const [session, setSession] = useState<DiagnosticSession>(() => createSession(questions));
   const [index, setIndex] = useState(0);
+  const [timing, resetTiming] = useTiming(session.finishedAt ? null : questions[index].id);
   const [pass, setPass] = useState<PracticePass | null>(null);
   const [saveFailed, setSaveFailed] = useState(false);
 
@@ -413,6 +417,7 @@ function StageView({
   };
 
   const restart = () => {
+    resetTiming();
     setSession(createSession(questions));
     setIndex(0);
     setPass(null);
@@ -474,6 +479,11 @@ function StageView({
             </button>
           </div>
         </div>
+
+        <TimeAnalysis
+          timing={timing}
+          questions={questions.map((q) => ({ id: q.id, correct: isCorrect(q, session.answers[q.id]) }))}
+        />
 
         <div className="space-y-4">
           <h2 className="text-base font-extrabold text-heading">
