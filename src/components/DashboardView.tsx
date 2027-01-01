@@ -26,6 +26,7 @@ import { DiagnosticCard } from './DiagnosticView';
 import { IconTile } from './IconTile';
 import { Star } from './Stars';
 import { TelegramGroupCard } from './TelegramGroup';
+import { TrailerButton } from './Trailer';
 import { questionCountOf } from '../utils/schedule';
 import type { Standing, TopPlace } from '../utils/ranking';
 import { useLanguage } from '../i18n/LanguageContext';
@@ -200,6 +201,7 @@ export function DashboardView({
         </div>
 
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2 shrink-0">
+          <TrailerButton />
           {!isMethodist && (
             <button type="button" onClick={() => onNavigate('tests')} className="mk-star-chip">
               <Star className="w-6 h-6" earned={stars > 0} />
