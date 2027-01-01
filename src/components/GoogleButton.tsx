@@ -1,4 +1,4 @@
-import googleG from '../assets/images/google-g.svg';
+import googleG from '../assets/images/google-g.png';
 import { useLanguage } from '../i18n/LanguageContext';
 
 /**
