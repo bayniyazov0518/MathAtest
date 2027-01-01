@@ -14,6 +14,7 @@ import {
 } from './ArtIcons';
 import { ContestBanner } from './ContestBanner';
 import { DiagnosticCard } from './DiagnosticView';
+import { GoogleButton } from './GoogleButton';
 import { HeroBoard } from './HeroBoard';
 import { IconTile } from './IconTile';
 import { InAppBrowserNotice } from './InAppBrowserNotice';
@@ -63,16 +64,7 @@ export function WelcomeAuth({ onSignIn, onStartDiagnostic, onLookAround, authErr
           {t.guest.lookAroundBtn}
         </button>
       }
-      action={
-        <button
-          type="button"
-          onClick={onSignIn}
-          disabled={signingIn}
-          className="btn btn-sm btn-primary"
-        >
-          {signingIn ? t.welcome.signingIn : t.welcome.signInGoogle}
-        </button>
-      }
+      action={<GoogleButton onClick={onSignIn} busy={signingIn} />}
     >
       <InAppBrowserNotice />
       <ContestBanner />
