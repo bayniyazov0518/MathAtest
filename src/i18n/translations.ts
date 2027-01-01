@@ -100,6 +100,13 @@ export interface TranslationDictionary {
     noticeDetail: string;
     notSaved: string;
   };
+  /** Shown when the site is open inside Telegram's own browser. */
+  inApp: {
+    title: string;
+    detail: string;
+    copyBtn: string;
+    copied: string;
+  };
   dashboard: {
     methodistSub: string;
     teacherSub: string;
@@ -649,6 +656,13 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationDictionary> = {
       notice: 'Siz kirmesten kórip atırsız: nátiyjeler saqlanbaydı.',
       noticeDetail: 'Testler menen sheshimler ashıq. Bet jabılsa yamasa jańalansa, juwaplarıńız óshedi.',
       notSaved: 'Siz kirmesten kórip atırsız, sonlıqtan nátiyje saqlanbadı.',
+    },
+    inApp: {
+      title: 'Sayt Telegram ishinde ashıldı.',
+      detail:
+        'Google kirgizbese, Telegram menyusınan (⋮ yamasa ⋯) brauzerde ashıwdı tańlań yamasa siltemeni kóshirip, brauzerge qoyıń.',
+      copyBtn: 'Siltemeni kóshiriw',
+      copied: 'Kóshirildi',
     },
     dashboard: {
       methodistSub: 'KAAAtest metodist basqarıwı · MathKAA ekosisteması',
@@ -1215,6 +1229,13 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationDictionary> = {
       noticeDetail: 'Testlar va yechimlar ochiq. Sahifa yopilsa yoki yangilansa, javoblaringiz o‘chadi.',
       notSaved: 'Siz kirmasdan ko‘ryapsiz, shuning uchun natija saqlanmadi.',
     },
+    inApp: {
+      title: 'Sayt Telegram ichida ochildi.',
+      detail:
+        'Google kirgizmasa, Telegram menyusidan (⋮ yoki ⋯) brauzerda ochishni tanlang yoki havolani nusxalab, brauzerga qo‘ying.',
+      copyBtn: 'Havolani nusxalash',
+      copied: 'Nusxalandi',
+    },
     dashboard: {
       methodistSub: 'KAAAtest metodist boshqaruvi · MathKAA ekotizimi',
       teacherSub: 'KAAAtest o‘qituvchi shaxsiy kabineti',
@@ -1779,6 +1800,13 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationDictionary> = {
       notice: 'Вы смотрите без входа: результаты не сохраняются.',
       noticeDetail: 'Тесты и решения открыты. Если закрыть или обновить страницу, ответы пропадут.',
       notSaved: 'Вы смотрите без входа, поэтому результат не сохранён.',
+    },
+    inApp: {
+      title: 'Сайт открыт внутри Telegram.',
+      detail:
+        'Если Google не даёт войти, выберите в меню Telegram (⋮ или ⋯) открытие в браузере или скопируйте ссылку и вставьте её в браузер.',
+      copyBtn: 'Скопировать ссылку',
+      copied: 'Скопировано',
     },
     dashboard: {
       methodistSub: 'Управление методиста KAAAtest · Экосистема MathKAA',
