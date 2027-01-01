@@ -2,10 +2,11 @@ import assert from 'node:assert/strict';
 import { afterEach, test } from 'node:test';
 import { onRequestGet, onRequestPost } from '../../functions/api/telegram';
 import { isTelegramBrowser } from '../utils/inAppBrowser';
-import { replyTo, SITE_URL, webhookSecret, WEBHOOK_URL } from './bot';
+import { groupReply, webhookSecret, WEBHOOK_URL } from './bot';
+import { fakeDb } from './fakeDb';
 
 const TOKEN = '123:test-token';
-const env = { TELEGRAM_BOT_TOKEN: ` ${TOKEN}\n` };
+const env = { TELEGRAM_BOT_TOKEN: ` ${TOKEN}\n`, BOT_DB: fakeDb() };
 const realFetch = globalThis.fetch;
 afterEach(() => void (globalThis.fetch = realFetch));
 
@@ -35,18 +36,13 @@ const left = { status: 'left' };
 const member = { status: 'member' };
 const admin = { status: 'administrator', can_pin_messages: true };
 const change = (old_chat_member: object, new_chat_member: object) =>
-  replyTo({ my_chat_member: { chat: group, old_chat_member, new_chat_member } } as never);
+  groupReply({ my_chat_member: { chat: group, old_chat_member, new_chat_member } } as never);
 
-test('a private message is answered with the button that leads out of Telegram', () => {
-  const reply = replyTo({ message: { chat: { id: 1, type: 'private' }, text: '/start' } })!;
-  const markup = reply.message.reply_markup as any;
-  assert.equal(markup.inline_keyboard[0][0].web_app.url, `${SITE_URL}telegram`);
-});
-
-test('in a group only commands are answered, with a plain link', () => {
-  const say = (text?: string) => replyTo({ message: { chat: group, text } });
+test('in a group only commands are answered, with a link to the bot', () => {
+  const say = (text?: string) => groupReply({ message: { chat: group, text } });
   const markup = say('/sayt@kaa_bot')!.message.reply_markup as any;
   assert.deepEqual(Object.keys(markup.inline_keyboard[0][0]), ['text', 'url']);
+  assert.match(markup.inline_keyboard[0][0].url, /^https:\/\/t\.me\/kaaatestbot\?start=/);
   assert.ok(say('/start'));
   for (const text of ['Salem', '/saytlar', 'qaysı /sayt', undefined]) assert.equal(say(text), null);
 });

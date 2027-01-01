@@ -1,4 +1,5 @@
 import { connectBot, handleUpdate, webhookSecret, type Update } from '../../src/telegram/bot';
+import type { Database } from '../../src/telegram/reminders';
 
 /**
  * https://kaaatest.pages.dev/api/telegram, a Cloudflare Pages Function.
@@ -6,7 +7,7 @@ import { connectBot, handleUpdate, webhookSecret, type Update } from '../../src/
  */
 interface Context {
   request: Request;
-  env: { TELEGRAM_BOT_TOKEN?: string };
+  env: { TELEGRAM_BOT_TOKEN?: string; BOT_DB?: Database };
 }
 
 const tokenOf = (env: Context['env']) => env.TELEGRAM_BOT_TOKEN?.trim();
@@ -42,8 +43,9 @@ export async function onRequestPost({ request, env }: Context): Promise<Response
   ) {
     return new Response('Forbidden', { status: 403 });
   }
+  if (!env.BOT_DB) return new Response('Not set up', { status: 503 });
   try {
-    await handleUpdate(token, (await request.json()) as Update);
+    await handleUpdate(token, env.BOT_DB, (await request.json()) as Update, Date.now());
   } catch (err) {
     // Still answered with 200: otherwise Telegram sends the same update again and again.
     console.error('Telegram update:', err instanceof Error ? err.message : err);

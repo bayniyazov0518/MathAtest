@@ -59,6 +59,9 @@
     <a id="open" href="https://kaaatest.pages.dev/" target="_blank" rel="noopener">Brauzerde ashıw 🚀</a>
     <p>Soń «Google arqalı kiriw» túymesin bassańız boldı.</p>
     <script>
+      // The code from the bot's button goes on to the site, which tells the bot who came.
+      const code = new URLSearchParams(location.search).get('c');
+      if (code) document.getElementById('open').href += '?tg=' + encodeURIComponent(code);
       // Without Telegram around the page, the button stays an ordinary link.
       const app = window.Telegram && window.Telegram.WebApp;
       if (app && app.initData) {
