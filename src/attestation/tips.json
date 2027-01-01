@@ -1,4 +1,379 @@
 {
+  "p1-001": {
+    "kaa": "Dáwirdegi cifrlardı sonsha toǵızǵa bóliń: 0,(27) = 27/99. 9 ǵa qısqartsańız, 3/11. Teńleme dúziw shárt emes.",
+    "uz": "Davrdagi raqamlarni shuncha to‘qqizga bo‘ling: 0,(27) = 27/99. 9 ga qisqartirsangiz, 3/11. Tenglama tuzish shart emas.",
+    "ru": "Разделите цифры периода на столько же девяток: 0,(27) = 27/99. После сокращения на 9 получится 3/11. Уравнение составлять не нужно."
+  },
+  "p1-002": {
+    "kaa": "Bóliwshilerdi sanap otırmań. Ápiwayı kóbeytiwshilerdiń kórsetkishlerine 1 den qosıp, kóbeytiń: kórsetkishler 3, 2, 1, demek, 4 · 3 · 2 = 24.",
+    "uz": "Bo‘luvchilarni sanab o‘tirmang. Tub ko‘paytuvchilarning ko‘rsatkichlariga 1 dan qo‘shib, ko‘paytiring: ko‘rsatkichlar 3, 2, 1, demak, 4 · 3 · 2 = 24.",
+    "ru": "Не перечисляйте делители. Прибавьте по 1 к показателям простых множителей и перемножьте: показатели 3, 2, 1, значит, 4 · 3 · 2 = 24."
+  },
+  "p1-003": {
+    "kaa": "Baha p% qımbatlap, keyin p% arzanlasa, hár dayım p²/100 procentke kemeyedi. 20² = 400, 400/100 = 4, demek, 100 − 4 = 96.",
+    "uz": "Narx p% qimmatlab, keyin p% arzonlashsa, doim p²/100 foizga kamayadi. 20² = 400, 400/100 = 4, demak, 100 − 4 = 96.",
+    "ru": "Если цена выросла на p%, а затем упала на p%, она всегда уменьшается на p²/100 процентов. 20² = 400, 400/100 = 4, значит, 100 − 4 = 96."
+  },
+  "p1-004": {
+    "kaa": "Hár bir bólekti tabıw kerek emes. Úlken bólek 9 úlesten 4 úlesi: 180 · 4/9 = 80.",
+    "uz": "Har bir bo‘lakni topish kerak emas. Katta bo‘lak 9 ulushdan 4 ulushi: 180 · 4/9 = 80.",
+    "ru": "Не нужно искать все части. Большая часть составляет 4 доли из 9: 180 · 4/9 = 80."
+  },
+  "num2-01": {
+    "kaa": "Variantlardı belgiler menen tekseriń. 2 ge hám 5 ke bólinse, san 0 menen pitedi: 105 túsip qaladı. Cifrlar qosındısı 3 ke bóliniwi kerek: 100 de túsedi. Qalǵan 120 hám 150 den kishisi 120.",
+    "uz": "Variantlarni belgilar bilan tekshiring. 2 ga va 5 ga bo‘linsa, son 0 bilan tugaydi: 105 tushib qoladi. Raqamlar yig‘indisi 3 ga bo‘linishi kerak: 100 ham tushadi. Qolgan 120 va 150 dan kichigi 120.",
+    "ru": "Проверьте варианты по признакам. Делимость на 2 и 5 даёт 0 на конце: 105 отпадает. Сумма цифр должна делиться на 3: отпадает и 100. Из 120 и 150 меньше 120."
+  },
+  "num2-02": {
+    "kaa": "Onlıq bólshekke bólmeń. 35% te 84 bolsa, 5% te 84/7 = 12. 100% te 20 ese kóp: 12 · 20 = 240.",
+    "uz": "O‘nli kasrga bo‘lmang. 35% da 84 bo‘lsa, 5% da 84/7 = 12. 100% da 20 marta ko‘p: 12 · 20 = 240.",
+    "ru": "Не делите на десятичную дробь. Если 35% это 84, то 5% это 84/7 = 12. В 100% в 20 раз больше: 12 · 20 = 240."
+  },
+  "num2-03": {
+    "kaa": "Ańlatpanı úsh qosılıwshıǵa bólip, hár birin awızeki tabıń: −8, 18 hám −2. Teris sanlardı aldın biriktirseńiz, 18 − 10 = 8.",
+    "uz": "Ifodani uchta qo‘shiluvchiga ajratib, har birini og‘zaki toping: −8, 18 va −2. Manfiy sonlarni avval birlashtirsangiz, 18 − 10 = 8.",
+    "ru": "Разбейте выражение на три слагаемых и найдите их устно: −8, 18 и −2. Сначала объедините отрицательные: 18 − 10 = 8."
+  },
+  "num2-04": {
+    "kaa": "Kóbeytiwshilerge jiklemey, ayırmanı alıń: 120 − 72 = 48. Ulıwma bóliwshi 72 ni de, 48 di de bóledi, 72 − 48 = 24. 24 ekewin de bóledi, demek, juwap 24.",
+    "uz": "Ko‘paytuvchilarga ajratmay, ayirmani oling: 120 − 72 = 48. Umumiy bo‘luvchi 72 ni ham, 48 ni ham bo‘ladi, 72 − 48 = 24. 24 ikkalasini ham bo‘ladi, demak, javob 24.",
+    "ru": "Вместо разложения берите разности: 120 − 72 = 48. Общий делитель делит и 72, и 48, а 72 − 48 = 24. Число 24 делит оба, значит, ответ 24."
+  },
+  "num3-01": {
+    "kaa": "Modul aralıqtı bildiredi. √5 sanı 2 menen 3 tiń arasında, sonlıqtan 3 ke hám 2 ge shekemgi aralıqlardıń qosındısı kesindiniń uzınlıǵı: 3 − 2 = 1.",
+    "uz": "Modul masofani bildiradi. √5 soni 2 bilan 3 ning orasida, shuning uchun 3 gacha va 2 gacha masofalar yig‘indisi kesma uzunligi: 3 − 2 = 1.",
+    "ru": "Модуль это расстояние. √5 лежит между 2 и 3, поэтому сумма расстояний до 3 и до 2 равна длине отрезка: 3 − 2 = 1."
+  },
+  "p1-005": {
+    "kaa": "Dáreje kórsetkishiniń tek aqırǵı eki cifrın 4 ke bóliń: 26 nı bólgende qaldıq 2. Demek, 7² = 49, aqırǵı cifr 9.",
+    "uz": "Daraja ko‘rsatkichining faqat oxirgi ikki raqamini 4 ga bo‘ling: 26 ni bo‘lganda qoldiq 2. Demak, 7² = 49, oxirgi raqam 9.",
+    "ru": "Делите на 4 только две последние цифры показателя: 26 даёт остаток 2. Значит, 7² = 49, последняя цифра 9."
+  },
+  "p1-006": {
+    "kaa": "Qaldıǵı 1 bolatuǵın dárejeni izleń: 2³ = 8 = 7 + 1. Endi tek kórsetkishti 3 ke bóliń: 100 = 99 + 1, demek, qaldıq 2¹ = 2.",
+    "uz": "Qoldig‘i 1 bo‘ladigan darajani izlang: 2³ = 8 = 7 + 1. Endi faqat ko‘rsatkichni 3 ga bo‘ling: 100 = 99 + 1, demak, qoldiq 2¹ = 2.",
+    "ru": "Ищите степень с остатком 1: 2³ = 8 = 7 + 1. Дальше делите на 3 только показатель: 100 = 99 + 1, значит, остаток 2¹ = 2."
+  },
+  "p1-007": {
+    "kaa": "12, 27 hám 48 di birden 3 ke bóliń: 4, 9, 16 shıǵadı. Olardıń korenleri 2, 3, 4, demek, (2 + 3 − 4) · √3 = √3.",
+    "uz": "12, 27 va 48 ni darhol 3 ga bo‘ling: 4, 9, 16 chiqadi. Ularning ildizlari 2, 3, 4, demak, (2 + 3 − 4) · √3 = √3.",
+    "ru": "Сразу разделите 12, 27 и 48 на 3: получатся 4, 9, 16. Их корни 2, 3, 4, значит, (2 + 3 − 4) · √3 = √3."
+  },
+  "p1-008": {
+    "kaa": "(√5 − 2)(√5 + 2) = 1, demek, bul eki san óz ara keri: 1/(√5 − 2) ornına birden √5 + 2 jazıń. √5 qısqaradı, 2 qaladı.",
+    "uz": "(√5 − 2)(√5 + 2) = 1, demak, bu ikki son o‘zaro teskari: 1/(√5 − 2) o‘rniga darhol √5 + 2 yozing. √5 qisqaradi, 2 qoladi.",
+    "ru": "(√5 − 2)(√5 + 2) = 1, то есть эти числа взаимно обратны: вместо 1/(√5 − 2) сразу пишите √5 + 2. √5 сокращается, остаётся 2."
+  },
+  "p1-009": {
+    "kaa": "Variantlardan 1 di alıń: 30, 60, 120, 58. Kishisinen baslap tekseriń: 30 sanı 4 ke bólinbeydi, 58 de bólinbeydi, 60 bolsa 4, 5 hám 6 ǵa bólinedi. Juwap 61.",
+    "uz": "Variantlardan 1 ni ayiring: 30, 60, 120, 58. Kichigidan boshlab tekshiring: 30 soni 4 ga bo‘linmaydi, 58 ham bo‘linmaydi, 60 esa 4, 5 va 6 ga bo‘linadi. Javob 61.",
+    "ru": "Вычтите из вариантов 1: 30, 60, 120, 58. Проверяйте с меньших: 30 не делится на 4, 58 тоже, а 60 делится на 4, 5 и 6. Ответ 61."
+  },
+  "p1-010": {
+    "kaa": "Sandı izbe-iz 5 ke bólip, pútin bóleklerdi qosıń: 50/5 = 10, 10/5 = 2, al 2 endi 5 ten kishi. 10 + 2 = 12.",
+    "uz": "Sonni ketma-ket 5 ga bo‘lib, butun qismlarni qo‘shing: 50/5 = 10, 10/5 = 2, 2 esa endi 5 dan kichik. 10 + 2 = 12.",
+    "ru": "Делите число на 5 раз за разом и складывайте целые части: 50/5 = 10, 10/5 = 2, а 2 уже меньше 5. 10 + 2 = 12."
+  },
+  "p1-011": {
+    "kaa": "Bunday san 6 nıń taq sanǵa kóbeymesi boladı. Eki xanalıları: 6 · 3 = 18 den 6 · 15 = 90 ǵa shekem. 3, 5, 7, 9, 11, 13, 15: jámi 7 san.",
+    "uz": "Bunday son 6 ning toq songa ko‘paytmasi bo‘ladi. Ikki xonalilari: 6 · 3 = 18 dan 6 · 15 = 90 gacha. 3, 5, 7, 9, 11, 13, 15: jami 7 ta son.",
+    "ru": "Такое число равно 6, умноженному на нечётное. Двузначные идут от 6 · 3 = 18 до 6 · 15 = 90. Множители 3, 5, 7, 9, 11, 13, 15: всего 7 чисел."
+  },
+  "p1-012": {
+    "kaa": "Ańlatpanı kvadratqa kóteriń. Kvadratlardıń qosındısı 18, eki eselengen kóbeyme 2√(81 − 80) = 2. 18 + 2 = 20, demek, juwap √20 = 2√5.",
+    "uz": "Ifodani kvadratga ko‘taring. Kvadratlar yig‘indisi 18, ikkilangan ko‘paytma 2√(81 − 80) = 2. 18 + 2 = 20, demak, javob √20 = 2√5.",
+    "ru": "Возведите выражение в квадрат. Сумма квадратов 18, удвоенное произведение 2√(81 − 80) = 2. 18 + 2 = 20, значит, ответ √20 = 2√5."
+  },
+  "num2-05": {
+    "kaa": "Variantlardı qoyıń: 4² + 17 = 33, 9² + 17 = 98, al 8² + 17 = 81 = 9². Juwap 8.",
+    "uz": "Variantlarni qo‘ying: 4² + 17 = 33, 9² + 17 = 98, 8² + 17 = 81 = 9² esa mos keladi. Javob 8.",
+    "ru": "Подставьте варианты: 4² + 17 = 33, 9² + 17 = 98, а 8² + 17 = 81 = 9². Ответ 8."
+  },
+  "num2-06": {
+    "kaa": "San cifrları qosındısınan 4 ese úlken bolsa, ol 4 ke bólinedi. Variantlardan tek 36 hám 92 bólinedi. 92 de 4 · 11 = 44, tuwrı kelmeydi, 36 da 4 · 9 = 36.",
+    "uz": "Son raqamlari yig‘indisidan 4 marta katta bo‘lsa, u 4 ga bo‘linadi. Variantlardan faqat 36 va 92 bo‘linadi. 92 da 4 · 11 = 44, to‘g‘ri kelmaydi, 36 da 4 · 9 = 36.",
+    "ru": "Если число в 4 раза больше суммы цифр, оно делится на 4. Из вариантов делятся только 36 и 92. Для 92 получаем 4 · 11 = 44, не подходит, а для 36 верно 4 · 9 = 36."
+  },
+  "num2-07": {
+    "kaa": "4320/12² = 30. 30 = 2 · 3 · 5, úsh ápiwayı kóbeytiwshiniń hár biri sanlardıń birine tolıq ketedi: 2³ = 8 usıl. Tártip esapqa alınbasa, 8/2 = 4.",
+    "uz": "4320/12² = 30. 30 = 2 · 3 · 5, uchta tub ko‘paytuvchining har biri sonlardan biriga to‘liq ketadi: 2³ = 8 usul. Tartib hisobga olinmasa, 8/2 = 4.",
+    "ru": "4320/12² = 30. 30 = 2 · 3 · 5, каждый из трёх простых множителей целиком уходит в одно из чисел: 2³ = 8 способов. Без учёта порядка 8/2 = 4."
+  },
+  "num2-08": {
+    "kaa": "9 = 3² bóliwshiler sanına 3 kóbeytiwshisin beredi. 15/3 = 5, demek, 2 niń kórsetkishi 5 − 1 = 4. San 16 · 9 = 144.",
+    "uz": "9 = 3² bo‘luvchilar soniga 3 ko‘paytuvchisini beradi. 15/3 = 5, demak, 2 ning ko‘rsatkichi 5 − 1 = 4. Son 16 · 9 = 144.",
+    "ru": "9 = 3² даёт в число делителей множитель 3. 15/3 = 5, значит, показатель двойки 5 − 1 = 4. Число 16 · 9 = 144."
+  },
+  "num2-09": {
+    "kaa": "Eki dárejede de dáwir 4, sonlıqtan kórsetkish ornına 2026 nıń 4 ke bólgendegi qaldıǵın, yaǵnıy 2 ni qoyıń: 3² + 7² = 58. Aqırǵı cifr 8.",
+    "uz": "Ikkala darajada ham davr 4, shuning uchun ko‘rsatkich o‘rniga 2026 ni 4 ga bo‘lgandagi qoldiqni, ya’ni 2 ni qo‘ying: 3² + 7² = 58. Oxirgi raqam 8.",
+    "ru": "У обеих степеней период 4, поэтому замените показатель остатком от деления 2026 на 4, то есть 2: 3² + 7² = 58. Последняя цифра 8."
+  },
+  "num2-10": {
+    "kaa": "Eki jıllıq ósiwdi tabıń: 9,68/8 = 1,21. Bul 1,1² ekenin yadtan bilseńiz, hár jılǵı ósiw 1,1 ese, yaǵnıy 10%.",
+    "uz": "Ikki yillik o‘sishni toping: 9,68/8 = 1,21. Bu 1,1² ekanini yoddan bilsangiz, har yilgi o‘sish 1,1 marta, ya’ni 10%.",
+    "ru": "Найдите рост за два года: 9,68/8 = 1,21. Если помнить, что это 1,1², то за год рост в 1,1 раза, то есть 10%."
+  },
+  "num2-11": {
+    "kaa": "5 ke bólgende 3 qalsa, san 3 yamasa 8 menen pitedi: 95 túsip qaladı. Úlkeninen baslań: 93 = 91 + 2, qaldıq 2, bolmaydı. 88 = 84 + 4, boladı. Juwap 88.",
+    "uz": "5 ga bo‘lganda 3 qolsa, son 3 yoki 8 bilan tugaydi: 95 tushib qoladi. Kattasidan boshlang: 93 = 91 + 2, qoldiq 2, bo‘lmaydi. 88 = 84 + 4, bo‘ladi. Javob 88.",
+    "ru": "Остаток 3 при делении на 5 означает, что число оканчивается на 3 или 8: 95 отпадает. Начинайте с большего: 93 = 91 + 2, остаток 2, не подходит. 88 = 84 + 4, подходит. Ответ 88."
+  },
+  "num2-12": {
+    "kaa": "Korenniń astındaǵı sandı qońsılas eki sannıń kóbeymesine jikleń: 6 = 2 · 3. Bunday sheksiz korende juwap hár dayım úlkeni, yaǵnıy 3. Tekseriw: √(6 + 3) = 3.",
+    "uz": "Ildiz ostidagi sonni qo‘shni ikki sonning ko‘paytmasiga ajrating: 6 = 2 · 3. Bunday cheksiz ildizda javob doim kattasi, ya’ni 3. Tekshirish: √(6 + 3) = 3.",
+    "ru": "Разложите число под корнем на два соседних множителя: 6 = 2 · 3. В таком бесконечном корне ответ всегда больший из них, то есть 3. Проверка: √(6 + 3) = 3."
+  },
+  "tri-2": {
+    "kaa": "15° qa itibar bermeń: qálegen múyeshte sin²α + cos²α = 1. tg 45° = 1 di yadtan bilesiz, demek, 1 + 1 = 2.",
+    "uz": "15° ga e’tibor bermang: har qanday burchakda sin²α + cos²α = 1. tg 45° = 1 ni yoddan bilasiz, demak, 1 + 1 = 2.",
+    "ru": "Не обращайте внимания на 15°: для любого угла sin²α + cos²α = 1. tg 45° = 1 известен наизусть, значит, 1 + 1 = 2."
+  },
+  "p1-013": {
+    "kaa": "Bir san qoyıp tekseriń. a = 2 de ańlatpa −5/10 = −1/2. Variantlardan −1/2 ni tek (a − 3)/a beredi.",
+    "uz": "Bitta son qo‘yib tekshiring. a = 2 da ifoda −5/10 = −1/2. Variantlardan −1/2 ni faqat (a − 3)/a beradi.",
+    "ru": "Подставьте одно число. При a = 2 выражение равно −5/10 = −1/2. Из вариантов −1/2 даёт только (a − 3)/a."
+  },
+  "p1-014": {
+    "kaa": "Tiykarı birdey logarifmlerdiń ayırması bólindiniń logarifmi: 12/3 = 4 ti awızeki bóliń, 4 = 2², demek, juwap 2.",
+    "uz": "Asosi bir xil logarifmlar ayirmasi bo‘linmaning logarifmi: 12/3 = 4 ni og‘zaki bo‘ling, 4 = 2², demak, javob 2.",
+    "ru": "Разность логарифмов с одним основанием равна логарифму частного: устно 12/3 = 4, а 4 = 2², значит, ответ 2."
+  },
+  "tri-1": {
+    "kaa": "3, 4, 5 úshmúyeshligin esleń: sin α = 3/5 bolsa, cos α tek 4/5 yamasa −4/5. II sherekte kosinus teris, demek, −4/5. Koren esaplaw kerek emes.",
+    "uz": "3, 4, 5 uchburchakni eslang: sin α = 3/5 bo‘lsa, cos α faqat 4/5 yoki −4/5. II chorakda kosinus manfiy, demak, −4/5. Ildiz hisoblash kerak emas.",
+    "ru": "Вспомните треугольник 3, 4, 5: если sin α = 3/5, то cos α равен 4/5 или −4/5. Во II четверти косинус отрицателен, значит, −4/5. Корень считать не нужно."
+  },
+  "exp2-01": {
+    "kaa": "Yadta saqlań: (A + B)² − (A − B)² = 4AB. Bul jerde A = 2a, B = b, demek, 4 · 2a · b = 8ab.",
+    "uz": "Yodda tuting: (A + B)² − (A − B)² = 4AB. Bu yerda A = 2a, B = b, demak, 4 · 2a · b = 8ab.",
+    "ru": "Запомните: (A + B)² − (A − B)² = 4AB. Здесь A = 2a, B = b, значит, 4 · 2a · b = 8ab."
+  },
+  "exp2-02": {
+    "kaa": "Hár korendi ayırım esaplamań. Aldın koren astındaǵı sanlardı kóbeytiń: 50 · 2 = 100, koreni 10.",
+    "uz": "Har bir ildizni alohida hisoblamang. Avval ildiz ostidagi sonlarni ko‘paytiring: 50 · 2 = 100, ildizi 10.",
+    "ru": "Не считайте корни по отдельности. Сначала перемножьте подкоренные числа: 50 · 2 = 100, корень 10."
+  },
+  "exp2-03": {
+    "kaa": "3 ti birden qoymań. Aldın kórsetkishlerdi esaplań: 5 + 3 − 4 = 4, soń 3⁴ = 81.",
+    "uz": "3 ni darhol qo‘ymang. Avval ko‘rsatkichlarni hisoblang: 5 + 3 − 4 = 4, keyin 3⁴ = 81.",
+    "ru": "Не подставляйте 3 сразу. Сначала посчитайте показатели: 5 + 3 − 4 = 4, затем 3⁴ = 81."
+  },
+  "exp2-04": {
+    "kaa": "120° II sherekte, kosinus teris: −cos 60°. sin 150° = sin 30°. Ekewiniń de moduli 1/2, belgileri qarama-qarsı, demek, qosındı 0.",
+    "uz": "120° II chorakda, kosinus manfiy: −cos 60°. sin 150° = sin 30°. Ikkalasining moduli 1/2, ishoralari qarama-qarshi, demak, yig‘indi 0.",
+    "ru": "120° во II четверти, косинус отрицателен: −cos 60°. sin 150° = sin 30°. Модули обоих 1/2, знаки противоположны, значит, сумма 0."
+  },
+  "exp3-01": {
+    "kaa": "Ishtegisinen baslap dárejelerdi kóriń: 81 = 3⁴, demek, ishinde 4. 4 = 2², demek, juwap 2.",
+    "uz": "Ichkarisidan boshlab darajalarni ko‘ring: 81 = 3⁴, demak, ichida 4. 4 = 2², demak, javob 2.",
+    "ru": "Идите изнутри и смотрите на степени: 81 = 3⁴, значит, внутри 4. 4 = 2², значит, ответ 2."
+  },
+  "tri-6": {
+    "kaa": "Esaplaw kerek emes: birdey x ushın arcsin x + arccos x hár dayım π/2 ge teń. Eki jerde de 1/2 turǵanın kóriw jetkilikli.",
+    "uz": "Hisoblash kerak emas: bir xil x uchun arcsin x + arccos x doim π/2 ga teng. Ikkala joyda ham 1/2 turganini ko‘rish yetarli.",
+    "ru": "Считать не нужно: для одного и того же x сумма arcsin x + arccos x всегда равна π/2. Достаточно заметить, что в обоих местах стоит 1/2."
+  },
+  "p1-015": {
+    "kaa": "x tı tappań. x + 1/x = t bolsa, x² + 1/x² = t² − 2. Demek, 5² − 2 = 23.",
+    "uz": "x ni topmang. x + 1/x = t bo‘lsa, x² + 1/x² = t² − 2. Demak, 5² − 2 = 23.",
+    "ru": "Не ищите x. Если x + 1/x = t, то x² + 1/x² = t² − 2. Значит, 5² − 2 = 23."
+  },
+  "p1-016": {
+    "kaa": "Aldın koren shıǵarıń, soń dárejege kóteriń: 27 niń kub koreni 3, 16 nıń tórtinshi dárejeli koreni 2. 3² − 2³ = 1.",
+    "uz": "Avval ildiz chiqaring, keyin darajaga ko‘taring: 27 ning kub ildizi 3, 16 ning to‘rtinchi darajali ildizi 2. 3² − 2³ = 1.",
+    "ru": "Сначала извлекайте корень, потом возводите в степень: кубический корень из 27 равен 3, корень четвёртой степени из 16 равен 2. 3² − 2³ = 1."
+  },
+  "p1-017": {
+    "kaa": "tg α = 2/1, sonlıqtan bólshekke birden sin α = 2, cos α = 1 dep qoyıń: bólshekte ekewi de qısqaradı. (6 − 1)/(2 + 1) = 5/3.",
+    "uz": "tg α = 2/1, shuning uchun kasrga darhol sin α = 2, cos α = 1 deb qo‘ying: kasrda umumiy ko‘paytuvchi qisqaradi. (6 − 1)/(2 + 1) = 5/3.",
+    "ru": "tg α = 2/1, поэтому в дробь можно сразу подставить sin α = 2, cos α = 1: общий множитель сократится. (6 − 1)/(2 + 1) = 5/3."
+  },
+  "p1-018": {
+    "kaa": "Shınjırdı kóriń: birinshisinde 5 logarifm astında, ekinshisinde tiykarda, ol qısqaradı. Qalǵanı log₃27, al 27 = 3³, juwap 3.",
+    "uz": "Zanjirni ko‘ring: birinchisida 5 logarifm ostida, ikkinchisida asosda, u qisqaradi. Qolgani log₃27, 27 = 3³ bo‘lgani uchun javob 3.",
+    "ru": "Увидьте цепочку: в первом логарифме 5 стоит под знаком, во втором в основании, она сокращается. Остаётся log₃27, а 27 = 3³, ответ 3."
+  },
+  "tri-4": {
+    "kaa": "α = 30° qoyıń: bólshektiń alımı √3/2, bólimi 1 + 1/2 = 3/2, bólindi √3/3. Variantlardan bunday mánis tek tg 30° ta.",
+    "uz": "α = 30° qo‘ying: kasr surati √3/2, maxraji 1 + 1/2 = 3/2, bo‘linma √3/3. Variantlardan bunday qiymat faqat tg 30° da.",
+    "ru": "Подставьте α = 30°: числитель √3/2, знаменатель 1 + 1/2 = 3/2, частное √3/3. Из вариантов такое значение только у tg 30°."
+  },
+  "p1-019": {
+    "kaa": "Birdey múyeshtiń sinusı menen kosinusınıń kóbeymesi eki eselengen múyesh sinusınıń yarımı: sin 30° = 1/2, yarımı 1/4. sin 15° tı esaplamań.",
+    "uz": "Bir xil burchak sinusi bilan kosinusining ko‘paytmasi ikkilangan burchak sinusining yarmi: sin 30° = 1/2, yarmi 1/4. sin 15° ni hisoblamang.",
+    "ru": "Произведение синуса и косинуса одного угла равно половине синуса двойного угла: sin 30° = 1/2, половина 1/4. sin 15° не вычисляйте."
+  },
+  "p1-020": {
+    "kaa": "Kvadratqa kótergende 1 + sin 2α shıǵadı, demek, sin 2α = (1/2)² − 1 = −3/4. Qosındı 1 den kishi bolsa, juwap teris bolatuǵının birden kóriwge boladı.",
+    "uz": "Kvadratga ko‘targanda 1 + sin 2α chiqadi, demak, sin 2α = (1/2)² − 1 = −3/4. Yig‘indi musbat va 1 dan kichik bo‘lsa, javob manfiy bo‘lishini darhol ko‘rish mumkin.",
+    "ru": "При возведении в квадрат получается 1 + sin 2α, значит, sin 2α = (1/2)² − 1 = −3/4. Если сумма положительна и меньше 1, сразу видно, что ответ отрицательный."
+  },
+  "exp2-05": {
+    "kaa": "Sanlardı tańlap kóriń: qosındısı 6 bolǵan 1, 2, 3 ushın jup kóbeymeler 2 + 6 + 3 = 11, tuwrı keledi. Juwap 1 + 4 + 9 = 14.",
+    "uz": "Sonlarni tanlab ko‘ring: yig‘indisi 6 bo‘lgan 1, 2, 3 uchun juft ko‘paytmalar 2 + 6 + 3 = 11, to‘g‘ri keladi. Javob 1 + 4 + 9 = 14.",
+    "ru": "Подберите числа: для 1, 2, 3 с суммой 6 попарные произведения дают 2 + 6 + 3 = 11, подходит. Ответ 1 + 4 + 9 = 14."
+  },
+  "exp2-06": {
+    "kaa": "Teńlemeni sheshpeń, x qa bóliń: x + 1/x = 3. x³ + 1/x³ = t³ − 3t formulası boyınsha 27 − 9 = 18.",
+    "uz": "Tenglamani yechmang, x ga bo‘ling: x + 1/x = 3. x³ + 1/x³ = t³ − 3t formulasi bo‘yicha 27 − 9 = 18.",
+    "ru": "Не решайте уравнение, разделите его на x: x + 1/x = 3. По формуле x³ + 1/x³ = t³ − 3t получаем 27 − 9 = 18."
+  },
+  "exp2-07": {
+    "kaa": "Múyeshler 20°, 60° − 20°, 60° + 20°. Bunday úsh kosinustıń kóbeymesi cos 3α ının tórtten biri: cos 60° = 1/2, demek, 1/8.",
+    "uz": "Burchaklar 20°, 60° − 20°, 60° + 20°. Bunday uchta kosinus ko‘paytmasi cos 3α ning to‘rtdan biri: cos 60° = 1/2, demak, 1/8.",
+    "ru": "Углы 20°, 60° − 20°, 60° + 20°. Произведение таких трёх косинусов равно четверти cos 3α: cos 60° = 1/2, значит, 1/8."
+  },
+  "exp2-08": {
+    "kaa": "Shamalap tańlań: a ≈ 1,6. 18 sanı 12 den sál úlken, demek, log₁₂18 sanı 1 den sál úlken. (2 + a)/(1 + 2a) hám (1 + a)/(2 + a) 1 den kishi, (2 + 2a)/(1 + a) = 2, tek (1 + 2a)/(2 + a) ≈ 1,17 tuwrı keledi.",
+    "uz": "Chamalab tanlang: a ≈ 1,6. 18 soni 12 dan biroz katta, demak, log₁₂18 soni 1 dan biroz katta. (2 + a)/(1 + 2a) va (1 + a)/(2 + a) 1 dan kichik, (2 + 2a)/(1 + a) = 2, faqat (1 + 2a)/(2 + a) ≈ 1,17 to‘g‘ri keladi.",
+    "ru": "Прикиньте: a ≈ 1,6. 18 немного больше 12, значит, log₁₂18 немного больше 1. (2 + a)/(1 + 2a) и (1 + a)/(2 + a) меньше 1, (2 + 2a)/(1 + a) = 2, подходит только (1 + 2a)/(2 + a) ≈ 1,17."
+  },
+  "exp2-09": {
+    "kaa": "Tolıq kvadrat ayırmań. Parabola tóbelerin awızeki tabıń: x = 6/2 = 3, y = −8/8 = −1. Qoyıń: 9 + 4 − 18 − 8 + 20 = 7.",
+    "uz": "To‘liq kvadrat ajratmang. Parabola uchlarini og‘zaki toping: x = 6/2 = 3, y = −8/8 = −1. Qo‘ying: 9 + 4 − 18 − 8 + 20 = 7.",
+    "ru": "Не выделяйте полный квадрат. Найдите вершины парабол устно: x = 6/2 = 3, y = −8/8 = −1. Подставьте: 9 + 4 − 18 − 8 + 20 = 7."
+  },
+  "exp2-10": {
+    "kaa": "Birinshi qosındılardı kóriń: 1/2, 2/3, 3/4. Nızamlıq: qosındı aqırǵı bóliwshidegi sanlardıń qatnasına teń, demek, 99/100 = 0,99.",
+    "uz": "Dastlabki yig‘indilarni ko‘ring: 1/2, 2/3, 3/4. Qonuniyat: yig‘indi oxirgi maxrajdagi ikki sonning nisbatiga teng, demak, 99/100 = 0,99.",
+    "ru": "Посмотрите на первые суммы: 1/2, 2/3, 3/4. Закономерность: сумма равна отношению двух чисел последнего знаменателя, значит, 99/100 = 0,99."
+  },
+  "exp2-11": {
+    "kaa": "a · sin x + b · cos x ańlatpasınıń eń úlken mánisi √(a² + b²). 3 hám 4 ti kórseńiz, 3, 4, 5 úshmúyeshligin esleń: juwap 5.",
+    "uz": "a · sin x + b · cos x ifodasining eng katta qiymati √(a² + b²). 3 va 4 ni ko‘rsangiz, 3, 4, 5 uchburchakni eslang: javob 5.",
+    "ru": "Наибольшее значение a · sin x + b · cos x равно √(a² + b²). Увидев 3 и 4, вспомните треугольник 3, 4, 5: ответ 5."
+  },
+  "exp2-12": {
+    "kaa": "x² − 3x + 2 niń korenleri 1 hám 2. Kópaǵzalınıń úsh koreniniń kóbeymesi 6, demek, úshinshisi 3. a = −(1 + 2 + 3) = −6, b = 1 · 2 + 1 · 3 + 2 · 3 = 11.",
+    "uz": "x² − 3x + 2 ning ildizlari 1 va 2. Ko‘phadning uchta ildizi ko‘paytmasi 6, demak, uchinchisi 3. a = −(1 + 2 + 3) = −6, b = 1 · 2 + 1 · 3 + 2 · 3 = 11.",
+    "ru": "Корни x² − 3x + 2 это 1 и 2. Произведение трёх корней многочлена 6, значит, третий равен 3. a = −(1 + 2 + 3) = −6, b = 1 · 2 + 1 · 3 + 2 · 3 = 11."
+  },
+  "p1-021": {
+    "kaa": "Úshinshiden jetinshige shekem 4 adım bar hám 12 qosıladı: 12/4 = 3. a₁ di tabıw kerek emes.",
+    "uz": "Uchinchidan yettinchigacha 4 qadam bor va 12 qo‘shiladi: 12/4 = 3. a₁ ni topish kerak emas.",
+    "ru": "От третьего члена до седьмого 4 шага и прибавляется 12: 12/4 = 3. Находить a₁ не нужно."
+  },
+  "p1-022": {
+    "kaa": "q = 2 bolǵanda formula kerek emes, ekilep barıń: 3, 6, 12, 24, 48, 96. Altınshı san juwap.",
+    "uz": "q = 2 bo‘lganda formula kerak emas, ikkilantirib boring: 3, 6, 12, 24, 48, 96. Oltinchi son javob.",
+    "ru": "При q = 2 формула не нужна, просто удваивайте: 3, 6, 12, 24, 48, 96. Шестое число и есть ответ."
+  },
+  "alg-5": {
+    "kaa": "Jup qosındılardı alıń: a₁₀ = 4 + 27 = 31, birinshi menen onınshınıń qosındısı 35. Bunday 5 jup bar: 35 · 5 = 175.",
+    "uz": "Juft yig‘indilarni oling: a₁₀ = 4 + 27 = 31, birinchi bilan o‘ninchining yig‘indisi 35. Bunday 5 ta juft bor: 35 · 5 = 175.",
+    "ru": "Складывайте парами: a₁₀ = 4 + 27 = 31, первый и десятый вместе дают 35. Таких пар 5: 35 · 5 = 175."
+  },
+  "p1-023": {
+    "kaa": "Nomerlerdi qosıń: 4 + 17 = 21 hám 1 + 20 = 21. Demek, 20 aǵza hár biri 20 ǵa teń 10 jupqa bólinedi: 20 · 10 = 200.",
+    "uz": "Raqamlarini qo‘shing: 4 + 17 = 21 va 1 + 20 = 21. Demak, 20 ta had har biri 20 ga teng 10 juftga bo‘linadi: 20 · 10 = 200.",
+    "ru": "Сложите номера: 4 + 17 = 21 и 1 + 20 = 21. Значит, 20 членов разбиваются на 10 пар с суммой 20: 20 · 10 = 200."
+  },
+  "prg2-01": {
+    "kaa": "Aǵza formulasın birden jazıń: d = 4, sonlıqtan aₙ = 4n − 9 (n = 1 de −5). n = 20 da 80 − 9 = 71.",
+    "uz": "Had formulasini darhol yozing: d = 4, shuning uchun aₙ = 4n − 9 (n = 1 da −5). n = 20 da 80 − 9 = 71.",
+    "ru": "Сразу запишите формулу члена: d = 4, поэтому aₙ = 4n − 9 (при n = 1 это −5). При n = 20 получаем 80 − 9 = 71."
+  },
+  "prg2-02": {
+    "kaa": "Ońnan solǵa júriń: 18 den 6 ǵa 3 ese kemeydi, demek, jáne 3 ese kemeyedi: 6/3 = 2.",
+    "uz": "O‘ngdan chapga yuring: 18 dan 6 ga 3 marta kamaydi, demak, yana 3 marta kamayadi: 6/3 = 2.",
+    "ru": "Идите справа налево: от 18 к 6 уменьшение в 3 раза, значит, ещё раз в 3 раза: 6/3 = 2."
+  },
+  "prg2-03": {
+    "kaa": "Shetten jup dúziń: 1 + 50 = 51, 2 + 49 = 51 hám taǵı basqa, jámi 25 jup. 25 · 51 = 1275.",
+    "uz": "Chetdan juft tuzing: 1 + 50 = 51, 2 + 49 = 51 va hokazo, jami 25 ta juft. 25 · 51 = 1275.",
+    "ru": "Складывайте пары с краёв: 1 + 50 = 51, 2 + 49 = 51 и так далее, всего 25 пар. 25 · 51 = 1275."
+  },
+  "prg2-04": {
+    "kaa": "3 ten 27 ge eki adımda 9 ese ósti, demek, bir adımda 3 ese: 3 · 3 = 9.",
+    "uz": "3 dan 27 ga ikki qadamda 9 marta o‘sdi, demak, bir qadamda 3 marta: 3 · 3 = 9.",
+    "ru": "От 3 до 27 за два шага рост в 9 раз, значит, за один шаг в 3 раза: 3 · 3 = 9."
+  },
+  "prg3-01": {
+    "kaa": "Kvadrat teńleme sheshpey, variant qoyıń. n = 10 da a₁₀ = 5 + 27 = 32, qosındı (5 + 32) · 5 = 185. Durıs.",
+    "uz": "Kvadrat tenglama yechmay, variant qo‘ying. n = 10 da a₁₀ = 5 + 27 = 32, yig‘indi (5 + 32) · 5 = 185. To‘g‘ri.",
+    "ru": "Не решайте квадратное уравнение, подставьте вариант. При n = 10 получаем a₁₀ = 5 + 27 = 32, сумма (5 + 32) · 5 = 185. Верно."
+  },
+  "prg3-02": {
+    "kaa": "162/6 = 27 = 3³, demek, q = 3, b₁ = 2. Besinshi aǵza berilgen, sonlıqtan S₄ = (b₅ − b₁)/(q − 1): (162 − 2)/2 = 80.",
+    "uz": "162/6 = 27 = 3³, demak, q = 3, b₁ = 2. Beshinchi had berilgan, shuning uchun S₄ = (b₅ − b₁)/(q − 1): (162 − 2)/2 = 80.",
+    "ru": "162/6 = 27 = 3³, значит, q = 3, b₁ = 2. Пятый член дан, поэтому S₄ = (b₅ − b₁)/(q − 1): (162 − 2)/2 = 80."
+  },
+  "prg3-03": {
+    "kaa": "q = 1/3 bolsa, sheksiz qosındı birinshi aǵzadan 3/2 ese úlken. Yadta saqlań: 12 · 3/2 = 18.",
+    "uz": "q = 1/3 bo‘lsa, cheksiz yig‘indi birinchi haddan 3/2 marta katta. Yodda tuting: 12 · 3/2 = 18.",
+    "ru": "При q = 1/3 бесконечная сумма в 3/2 раза больше первого члена. Запомните: 12 · 3/2 = 18."
+  },
+  "prg3-04": {
+    "kaa": "Variantlardı qoyıń: x = 2 de 3, 6, 11 tuwrı kelmeydi, x = 3 te 4, 10, 16, ayırması 6. Juwap 3.",
+    "uz": "Variantlarni qo‘ying: x = 2 da 3, 6, 11 to‘g‘ri kelmaydi, x = 3 da 4, 10, 16, ayirmasi 6. Javob 3.",
+    "ru": "Подставьте варианты: при x = 2 получаем 3, 6, 11, не подходит, при x = 3 получаем 4, 10, 16 с разностью 6. Ответ 3."
+  },
+  "prg3-05": {
+    "kaa": "Jollar 5, 15, 25, … yaǵnıy 5 ti taq sanlarǵa kóbeytkende shıǵadı. Dáslepki 8 taq sannıń qosındısı 8² = 64, demek, 5 · 64 = 320.",
+    "uz": "Yo‘llar 5, 15, 25, … ya’ni 5 ni toq sonlarga ko‘paytirganda chiqadi. Dastlabki 8 ta toq son yig‘indisi 8² = 64, demak, 5 · 64 = 320.",
+    "ru": "Пути 5, 15, 25, … это 5, умноженное на нечётные числа. Сумма первых 8 нечётных чисел 8² = 64, значит, 5 · 64 = 320."
+  },
+  "p1-024": {
+    "kaa": "Aǵzalar sanın tappań. Aqırǵı aǵza belgili, sonlıqtan Sₙ = (bₙ · q − b₁)/(q − 1): (486 · 3 − 2)/2 = 728.",
+    "uz": "Hadlar sonini topmang. Oxirgi had ma’lum, shuning uchun Sₙ = (bₙ · q − b₁)/(q − 1): (486 · 3 − 2)/2 = 728.",
+    "ru": "Не ищите число членов. Последний член известен, поэтому Sₙ = (bₙ · q − b₁)/(q − 1): (486 · 3 − 2)/2 = 728."
+  },
+  "p1-025": {
+    "kaa": "99 dı 7 ge bóliń: pútin bólegi 14, yaǵnıy 99 ǵa shekem 14 eseli bar. Olardan bir xanalısı tek 7, demek, 14 − 1 = 13.",
+    "uz": "99 ni 7 ga bo‘ling: butun qismi 14, ya’ni 99 gacha 14 ta karrali bor. Ulardan bir xonalisi faqat 7, demak, 14 − 1 = 13.",
+    "ru": "Разделите 99 на 7: целая часть 14, то есть до 99 есть 14 кратных. Из них однозначное только 7, значит, 14 − 1 = 13."
+  },
+  "p1-026": {
+    "kaa": "Sₙ = An² + Bn bolsa, aₙ = A(2n − 1) + B. Demek, a₁₀ = 2 · 19 + 3 = 41. S₁₀ hám S₉ dı esaplaw kerek emes.",
+    "uz": "Sₙ = An² + Bn bo‘lsa, aₙ = A(2n − 1) + B. Demak, a₁₀ = 2 · 19 + 3 = 41. S₁₀ va S₉ ni hisoblash kerak emas.",
+    "ru": "Если Sₙ = An² + Bn, то aₙ = A(2n − 1) + B. Значит, a₁₀ = 2 · 19 + 3 = 41. Считать S₁₀ и S₉ не нужно."
+  },
+  "p1-027": {
+    "kaa": "Ortadaǵı san 15/3 = 5. Úlken san ushın variant qoyıń: 8 bolsa, sanlar 2, 5, 8, qosqannan keyin 3, 6, 12. Bul q = 2 bolǵan progressiya, durıs.",
+    "uz": "O‘rtadagi son 15/3 = 5. Katta son uchun variant qo‘ying: 8 bo‘lsa, sonlar 2, 5, 8, qo‘shgandan keyin 3, 6, 12. Bu q = 2 bo‘lgan progressiya, to‘g‘ri.",
+    "ru": "Среднее число 15/3 = 5. Для большего подставьте вариант: если 8, то числа 2, 5, 8, после прибавления 3, 6, 12. Это прогрессия с q = 2, верно."
+  },
+  "prg2-05": {
+    "kaa": "Ortadaǵı aǵza kóbeymeniń kub koreni: 4³ = 64. Variant 8 di alsańız, birinshisi 14 − 4 − 8 = 2, 2 · 4 · 8 = 64. Durıs.",
+    "uz": "O‘rtadagi had ko‘paytmaning kub ildizi: 4³ = 64. 8 variantini olsangiz, birinchisi 14 − 4 − 8 = 2, 2 · 4 · 8 = 64. To‘g‘ri.",
+    "ru": "Средний член равен кубическому корню из произведения: 4³ = 64. Возьмите вариант 8: первый 14 − 4 − 8 = 2, и 2 · 4 · 8 = 64. Верно."
+  },
+  "prg2-06": {
+    "kaa": "Variantlardı qoyıń: x = 1 de birinshi aǵza 0, bolmaydı. x = 2 de 1, 4, 13 bolmaydı. x = 3 te 2, 6, 18, q = 3. Juwap 3.",
+    "uz": "Variantlarni qo‘ying: x = 1 da birinchi had 0, bo‘lmaydi. x = 2 da 1, 4, 13 bo‘lmaydi. x = 3 da 2, 6, 18, q = 3. Javob 3.",
+    "ru": "Подставьте варианты: при x = 1 первый член 0, не подходит. При x = 2 получаем 1, 4, 13, не подходит. При x = 3 получаем 2, 6, 18, q = 3. Ответ 3."
+  },
+  "prg2-07": {
+    "kaa": "Bul sanlar 3 ti taq sanlarǵa kóbeytkende shıǵadı: 3 · 1, 3 · 3, …, 3 · 33. 1 den 33 ke shekem 17 taq san, qosındısı 17² = 289. 3 · 289 = 867.",
+    "uz": "Bu sonlar 3 ni toq sonlarga ko‘paytirganda chiqadi: 3 · 1, 3 · 3, …, 3 · 33. 1 dan 33 gacha 17 ta toq son, yig‘indisi 17² = 289. 3 · 289 = 867.",
+    "ru": "Это 3, умноженное на нечётные числа: 3 · 1, 3 · 3, …, 3 · 33. От 1 до 33 их 17, сумма 17² = 289. 3 · 289 = 867."
+  },
+  "prg2-08": {
+    "kaa": "Qosındı oń aǵzalar tawsılǵansha ósedi. Olardı jazıń: 20, 17, 14, 11, 8, 5, 2. Ortadaǵısı 11, sanı 7: 11 · 7 = 77.",
+    "uz": "Yig‘indi musbat hadlar tugaguncha o‘sadi. Ularni yozing: 20, 17, 14, 11, 8, 5, 2. O‘rtadagisi 11, soni 7: 11 · 7 = 77.",
+    "ru": "Сумма растёт, пока члены положительны. Выпишите их: 20, 17, 14, 11, 8, 5, 2. Средний 11, их 7: 11 · 7 = 77."
+  },
+  "prg2-09": {
+    "kaa": "Hár keyingi kvadrattıń maydanı aldınǵısınıń yarımı. Yarımlap barǵan sheksiz qosındı birinshisinen dál eki ese úlken: 64 · 2 = 128.",
+    "uz": "Har keyingi kvadratning yuzi oldingisining yarmi. Yarimlab boradigan cheksiz yig‘indi birinchisidan roppa-rosa ikki marta katta: 64 · 2 = 128.",
+    "ru": "Площадь каждого следующего квадрата вдвое меньше. Бесконечная сумма с делением пополам ровно вдвое больше первого слагаемого: 64 · 2 = 128."
+  },
+  "prg2-10": {
+    "kaa": "Nomerlerdiń ózi geometriyalıq progressiya: 1, 3, 9. Bunday jaǵdayda d = a₁, yaǵnıy aₙ = 3n. a₁₀ = 30.",
+    "uz": "Raqamlarning o‘zi geometrik progressiya: 1, 3, 9. Bunday holda d = a₁, ya’ni aₙ = 3n. a₁₀ = 30.",
+    "ru": "Сами номера образуют геометрическую прогрессию: 1, 3, 9. В таком случае d = a₁, то есть aₙ = 3n. a₁₀ = 30."
+  },
+  "prg2-11": {
+    "kaa": "S₄ − S₃ te −1 ler qısqaradı: 3⁴ − 3³ = 3³ · 2 = 54.",
+    "uz": "S₄ − S₃ da −1 lar qisqaradi: 3⁴ − 3³ = 3³ · 2 = 54.",
+    "ru": "В S₄ − S₃ единицы сокращаются: 3⁴ − 3³ = 3³ · 2 = 54."
+  },
+  "prg2-12": {
+    "kaa": "Yadta saqlań: tárepleri arifmetikalıq progressiya bolǵan tuwrı múyeshli úshmúyeshlik hár dayım 3, 4, 5 ke uqsas. 3, 4, 5 tiń maydanı 6, 54/6 = 9 = 3², demek, tárepler 3 ese úlken: 5 · 3 = 15.",
+    "uz": "Yodda tuting: tomonlari arifmetik progressiya bo‘lgan to‘g‘ri burchakli uchburchak doim 3, 4, 5 ga o‘xshash. 3, 4, 5 ning yuzi 6, 54/6 = 9 = 3², demak, tomonlar 3 marta katta: 5 · 3 = 15.",
+    "ru": "Запомните: прямоугольный треугольник со сторонами в арифметической прогрессии всегда подобен 3, 4, 5. Его площадь 6, 54/6 = 9 = 3², значит, стороны в 3 раза больше: 5 · 3 = 15."
+  },
   "alg-3": {
     "kaa": "27 = 3³ ekenin birden paydalanıp, tek kórsetkishlerdi teńleń: 2x − 1 = 3(x − 2), demek, x = 5.",
     "uz": "27 = 3³ ekanidan darhol foydalanib, faqat ko‘rsatkichlarni tenglang: 2x − 1 = 3(x − 2), demak, x = 5.",
@@ -123,5 +498,1130 @@
     "kaa": "Sistemada x penen y tiń ornın almastırıwǵa boladı. Sheshim jalǵız bolsa, x = y = 2 bolıwı shárt. Sonda a = 2² + 2² = 8.",
     "uz": "Sistemada x bilan y ning o‘rnini almashtirish mumkin. Yechim yagona bo‘lsa, x = y = 2 bo‘lishi shart. Shunda a = 2² + 2² = 8.",
     "ru": "В системе x и y можно поменять местами. Если решение единственное, то обязательно x = y = 2. Тогда a = 2² + 2² = 8."
+  },
+  "p1-034": {
+    "kaa": "Orın almastırıwlar sanın yadlap alıń: 3! = 6, 4! = 24, 5! = 120, 6! = 720. 5 kitap bolsa, juwap birden 120.",
+    "uz": "O‘rin almashtirishlar sonini yodlab oling: 3! = 6, 4! = 24, 5! = 120, 6! = 720. 5 ta kitob bo‘lsa, javob darhol 120.",
+    "ru": "Выучите факториалы: 3! = 6, 4! = 24, 5! = 120, 6! = 720. Для 5 книг ответ сразу 120."
+  },
+  "p1-035": {
+    "kaa": "Formula izlemey, úsh orın sızıń: birinshisine 5 cifr, ekinshisine 4, úshinshisine 3. 5 · 4 · 3 = 60. 125 qaytalanıw múmkin bolǵandaǵı juwap.",
+    "uz": "Formula izlamay, uchta joy chizing: birinchisiga 5 ta raqam, ikkinchisiga 4, uchinchisiga 3. 5 · 4 · 3 = 60. 125 takrorlanish mumkin bo‘lgandagi javob.",
+    "ru": "Не ищите формулу, нарисуйте три места: на первое 5 цифр, на второе 4, на третье 3. 5 · 4 · 3 = 60. 125 было бы при повторении цифр."
+  },
+  "p1-036": {
+    "kaa": "Juplar sanı ushın formula qısqa: n(n − 1)/2. Eki náwbetshiniń tártibi joq, sonlıqtan (10 · 9)/2 = 45. 90 tártip esapqa alınǵandaǵı juwap.",
+    "uz": "Juftlar soni uchun formula qisqa: n(n − 1)/2. Ikki navbatchining tartibi yo‘q, shuning uchun (10 · 9)/2 = 45. 90 tartib hisobga olingandagi javob.",
+    "ru": "Число пар считается коротко: n(n − 1)/2. Порядок дежурных не важен, поэтому (10 · 9)/2 = 45. 90 было бы с учётом порядка."
+  },
+  "p1-037": {
+    "kaa": "66 nı ekige kóbeytiń: 132. Endi kóbeymesi 132 bolǵan qońsılas eki san izleń: 11 · 12 = 132. Adam sanı úlkeni, yaǵnıy 12.",
+    "uz": "66 ni ikkiga ko‘paytiring: 132. Endi ko‘paytmasi 132 bo‘lgan qo‘shni ikki sonni izlang: 11 · 12 = 132. Odamlar soni kattasi, ya’ni 12.",
+    "ru": "Удвойте 66: получится 132. Найдите два соседних числа с таким произведением: 11 · 12 = 132. Людей столько, сколько большее число, то есть 12."
+  },
+  "cmb2-01": {
+    "kaa": "Faktoriallardı esaplamań: 4! ekewinde de bar, qısqaradı. Tek 5 · 6 = 30 qaladı.",
+    "uz": "Faktoriallarni hisoblamang: 4! ikkalasida ham bor, qisqaradi. Faqat 5 · 6 = 30 qoladi.",
+    "ru": "Не вычисляйте факториалы: 4! есть в обоих и сокращается. Остаётся 5 · 6 = 30."
+  },
+  "cmb2-02": {
+    "kaa": "«Hám» sózi kóbeytiwdi, «yamasa» sózi qosıwdı bildiredi. Kóylek hám shalbar: 3 · 4 = 12.",
+    "uz": "«Va» so‘zi ko‘paytirishni, «yoki» so‘zi qo‘shishni bildiradi. Ko‘ylak va shim: 3 · 4 = 12.",
+    "ru": "Слово «и» означает умножение, «или» сложение. Рубашка и брюки: 3 · 4 = 12."
+  },
+  "cmb2-03": {
+    "kaa": "Alınatuǵın 6 nı emes, qalatuǵın 2 ni tańlań: $C_8^6 = C_8^2$. (8 · 7)/2 = 28.",
+    "uz": "Olinadigan 6 tani emas, qoladigan 2 tani tanlang: $C_8^6 = C_8^2$. (8 · 7)/2 = 28.",
+    "ru": "Выбирайте не 6 взятых, а 2 оставшихся: $C_8^6 = C_8^2$. (8 · 7)/2 = 28."
+  },
+  "cmb2-04": {
+    "kaa": "Hár tóbeden ózi hám eki qońsısınan basqa 7 − 3 = 4 tóbege diagonal baradı. Hár diagonal eki ret sanaladı: (7 · 4)/2 = 14.",
+    "uz": "Har bir uchdan o‘zi va ikki qo‘shnisidan boshqa 7 − 3 = 4 ta uchga diagonal boradi. Har bir diagonal ikki marta sanaladi: (7 · 4)/2 = 14.",
+    "ru": "Из каждой вершины диагонали идут к 7 − 3 = 4 вершинам, кроме неё самой и двух соседних. Каждая считается дважды: (7 · 4)/2 = 14."
+  },
+  "cmb3-01": {
+    "kaa": "$A_n^2$ bul qońsılas eki sannıń kóbeymesi. 56 = 8 · 7 ekenin kóbeytiw kestesinen bilesiz, n úlkeni: 8.",
+    "uz": "$A_n^2$ bu qo‘shni ikki sonning ko‘paytmasi. 56 = 8 · 7 ekanini ko‘paytirish jadvalidan bilasiz, n kattasi: 8.",
+    "ru": "$A_n^2$ это произведение двух соседних чисел. Из таблицы умножения 56 = 8 · 7, n большее из них: 8."
+  },
+  "cmb3-02": {
+    "kaa": "«Hámmesi birdey reńli» degeni yamasa aq, yamasa qızıl, demek, qosamız. 5 ten 3 ti tańlaw 2 ni qaldırıw menen teń: 10, al 4 ten birewin qaldırıw: 4. 10 + 4 = 14.",
+    "uz": "«Hammasi bir xil rangli» degani yo oq, yo qizil, demak, qo‘shamiz. 5 tadan 3 tasini tanlash 2 tasini qoldirish bilan teng: 10, 4 tadan bittasini qoldirish: 4. 10 + 4 = 14.",
+    "ru": "«Все одного цвета» означает или белые, или красные, значит, складываем. Взять 3 из 5 то же, что оставить 2: 10, а оставить 1 из 4: 4. 10 + 4 = 14."
+  },
+  "cmb3-03": {
+    "kaa": "Óz maydanındaǵı oyınlardı sanań: hár komanda qalǵan 7 komandanı óz maydanında bir ret qabıl etedi. 8 · 7 = 56, ekige bóliw kerek emes.",
+    "uz": "O‘z maydonidagi o‘yinlarni sanang: har bir jamoa qolgan 7 ta jamoani o‘z maydonida bir marta qabul qiladi. 8 · 7 = 56, ikkiga bo‘lish kerak emas.",
+    "ru": "Считайте домашние игры: каждая команда один раз принимает у себя остальные 7. 8 · 7 = 56, делить на два не нужно."
+  },
+  "cmb3-04": {
+    "kaa": "Hár pándi bir blok dep alıń: bloklar 2 usıl, matematika ishinde 6, fizika ishinde 2. 2 · 6 · 2 = 24.",
+    "uz": "Har bir fanni bitta blok deb oling: bloklar 2 usul, matematika ichida 6, fizika ichida 2. 2 · 6 · 2 = 24.",
+    "ru": "Считайте каждый предмет одним блоком: блоки 2 способа, внутри математики 6, внутри физики 2. 2 · 6 · 2 = 24."
+  },
+  "cmb3-05": {
+    "kaa": "Barlıǵı 5³ = 125 san. 5 cifrdan 3 ewi taq, sonlıqtan taq sanlar 3/5 bólegi: 125 · 3/5 = 75.",
+    "uz": "Hammasi 5³ = 125 ta son. 5 ta raqamdan 3 tasi toq, shuning uchun toq sonlar 3/5 qismi: 125 · 3/5 = 75.",
+    "ru": "Всего 5³ = 125 чисел. Из 5 цифр нечётных 3, поэтому нечётных чисел 3/5: 125 · 3/5 = 75."
+  },
+  "p1-038": {
+    "kaa": "7 háripten tek A eki ret keledi, sonlıqtan 7! = 5040 tıń yarımın alıń: 2520.",
+    "uz": "7 ta harfdan faqat A ikki marta keladi, shuning uchun 7! = 5040 ning yarmini oling: 2520.",
+    "ru": "Из 7 букв только A встречается дважды, поэтому возьмите половину от 7! = 5040: 2520."
+  },
+  "p1-039": {
+    "kaa": "Ul hám qızlardı bólek tańlań, soń kóbeytiń: ullardan jup (5 · 4)/2 = 10, qızlardan birewi 4 usıl. 10 · 4 = 40.",
+    "uz": "O‘g‘il va qizlarni alohida tanlang, keyin ko‘paytiring: o‘g‘illardan juft (5 · 4)/2 = 10, qizlardan biri 4 usul. 10 · 4 = 40.",
+    "ru": "Выбирайте мальчиков и девочек отдельно и перемножьте: пара мальчиков (5 · 4)/2 = 10, одна девочка 4 способа. 10 · 4 = 40."
+  },
+  "p1-040": {
+    "kaa": "Yadta saqlań: n adam qatarında belgili ekewiniń qatar turıw úlesi 2/n. 720 · 2/6 = 240.",
+    "uz": "Yodda tuting: n kishilik qatorda ma’lum ikki kishining yonma-yon turish ulushi 2/n. 720 · 2/6 = 240.",
+    "ru": "Запомните: в ряду из n человек доля расстановок, где двое данных стоят рядом, равна 2/n. 720 · 2/6 = 240."
+  },
+  "p1-041": {
+    "kaa": "Jup sanlardı eki jaǵdayǵa bólmey, barlıǵınan taqların alıń. Barlıǵı 4 · 4 · 3 · 2 = 96, taqları (aqırında 1 yamasa 3) 2 · 3 · 3 · 2 = 36. 96 − 36 = 60.",
+    "uz": "Juft sonlarni ikki holga ajratmay, hammasidan toqlarini ayiring. Hammasi 4 · 4 · 3 · 2 = 96, toqlari (oxirida 1 yoki 3) 2 · 3 · 3 · 2 = 36. 96 − 36 = 60.",
+    "ru": "Не делите чётные на два случая, вычтите нечётные из всех. Всего 4 · 4 · 3 · 2 = 96, нечётных (на конце 1 или 3) 2 · 3 · 3 · 2 = 36. 96 − 36 = 60."
+  },
+  "cmb2-05": {
+    "kaa": "9 noqattan qálegen úshewin alıp (84), bir tuwrıda jatqanların shıǵarıp taslań: 4 noqattan 4, 5 noqattan 10. 84 − 4 − 10 = 70.",
+    "uz": "9 ta nuqtadan istalgan uchtasini olib (84), bir to‘g‘ri chiziqda yotganlarini chiqarib tashlang: 4 nuqtadan 4, 5 nuqtadan 10. 84 − 4 − 10 = 70.",
+    "ru": "Возьмите любые три из 9 точек (84) и уберите тройки на одной прямой: из 4 точек 4, из 5 точек 10. 84 − 4 − 10 = 70."
+  },
+  "cmb2-06": {
+    "kaa": "Jollardı sızbań. Hár jol 7 adımnan ibarat, tek olardan qaysı 3 ewi qısqa tárep boyınsha ekenin tańlaysız: (7 · 6 · 5)/6 = 35.",
+    "uz": "Yo‘llarni chizmang. Har bir yo‘l 7 qadamdan iborat, faqat ulardan qaysi 3 tasi qisqa tomon bo‘yicha ekanini tanlaysiz: (7 · 6 · 5)/6 = 35.",
+    "ru": "Не рисуйте пути. Каждый путь состоит из 7 шагов, нужно лишь выбрать, какие 3 из них идут вдоль короткой стороны: (7 · 6 · 5)/6 = 35."
+  },
+  "cmb2-07": {
+    "kaa": "Konfetlerdi qatarǵa dizip, aralarına 2 tosıq qoyıń. Aralıq 7, demek, tosıqlar ushın (7 · 6)/2 = 21 usıl.",
+    "uz": "Konfetlarni qatorga terib, oralariga 2 ta to‘siq qo‘ying. Oraliq 7 ta, demak, to‘siqlar uchun (7 · 6)/2 = 21 usul.",
+    "ru": "Выложите конфеты в ряд и поставьте между ними 2 перегородки. Промежутков 7, значит, способов (7 · 6)/2 = 21."
+  },
+  "cmb2-08": {
+    "kaa": "5 adamlıq qatarda A hám B nıń qatar turıw úlesi 2/5, demek, qatar turmawı 3/5: 120 · 3/5 = 72.",
+    "uz": "5 kishilik qatorda A va B ning yonma-yon turish ulushi 2/5, demak, yonma-yon turmasligi 3/5: 120 · 3/5 = 72.",
+    "ru": "В ряду из 5 человек A и B стоят рядом в 2/5 случаев, значит, не рядом в 3/5: 120 · 3/5 = 72."
+  },
+  "cmb2-09": {
+    "kaa": "n ge qısqartıń: (n − 1)(n − 2) = 30. Kvadrat teńleme sheshpeń, 30 = 6 · 5 qońsılas sanlar, demek, n − 1 = 6, n = 7.",
+    "uz": "n ga qisqartiring: (n − 1)(n − 2) = 30. Kvadrat tenglama yechmang, 30 = 6 · 5 qo‘shni sonlar, demak, n − 1 = 6, n = 7.",
+    "ru": "Сократите на n: (n − 1)(n − 2) = 30. Не решайте квадратное уравнение: 30 = 6 · 5 соседние числа, значит, n − 1 = 6, n = 7."
+  },
+  "cmb2-10": {
+    "kaa": "Qosındı jup bolıwı ushın taq sanlar sanı 0 yamasa 2 bolıwı kerek. Eki taq, bir jup: 10 · 4 = 40, úsh jup: 4. Jámi 40 + 4 = 44. Barlıǵı 84, yarımı 42 menen shatastırmań.",
+    "uz": "Yig‘indi juft bo‘lishi uchun toq sonlar soni 0 yoki 2 bo‘lishi kerak. Ikki toq, bir juft: 10 · 4 = 40, uchta juft: 4. Jami 40 + 4 = 44. Hammasi 84, yarmi 42 bilan adashtirmang.",
+    "ru": "Сумма чётна, когда нечётных чисел 0 или 2. Два нечётных и одно чётное: 10 · 4 = 40, три чётных: 4. Всего 40 + 4 = 44. Не берите просто половину от 84, то есть 42."
+  },
+  "cmb2-11": {
+    "kaa": "M eki, A úsh, T eki ret keledi: 2 · 6 · 2 = 24 = 4!. Sonda 10!/4! de tek 10 · 9 · 8 · 7 · 6 · 5 = 151200 qaladı.",
+    "uz": "M ikki, A uch, T ikki marta keladi: 2 · 6 · 2 = 24 = 4!. Shunda 10!/4! da faqat 10 · 9 · 8 · 7 · 6 · 5 = 151200 qoladi.",
+    "ru": "M встречается дважды, A трижды, T дважды: 2 · 6 · 2 = 24 = 4!. Тогда в 10!/4! остаётся 10 · 9 · 8 · 7 · 6 · 5 = 151200."
+  },
+  "cmb2-12": {
+    "kaa": "«Keminde 2» bolsa, qarama-qarsısın alıń: qızsız 15, bir qızlı 4 · 20 = 80. Barlıǵı 210, demek, 210 − 15 − 80 = 115.",
+    "uz": "«Kamida 2» bo‘lsa, qarama-qarshisini oling: qizsiz 15, bir qizli 4 · 20 = 80. Hammasi 210, demak, 210 − 15 − 80 = 115.",
+    "ru": "При «хотя бы 2» вычитайте обратное: без девочек 15, с одной 4 · 20 = 80. Всего 210, значит, 210 − 15 − 80 = 115."
+  },
+  "p1-042": {
+    "kaa": "«4 ten úlken» degende 4 tiń ózi kirmeydi: tek 5 hám 6. 2/6 = 1/3. 1/2 variantı usı qátege arnalǵan.",
+    "uz": "«4 dan katta» deganda 4 ning o‘zi kirmaydi: faqat 5 va 6. 2/6 = 1/3. 1/2 varianti shu xatoga mo‘ljallangan.",
+    "ru": "«Больше 4» не включает саму четвёрку: только 5 и 6. 2/6 = 1/3. Вариант 1/2 рассчитан именно на эту ошибку."
+  },
+  "p1-043": {
+    "kaa": "Aq sharlar yarımınan az, demek, juwap 0,5 ten kishi: 0,6 hám 2/3 túsip qaladı. Barlıǵı 10 shar, sonlıqtan 4/10 = 0,4.",
+    "uz": "Oq sharlar yarmidan kam, demak, javob 0,5 dan kichik: 0,6 va 2/3 tushib qoladi. Hammasi 10 ta shar, shuning uchun 4/10 = 0,4.",
+    "ru": "Белых меньше половины, значит, ответ меньше 0,5: 0,6 и 2/3 отпадают. Всего 10 шаров, поэтому 4/10 = 0,4."
+  },
+  "p1-044": {
+    "kaa": "«Dál eki gerb» degeni «dál bir cifr». Cifr 3 orınnıń birinde boladı, barlıq nátiyje 2³ = 8. Juwap 3/8.",
+    "uz": "«Roppa-rosa ikki gerb» degani «roppa-rosa bitta raqam». Raqam 3 ta o‘rindan birida bo‘ladi, barcha natija 2³ = 8. Javob 3/8.",
+    "ru": "«Ровно два герба» значит «ровно одна решка». Она стоит на одном из 3 мест, всего исходов 2³ = 8. Ответ 3/8."
+  },
+  "p1-045": {
+    "kaa": "Yadta saqlań: qosındı s ≥ 7 bolsa, qolaylı jaǵdaylar sanı 13 − s. 13 − 8 = 5, demek, 5/36.",
+    "uz": "Yodda tuting: yig‘indi s ≥ 7 bo‘lsa, qulay holatlar soni 13 − s. 13 − 8 = 5, demak, 5/36.",
+    "ru": "Запомните: при сумме s ≥ 7 число благоприятных исходов равно 13 − s. 13 − 8 = 5, значит, 5/36."
+  },
+  "prb2-01": {
+    "kaa": "Sanlardı jazıp shıqpań: 20 nı 3 ke bólgende pútin bólegi 6, demek, 6 san bólinedi. 6/20 = 0,3.",
+    "uz": "Sonlarni yozib chiqmang: 20 ni 3 ga bo‘lganda butun qismi 6, demak, 6 ta son bo‘linadi. 6/20 = 0,3.",
+    "ru": "Не выписывайте числа: целая часть от деления 20 на 3 равна 6, значит, таких чисел 6. 6/20 = 0,3."
+  },
+  "prb2-02": {
+    "kaa": "«Keminde bir» sózin kórseńiz, birden qarama-qarsısına ótiń: gerb bir márte de túspewi 1/2 · 1/2 = 1/4. Juwap 1 − 1/4 = 3/4.",
+    "uz": "«Kamida bir» so‘zini ko‘rsangiz, darhol qarama-qarshisiga o‘ting: gerb bir marta ham tushmasligi 1/2 · 1/2 = 1/4. Javob 1 − 1/4 = 3/4.",
+    "ru": "Увидев «хотя бы один», сразу переходите к противоположному: герб ни разу не выпал, 1/2 · 1/2 = 1/4. Ответ 1 − 1/4 = 3/4."
+  },
+  "prb2-03": {
+    "kaa": "Juwap penen 0,35 tiń qosındısı 1 bolıwı kerek. Júzden bir úleslerine qarań: 35 + 65 = 100, demek, 0,65.",
+    "uz": "Javob bilan 0,35 ning yig‘indisi 1 bo‘lishi kerak. Yuzdan bir ulushlariga qarang: 35 + 65 = 100, demak, 0,65.",
+    "ru": "Ответ и 0,35 в сумме должны дать 1. Смотрите на сотые: 35 + 65 = 100, значит, 0,65."
+  },
+  "prb2-04": {
+    "kaa": "Sorawdı durıs oqıń: úyrenbegen bilet soralǵan, olar 5. 25 ten 5 ewi bul besten bir bólegi: 1/5 = 0,2.",
+    "uz": "Savolni to‘g‘ri o‘qing: o‘rganilmagan bilet so‘ralgan, ular 5 ta. 25 tadan 5 tasi beshdan bir qismi: 1/5 = 0,2.",
+    "ru": "Читайте вопрос внимательно: спрашивают о невыученном билете, их 5. 5 из 25 это пятая часть: 1/5 = 0,2."
+  },
+  "prb3-01": {
+    "kaa": "Birinshi cifr qálegen bolsın, ekinshisi oǵan teń bolıwı kerek. Ekinshi orında 10 cifrdan birewi ǵana jaraydı: 1/10 = 0,1.",
+    "uz": "Birinchi raqam istalgan bo‘lsin, ikkinchisi unga teng bo‘lishi kerak. Ikkinchi o‘rinda 10 ta raqamdan faqat bittasi yaraydi: 1/10 = 0,1.",
+    "ru": "Пусть первая цифра любая, вторая должна с ней совпасть. На втором месте из 10 цифр годится одна: 1/10 = 0,1."
+  },
+  "prb3-02": {
+    "kaa": "Barlıq juplar (6 · 5)/2 = 15, bir ul hám bir qız 4 · 2 = 8. Juwap 8/15.",
+    "uz": "Barcha juftlar (6 · 5)/2 = 15, bir o‘g‘il va bir qiz 4 · 2 = 8. Javob 8/15.",
+    "ru": "Всего пар (6 · 5)/2 = 15, пар «мальчик и девочка» 4 · 2 = 8. Ответ 8/15."
+  },
+  "prb3-03": {
+    "kaa": "12 ni 6 dan aspaytuǵın kóbeytiwshilerge jikleń: 2 · 6 hám 3 · 4. Hár biriniń eki tártibi bar, jámi 4 jaǵday: 4/36 = 1/9.",
+    "uz": "12 ni 6 dan oshmaydigan ko‘paytuvchilarga ajrating: 2 · 6 va 3 · 4. Har birining ikki tartibi bor, jami 4 ta holat: 4/36 = 1/9.",
+    "ru": "Разложите 12 на множители не больше 6: 2 · 6 и 3 · 4. У каждого два порядка, всего 4 исхода: 4/36 = 1/9."
+  },
+  "prb3-04": {
+    "kaa": "Birden «islep turıw» itimallıqlarına ótiń: 0,9 hám 0,8. Ekewi de islewi kerek, demek, kóbeytiń: 0,9 · 0,8 = 0,72. 0,7 variantı nadurıs qosıwdan shıǵadı.",
+    "uz": "Darhol «ishlab turish» ehtimolliklariga o‘ting: 0,9 va 0,8. Ikkalasi ham ishlashi kerak, demak, ko‘paytiring: 0,9 · 0,8 = 0,72. 0,7 varianti noto‘g‘ri qo‘shishdan chiqadi.",
+    "ru": "Сразу переходите к вероятностям работы: 0,9 и 0,8. Нужны оба, значит, умножайте: 0,9 · 0,8 = 0,72. Вариант 0,7 получается из неверного сложения."
+  },
+  "prb3-05": {
+    "kaa": "Maydanlardı esaplamań: olardıń qatnası radiuslar qatnasınıń kvadratı. 4/10 = 0,4, 0,4² = 0,16.",
+    "uz": "Yuzlarni hisoblamang: ularning nisbati radiuslar nisbatining kvadrati. 4/10 = 0,4, 0,4² = 0,16.",
+    "ru": "Не считайте площади: их отношение равно квадрату отношения радиусов. 4/10 = 0,4, 0,4² = 0,16."
+  },
+  "p1-046": {
+    "kaa": "Gruppalawsız, sharlardı birinen soń birin alıń: 5/8 · 4/7 = 20/56 = 5/14. 25/64 shar qaytarılǵandaǵı juwap.",
+    "uz": "Guruhlashlarsiz, sharlarni birin-ketin oling: 5/8 · 4/7 = 20/56 = 5/14. 25/64 shar qaytarilgandagi javob.",
+    "ru": "Без сочетаний, берите шары по очереди: 5/8 · 4/7 = 20/56 = 5/14. 25/64 было бы при возвращении шара."
+  },
+  "p1-047": {
+    "kaa": "«Keminde birewi» bolsa, ekewiniń de tiygizbewin alıń: 0,2 · 0,3 = 0,06. 1 − 0,06 = 0,94.",
+    "uz": "«Kamida bittasi» bo‘lsa, ikkalasining ham tekkiza olmasligini oling: 0,2 · 0,3 = 0,06. 1 − 0,06 = 0,94.",
+    "ru": "При «хотя бы один» возьмите промах обоих: 0,2 · 0,3 = 0,06. 1 − 0,06 = 0,94."
+  },
+  "p1-048": {
+    "kaa": "Tek aqırǵı cifrǵa qarań. 2 ge de, 5 ke de bólinbeytuǵın sanlar 1, 3, 7, 9 benen pitedi: 10 cifrdan 4 ewi. Demek, 1 − 0,4 = 0,6.",
+    "uz": "Faqat oxirgi raqamga qarang. 2 ga ham, 5 ga ham bo‘linmaydigan sonlar 1, 3, 7, 9 bilan tugaydi: 10 ta raqamdan 4 tasi. Demak, 1 − 0,4 = 0,6.",
+    "ru": "Смотрите только на последнюю цифру. Не делятся ни на 2, ни на 5 числа с 1, 3, 7, 9 на конце: 4 цифры из 10. Значит, 1 − 0,4 = 0,6."
+  },
+  "p1-049": {
+    "kaa": "Kóz benen shamalań: dóńgelek kvadrattıń yarımınan kóbin iyeleydi, biraq hámmesin emes. π/2 sanı 1 den úlken, 1/π yarımnan kishi, 1/2 de az. Qalǵanı π/4 ≈ 0,79.",
+    "uz": "Ko‘z bilan chamalang: doira kvadratning yarmidan ko‘pini egallaydi, lekin hammasini emas. π/2 soni 1 dan katta, 1/π yarimdan kichik, 1/2 ham kam. Qolgani π/4 ≈ 0,79.",
+    "ru": "Прикиньте на глаз: круг занимает больше половины квадрата, но не весь. π/2 больше 1, 1/π меньше половины, 1/2 тоже мало. Остаётся π/4 ≈ 0,79."
+  },
+  "prb2-05": {
+    "kaa": "Ushıraspaytuǵın jaǵdaydı alıń: eki úshmúyeshlik birigip, tárepi 40 minut bolǵan kvadrat beredi. Úlesi (2/3)² = 4/9, demek, juwap 1 − 4/9 = 5/9.",
+    "uz": "Uchrashmaydigan holatni oling: ikki uchburchak birlashib, tomoni 40 daqiqa bo‘lgan kvadrat beradi. Ulushi (2/3)² = 4/9, demak, javob 1 − 4/9 = 5/9.",
+    "ru": "Возьмите случай, когда встречи нет: два треугольника складываются в квадрат со стороной 40 минут. Его доля (2/3)² = 4/9, значит, ответ 1 − 4/9 = 5/9."
+  },
+  "prb2-06": {
+    "kaa": "Bólshek dárejeleriniń ornına juwap toplamların sanań: barlıǵı 4⁴ = 256. Qaysı ekewi durıs: 6 usıl, qalǵan ekewi qáte: 3 · 3 = 9. 54/256 = 27/128.",
+    "uz": "Kasr darajalari o‘rniga javob to‘plamlarini sanang: hammasi 4⁴ = 256. Qaysi ikkitasi to‘g‘ri: 6 usul, qolgan ikkitasi xato: 3 · 3 = 9. 54/256 = 27/128.",
+    "ru": "Вместо степеней дробей считайте наборы ответов: всего 4⁴ = 256. Какие два верны: 6 способов, остальные два неверны: 3 · 3 = 9. 54/256 = 27/128."
+  },
+  "prb2-07": {
+    "kaa": "Qosındı 8 ekeni belgili, sonlıqtan 36 nı umıtıń. 8 di beretuǵın 5 jaǵday bar, olardan birdeyi tek (4; 4): 1/5.",
+    "uz": "Yig‘indi 8 ekani ma’lum, shuning uchun 36 ni unuting. 8 ni beradigan 5 ta holat bor, ulardan bir xili faqat (4; 4): 1/5.",
+    "ru": "Уже известно, что сумма 8, поэтому забудьте о 36. Сумму 8 дают 5 исходов, из них одинаковые только (4; 4): 1/5."
+  },
+  "prb2-08": {
+    "kaa": "Barlıq shar N bolsın: 6 · 5 = 30 sanı N(N − 1) diń úshten biri, demek, N(N − 1) = 90 = 10 · 9. N = 10, qara sharlar 10 − 6 = 4.",
+    "uz": "Barcha shar N ta bo‘lsin: 6 · 5 = 30 soni N(N − 1) ning uchdan biri, demak, N(N − 1) = 90 = 10 · 9. N = 10, qora sharlar 10 − 6 = 4.",
+    "ru": "Пусть всего шаров N: 6 · 5 = 30 это треть от N(N − 1), значит, N(N − 1) = 90 = 10 · 9. N = 10, чёрных 10 − 6 = 4."
+  },
+  "prb2-09": {
+    "kaa": "Ortasha menen oylań: ekinshi qutıǵa ortasha 3/5 = 0,6 aq shar qosıladı. Onda 6 shardan ortasha 1,6 sı aq: 1,6/6 = 4/15.",
+    "uz": "O‘rtacha bilan o‘ylang: ikkinchi qutiga o‘rtacha 3/5 = 0,6 ta oq shar qo‘shiladi. Unda 6 ta shardan o‘rtacha 1,6 tasi oq: 1,6/6 = 4/15.",
+    "ru": "Думайте средними: во вторую коробку добавляется в среднем 3/5 = 0,6 белого шара. Там из 6 шаров в среднем 1,6 белых: 1,6/6 = 4/15."
+  },
+  "prb2-10": {
+    "kaa": "Kóbeyme taq bolıwı ushın eki san da taq bolıwı kerek: 5/10 · 4/9 = 2/9. Juwap 1 − 2/9 = 7/9.",
+    "uz": "Ko‘paytma toq bo‘lishi uchun ikkala son ham toq bo‘lishi kerak: 5/10 · 4/9 = 2/9. Javob 1 − 2/9 = 7/9.",
+    "ru": "Произведение нечётно, только если оба числа нечётны: 5/10 · 4/9 = 2/9. Ответ 1 − 2/9 = 7/9."
+  },
+  "prb2-11": {
+    "kaa": "Birinshi mergenniń tiygiziwi de, tiygizbewi de 0,5, sonlıqtan 0,5 ti qawıstan shıǵarıń: qalǵan ekewiniń kóbeymeleri 0,08 + 0,12 + 0,32 = 0,52. Juwap 0,5 · 0,52 = 0,26.",
+    "uz": "Birinchi merganning tekkizishi ham, tekkiza olmasligi ham 0,5, shuning uchun 0,5 ni qavsdan chiqaring: qolgan ikkitasining ko‘paytmalari 0,08 + 0,12 + 0,32 = 0,52. Javob 0,5 · 0,52 = 0,26.",
+    "ru": "У первого стрелка и попадание, и промах имеют вероятность 0,5, вынесите её за скобку: произведения для двух других дают 0,08 + 0,12 + 0,32 = 0,52. Ответ 0,5 · 0,52 = 0,26."
+  },
+  "prb2-12": {
+    "kaa": "Sheksiz qosındı kerek emes. Ekinshi oyınshı utıwı ushın aldın birinshi cifr túsiriwi kerek, sonlıqtan onıń imkaniyatı eki ese kem: p + p/2 = 1, p = 2/3.",
+    "uz": "Cheksiz yig‘indi kerak emas. Ikkinchi o‘yinchi yutishi uchun avval birinchisi raqam tushirishi kerak, shuning uchun uning imkoniyati ikki marta kam: p + p/2 = 1, p = 2/3.",
+    "ru": "Бесконечная сумма не нужна. Чтобы выиграл второй, у первого сначала должна выпасть решка, поэтому его шансы вдвое меньше: p + p/2 = 1, p = 2/3."
+  },
+  "p1-050": {
+    "kaa": "Kishi mısaldı esleń: (a + b)² da 3 aǵza bar, yaǵnıy kórsetkishten birew artıq. 12 + 1 = 13.",
+    "uz": "Kichik misolni eslang: (a + b)² da 3 ta had bor, ya’ni ko‘rsatkichdan bitta ortiq. 12 + 1 = 13.",
+    "ru": "Вспомните простой случай: в (a + b)² три члена, на один больше показателя. 12 + 1 = 13."
+  },
+  "p1-051": {
+    "kaa": "Binomial koefficientler qosındısı hár dayım 2 niń usı dárejesi: 2⁸ = 256. Koefficientlerdi jazıw kerek emes.",
+    "uz": "Binomial koeffitsiyentlar yig‘indisi doim 2 ning shu darajasi: 2⁸ = 256. Koeffitsiyentlarni yozish kerak emas.",
+    "ru": "Сумма биномиальных коэффициентов всегда равна 2 в этой степени: 2⁸ = 256. Выписывать коэффициенты не нужно."
+  },
+  "p1-052": {
+    "kaa": "Paskal úshmúyeshliginiń jetinshi qatarın yadlap alıń: 1, 7, 21, 35, 35, 21, 7, 1. x³ tıń aldında 35.",
+    "uz": "Paskal uchburchagining yettinchi qatorini yodlab oling: 1, 7, 21, 35, 35, 21, 7, 1. x³ oldida 35.",
+    "ru": "Выучите седьмую строку треугольника Паскаля: 1, 7, 21, 35, 35, 21, 7, 1. Перед x³ стоит 35."
+  },
+  "p1-053": {
+    "kaa": "Tek kerekli aǵzanı alıń: 4 qawıstan ekewinen 2x, ekewinen 3. Usıllar 6, sanlar 2² · 3² = 36, demek, 6 · 36 = 216.",
+    "uz": "Faqat kerakli hadni oling: 4 ta qavsdan ikkitasidan 2x, ikkitasidan 3. Usullar 6, sonlar 2² · 3² = 36, demak, 6 · 36 = 216.",
+    "ru": "Берите только нужный член: из 4 скобок две дают 2x, две дают 3. Способов 6, числа 2² · 3² = 36, значит, 6 · 36 = 216."
+  },
+  "bin2-01": {
+    "kaa": "Hámmesin ashpań. Úsh qawıstıń birinen x, qalǵan ekewinen 2 alınadı: 3 · 2 · 2 = 12.",
+    "uz": "Hammasini ochmang. Uch qavsning biridan x, qolgan ikkitasidan 2 olinadi: 3 · 2 · 2 = 12.",
+    "ru": "Не раскрывайте всё. Из одной из трёх скобок берём x, из двух других 2: 3 · 2 · 2 = 12."
+  },
+  "bin2-02": {
+    "kaa": "Faktorialsız esaplań: 2 elementti tańlawda sandı aldınǵısına kóbeytip, yarımın alasız. (9 · 8)/2 = 36.",
+    "uz": "Faktorialsiz hisoblang: 2 ta elementni tanlashda sonni oldingisiga ko‘paytirib, yarmini olasiz. (9 · 8)/2 = 36.",
+    "ru": "Считайте без факториалов: для выбора двух умножьте число на предыдущее и возьмите половину. (9 · 8)/2 = 36."
+  },
+  "bin2-03": {
+    "kaa": "Koefficientler qosındısı ushın barlıq ózgeriwshiniń ornına 1 qoyıń: (1 − 1)⁵ = 0. Jayıp jazıw kerek emes.",
+    "uz": "Koeffitsiyentlar yig‘indisi uchun barcha o‘zgaruvchilar o‘rniga 1 qo‘ying: (1 − 1)⁵ = 0. Yoyib yozish kerak emas.",
+    "ru": "Для суммы коэффициентов подставьте вместо всех переменных 1: (1 − 1)⁵ = 0. Раскладывать не нужно."
+  },
+  "bin2-04": {
+    "kaa": "Eń úlken koefficient ortada: $C_{10}^5$. (10 · 9 · 8 · 7 · 6)/120 = 252. 1024 bolsa barlıǵınıń qosındısı.",
+    "uz": "Eng katta koeffitsiyent o‘rtada: $C_{10}^5$. (10 · 9 · 8 · 7 · 6)/120 = 252. 1024 esa hammasining yig‘indisi.",
+    "ru": "Наибольший коэффициент стоит в середине: $C_{10}^5$. (10 · 9 · 8 · 7 · 6)/120 = 252. А 1024 это сумма всех."
+  },
+  "bin3-01": {
+    "kaa": "x³ ushın 5 qawıstıń ekewinen 2 alınadı. Qaysı ekewi: (5 · 4)/2 = 10, sanlar 2 · 2 = 4. 10 · 4 = 40.",
+    "uz": "x³ uchun 5 ta qavsning ikkitasidan 2 olinadi. Qaysi ikkitasi: (5 · 4)/2 = 10, sonlar 2 · 2 = 4. 10 · 4 = 40.",
+    "ru": "Для x³ из двух скобок из пяти берём 2. Какие две: (5 · 4)/2 = 10, числа 2 · 2 = 4. 10 · 4 = 40."
+  },
+  "bin3-02": {
+    "kaa": "Sanaw 0 den baslanadı, sonlıqtan tórtinshi aǵzada 3 turadı: $C_{10}^3$. (10 · 9 · 8)/6 = 120. 210 variantı 4 ti qoyǵandaǵı qáte.",
+    "uz": "Sanash 0 dan boshlanadi, shuning uchun to‘rtinchi hadda 3 turadi: $C_{10}^3$. (10 · 9 · 8)/6 = 120. 210 varianti 4 ni qo‘ygandagi xato.",
+    "ru": "Счёт идёт с 0, поэтому в четвёртом члене стоит 3: $C_{10}^3$. (10 · 9 · 8)/6 = 120. Вариант 210 получается, если ошибочно взять 4."
+  },
+  "bin3-03": {
+    "kaa": "x⁴ eki márte x² tan shıǵadı, demek, −3 te eki ret alınadı hám belgi oń: −54 túsip qaladı. 6 · 9 = 54.",
+    "uz": "x⁴ ikki marta x² dan chiqadi, demak, −3 ham ikki marta olinadi va ishora musbat: −54 tushib qoladi. 6 · 9 = 54.",
+    "ru": "x⁴ получается из двух x², значит, −3 тоже берётся дважды и знак плюс: −54 отпадает. 6 · 9 = 54."
+  },
+  "bin3-04": {
+    "kaa": "Variantlardı qoyıń: 1 + n + n(n − 1)/2. n = 5 te 1 + 5 + 10 = 16, n = 6 da 1 + 6 + 15 = 22. Juwap 6.",
+    "uz": "Variantlarni qo‘ying: 1 + n + n(n − 1)/2. n = 5 da 1 + 5 + 10 = 16, n = 6 da 1 + 6 + 15 = 22. Javob 6.",
+    "ru": "Подставьте варианты: 1 + n + n(n − 1)/2. При n = 5 это 1 + 5 + 10 = 16, при n = 6 это 1 + 6 + 15 = 22. Ответ 6."
+  },
+  "bin3-05": {
+    "kaa": "Koefficientler 1, 3, 3, 1. Korensiz aǵzalar 1 + 3 · 2 = 7, korenli aǵzalar 3 + 2 = 5, sebebi (√2)³ = 2√2. 7 + 5 = 12.",
+    "uz": "Koeffitsiyentlar 1, 3, 3, 1. Ildizsiz hadlar 1 + 3 · 2 = 7, ildizli hadlar 3 + 2 = 5, chunki (√2)³ = 2√2. 7 + 5 = 12.",
+    "ru": "Коэффициенты 1, 3, 3, 1. Члены без корня 1 + 3 · 2 = 7, с корнем 3 + 2 = 5, так как (√2)³ = 2√2. 7 + 5 = 12."
+  },
+  "p1-054": {
+    "kaa": "Kópaǵzalınıń koefficientleri qosındısı onıń x = 1 degi mánisi: (3 − 2)¹⁰ = 1. Jayıw kerek emes.",
+    "uz": "Ko‘phad koeffitsiyentlarining yig‘indisi uning x = 1 dagi qiymati: (3 − 2)¹⁰ = 1. Yoyish kerak emas.",
+    "ru": "Сумма коэффициентов многочлена равна его значению при x = 1: (3 − 2)¹⁰ = 1. Раскладывать не нужно."
+  },
+  "p1-055": {
+    "kaa": "28 di ekige kóbeytiń: 56 = 8 · 7. Qońsılas sanlardıń úlkeni n = 8. Variant qoyıp tekseriw de tez: (8 · 7)/2 = 28.",
+    "uz": "28 ni ikkiga ko‘paytiring: 56 = 8 · 7. Qo‘shni sonlarning kattasi n = 8. Variant qo‘yib tekshirish ham tez: (8 · 7)/2 = 28.",
+    "ru": "Удвойте 28: 56 = 8 · 7. Большее из соседних чисел n = 8. Подстановкой тоже быстро: (8 · 7)/2 = 28."
+  },
+  "p1-056": {
+    "kaa": "Altı qawıstan 2x, birewinen −1/x alınsa, x⁵ shıǵadı. Birew ushın 7 tańlaw bar, belgi minus: −7 · 2⁶ = −448.",
+    "uz": "Oltita qavsdan 2x, bittasidan −1/x olinsa, x⁵ chiqadi. Bittasi uchun 7 ta tanlov bor, ishora minus: −7 · 2⁶ = −448.",
+    "ru": "Если из шести скобок взять 2x, а из одной −1/x, получится x⁵. Для одной скобки 7 вариантов, знак минус: −7 · 2⁶ = −448."
+  },
+  "p1-057": {
+    "kaa": "Koren qalmawı ushın k sanı 2 ge de, 3 ke de, yaǵnıy 6 ǵa bóliniwi kerek. 0 den 12 ge shekem: 0, 6, 12. 0 di umıtpań, jámi 3.",
+    "uz": "Ildiz qolmasligi uchun k soni 2 ga ham, 3 ga ham, ya’ni 6 ga bo‘linishi kerak. 0 dan 12 gacha: 0, 6, 12. 0 ni unutmang, jami 3.",
+    "ru": "Чтобы корней не осталось, k должно делиться и на 2, и на 3, то есть на 6. От 0 до 12: 0, 6, 12. Не забудьте 0, всего 3."
+  },
+  "bin2-05": {
+    "kaa": "x² eki joldan shıǵadı: 1 di ekinshi qawıstaǵı x² qa kóbeytiw (10 · 4 = 40) hám x tı onıń x aǵzasına kóbeytiw (5 · 2 = 10). Qosındı 50.",
+    "uz": "x² ikki yo‘ldan chiqadi: 1 ni ikkinchi qavsdagi x² ga ko‘paytirish (10 · 4 = 40) va x ni uning x li hadiga ko‘paytirish (5 · 2 = 10). Yig‘indi 50.",
+    "ru": "x² получается двумя путями: 1 умножаем на член с x² (10 · 4 = 40), а x на член с x (5 · 2 = 10). Сумма 50."
+  },
+  "bin2-06": {
+    "kaa": "x⁴ ushın eki qawıstan a alınadı: (6 · 5)/2 = 15. Endi 60/15 = 4 = a², demek, a = 2.",
+    "uz": "x⁴ uchun ikki qavsdan a olinadi: (6 · 5)/2 = 15. Endi 60/15 = 4 = a², demak, a = 2.",
+    "ru": "Для x⁴ из двух скобок берём a: (6 · 5)/2 = 15. Теперь 60/15 = 4 = a², значит, a = 2."
+  },
+  "bin2-07": {
+    "kaa": "Variantlardı Paskal qatarlarınan tekseriń. n = 7: 7, 21, 35, ayırması 14. Durıs, teńleme kerek emes.",
+    "uz": "Variantlarni Paskal qatorlaridan tekshiring. n = 7: 7, 21, 35, ayirmasi 14. To‘g‘ri, tenglama kerak emas.",
+    "ru": "Проверьте варианты по строкам треугольника Паскаля. n = 7: 7, 21, 35, разность 14. Верно, уравнение не нужно."
+  },
+  "bin2-08": {
+    "kaa": "Dáslepki dárejelerdi kóriń: 11, 121, 1331. Aqırǵı eki cifr 11, 21, 31, yaǵnıy onlıqlar cifrı kórsetkishke teń. 10-dárejede onlıq 0 boladı: 01, qaldıq 1.",
+    "uz": "Dastlabki darajalarni ko‘ring: 11, 121, 1331. Oxirgi ikki raqam 11, 21, 31, ya’ni o‘nliklar raqami ko‘rsatkichga teng. 10-darajada o‘nlik 0 bo‘ladi: 01, qoldiq 1.",
+    "ru": "Посмотрите на первые степени: 11, 121, 1331. Последние две цифры 11, 21, 31: цифра десятков равна показателю. В 10-й степени десятки 0: 01, остаток 1."
+  },
+  "bin2-09": {
+    "kaa": "512 = 2⁹, demek, n = 9. x³ shıǵıwı ushın 6 márte x hám 3 márte 1/x alınadı. (9 · 8 · 7)/6 = 84.",
+    "uz": "512 = 2⁹, demak, n = 9. x³ chiqishi uchun 6 marta x va 3 marta 1/x olinadi. (9 · 8 · 7)/6 = 84.",
+    "ru": "512 = 2⁹, значит, n = 9. Чтобы вышло x³, берём 6 раз x и 3 раза 1/x. (9 · 8 · 7)/6 = 84."
+  },
+  "bin2-10": {
+    "kaa": "x ler qısqarıwı kerek: bir 2/x tı eki √x qaplaydı. 6 qawıs ushın 4 hám 2 bolıp bólinedi. 15 usıl, sanlar 2² = 4: 15 · 4 = 60.",
+    "uz": "x lar qisqarishi kerak: bitta 2/x ni ikkita √x qoplaydi. 6 ta qavs 4 va 2 bo‘lib bo‘linadi. 15 usul, sonlar 2² = 4: 15 · 4 = 60.",
+    "ru": "x должны сократиться: одну дробь 2/x уравновешивают два √x. Шесть скобок делятся на 4 и 2. Способов 15, числа 2² = 4: 15 · 4 = 60."
+  },
+  "bin2-11": {
+    "kaa": "x² tek eki joldan shıǵadı: bir qawıstan x² (4 usıl) yamasa eki qawıstan x (6 usıl). 4 + 6 = 10.",
+    "uz": "x² faqat ikki yo‘ldan chiqadi: bir qavsdan x² (4 usul) yoki ikki qavsdan x (6 usul). 4 + 6 = 10.",
+    "ru": "x² получается лишь двумя путями: x² из одной скобки (4 способа) или x из двух скобок (6 способов). 4 + 6 = 10."
+  },
+  "bin2-12": {
+    "kaa": "Úsh aǵza jetkilikli: 1 + 5 · 0,02 = 1,1 hám 10 · 0,02² = 0,004. Juwap 1,104, qalǵan aǵzalar 0,001 den ádewir kishi.",
+    "uz": "Uchta had yetarli: 1 + 5 · 0,02 = 1,1 va 10 · 0,02² = 0,004. Javob 1,104, qolgan hadlar 0,001 dan ancha kichik.",
+    "ru": "Хватает трёх членов: 1 + 5 · 0,02 = 1,1 и 10 · 0,02² = 0,004. Ответ 1,104, остальные члены намного меньше 0,001."
+  },
+  "ana-3": {
+    "kaa": "Logarifm astı qatań oń bolıwı kerek, demek, shegara kirmeydi: [3; +∞) túsip qaladı. x = 4 te ln 2 bar, x = 1 de ln(−4) joq. Juwap (3; +∞).",
+    "uz": "Logarifm osti qat’iy musbat bo‘lishi kerak, demak, chegara kirmaydi: [3; +∞) tushib qoladi. x = 4 da ln 2 bor, x = 1 da ln(−4) yo‘q. Javob (3; +∞).",
+    "ru": "Под логарифмом строго положительное число, поэтому граница не входит: [3; +∞) отпадает. При x = 4 есть ln 2, при x = 1 нет ln(−4). Ответ (3; +∞)."
+  },
+  "p1-058": {
+    "kaa": "x = 1 de qálegen dárejeniń tuwındısı koefficient penen kórsetkishtiń kóbeymesine teń: x⁴ ten 4, −2x ten −2. 4 − 2 = 2.",
+    "uz": "x = 1 da har qanday darajaning hosilasi koeffitsiyent bilan ko‘rsatkich ko‘paytmasiga teng: x⁴ dan 4, −2x dan −2. 4 − 2 = 2.",
+    "ru": "При x = 1 производная любой степени равна произведению коэффициента и показателя: от x⁴ это 4, от −2x это −2. 4 − 2 = 2."
+  },
+  "ana-1": {
+    "kaa": "Funkciyanı x²(x − 3) + 5 dep jazsańız, mánisler awızeki shıǵadı: x = −1 de 1 · (−4) + 5 = 1, x = 2 de 4 · (−1) + 5 = 1. x = 0 hám x = 3 te 5. Eń kishisi 1.",
+    "uz": "Funksiyani x²(x − 3) + 5 deb yozsangiz, qiymatlar og‘zaki chiqadi: x = −1 da 1 · (−4) + 5 = 1, x = 2 da 4 · (−1) + 5 = 1. x = 0 va x = 3 da 5. Eng kichigi 1.",
+    "ru": "Запишите функцию как x²(x − 3) + 5, и значения считаются устно: при x = −1 это 1 · (−4) + 5 = 1, при x = 2 это 4 · (−1) + 5 = 1. При x = 0 и x = 3 будет 5. Наименьшее 1."
+  },
+  "ana-2": {
+    "kaa": "Dáslepki funkciya x³ + x², tómengi shegara 0 hesh nárse bermeydi. Tek 2 ni qoyıń: 8 + 4 = 12.",
+    "uz": "Boshlang‘ich funksiya x³ + x², quyi chegara 0 hech narsa bermaydi. Faqat 2 ni qo‘ying: 8 + 4 = 12.",
+    "ru": "Первообразная x³ + x², нижний предел 0 ничего не даёт. Подставьте только 2: 8 + 4 = 12."
+  },
+  "ana2-01": {
+    "kaa": "Variantlardı aǵzalap tekseriń: 5x tiń tuwındısı 5, demek, 6x túsip qaladı. 3x² tiń tuwındısı koefficienti 2 · 3 = 6 bolǵan birinshi dárejeli x. Tek 6x + 5 qaladı.",
+    "uz": "Variantlarni hadma-had tekshiring: 5x ning hosilasi 5, demak, 6x tushib qoladi. 3x² ning hosilasi koeffitsiyenti 2 · 3 = 6 bo‘lgan birinchi darajali x. Faqat 6x + 5 qoladi.",
+    "ru": "Проверяйте варианты по членам: производная 5x равна 5, значит, 6x отпадает. Производная 3x² это x в первой степени с коэффициентом 2 · 3 = 6. Остаётся 6x + 5."
+  },
+  "ana2-02": {
+    "kaa": "Integral tuwrı astındaǵı trapeciya maydanı: biyiklikler 2 hám 6, ortashası 4, eni 2. 4 · 2 = 8.",
+    "uz": "Integral to‘g‘ri chiziq ostidagi trapetsiya yuzi: balandliklar 2 va 6, o‘rtachasi 4, eni 2. 4 · 2 = 8.",
+    "ru": "Интеграл это площадь трапеции под прямой: высоты 2 и 6, средняя 4, ширина 2. 4 · 2 = 8."
+  },
+  "ana2-03": {
+    "kaa": "Sanlardı qoyıń: x = 3 te √0 bar, demek, 3 kiredi: (−∞; 3) túsip qaladı. x = 4 te √(−2) joq, sonlıqtan ońǵa ketetuǵın eki aralıq ta túsedi. Juwap (−∞; 3].",
+    "uz": "Sonlarni qo‘ying: x = 3 da √0 bor, demak, 3 kiradi: (−∞; 3) tushib qoladi. x = 4 da √(−2) yo‘q, shuning uchun o‘ngga ketadigan ikki oraliq ham tushadi. Javob (−∞; 3].",
+    "ru": "Подставляйте числа: при x = 3 есть √0, значит, 3 входит: (−∞; 3) отпадает. При x = 4 нет √(−2), поэтому отпадают оба промежутка, идущие вправо. Ответ (−∞; 3]."
+  },
+  "ana2-04": {
+    "kaa": "Yadta saqlań: 0 noqatında sin x tıń tuwındısı 1, x tıń tuwındısı da 1. Demek, 1 + 1 = 2.",
+    "uz": "Yodda tuting: 0 nuqtada sin x ning hosilasi 1, x ning hosilasi ham 1. Demak, 1 + 1 = 2.",
+    "ru": "Запомните: в точке 0 производная sin x равна 1, производная x тоже 1. Значит, 1 + 1 = 2."
+  },
+  "ana3-01": {
+    "kaa": "Bólindiniń tuwındısı formulasın qollanbań. Aldın bóliń: x + 1/x, tuwındısı 1 − 1/x². x = 2 de 1 − 1/4 = 3/4.",
+    "uz": "Bo‘linma hosilasi formulasini qo‘llamang. Avval bo‘ling: x + 1/x, hosilasi 1 − 1/x². x = 2 da 1 − 1/4 = 3/4.",
+    "ru": "Не применяйте формулу производной частного. Сначала разделите: x + 1/x, производная 1 − 1/x². При x = 2 получаем 1 − 1/4 = 3/4."
+  },
+  "ana-5": {
+    "kaa": "0/0 shıqsa, Lopital qaǵıydası tez: alımnıń tuwındısı 2x, bólimniki 1. x = 2 de 2 · 2 = 4.",
+    "uz": "0/0 chiqsa, Lopital qoidasi tez: suratning hosilasi 2x, maxrajniki 1. x = 2 da 2 · 2 = 4.",
+    "ru": "При 0/0 быстро работает правило Лопиталя: производная числителя 2x, знаменателя 1. При x = 2 получаем 2 · 2 = 4."
+  },
+  "tri-5": {
+    "kaa": "2x aralıqqa tásir etpeydi. Orayı −1, terbelisi 3: −1 − 3 = −4 hám −1 + 3 = 2. Juwap [−4; 2].",
+    "uz": "2x oraliqqa ta’sir qilmaydi. Markazi −1, tebranishi 3: −1 − 3 = −4 va −1 + 3 = 2. Javob [−4; 2].",
+    "ru": "Множитель 2 при x на ответ не влияет. Середина −1, размах 3: −1 − 3 = −4 и −1 + 3 = 2. Ответ [−4; 2]."
+  },
+  "p1-059": {
+    "kaa": "Sheksizlikte tek eń joqarı dárejeler qaladı. Alımı hám bólimi ekinshi dárejeli, demek, koefficientleriniń qatnası: 3/2.",
+    "uz": "Cheksizlikda faqat eng yuqori darajalar qoladi. Surat va maxraj ikkinchi darajali, demak, koeffitsiyentlar nisbati: 3/2.",
+    "ru": "На бесконечности важны только старшие степени. Числитель и знаменатель второй степени, значит, берём отношение коэффициентов: 3/2."
+  },
+  "p1-060": {
+    "kaa": "Funkciya taq, sonlıqtan x = 2 degi −16 nıń qarama-qarsısı x = −2 de boladı: −8 + 24 = 16. Shetlerinde tek 9 hám −9. Juwap 16.",
+    "uz": "Funksiya toq, shuning uchun x = 2 dagi −16 ning qarama-qarshisi x = −2 da bo‘ladi: −8 + 24 = 16. Chetlarida faqat 9 va −9. Javob 16.",
+    "ru": "Функция нечётная, поэтому значению −16 при x = 2 отвечает противоположное при x = −2: −8 + 24 = 16. На концах только 9 и −9. Ответ 16."
+  },
+  "p1-061": {
+    "kaa": "Yadta saqlań: sinusoidanıń bir «tolqını» astındaǵı maydan 2 ge teń. 0 den π ge shekem dál usı.",
+    "uz": "Yodda tuting: sinusoidaning bitta «to‘lqini» ostidagi yuz 2 ga teng. 0 dan π gacha aynan shu.",
+    "ru": "Запомните: площадь под одной «аркой» синусоиды равна 2. От 0 до π это она и есть."
+  },
+  "ana-4": {
+    "kaa": "Parabolanıń tóbesi x = 2 de. Koefficienti 1 bolsa, urınba qıyalıǵı tóbeden aralıqtıń eki esesi: 2 · (3 − 2) = 2.",
+    "uz": "Parabolaning uchi x = 2 da. Koeffitsiyenti 1 bo‘lsa, urinma qiyaligi uchdan masofaning ikki baravari: 2 · (3 − 2) = 2.",
+    "ru": "Вершина параболы при x = 2. При старшем коэффициенте 1 наклон касательной равен удвоенному расстоянию от вершины: 2 · (3 − 2) = 2."
+  },
+  "ana-6": {
+    "kaa": "Kóbeytiwshi x nolge teń bolǵan noqatta kóbeymeniń tuwındısı ekinshi kóbeytiwshiniń sol noqattaǵı mánisine teń. x = 0 de e⁰ = 1.",
+    "uz": "Ko‘paytuvchi x nolga teng bo‘lgan nuqtada ko‘paytmaning hosilasi ikkinchi ko‘paytuvchining shu nuqtadagi qiymatiga teng. x = 0 da e⁰ = 1.",
+    "ru": "В точке, где множитель x равен нулю, производная произведения равна значению второго множителя в этой точке. При x = 0 это e⁰ = 1."
+  },
+  "p1-062": {
+    "kaa": "Parabola segmentiniń maydanı onı orap turǵan tuwrı tórtmúyeshliktiń 2/3 bólegi. Ultanı 4, biyikligi 4: 16 · 2/3 = 32/3.",
+    "uz": "Parabola segmentining yuzi uni o‘rab turgan to‘g‘ri to‘rtburchakning 2/3 qismi. Asosi 4, balandligi 4: 16 · 2/3 = 32/3.",
+    "ru": "Площадь параболического сегмента составляет 2/3 описанного прямоугольника. Основание 4, высота 4: 16 · 2/3 = 32/3."
+  },
+  "ana2-05": {
+    "kaa": "Yadta saqlań: y = x² penen tuwrı arasındaǵı maydan (x₂ − x₁)³/6. Kesilisiw noqatları −1 hám 2, aralıǵı 3: 27/6 = 9/2.",
+    "uz": "Yodda tuting: y = x² bilan to‘g‘ri chiziq orasidagi yuz (x₂ − x₁)³/6. Kesishish nuqtalari −1 va 2, oralig‘i 3: 27/6 = 9/2.",
+    "ru": "Запомните: площадь между y = x² и прямой равна (x₂ − x₁)³/6. Точки пересечения −1 и 2, расстояние 3: 27/6 = 9/2."
+  },
+  "ana2-06": {
+    "kaa": "Tuwındısız: x² − 6x + 7 − b = 0 teńlemesiniń bir koreni bolıwı kerek, yaǵnıy bos aǵza 3² = 9. 7 − b = 9, b = −2.",
+    "uz": "Hosilasiz: x² − 6x + 7 − b = 0 tenglamaning bitta ildizi bo‘lishi kerak, ya’ni ozod had 3² = 9. 7 − b = 9, b = −2.",
+    "ru": "Без производной: уравнение x² − 6x + 7 − b = 0 должно иметь один корень, то есть свободный член 3² = 9. 7 − b = 9, b = −2."
+  },
+  "ana2-07": {
+    "kaa": "Yadta saqlań: kvadrat qańıltırdan eń úlken qutı ushın tárepiniń altıdan biri kesiledi. 12/6 = 2, ultan tárepi 8: 2 · 8² = 128.",
+    "uz": "Yodda tuting: kvadrat tunukadan eng katta quti uchun tomonining oltidan biri kesiladi. 12/6 = 2, asos tomoni 8: 2 · 8² = 128.",
+    "ru": "Запомните: для наибольшей коробки из квадратного листа вырезают шестую часть стороны. 12/6 = 2, сторона дна 8: 2 · 8² = 128."
+  },
+  "ana2-08": {
+    "kaa": "Yadta saqlań: x³ + ax² + bx funkciyası hámme jerde ósiwi ushın a² ≤ 3b. Bul jerde a² ≤ 9, demek, [−3; 3].",
+    "uz": "Yodda tuting: x³ + ax² + bx funksiyasi hamma joyda o‘sishi uchun a² ≤ 3b. Bu yerda a² ≤ 9, demak, [−3; 3].",
+    "ru": "Запомните: x³ + ax² + bx возрастает всюду, если a² ≤ 3b. Здесь a² ≤ 9, значит, [−3; 3]."
+  },
+  "ana2-09": {
+    "kaa": "Tezlik 3t² − 12t + 15 kvadrat funkciya, eń kishi mánisi tóbesinde: t = 12/6 = 2. 12 − 24 + 15 = 3. Ekinshi tuwındı kerek emes.",
+    "uz": "Tezlik 3t² − 12t + 15 kvadrat funksiya, eng kichik qiymati uchida: t = 12/6 = 2. 12 − 24 + 15 = 3. Ikkinchi hosila kerak emas.",
+    "ru": "Скорость 3t² − 12t + 15 это квадратичная функция, минимум в вершине: t = 12/6 = 2. 12 − 24 + 15 = 3. Вторая производная не нужна."
+  },
+  "ana2-10": {
+    "kaa": "Yadta saqlań: x → 0 de 1 − cos kx ornına k²x²/2 qoyıwǵa boladı. k = 4: 16/2 = 8.",
+    "uz": "Yodda tuting: x → 0 da 1 − cos kx o‘rniga k²x²/2 qo‘yish mumkin. k = 4: 16/2 = 8.",
+    "ru": "Запомните: при x → 0 вместо 1 − cos kx можно взять k²x²/2. k = 4: 16/2 = 8."
+  },
+  "ana2-11": {
+    "kaa": "Úsh koren ushın a eki ekstremum mánisiniń arasında bolıwı kerek. Ekstremumlar x = ±1 de: −1 + 3 + 1 = 3 hám 1 − 3 + 1 = −1. Shegaralarda koren ekew, demek, (−1; 3).",
+    "uz": "Uchta ildiz uchun a ikki ekstremum qiymatining orasida bo‘lishi kerak. Ekstremumlar x = ±1 da: −1 + 3 + 1 = 3 va 1 − 3 + 1 = −1. Chegaralarda ildiz ikkita, demak, (−1; 3).",
+    "ru": "Три корня бывает, когда a лежит между значениями в экстремумах. Они при x = ±1: −1 + 3 + 1 = 3 и 1 − 3 + 1 = −1. На границах корней два, значит, (−1; 3)."
+  },
+  "ana2-12": {
+    "kaa": "y² = x bolǵanlıqtan, dene cilindrdiń dál yarımın iyeleydi. Cilindrdiń radiusı 2, biyikligi 4, kólemi 16π, yarımı 8π.",
+    "uz": "y² = x bo‘lgani uchun jism silindrning roppa-rosa yarmini egallaydi. Silindrning radiusi 2, balandligi 4, hajmi 16π, yarmi 8π.",
+    "ru": "Так как y² = x, тело занимает ровно половину цилиндра. Радиус цилиндра 2, высота 4, объём 16π, половина 8π."
+  },
+  "geo-1": {
+    "kaa": "13, 14, 15 úshmúyeshligin yadlap alıń: 14 tárepine túsken biyiklik 12 (5, 12, 13 hám 9, 12, 15 úshmúyeshlikleri). Maydanı (14 · 12)/2 = 84.",
+    "uz": "13, 14, 15 uchburchakni yodlab oling: 14 tomoniga tushgan balandlik 12 (5, 12, 13 va 9, 12, 15 uchburchaklari). Yuzi (14 · 12)/2 = 84.",
+    "ru": "Запомните треугольник 13, 14, 15: высота к стороне 14 равна 12 (треугольники 5, 12, 13 и 9, 12, 15). Площадь (14 · 12)/2 = 84."
+  },
+  "geo-6": {
+    "kaa": "Tuwrı múyeshtiń tóbesi gipotenuzanı diametr etken sheńberde jatadı, mediana onıń radiusı. Diametr eki ese úlken: 15.",
+    "uz": "To‘g‘ri burchak uchi gipotenuzasi diametr bo‘lgan aylanada yotadi, mediana uning radiusi. Diametr ikki marta katta: 15.",
+    "ru": "Вершина прямого угла лежит на окружности с диаметром на гипотенузе, медиана это её радиус. Диаметр вдвое больше: 15."
+  },
+  "p1-063": {
+    "kaa": "1080 dı 180 ge bóliń: 6. Tárepler sanı hár dayım eki artıq: 6 + 2 = 8.",
+    "uz": "1080 ni 180 ga bo‘ling: 6. Tomonlar soni doim ikkita ortiq: 6 + 2 = 8.",
+    "ru": "Разделите 1080 на 180: получится 6. Сторон всегда на две больше: 6 + 2 = 8."
+  },
+  "p1-064": {
+    "kaa": "Tóbesi sheńberde bolsa, doǵa múyeshten eki ese úlken: 35 · 2 = 70. 17,5° variantı kerisinshe bólgendegi qáte.",
+    "uz": "Uchi aylanada bo‘lsa, yoy burchakdan ikki marta katta: 35 · 2 = 70. 17,5° varianti teskari bo‘lgandagi xato.",
+    "ru": "Если вершина на окружности, дуга вдвое больше угла: 35 · 2 = 70. Вариант 17,5° получается, если ошибочно делить."
+  },
+  "p2-001": {
+    "kaa": "C niń ishki múyeshin tappań. Sırtqı múyesh oǵan qońsılas emes eki ishki múyeshtiń qosındısı: 120 − 45 = 75.",
+    "uz": "C ning ichki burchagini topmang. Tashqi burchak unga qo‘shni bo‘lmagan ikki ichki burchakning yig‘indisi: 120 − 45 = 75.",
+    "ru": "Не ищите внутренний угол C. Внешний угол равен сумме двух внутренних, не смежных с ним: 120 − 45 = 75."
+  },
+  "p2-002": {
+    "kaa": "Orta sızıq eki tiykardıń dál ortasındaǵı san. 7 den 11 ge shekem 4, demek, úlkeni 11 + 4 = 15.",
+    "uz": "O‘rta chiziq ikki asosning roppa-rosa o‘rtasidagi son. 7 dan 11 gacha 4, demak, kattasi 11 + 4 = 15.",
+    "ru": "Средняя линия это число ровно посередине между основаниями. От 7 до 11 разница 4, значит, большее 11 + 4 = 15."
+  },
+  "p2-003": {
+    "kaa": "30° qa qarsı katet gipotenuzanıń yarımı: 14/2 = 7. Sinus jazıw shárt emes.",
+    "uz": "30° qarshisidagi katet gipotenuzaning yarmi: 14/2 = 7. Sinus yozish shart emas.",
+    "ru": "Катет против угла 30° равен половине гипотенузы: 14/2 = 7. Писать синус не обязательно."
+  },
+  "p2-004": {
+    "kaa": "Uzınlıqtan dóńgelek maydanına tez ótiw: S = (C · R)/2. R = 5 bolǵanlıqtan, (10π · 5)/2 = 25π.",
+    "uz": "Uzunlikdan doira yuziga tez o‘tish: S = (C · R)/2. R = 5 bo‘lgani uchun (10π · 5)/2 = 25π.",
+    "ru": "Быстрый переход от длины окружности к площади: S = (C · R)/2. Так как R = 5, получаем (10π · 5)/2 = 25π."
+  },
+  "geo-2": {
+    "kaa": "Yadta saqlań: 60° qa qarsı xorda R√3, 30° qa qarsı R, 90° qa qarsı 2R. Demek, 10√3.",
+    "uz": "Yodda tuting: 60° qarshisidagi vatar R√3, 30° qarshisida R, 90° qarshisida 2R. Demak, 10√3.",
+    "ru": "Запомните хорды: против 60° это R√3, против 30° это R, против 90° это 2R. Значит, 10√3."
+  },
+  "geo-3": {
+    "kaa": "Tiykarlar ayırmasınıń yarımı 5, biyiklik 12: bul 5, 12, 13 úshmúyeshligi. Koren esaplamay-aq 13.",
+    "uz": "Asoslar ayirmasining yarmi 5, balandlik 12: bu 5, 12, 13 uchburchagi. Ildiz hisoblamasdan 13.",
+    "ru": "Половина разности оснований 5, высота 12: это треугольник 5, 12, 13. Ответ 13 без вычисления корня."
+  },
+  "geo-5": {
+    "kaa": "Yarım diagonallar 5 hám 12, demek, tárepi 13 (5, 12, 13 úshmúyeshligi). 13 · 4 = 52.",
+    "uz": "Yarim diagonallar 5 va 12, demak, tomoni 13 (5, 12, 13 uchburchagi). 13 · 4 = 52.",
+    "ru": "Половины диагоналей 5 и 12, значит, сторона 13 (треугольник 5, 12, 13). 13 · 4 = 52."
+  },
+  "p1-065": {
+    "kaa": "Uzınlıqlar qatnası maydanlar qatnasınıń koreni: 2 : 3. Perimetr de uzınlıq, demek, 12/2 · 3 = 18. 27 variantı koren alıwdı umıtqandaǵı qáte.",
+    "uz": "Uzunliklar nisbati yuzlar nisbatining ildizi: 2 : 3. Perimetr ham uzunlik, demak, 12/2 · 3 = 18. 27 varianti ildiz olishni unutgandagi xato.",
+    "ru": "Отношение длин это корень из отношения площадей: 2 : 3. Периметр тоже длина, значит, 12/2 · 3 = 18. Вариант 27 получается, если забыть корень."
+  },
+  "p1-066": {
+    "kaa": "3, 4, 5 úshmúyeshliginde ishley sızılǵan sheńberdiń radiusı 1. Bul úshmúyeshlik (6, 8, 10) eki ese úlken, demek, radius 2.",
+    "uz": "3, 4, 5 uchburchakda ichki chizilgan aylana radiusi 1. Bu uchburchak (6, 8, 10) ikki marta katta, demak, radius 2.",
+    "ru": "В треугольнике 3, 4, 5 радиус вписанной окружности 1. Этот треугольник (6, 8, 10) вдвое больше, значит, радиус 2."
+  },
+  "p1-067": {
+    "kaa": "60° tolıq aylanıwdıń altıdan biri. Dóńgelek 36π, demek, 36π/6 = 6π.",
+    "uz": "60° to‘liq aylanishning oltidan biri. Doira 36π, demak, 36π/6 = 6π.",
+    "ru": "60° это шестая часть полного оборота. Круг 36π, значит, 36π/6 = 6π."
+  },
+  "p1-068": {
+    "kaa": "Kesindiler kóbeymesi eki xordada birdey: 3 · 8 = 24, 24/4 = 6.",
+    "uz": "Kesmalar ko‘paytmasi ikkala vatarda bir xil: 3 · 8 = 24, 24/4 = 6.",
+    "ru": "Произведения отрезков у обеих хорд одинаковы: 3 · 8 = 24, 24/4 = 6."
+  },
+  "p1-069": {
+    "kaa": "6 hám 9 dıń qatnası 2 : 3, demek, 10 sanı 5 teń bólekke bólinedi. Bir bólek 2, BD kesindisi AB tárepinde, eki bólek: 4.",
+    "uz": "6 va 9 ning nisbati 2 : 3, demak, 10 soni 5 teng qismga bo‘linadi. Bir qism 2, BD esa AB tomonda, ikki qism: 4.",
+    "ru": "6 и 9 относятся как 2 : 3, значит, 10 делится на 5 равных частей. Одна часть 2, BD прилегает к AB, это две части: 4."
+  },
+  "s1-01": {
+    "kaa": "Bunday sızılmada úlesti yadta saqlań: BCD kvadrattıń yarımı, BNM on ekiden biri. 1/2 − 1/12 = 5/12, demek, 144 · 5/12 = 60.",
+    "uz": "Bunday chizmada ulushni yodda tuting: BCD kvadratning yarmi, BNM o‘n ikkidan biri. 1/2 − 1/12 = 5/12, demak, 144 · 5/12 = 60.",
+    "ru": "Запомните доли в таком чертеже: BCD это половина квадрата, BNM одна двенадцатая. 1/2 − 1/12 = 5/12, значит, 144 · 5/12 = 60."
+  },
+  "p2-005": {
+    "kaa": "Yadta saqlań: tuwrı múyeshli úshmúyeshliktiń maydanı urınıw noqatı gipotenuzanı bólgen kesindilerdiń kóbeymesine teń: 5 · 12 = 60. Radiustı tabıw kerek emes.",
+    "uz": "Yodda tuting: to‘g‘ri burchakli uchburchak yuzi urinish nuqtasi gipotenuzani bo‘lgan kesmalar ko‘paytmasiga teng: 5 · 12 = 60. Radiusni topish kerak emas.",
+    "ru": "Запомните: площадь прямоугольного треугольника равна произведению отрезков, на которые точка касания делит гипотенузу: 5 · 12 = 60. Радиус искать не нужно."
+  },
+  "p2-006": {
+    "kaa": "Urınatuǵın sheńberlerde ulıwma sırtqı urınba 2√(R · r): 2√(4 · 9) = 12. Trapeciyanıń orta sızıǵı 6,5, demek, 6,5 · 12 = 78.",
+    "uz": "Urinuvchi aylanalarda umumiy tashqi urinma 2√(R · r): 2√(4 · 9) = 12. Trapetsiyaning o‘rta chizig‘i 6,5, demak, 6,5 · 12 = 78.",
+    "ru": "У касающихся окружностей общая внешняя касательная равна 2√(R · r): 2√(4 · 9) = 12. Средняя линия трапеции 6,5, значит, 6,5 · 12 = 78."
+  },
+  "p2-007": {
+    "kaa": "Tek kvadratlardıń ayırması hám qosındısı kerek: 64 − 25 = 39, 64 + 25 = 89. Olardıń arasındaǵı tolıq kvadratlar 49, 64, 81, demek, 3 mánis.",
+    "uz": "Faqat kvadratlarning ayirmasi va yig‘indisi kerak: 64 − 25 = 39, 64 + 25 = 89. Ular orasidagi to‘liq kvadratlar 49, 64, 81, demak, 3 ta qiymat.",
+    "ru": "Нужны только разность и сумма квадратов: 64 − 25 = 39, 64 + 25 = 89. Между ними полные квадраты 49, 64, 81, значит, 3 значения."
+  },
+  "p2-008": {
+    "kaa": "Yadta saqlań: úshmúyeshlikke usılay ishley sızılǵan eń úlken tuwrı tórtmúyeshlik maydannıń yarımın iyeleydi. Úshmúyeshlik (12 · 8)/2 = 48, yarımı 24.",
+    "uz": "Yodda tuting: uchburchakka shunday ichki chizilgan eng katta to‘g‘ri to‘rtburchak yuzning yarmini egallaydi. Uchburchak (12 · 8)/2 = 48, yarmi 24.",
+    "ru": "Запомните: наибольший прямоугольник, так вписанный в треугольник, занимает половину его площади. Треугольник (12 · 8)/2 = 48, половина 24."
+  },
+  "p2-009": {
+    "kaa": "B den C ǵa 6 solǵa, 6 joqarıǵa júriledi, demek, ∠B = 45°. AC = √(4 + 36) = √40. R = AC/(2sin 45°) = √40/√2 = √20 = 2√5.",
+    "uz": "B dan C ga 6 chapga, 6 yuqoriga yuriladi, demak, ∠B = 45°. AC = √(4 + 36) = √40. R = AC/(2sin 45°) = √40/√2 = √20 = 2√5.",
+    "ru": "От B до C идём на 6 влево и на 6 вверх, значит, ∠B = 45°. AC = √(4 + 36) = √40. R = AC/(2sin 45°) = √40/√2 = √20 = 2√5."
+  },
+  "p2-010": {
+    "kaa": "Úsh 60° lı sektor birigip yarım dóńgelek boladı: 9π/2. Úshmúyeshlik 9√3, demek, ayırması 9√3 − 9π/2.",
+    "uz": "Uchta 60° li sektor birlashib yarim doira bo‘ladi: 9π/2. Uchburchak 9√3, demak, ayirmasi 9√3 − 9π/2.",
+    "ru": "Три сектора по 60° вместе дают полукруг: 9π/2. Треугольник 9√3, значит, разность 9√3 − 9π/2."
+  },
+  "p2-011": {
+    "kaa": "Parallelogrammda bissektrisa hár dayım teń qaptallı úshmúyeshlik kesedi: AB = BE = 6. Maydan 6 · 10 · √3/2 = 30√3.",
+    "uz": "Parallelogrammda bissektrisa doim teng yonli uchburchak kesadi: AB = BE = 6. Yuz 6 · 10 · √3/2 = 30√3.",
+    "ru": "В параллелограмме биссектриса всегда отсекает равнобедренный треугольник: AB = BE = 6. Площадь 6 · 10 · √3/2 = 30√3."
+  },
+  "p2-012": {
+    "kaa": "MTO tuwrı múyeshli, bir kateti 12, gipotenuzası ekinshi katetten 8 úlken: bul 5, 12, 13. Maydan (12 · 5)/2 = 30.",
+    "uz": "MTO to‘g‘ri burchakli, bir kateti 12, gipotenuzasi ikkinchi katetdan 8 ga katta: bu 5, 12, 13. Yuz (12 · 5)/2 = 30.",
+    "ru": "MTO прямоугольный, один катет 12, гипотенуза на 8 больше другого катета: это 5, 12, 13. Площадь (12 · 5)/2 = 30."
+  },
+  "ste-4": {
+    "kaa": "Ólshem k ese ósse, maydan k², kólem k³ ese ósedi. 2³ = 8, formula jazıw kerek emes.",
+    "uz": "O‘lcham k marta o‘ssa, yuz k², hajm k³ marta o‘sadi. 2³ = 8, formula yozish kerak emas.",
+    "ru": "Если размер вырос в k раз, площадь растёт в k², объём в k³ раз. 2³ = 8, формулу писать не нужно."
+  },
+  "p1-070": {
+    "kaa": "Eki márte tanıs úshmúyeshlikti kóriń: 3, 4, 5, soń 5, 12, 13. Juwap 13.",
+    "uz": "Ikki marta tanish uchburchakni ko‘ring: 3, 4, 5, keyin 5, 12, 13. Javob 13.",
+    "ru": "Дважды увидьте знакомый треугольник: 3, 4, 5, затем 5, 12, 13. Ответ 13."
+  },
+  "p1-071": {
+    "kaa": "Belgi áhmiyetsiz, kvadratta joǵaladı. 2, 3, 6, 7 tórtligin yadta saqlań: 4 + 9 + 36 = 49 = 7².",
+    "uz": "Ishora ahamiyatsiz, kvadratda yo‘qoladi. 2, 3, 6, 7 to‘rtligini yodda tuting: 4 + 9 + 36 = 49 = 7².",
+    "ru": "Знак неважен, в квадрате он исчезает. Запомните четвёрку 2, 3, 6, 7: 4 + 9 + 36 = 49 = 7²."
+  },
+  "p1-072": {
+    "kaa": "Birdey ultan hám biyiklikte konus cilindrdiń úshten biri. 27/3 = 9, radiustı izlemeń.",
+    "uz": "Bir xil asos va balandlikda konus silindrning uchdan biri. 27/3 = 9, radiusni izlamang.",
+    "ru": "При одинаковых основании и высоте конус составляет треть цилиндра. 27/3 = 9, радиус не ищите."
+  },
+  "ste2-01": {
+    "kaa": "Bir jaqtıń maydanı 9, jaqlar 6: 54. 27 variantı kólem, betiniń maydanı emes.",
+    "uz": "Bitta yoqning yuzi 9, yoqlar 6 ta: 54. 27 varianti hajm, sirt yuzi emas.",
+    "ru": "Площадь одной грани 9, граней 6: 54. Вариант 27 это объём, а не площадь поверхности."
+  },
+  "ste2-02": {
+    "kaa": "Vektorlardı astına jazıp, baǵanalap kóbeytiń: 4, −2, 6. Qosındı 4 − 2 + 6 = 8. Tek teris belgige itibar beriń.",
+    "uz": "Vektorlarni ostma-ost yozib, ustunlab ko‘paytiring: 4, −2, 6. Yig‘indi 4 − 2 + 6 = 8. Faqat manfiy ishoraga e’tibor bering.",
+    "ru": "Запишите векторы друг под другом и умножайте по столбцам: 4, −2, 6. Сумма 4 − 2 + 6 = 8. Следите только за минусом."
+  },
+  "ste2-03": {
+    "kaa": "Shardıń beti úlken dóńgelektiń tórt esesi. Dóńgelek 9π, demek, 4 · 9π = 36π.",
+    "uz": "Shar sirti katta doiraning to‘rt baravari. Doira 9π, demak, 4 · 9π = 36π.",
+    "ru": "Поверхность шара равна четырём большим кругам. Круг 9π, значит, 4 · 9π = 36π."
+  },
+  "ste2-04": {
+    "kaa": "Úshinshi koordinatalar birdey, sonlıqtan esap tegislikte. Ayırmalar 3 hám 4, demek, aralıq 5.",
+    "uz": "Uchinchi koordinatalar bir xil, shuning uchun masala tekislikda. Ayirmalar 3 va 4, demak, masofa 5.",
+    "ru": "Третьи координаты совпадают, поэтому задача плоская. Разности 3 и 4, значит, расстояние 5."
+  },
+  "ste-1": {
+    "kaa": "150/6 = 25, demek, qabırǵa 5, kólem 125. Yamasa variantlardıń kub korenin alıń: 64 ten 4, 125 ten 5, 216 dan 6, tek 5 te 6 · 25 = 150.",
+    "uz": "150/6 = 25, demak, qirra 5, hajm 125. Yoki variantlarning kub ildizini oling: 64 dan 4, 125 dan 5, 216 dan 6, faqat 5 da 6 · 25 = 150.",
+    "ru": "150/6 = 25, значит, ребро 5, объём 125. Или возьмите кубические корни вариантов: из 64 это 4, из 125 это 5, из 216 это 6, и только для 5 верно 6 · 25 = 150."
+  },
+  "ste-2": {
+    "kaa": "6 hám 8 di kórseńiz, jasawshısı birden 10. Qaptal beti π · 6 · 10 = 60π. 96π bolsa tolıq beti.",
+    "uz": "6 va 8 ni ko‘rsangiz, yasovchisi darhol 10. Yon sirti π · 6 · 10 = 60π. 96π esa to‘la sirti.",
+    "ru": "Увидев 6 и 8, сразу берите образующую 10. Боковая поверхность π · 6 · 10 = 60π. А 96π это полная поверхность."
+  },
+  "ste-5": {
+    "kaa": "Aldın radiustı kvadratqa kóteriń: 16 · 5 = 80, soń π qosıń. 40π radiustı kvadratqa emes, 2 ge kóbeytkendegi qáte.",
+    "uz": "Avval radiusni kvadratga ko‘taring: 16 · 5 = 80, keyin π qo‘shib yozing. 40π radiusni kvadratga emas, 2 ga ko‘paytirgandagi xato.",
+    "ru": "Сначала возведите радиус в квадрат: 16 · 5 = 80, затем допишите π. Вариант 40π получается, если радиус умножить на 2 вместо возведения в квадрат."
+  },
+  "p1-073": {
+    "kaa": "6, 8, 10 úshmúyeshligi: gipotenuza shar radiusı 10, bir katet 6, kesim radiusı 8. Maydan 8² = 64, yaǵnıy 64π.",
+    "uz": "6, 8, 10 uchburchagi: gipotenuza shar radiusi 10, bir katet 6, kesim radiusi 8. Yuz 8² = 64, ya’ni 64π.",
+    "ru": "Треугольник 6, 8, 10: гипотенуза это радиус шара 10, один катет 6, радиус сечения 8. Площадь: 8² = 64, то есть 64π."
+  },
+  "p1-074": {
+    "kaa": "Bular birlik kub jaqlarınıń diagonalları. Olardıń ushların tutastırsańız, teń tárepli úshmúyeshlik shıǵadı, múyesh 60°.",
+    "uz": "Bular birlik kub yoqlarining diagonallari. Ularning uchlarini tutashtirsangiz, teng tomonli uchburchak chiqadi, burchak 60°.",
+    "ru": "Это диагонали граней единичного куба. Если соединить их концы, получится равносторонний треугольник, угол 60°."
+  },
+  "geo-4": {
+    "kaa": "(3; −4) ke perpendikulyar vektor koordinataların almastırıp, birewiniń belgisin ózgertkende shıǵadı: (4; 3). Onı 2 ge kóbeytseńiz, (8; 6). Demek, 90°.",
+    "uz": "(3; −4) ga perpendikulyar vektor koordinatalarni almashtirib, birining ishorasini o‘zgartirganda chiqadi: (4; 3). Uni 2 ga ko‘paytirsangiz, (8; 6). Demak, 90°.",
+    "ru": "Вектор, перпендикулярный (3; −4), получается перестановкой координат со сменой одного знака: (4; 3). Умножьте на 2: (8; 6). Значит, 90°."
+  },
+  "ste-3": {
+    "kaa": "Aldın qısqartıń: 36/3 = 12, soń 12 · 4 = 48. 1/3 ti umıtpań, piramida prizmanıń úshten biri.",
+    "uz": "Avval qisqartiring: 36/3 = 12, keyin 12 · 4 = 48. 1/3 ni unutmang, piramida prizmaning uchdan biri.",
+    "ru": "Сначала сократите: 36/3 = 12, затем 12 · 4 = 48. Не забудьте 1/3: пирамида это треть призмы."
+  },
+  "p1-075": {
+    "kaa": "Formulanı yadlap alıń: durıs tetraedr kólemi a³√2/12. 216/12 = 18, demek, 18√2. Biyiklikti tabıw kerek emes.",
+    "uz": "Formulani yodlab oling: muntazam tetraedr hajmi a³√2/12. 216/12 = 18, demak, 18√2. Balandlikni topish kerak emas.",
+    "ru": "Запомните формулу: объём правильного тетраэдра a³√2/12. 216/12 = 18, значит, 18√2. Высоту искать не нужно."
+  },
+  "s1-02": {
+    "kaa": "Keńislikten tegislikke ótiń: apofemalar arqalı kesim tárepi 6 bolǵan teń tárepli úshmúyeshlik. Onıń ishley sızılǵan sheńberiniń radiusı a√3/6, yaǵnıy √3.",
+    "uz": "Fazodan tekislikka o‘ting: apofemalar orqali kesim tomoni 6 bo‘lgan teng tomonli uchburchak. Uning ichki chizilgan aylanasi radiusi a√3/6, ya’ni √3.",
+    "ru": "Перейдите к плоскости: сечение через апофемы это равносторонний треугольник со стороной 6. Радиус вписанной в него окружности a√3/6, то есть √3."
+  },
+  "ste2-05": {
+    "kaa": "Yadta saqlań: bul tegislik kubtıń diagonalın A dan esaplaǵanda úshten birinde kesedi. Diagonal 6√3, úshten biri 2√3.",
+    "uz": "Yodda tuting: bu tekislik kubning diagonalini A dan hisoblaganda uchdan birida kesadi. Diagonal 6√3, uchdan biri 2√3.",
+    "ru": "Запомните: эта плоскость отсекает от диагонали куба треть, считая от A. Диагональ 6√3, треть 2√3."
+  },
+  "ste2-06": {
+    "kaa": "Kósherlik kesimde bissektrisa biyiklikti 6 : 10 qatnasında bóledi (radius hám jasawshı). Tómengi bólek (8 · 6)/16 = 3, bul shardıń radiusı.",
+    "uz": "O‘q kesimida bissektrisa balandlikni 6 : 10 nisbatda bo‘ladi (radius va yasovchi). Pastki qism (8 · 6)/16 = 3, bu shar radiusi.",
+    "ru": "В осевом сечении биссектриса делит высоту в отношении 6 : 10 (радиус и образующая). Нижняя часть (8 · 6)/16 = 3, это радиус шара."
+  },
+  "ste2-07": {
+    "kaa": "Yadta saqlań: eń úlken cilindrdiń radiusı konus radiusınıń 2/3 bólegi, biyikligi konus biyikliginiń 1/3 bólegi. 4 hám 3: 16 · 3 = 48, yaǵnıy 48π.",
+    "uz": "Yodda tuting: eng katta silindrning radiusi konus radiusining 2/3 qismi, balandligi konus balandligining 1/3 qismi. 4 va 3: 16 · 3 = 48, ya’ni 48π.",
+    "ru": "Запомните: у наибольшего цилиндра радиус равен 2/3 радиуса конуса, а высота 1/3 его высоты. Это 4 и 3: 16 · 3 = 48, то есть 48π."
+  },
+  "ste2-08": {
+    "kaa": "Diagonal yarımı 3, qaptal qabırǵa 5, demek, biyiklik 4. Kvadrattıń maydanı diagonal arqalı 36/2 = 18, tárepin tappań. 18 · 4/3 = 24.",
+    "uz": "Diagonal yarmi 3, yon qirra 5, demak, balandlik 4. Kvadrat yuzi diagonal orqali 36/2 = 18, tomonini topmang. 18 · 4/3 = 24.",
+    "ru": "Половина диагонали 3, боковое ребро 5, значит, высота 4. Площадь квадрата через диагональ 36/2 = 18, сторону не ищите. 18 · 4/3 = 24."
+  },
+  "ste2-09": {
+    "kaa": "BC₁ di parallel jıljıtıp, AD₁ ge ótkeriń. AB₁, AD₁ hám B₁D₁ kub jaqlarınıń diagonalları, úshewi teń, demek, múyesh 60°.",
+    "uz": "BC₁ ni parallel ko‘chirib, AD₁ ga o‘tkazing. AB₁, AD₁ va B₁D₁ kub yoqlarining diagonallari, uchalasi teng, demak, burchak 60°.",
+    "ru": "Перенесите BC₁ параллельно в AD₁. AB₁, AD₁ и B₁D₁ это диагонали граней куба, все три равны, значит, угол 60°."
+  },
+  "ste2-10": {
+    "kaa": "Bul tárepleri 3 hám 8, arasındaǵı múyesh 60° bolǵan úshmúyeshliktiń úshinshi tárepi. 3, 7, 8 úshmúyeshligin yadta saqlań: 9 + 64 − 24 = 49 = 7².",
+    "uz": "Bu tomonlari 3 va 8, orasidagi burchak 60° bo‘lgan uchburchakning uchinchi tomoni. 3, 7, 8 uchburchagini yodda tuting: 9 + 64 − 24 = 49 = 7².",
+    "ru": "Это третья сторона треугольника со сторонами 3 и 8 и углом 60° между ними. Запомните треугольник 3, 7, 8: 9 + 64 − 24 = 49 = 7²."
+  },
+  "ste2-11": {
+    "kaa": "Kesilgen kishi piramidanıń ólshemi 2/3, kólemi 8/27 bólek. Qalǵan bólek 1 − 8/27 = 19/27, demek, 54 · 19/27 = 2 · 19 = 38.",
+    "uz": "Kesilgan kichik piramidaning o‘lchami 2/3, hajmi 8/27 qism. Qolgan qism 1 − 8/27 = 19/27, demak, 54 · 19/27 = 2 · 19 = 38.",
+    "ru": "Отсечённая малая пирамида имеет размер 2/3, объём 8/27. Остаётся 1 − 8/27 = 19/27, значит, 54 · 19/27 = 2 · 19 = 38."
+  },
+  "ste2-12": {
+    "kaa": "2, 4, 4 tiń diagonalı 6 (1, 2, 2, 3 tiń eki esesi), demek, R = 3. Radiusı 3 bolǵan shardıń kólemi 36π, onı yadta saqlań.",
+    "uz": "2, 4, 4 ning diagonali 6 (1, 2, 2, 3 ning ikki baravari), demak, R = 3. Radiusi 3 bo‘lgan shar hajmi 36π, uni yodda tuting.",
+    "ru": "У 2, 4, 4 диагональ 6 (удвоенная четвёрка 1, 2, 2, 3), значит, R = 3. Объём шара радиуса 3 равен 36π, это стоит помнить."
+  },
+  "p1-076": {
+    "kaa": "Sorawdaǵı tirek sóz «úzliksiz». «Hesh ózgerissiz», «tek atestaciya aldınan» degen variantlar oǵan qarsı, staj benen saat bolsa bilimdi jańalamaydı. «Turaqlı» sózi bar variant qaladı.",
+    "uz": "Savoldagi tayanch so‘z «uzluksiz». «Hech o‘zgarishsiz», «faqat attestatsiya oldidan» degan variantlar unga zid, staj va soat esa bilimni yangilamaydi. «Doimiy» ma’nosidagi variant qoladi.",
+    "ru": "Опорное слово в вопросе «непрерывное». Варианты «без изменений» и «только перед аттестацией» ему противоречат, а стаж и часы знаний не обновляют. Остаётся вариант с постоянным обновлением."
+  },
+  "p1-077": {
+    "kaa": "Inklyuziya ushın eki belgi kerek: balalar birge oqıydı hám sharayat beyimlestiriledi. «Bólek klass» hám «tek joqarı nátiyjeli» birinshisin, «hámmesine birdey» ekinshisin buzadı.",
+    "uz": "Inklyuziya uchun ikki belgi kerak: bolalar birga o‘qiydi va sharoit moslashtiriladi. «Alohida sinf» va «faqat yuqori natijali» birinchisini, «hammaga bir xil» ikkinchisini buzadi.",
+    "ru": "У инклюзии два признака: дети учатся вместе и условия приспособлены. «Отдельный класс» и «только с высокими результатами» нарушают первый, «всем одинаково» второй."
+  },
+  "p1-078": {
+    "kaa": "Etika sorawında aldın sırdı kim bilip qalatuǵının kóriń. Klassqa yamasa kásipleslerge aytıw qupıyalıqtı buzadı, sóylesiwdi toqtatıw balanı jalǵız qaldıradı. Tek juwapker qánige qaladı.",
+    "uz": "Etika savolida avval sirni kim bilib qolishini ko‘ring. Sinfga yoki hamkasblarga aytish maxfiylikni buzadi, suhbatni to‘xtatish bolani yolg‘iz qoldiradi. Faqat mas’ul mutaxassis qoladi.",
+    "ru": "В вопросах этики сначала смотрите, кто узнает тайну. Рассказать классу или коллегам значит нарушить доверие, прервать разговор значит оставить ребёнка одного. Остаётся ответственный специалист."
+  },
+  "sta2-01": {
+    "kaa": "Háreket qashan islenetuǵınına qarań. Sabaqtan aldın bolsa jobalaw, sabaqtan keyin bolsa bahalaw. «Aldınnan belgileydi» sózi juwaptı birden beredi.",
+    "uz": "Harakat qachon bajarilishiga qarang. Darsdan oldin bo‘lsa rejalashtirish, darsdan keyin bo‘lsa baholash. «Oldindan belgilaydi» so‘zi javobni darhol beradi.",
+    "ru": "Смотрите, когда выполняется действие. До урока это планирование, после урока оценивание. Слово «заранее» сразу даёт ответ."
+  },
+  "sta2-02": {
+    "kaa": "Háreket kimge baǵdarlanǵanın sorań: oqıwshıǵa ma, kásiplesine me yamasa óziniń bilimine me? Bul jerde muǵallim ózi oqıp, óz sabaǵın jaqsılap atır, demek, kásiplik ósiw.",
+    "uz": "Harakat kimga yo‘naltirilganini so‘rang: o‘quvchigami, hamkasbigami yoki o‘z bilimigami? Bu yerda o‘qituvchi o‘zi o‘qib, o‘z darsini yaxshilamoqda, demak, kasbiy o‘sish.",
+    "ru": "Спросите, на кого направлено действие: на ученика, на коллегу или на себя? Здесь учитель учится сам и улучшает свои уроки, значит, это профессиональный рост."
+  },
+  "sta2-04": {
+    "kaa": "Sheshiwshi sóz «jer silkingende». Ómir hám densawlıqqa baylanıslı háreket hár dayım qáwipsiz ortalıq wazıypasına kiredi, sabaq formasında ótkerilse de.",
+    "uz": "Hal qiluvchi so‘z «zilzila». Hayot va sog‘liqqa bog‘liq harakat doim xavfsiz muhit vazifasiga kiradi, dars shaklida o‘tkazilsa ham.",
+    "ru": "Решающее слово «землетрясение». Всё, что связано с жизнью и здоровьем, относится к безопасной среде, даже если проводится в форме занятия."
+  },
+  "p1-079": {
+    "kaa": "Durıs juwap eki topardı da esapqa alıwı kerek. Tek tez ózlestiretuǵınlarǵa qaraw yamasa jańa sabaqtı toqtatıw bir topardı, kóshiriw tapsırması ekinshisin umıtadı. Hár túrli dárejedegi tapsırma ǵana ekewine de jaraydı.",
+    "uz": "To‘g‘ri javob ikkala guruhni ham hisobga olishi kerak. Faqat tez o‘zlashtiradiganlarga qarash, yangi darsni to‘xtatish yoki ko‘chirish topshirig‘i bir guruhni unutadi. Faqat turli darajadagi topshiriq ikkalasiga ham yaraydi.",
+    "ru": "Верный ответ должен учитывать обе группы. Ориентир только на быстрых, остановка программы и переписывание забывают об одной из них. Обеим подходят лишь задания разного уровня."
+  },
+  "p1-080": {
+    "kaa": "«Birinshi gezekte» dese, izbe-izlikti oylań: aldın mazmun, sońınan bezew hám jiberiw. Avtordı óshiriw bolsa huqıqtı buzadı, ol birden túsip qaladı.",
+    "uz": "«Birinchi navbatda» desa, ketma-ketlikni o‘ylang: avval mazmun, keyin bezash va yuborish. Muallifni o‘chirish esa huquqni buzadi, u darhol tushib qoladi.",
+    "ru": "Если спрашивают «в первую очередь», думайте о порядке: сначала содержание, потом оформление и рассылка. Удаление автора нарушает права и отпадает сразу."
+  },
+  "p1-081": {
+    "kaa": "Ádil bahalaw ushın qaǵıyda aldınnan belgili bolıwı kerek. «Keyin belgilew», «ótken bahaǵa qaraw» hám «tártip ushın» degenler jumıstıń ózin bahalamaydı, sonlıqtan úshewi de túsedi.",
+    "uz": "Adolatli baholash uchun qoida oldindan ma’lum bo‘lishi kerak. «Keyin belgilash», «oldingi bahoga qarash» va «tartib uchun» ishning o‘zini baholamaydi, shuning uchun uchalasi ham tushadi.",
+    "ru": "Для справедливой оценки правила должны быть известны заранее. «Критерии после проверки», «по прошлым оценкам» и «за поведение» не оценивают саму работу, все три отпадают."
+  },
+  "p1-082": {
+    "kaa": "Waqıt boyınsha ajıratıń: aldın — diagnostikalıq, barısında — formativ, sońında — summativ. Qatnastı dizimge alıw bahalaw emes, ol artıq variant.",
+    "uz": "Vaqt bo‘yicha ajrating: oldin — diagnostik, jarayonda — formativ, oxirida — summativ. Davomatni qayd etish baholash emas, u ortiqcha variant.",
+    "ru": "Разделяйте по времени: до темы — диагностическое, в процессе — формативное, в конце — суммативное. Учёт посещаемости не оценивание, это лишний вариант."
+  },
+  "p1-083": {
+    "kaa": "Aldın eki shetin tabıń: birinshisi maqset, aqırǵısı jaqsılap qayta qollanıw. Ortadaǵıları tábiyiy tártipte: joba, sabaq hám baqlaw, talqılaw.",
+    "uz": "Avval ikki chetini toping: birinchisi maqsad, oxirgisi yaxshilab qayta qo‘llash. O‘rtadagilari tabiiy tartibda: reja, dars va kuzatish, muhokama.",
+    "ru": "Сначала найдите края: первое это цель, последнее это улучшение и повторное применение. Середина идёт естественно: план, урок с наблюдением, обсуждение."
+  },
+  "p1-084": {
+    "kaa": "Salıstırıw sorawında «dáslepki jaǵday birdey me edi?» dep sorań. Shártte ol berilmegen, demek, usıl haqqındaǵı qálegen kesimli juwmaq tiykarsız. Juwmaqtı irkip turatuǵın variant durıs.",
+    "uz": "Taqqoslash savolida «boshlang‘ich holat bir xilmidi?» deb so‘rang. Shartda u berilmagan, demak, usul haqidagi har qanday qat’iy xulosa asossiz. Xulosadan tiyilgan variant to‘g‘ri.",
+    "ru": "В вопросах на сравнение спросите: «Одинаковы ли были начальные условия?» В условии этого нет, поэтому любой категоричный вывод о методе не обоснован. Верен вариант, который с выводом не спешит."
+  },
+  "p1-085": {
+    "kaa": "Refleksiyanıń eki belgisi bar: ózgeris óz jumısında hám nátiyjesi tekseriledi. Oqıwshını ayıplaw hám pikirdi biykarlaw birden túsedi, «siz kelgende» degen juwap bolsa tek kórsetiw ushın.",
+    "uz": "Refleksiyaning ikki belgisi bor: o‘zgarish o‘z ishida va natijasi tekshiriladi. O‘quvchini ayblash va fikrni rad etish darhol tushadi, «siz kelganda» degan javob esa faqat ko‘rsatish uchun.",
+    "ru": "У рефлексии два признака: меняется своя работа и проверяется результат. Обвинение учеников и отказ от замечания отпадают сразу, а ответ «когда вы придёте» это лишь показ для гостя."
+  },
+  "sta2-05": {
+    "kaa": "Eń anıǵınan baslań: «ata-ana» sózi birge islesiwge, «kemsitiwge jol qoymaw» qáwipsiz ortalıqqa baradı. Topar jumısı nátiyjelilikke qaladı. Óz sabaǵın analizlew kásiplik ósiw, ol dizimde joq.",
+    "uz": "Eng aniqidan boshlang: «ota-ona» so‘zi hamkorlikka, «kamsitishga yo‘l qo‘ymaslik» xavfsiz muhitga boradi. Guruh ishi natijadorlikka qoladi. O‘z darsini tahlil qilish kasbiy o‘sish, u ro‘yxatda yo‘q.",
+    "ru": "Начните с очевидного: «родители» относятся к сотрудничеству, недопущение дискриминации к безопасной среде. Групповая работа остаётся результативности. Анализ своего урока это профессиональный рост, его в списке нет."
+  },
+  "sta2-06": {
+    "kaa": "Sebep penen nátiyjeni tabıń: baqlaw jumısı (maǵlıwmat) sebep, jobanıń ózgeriwi nátiyje. Sol eki bólekti baylanıstıratuǵın tek bir variant bar, basqalarında bahalaw nátiyjesi joq.",
+    "uz": "Sabab bilan natijani toping: nazorat ishi (ma’lumot) sabab, rejaning o‘zgarishi natija. Shu ikki qismni bog‘laydigan faqat bitta variant bor, boshqalarida baholash natijasi yo‘q.",
+    "ru": "Найдите причину и следствие: контрольная (данные) это причина, изменение плана следствие. Связывает их только один вариант, в остальных результатов оценивания нет."
+  },
+  "sta2-07": {
+    "kaa": "Hár bándti emes, shubhasızın tekseriń: 2-bánd (ilaj) bahalaw emes, 5-bánd (jıynalıs) ta emes. 2 yamasa 5 bar variantlardı óshirseńiz, tek 1, 3, 4 qaladı.",
+    "uz": "Har bir bandni emas, shubhasizini tekshiring: 2-band (tadbir) baholash emas, 5-band (yig‘ilish) ham emas. 2 yoki 5 bor variantlarni o‘chirsangiz, faqat 1, 3, 4 qoladi.",
+    "ru": "Проверяйте не все пункты, а очевидные: пункт 2 (мероприятие) не оценивание, пункт 5 (заседание) тоже. Вычеркните варианты с 2 или 5, останется 1, 3, 4."
+  },
+  "sta2-08": {
+    "kaa": "Kelispewshilik sorawlarında tártip birdey: qarsı alıw, tıńlaw, dálil, joba, nátiyje. Aldın eki shetin qoyıń: qarsı alıw birinshi, xabarlaw aqırǵı.",
+    "uz": "Kelishmovchilik savollarida tartib bir xil: kutib olish, tinglash, dalil, reja, natija. Avval ikki chetini qo‘ying: kutib olish birinchi, xabar berish oxirgi.",
+    "ru": "В вопросах о конфликте порядок один: встретить, выслушать, показать доказательства, составить план, сообщить результат. Сначала поставьте края: встреча первая, сообщение последнее."
+  },
+  "sta2-09": {
+    "kaa": "Jobalaw sabaqtan aldın boladı. 1-bánd (kelispewshilik) hám 3-bánd (orınlanǵan jumıs) sabaq barısında yamasa keyin. 1 yamasa 3 bar variantlardı óshiriń: 2, 4, 5 qaladı.",
+    "uz": "Rejalashtirish darsdan oldin bo‘ladi. 1-band (kelishmovchilik) va 3-band (bajarilgan ish) dars jarayonida yoki keyin. 1 yoki 3 bor variantlarni o‘chiring: 2, 4, 5 qoladi.",
+    "ru": "Планирование идёт до урока. Пункт 1 (конфликт) и пункт 3 (выполненная работа) относятся ко времени урока или после. Вычеркните варианты с 1 или 3: остаётся 2, 4, 5."
+  },
+  "sta2-10": {
+    "kaa": "Aldın úlesti esaplań: 21/30 = 0,7. Klasstıń kópshiligi qátelesse, mashqala oqıwshıda emes, túsindiriwde. Demek, qayta túsindiriw hám qayta tekseriw bar variant durıs.",
+    "uz": "Avval ulushni hisoblang: 21/30 = 0,7. Sinfning ko‘pchiligi xato qilsa, muammo o‘quvchida emas, tushuntirishda. Demak, qayta tushuntirish va qayta tekshirish bor variant to‘g‘ri.",
+    "ru": "Сначала посчитайте долю: 21/30 = 0,7. Если ошибается большинство, дело не в учениках, а в объяснении. Значит, верен вариант с повторным объяснением и проверкой."
+  },
+  "sta2-11": {
+    "kaa": "Eki anıq artıq bánd bar: 2 (jıllıq joba) jobalawǵa, 5 (óz kursı) kásiplik ósiwge kiredi. 2 yamasa 5 bar variantlardı óshiriń: 1, 3, 4 qaladı.",
+    "uz": "Ikkita aniq ortiqcha band bor: 2 (yillik reja) rejalashtirishga, 5 (o‘z kursi) kasbiy o‘sishga kiradi. 2 yoki 5 bor variantlarni o‘chiring: 1, 3, 4 qoladi.",
+    "ru": "Есть два явно лишних пункта: 2 (годовой план) это планирование, 5 (свои курсы) профессиональный рост. Вычеркните варианты с 2 или 5: остаётся 1, 3, 4."
+  },
+  "sta2-12": {
+    "kaa": "Tekseriletuǵın maqsette san hám múddet boladı. Variantlardan san izleń: tek birewinde «eki ayda 4 sabaqta» bar. «Jaqsı», «kóbirek», «háreket etiw» sózleri ólshenbeydi.",
+    "uz": "Tekshiriladigan maqsadda son va muddat bo‘ladi. Variantlardan son izlang: faqat bittasida oy va darslar soni bor. «Yaxshi», «ko‘proq», «harakat qilish» so‘zlari o‘lchanmaydi.",
+    "ru": "В проверяемой цели есть число и срок. Ищите числа в вариантах: срок и количество уроков указаны только в одном. «Лучше», «больше», «стараться» измерить нельзя."
+  },
+  "sta2-13": {
+    "kaa": "Tirek sózlerdi juplań: «bahalaw» hám «bahalaw quralları», «tárbiya» hám «jas ózgeshelikleri», «qáwipsiz» hám «bala huquqları». Oqıw reje artıq, sebebi jobalaw wazıypası berilmegen.",
+    "uz": "Tayanch so‘zlarni juftlang: «baholash» va «baholash vositalari», «tarbiya» va «yosh xususiyatlari», «xavfsiz» va «bola huquqlari». O‘quv reja ortiqcha, chunki rejalashtirish vazifasi berilmagan.",
+    "ru": "Соедините опорные слова: оценивание и средства оценивания, воспитание и возрастные особенности, безопасность и права ребёнка. Учебный план лишний, ведь функция планирования не дана."
+  },
+  "sta2-14": {
+    "kaa": "Kim ósip atırǵanın sorań. 2- hám 3-bánd oqıwshıǵa baǵdarlanǵan, muǵallimniń ózine emes. 2 yamasa 3 bar variantlardı óshiriń: 1, 4, 5 qaladı.",
+    "uz": "Kim rivojlanayotganini so‘rang. 2- va 3-band o‘quvchiga yo‘naltirilgan, o‘qituvchining o‘ziga emas. 2 yoki 3 bor variantlarni o‘chiring: 1, 4, 5 qoladi.",
+    "ru": "Спросите, кто развивается. Пункты 2 и 3 направлены на ученика, а не на самого учителя. Вычеркните варианты с 2 или 3: остаётся 1, 4, 5."
+  },
+  "sta2-15": {
+    "kaa": "Mediasawatlılıq sorawında «deregin tekseriw» mánisin izleń. Kóshiriw hám tarqatıw maǵlıwmattı tekseriwsiz qabıllaydı, al internetten bas tartıw hesh nárse úyretpeydi.",
+    "uz": "Mediasavodxonlik savolida «manbani tekshirish» ma’nosini izlang. Ko‘chirish va tarqatish ma’lumotni tekshiruvsiz qabul qiladi, internetdan voz kechish esa hech narsa o‘rgatmaydi.",
+    "ru": "В вопросе о медиаграмотности ищите смысл «проверить источник». Перерисовать и разослать значит принять данные без проверки, а отказ от интернета ничему не учит."
+  },
+  "sta2-16": {
+    "kaa": "1-bánd (test kriteriyaları) bahalaw, 5-bánd (kásiplesiniń sabaǵı) óz ósiwi. 1 yamasa 5 bar variantlardı óshirseńiz, 2, 3, 4 qaladı.",
+    "uz": "1-band (test mezonlari) baholash, 5-band (hamkasbining darsi) o‘z o‘sishi. 1 yoki 5 bor variantlarni o‘chirsangiz, 2, 3, 4 qoladi.",
+    "ru": "Пункт 1 (критерии теста) это оценивание, пункт 5 (урок коллеги) собственный рост. Вычеркните варианты с 1 или 5: остаётся 2, 3, 4."
+  },
+  "met-1": {
+    "kaa": "Feyilge qarań: «aytıp beriw» biliw, «paydalanıw» qollanıw, «salıstırıp bahalaw» bahalaw, «oylap tabıw» jaratıw. Sorawdaǵı «qollanıw» sózine «paydalanıw» tuwrı keledi.",
+    "uz": "Fe’lga qarang: «aytib berish» bilish, «foydalanish» qo‘llash, «taqqoslab baholash» baholash, «o‘ylab topish» yaratish. Savoldagi «qo‘llash» so‘ziga «foydalanish» to‘g‘ri keladi.",
+    "ru": "Смотрите на глагол: воспроизвести это знание, использовать применение, сравнить и оценить оценка, придумать создание. Ступени «Применение» отвечает использование теоремы."
+  },
+  "met-5": {
+    "kaa": "«Túrli dárejeli» degen sózdiń ózi juwap: «hár bir oqıwshınıń dárejesine» dep baslanatuǵın variant. «Bir ǵana», «tek» hám «ulıwma bermeslik» sózleri oǵan qarsı.",
+    "uz": "«Turli darajali» degan so‘zning o‘zi javob: «har bir o‘quvchining darajasiga» mos variant. «Yagona», «faqat» va «umuman bermaslik» ma’nosidagilar unga zid.",
+    "ru": "Ответ уже в слове «разноуровневое»: это вариант про уровень каждого ученика. Варианты со смыслом «один для всех», «только» и «вообще не задавать» ему противоречат."
+  },
+  "p1-086": {
+    "kaa": "Didaktika sózin «oqıtıw» menen baylanıstırıp yadta saqlań. Densawlıq, xojalıq hám tárbiya tariyxı oqıtıw emes, olar birden túsedi.",
+    "uz": "Didaktika so‘zini «o‘qitish» bilan bog‘lab yodda tuting. Sog‘liq, xo‘jalik va tarbiya tarixi o‘qitish emas, ular darhol tushadi.",
+    "ru": "Запомните связку «дидактика — обучение». Здоровье, хозяйство и история воспитания не обучение, они отпадают сразу."
+  },
+  "p1-087": {
+    "kaa": "«Ne ushın?» dep sorań. Baha, sıylıq, eskertiw hámmesi sırttan keledi. Tek «qızıqlı» degen sebep iskerliktiń óz ishinde.",
+    "uz": "«Nima uchun?» deb so‘rang. Baho, sovg‘a, tanbeh hammasi tashqaridan keladi. Faqat «qiziqarli» degan sabab faoliyatning o‘z ichida.",
+    "ru": "Спросите «ради чего?». Оценка, подарок и замечание приходят извне. Только «интересно» находится внутри самой деятельности."
+  },
+  "ped2-01": {
+    "kaa": "Pán sorawında eki sózdi izleń: «bilim» hám «tárbiya». Nerv sisteması fiziologiyaǵa, ekonomikalıq qatnasıqlar ekonomikaǵa, hújjetler is júrgiziwge tiyisli.",
+    "uz": "Fan savolida ikki so‘zni izlang: «ta’lim» va «tarbiya». Nerv sistemasi fiziologiyaga, iqtisodiy munosabatlar iqtisodga, hujjatlar ish yuritishga tegishli.",
+    "ru": "В вопросе о предмете ищите два слова: «обучение» и «воспитание». Нервная система это физиология, экономические отношения экономика, документы делопроизводство."
+  },
+  "ped2-02": {
+    "kaa": "Tirek sózler: «eskirgen» hám «isenimli derek». Olar mazmunnıń ilimge sáykesligi haqqında, kórgizbe, yadta saqlaw yamasa qıyınlıq haqqında hesh nárse aytılmaǵan. Demek, ilimiylik.",
+    "uz": "Tayanch so‘zlar: «eskirgan» va «ishonchli manba». Ular mazmunning ilmga mosligi haqida, ko‘rgazma, esda saqlash yoki qiyinlik haqida hech narsa aytilmagan. Demak, ilmiylik.",
+    "ru": "Опорные слова: «устарели» и «надёжный источник». Они о соответствии науке, про наглядность, запоминание и трудность ничего не сказано. Значит, научность."
+  },
+  "ped2-06": {
+    "kaa": "Kóriniske qarań: ortada bir sóz hám onnan tarqalǵan tarmaqlar bul klaster. SWOT ta tórt baǵana, balıq skeletinde sebepler, aqılıy hújimde sxema joq.",
+    "uz": "Ko‘rinishga qarang: o‘rtada bitta so‘z va undan tarqalgan tarmoqlar bu klaster. SWOT da to‘rtta ustun, baliq skeletida sabablar, aqliy hujumda sxema yo‘q.",
+    "ru": "Смотрите на вид: слово в центре и ветви от него это кластер. У SWOT четыре поля, у «рыбьего скелета» причины, у мозгового штурма схемы нет."
+  },
+  "ped2-07": {
+    "kaa": "«Ózleri taptı» sózi menen evristikanı baylanıstırıń (grekshe «taptım»). Modul, programma hám oyın haqqında shártte hesh qanday belgi joq.",
+    "uz": "«O‘zlari topdi» so‘zi bilan evristikani bog‘lang (yunoncha «topdim»). Modul, dastur va o‘yin haqida shartda hech qanday belgi yo‘q.",
+    "ru": "Свяжите «нашли сами» с эвристикой (по-гречески «нашёл»). О модулях, программе и игре в условии нет ни слова."
+  },
+  "met-3": {
+    "kaa": "Skaffolding qurılıs tayanıshı degeni: qoyıladı hám keyin áste-aqırın alınadı. «Áste-aqırın azaytıw» sózi bar variant ǵana usı eki belgini de kórsetedi.",
+    "uz": "Skaffolding qurilish havozasi degani: qo‘yiladi va keyin asta-sekin olinadi. Ko‘rsatmalarni asta kamaytirish aytilgan variant shu ikki belgini ham ko‘rsatadi.",
+    "ru": "Скаффолдинг это строительные леса: их ставят, а потом постепенно убирают. Оба признака есть только в варианте, где подсказки постепенно уменьшают."
+  },
+  "p1-088": {
+    "kaa": "Úsh zonanı kóz aldıńızǵa keltiriń: ózi isleydi, járdem menen isleydi, járdem menen de isley almaydı. «Jaqın rawajlanıw» hár dayım ortadaǵısı. Jasaytuǵın jer haqqındaǵı variant tek sózge aldanıw ushın.",
+    "uz": "Uchta zonani ko‘z oldingizga keltiring: o‘zi bajaradi, yordam bilan bajaradi, yordam bilan ham bajara olmaydi. «Yaqin rivojlanish» doim o‘rtadagisi. Yashash joyi haqidagi variant faqat so‘zga aldanish uchun.",
+    "ru": "Представьте три зоны: делает сам, делает с помощью, не может даже с помощью. «Ближайшее развитие» всегда средняя. Вариант про место жительства рассчитан на игру слов."
+  },
+  "p1-089": {
+    "kaa": "Oqıwshınıń óz betinshelik dárejesi boyınsha qoyıń: úlgi boyınsha — reproduktiv, sorawlar menen — evristikalıq, ózi tekseredi — izertlewshilik. Jurnal toltırıw oqıtıw usılı emes.",
+    "uz": "O‘quvchining mustaqillik darajasi bo‘yicha qo‘ying: namuna bo‘yicha — reproduktiv, savollar bilan — evristik, o‘zi tekshiradi — tadqiqot. Jurnal to‘ldirish o‘qitish usuli emas.",
+    "ru": "Расставьте по самостоятельности ученика: по образцу — репродуктивный, через вопросы — эвристический, проверяет сам — исследовательский. Заполнение журнала не метод обучения."
+  },
+  "p1-090": {
+    "kaa": "Úsh juptı yadta saqlań: biliw hám túsiniw, qollanıw hám analiz, sintez hám bahalaw. Dáslepki túrde bahalaw eń aqırında, jańasında jaratıw aqırında.",
+    "uz": "Uch juftni yodda tuting: bilish va tushunish, qo‘llash va tahlil, sintez va baholash. Dastlabki variantda baholash eng oxirida, yangisida yaratish oxirida.",
+    "ru": "Запомните три пары: знание и понимание, применение и анализ, синтез и оценка. В исходной версии последней идёт оценка, в новой создание."
+  },
+  "p1-091": {
+    "kaa": "Mashqala juwapkershilik hár kimge bólinbegeninde. Waqıttı kóbeytiw hám ulıwma baha onı sheshpeydi, belsendini shıǵarıw jaza boladı. «Jeke» sózi bar variant tuwrı sebepke baǵdarlanǵan.",
+    "uz": "Muammo mas’uliyat har kimga bo‘linmaganida. Vaqtni ko‘paytirish va umumiy baho uni hal qilmaydi, faolni chiqarish jazo bo‘ladi. Shaxsiy mas’uliyat aytilgan variant to‘g‘ri sababga yo‘naltirilgan.",
+    "ru": "Проблема в том, что ответственность не распределена. Больше времени и общая оценка её не решают, удаление активного это наказание. В причину попадает вариант с личной ответственностью."
+  },
+  "p1-092": {
+    "kaa": "Shárttegi «birazdan keyin durıs aytadı» sózine qarań: bilim bar, tek waqıt jetpeydi. Demek, waqıt beretuǵın variant. Qalǵan úshewi oqıwshınıń juwap beriw múmkinshiligin aladı yamasa almastıradı.",
+    "uz": "Shartdagi «birozdan keyin to‘g‘ri aytadi» so‘ziga qarang: bilim bor, faqat vaqt yetmaydi. Demak, vaqt beradigan variant. Qolgan uchtasi o‘quvchining javob berish imkonini oladi yoki almashtiradi.",
+    "ru": "Обратите внимание: «немного позже отвечает верно». Знание есть, не хватает времени, значит, верен вариант, который даёт время. Остальные три отнимают или подменяют возможность ответить."
+  },
+  "p1-093": {
+    "kaa": "«Burınǵıdan da azaydı» degen sóz sheshiwshi: dáslepki qızıǵıwshılıqtıń ózi joǵalǵan. Temanı umıtıw, sıylıq bahası yamasa qıyın soraw haqqında shártte maǵlıwmat joq.",
+    "uz": "«Avvalgidan ham kamaydi» degan so‘z hal qiluvchi: dastlabki qiziqishning o‘zi yo‘qolgan. Mavzuni unutish, sovg‘a qiymati yoki qiyin savol haqida shartda ma’lumot yo‘q.",
+    "ru": "Ключевые слова «стало меньше, чем раньше»: пропал сам исходный интерес. О забытой теме, цене наград или трудных вопросах в условии ничего нет."
+  },
+  "ped2-09": {
+    "kaa": "Sózdiń túpkilikli mánisinen tabıń: diagnoz — sebebin anıqlaw, prognoz — keleshektiń modeli, súwretlew — bar nárseni túsindiriw. Kóbeytip tarqatıw teoriya emes, ol artıq.",
+    "uz": "So‘zlarning o‘zagidan toping: diagnoz — sababini aniqlash, prognoz — kelajak modeli, tasvirlash — bor narsani tushuntirish. Ko‘paytirib tarqatish nazariya emas, u ortiqcha.",
+    "ru": "Идите от корня слова: диагноз — выявить причины, прогноз — модель будущего, описание — объяснить имеющееся. Размножить и раздать это не теория, вариант лишний."
+  },
+  "ped2-10": {
+    "kaa": "Hár jaǵdaydan bir sóz alıń: «ápiwayı tilde jetkeriw» — didaktikalıq, «wazıypa bóliw» — shólkemlestiriwshilik, «ózin uslaw» — emocional. Ilimiy maqala oqıw dizimdegi úshewine de kirmeydi.",
+    "uz": "Har bir holatdan bitta so‘z oling: «sodda tilda yetkazish» — didaktik, «vazifa taqsimlash» — tashkilotchilik, «o‘zini tutish» — emotsional. Ilmiy maqola o‘qish ro‘yxatdagi uchalasiga ham kirmaydi.",
+    "ru": "Возьмите из каждой ситуации одно слово: «простым языком» — дидактическая, «распределяет» — организаторская, «сдерживает себя» — эмоциональная. Чтение статей не подходит ни к одной из трёх."
+  },
+  "ped2-11": {
+    "kaa": "Yadta saqlań: qaytalaǵanda birdey nátiyje — isenimlilik, kerekli nárseni ólshew — validlik. Shártte «qayta berdi» hám «derlik birdey» bar, demek, isenimlilik.",
+    "uz": "Yodda tuting: takrorlaganda bir xil natija — ishonchlilik, kerakli narsani o‘lchash — validlik. Shartda «qayta berdi» va «deyarli bir xil» bor, demak, ishonchlilik.",
+    "ru": "Запомните: одинаковый результат при повторе — надёжность, измеряет то, что нужно — валидность. В условии «повторно» и «почти одинаковы», значит, надёжность."
+  },
+  "ped2-12": {
+    "kaa": "Eki úy tapsırması bar, olar shetlerinde: tekseriw birinshi, beriw aqırǵı. Arasında jańa tema tártibi: tayarlaw, túsindiriw, bekkemlew.",
+    "uz": "Ikkita uy vazifasi bor, ular chetlarida: tekshirish birinchi, berish oxirgi. Orasida yangi mavzu tartibi: tayyorlash, tushuntirish, mustahkamlash.",
+    "ru": "Домашнее задание встречается дважды, это края: проверка первая, новое задание последнее. Между ними порядок новой темы: подготовка, объяснение, закрепление."
+  },
+  "ped2-14": {
+    "kaa": "Ne ólsheniwi kerek edi hám ne ólshendi, usını salıstırıń: kónlikpe hám jazba bilim. Sáykes emesligin aytatuǵın tek bir variant bar, qaytalaw sanı yamasa atlar buǵan qatnassız.",
+    "uz": "Nima o‘lchanishi kerak edi va nima o‘lchandi, shuni solishtiring: ko‘nikma va yozma bilim. Mos emasligini aytadigan faqat bitta variant bor, takrorlash soni yoki ismlar bunga aloqasiz.",
+    "ru": "Сравните, что нужно было измерить и что измерили: умение и знания на бумаге. О несоответствии говорит только один вариант, число повторов и имена ни при чём."
+  },
+  "ped2-15": {
+    "kaa": "Eń anıǵınan baslań: samallatıw — gigienalıq, keypiyat — psixologiyalıq, maqset hám usıl — didaktikalıq. Shártnama sabaqta islenbeydi, demek, artıq.",
+    "uz": "Eng aniqidan boshlang: shamollatish — gigiyenik, kayfiyat — psixologik, maqsad va usul — didaktik. Shartnoma darsda tuzilmaydi, demak, ortiqcha.",
+    "ru": "Начните с очевидного: проветривание — гигиеническое, настроение — психологическое, цель и методы — дидактическое. Договор на уроке не заключают, он лишний."
+  },
+  "ped2-16": {
+    "kaa": "Nátiyjeli maqtaw eki sorawǵa juwap beredi: ne jaqsı boldı hám endi ne islew kerek? Dawıstı kóteriw, maqtawdı toqtatıw hám salıstırıw bul sorawlarǵa juwap bermeydi.",
+    "uz": "Samarali maqtov ikki savolga javob beradi: nima yaxshi bo‘ldi va endi nima qilish kerak? Ovozni ko‘tarish, maqtovni to‘xtatish va taqqoslash bu savollarga javob bermaydi.",
+    "ru": "Действенная похвала отвечает на два вопроса: что получилось и что делать дальше? Громкость, отказ от похвалы и сравнение с другими на них не отвечают."
+  },
+  "ped2-17": {
+    "kaa": "Muǵallim járdemi azayıp baratuǵın tártipti qoyıń: eske túsiriw, muǵallim ózi, birge, óz betinshe, jańa jaǵday. «Uqsas» sózi bar eki qádemniń aldıńǵısı járdem menen islenetuǵını.",
+    "uz": "O‘qituvchi yordami kamayib boradigan tartibni qo‘ying: eslash, o‘qituvchi o‘zi, birga, mustaqil, yangi vaziyat. «O‘xshash» tenglamali ikki qadamning oldingisi yordam bilan bajariladigani.",
+    "ru": "Ставьте по убыванию помощи: вспомнить, учитель сам, вместе, самостоятельно, новая ситуация. Из двух шагов с похожими уравнениями раньше идёт тот, что с помощью учителя."
+  },
+  "ped2-19": {
+    "kaa": "«Orın sanı belgili» bolsa, bahalaw hár dayım salıstırmalı. «100%» hám «hámmesi» degen kesimli sózler shárttegi maǵlıwmattan shıqpaydı, keri baylanıs ta joq.",
+    "uz": "«O‘rinlar soni belgilangan» bo‘lsa, baholash doim qiyosiy. «100%» va «hammasi» degan qat’iy so‘zlar shartdagi ma’lumotdan chiqmaydi, teskari aloqa ham yo‘q.",
+    "ru": "Если число мест задано, оценивание всегда относительное. Категоричные «100%» и «все» из условия не следуют, обратной связи тоже нет."
+  },
+  "ped2-20": {
+    "kaa": "Tirek sózler: «uyaltpay» — takt, «óz túsindiriwi» — refleksiya, «dawıs, ım-isharat» — texnika. «Jańa oylap tabıw» dóretiwshilik, ol dizimde joq.",
+    "uz": "Tayanch so‘zlar: «uyaltirmay» — takt, «o‘z tushuntirishi» — refleksiya, «ovoz, imo-ishora» — texnika. «Yangi o‘ylab topish» ijodkorlik, u ro‘yxatda yo‘q.",
+    "ru": "Опорные слова: «не стыдит» — такт, «своё объяснение» — рефлексия, «голос, жесты» — техника. Придумать новое это творчество, его в списке нет."
+  },
+  "p1-094": {
+    "kaa": "Baǵıtqa qarań: jeke mısallardan ulıwmaǵa — indukciya, ulıwmadan jekege — dedukciya. «Bir neshe úshmúyeshlikti ólshep» jeke mısallardan baslaw degeni.",
+    "uz": "Yo‘nalishga qarang: xususiy misollardan umumiyga — induksiya, umumiydan xususiyga — deduksiya. «Bir nechta uchburchakni o‘lchab» xususiy misollardan boshlash degani.",
+    "ru": "Смотрите на направление: от частных примеров к общему — индукция, от общего к частному — дедукция. «Измерив несколько треугольников» значит начать с частного."
+  },
+  "met-2": {
+    "kaa": "Formativ degende «barısında» hám «keri baylanıs» sózlerin izleń. «Sherek juwmaǵı» summativ bahalawǵa tiyisli, tańlaw hám waqıttı qısqartıw bolsa bahalaw maqseti emes.",
+    "uz": "Formativ deganda «jarayonida» va «teskari aloqa» so‘zlarini izlang. «Chorak yakuni» summativ baholashga tegishli, saralash va vaqtni qisqartirish esa baholash maqsadi emas.",
+    "ru": "Для формативного ищите «в процессе» и «обратная связь». Итог четверти относится к суммативному, а отбор сильных и экономия времени не цель оценивания."
+  },
+  "mth2-01": {
+    "kaa": "Birinshi sózge qarań: «Qálegen» ulıwma qaǵıydanı bildiredi, «Demek» jeke juwmaqtı. Ulıwmadan jekege ótiw hár dayım dedukciya.",
+    "uz": "Birinchi so‘zga qarang: «Har qanday» umumiy qoidani bildiradi, «Demak» xususiy xulosani. Umumiydan xususiyga o‘tish doim deduksiya.",
+    "ru": "Смотрите на первое слово: «любой» вводит общее правило, «значит» частный вывод. Переход от общего к частному всегда дедукция."
+  },
+  "mth2-02": {
+    "kaa": "Qarsı mısal eki shártti orınlawı kerek: ápiwayı hám taq emes. Variantlardan jupları 2 hám 4, al 4 ápiwayı emes. Demek, 2.",
+    "uz": "Qarshi misol ikki shartni bajarishi kerak: tub va toq emas. Variantlardan juftlari 2 va 4, 4 esa tub emas. Demak, 2.",
+    "ru": "Контрпример должен быть простым и не нечётным. Чётные среди вариантов 2 и 4, но 4 не простое. Значит, 2."
+  },
+  "mth2-03": {
+    "kaa": "«Birinshi márte» hám «kórgizbeli» sózlerine qarań: qısqartıw, kóshiriw hám kalkulyator túsinikti biletuǵınlar ushın. Kóz benen kórinetuǵın teń bólekler ǵana baslawǵa jaraydı.",
+    "uz": "«Birinchi marta» va «ko‘rgazmali» so‘zlariga qarang: qisqartirish, ko‘chirish va kalkulyator tushunchani biladiganlar uchun. Ko‘z bilan ko‘rinadigan teng bo‘laklargina boshlashga yaraydi.",
+    "ru": "Обратите внимание на слова «впервые» и «наглядная»: сокращение, переписывание и калькулятор для тех, кто уже знает понятие. Для начала годятся только видимые равные части."
+  },
+  "met-4": {
+    "kaa": "PISA degende «turmıslıq jaǵday» sózin izleń. «Tek» sózi bar eki variant hám kalkulyatordı qadaǵan etiw PISA nıń mánisine qarsı.",
+    "uz": "PISA deganda «hayotiy vaziyat» so‘zini izlang. «Faqat» so‘zi bor ikki variant va kalkulyatorni taqiqlash PISA mohiyatiga zid.",
+    "ru": "Для PISA ищите реальный жизненный контекст. Два варианта с «только» и запрет калькулятора противоречат её сути."
+  },
+  "mth2-04": {
+    "kaa": "«Uqsas» obyektlerden kóshiriw — analogiya. Tekseriw de, dálillew de, biykarlaw da joq, tek teńlemelerdiń uqsaslıǵı bar, sonlıqtan qalǵan úsh variant túsedi.",
+    "uz": "«O‘xshash» obyektdan ko‘chirish — analogiya. Tekshirish ham, isbot ham, rad etish ham yo‘q, faqat tenglamalarning o‘xshashligi bor, shuning uchun qolgan uch variant tushadi.",
+    "ru": "Перенос с похожего объекта — аналогия. Здесь нет ни перебора, ни доказательства, ни опровержения, только сходство уравнений, поэтому остальные три отпадают."
+  },
+  "mth2-05": {
+    "kaa": "Hár variantqa kvadrat emes tuwrımúyeshlikti qoyıp kóriń: múyeshleri hám diagonalları teń, biraq romb emes, eki variant túsedi. Perpendikulyar diagonallar «batpıraq» formasına da sáykes. Tárepleri teń degeni qaladı.",
+    "uz": "Har bir variantga kvadrat bo‘lmagan to‘g‘ri to‘rtburchakni qo‘yib ko‘ring: burchaklari va diagonallari teng, lekin romb emas, ikki variant tushadi. Perpendikulyar diagonallar «varrak»ka ham mos. Tomonlari teng degani qoladi.",
+    "ru": "Проверьте варианты прямоугольником, который не квадрат: углы и диагонали равны, но это не ромб, два варианта отпадают. Перпендикулярные диагонали есть и у «воздушного змея». Остаётся равенство сторон."
+  },
+  "mth2-06": {
+    "kaa": "Parıqtı kórsetiw ushın tapsırmada eki shama da bolıwı hám birewi ózgeriwi kerek. Kóshiriw, formula boyınsha esaplaw hám birliklerdi ataw yadlawdı ǵana tekseredi.",
+    "uz": "Farqni ko‘rsatish uchun topshiriqda ikkala kattalik ham bo‘lishi va bittasi o‘zgarishi kerak. Ko‘chirish, formula bo‘yicha hisoblash va birliklarni aytish faqat yodlashni tekshiradi.",
+    "ru": "Чтобы показать разницу, в задании должны быть обе величины, и одна из них должна меняться. Переписывание, счёт по формуле и перечень единиц проверяют лишь заучивание."
+  },
+  "p1-095": {
+    "kaa": "Jaqsı soraw qáte bolǵan orınǵa kórsetedi, biraq juwaptı aytpaydı. Kesteni soraw basqa temaǵa, «itibarsız» degen ayıplawǵa kiredi, −9 dı aytıw juwaptı beredi. Dáreje tiykarı haqqındaǵı soraw qaladı.",
+    "uz": "Yaxshi savol xato bo‘lgan joyni ko‘rsatadi, lekin javobni aytmaydi. Jadvalni so‘rash boshqa mavzu, «e’tiborsiz» degani ayblash, −9 ni aytish javobni beradi. Daraja asosi haqidagi savol qoladi.",
+    "ru": "Хороший вопрос указывает место ошибки, но не даёт ответа. Таблица умножения это другая тема, упрёк в невнимательности обвинение, а −9 готовый ответ. Остаётся вопрос об основании степени."
+  },
+  "p1-096": {
+    "kaa": "Shetlerin qoyıń: boljaw birinshi, máselelerde qollanıw aqırǵı. Ortası: tujırım, joba, dálillew. Jobasız dálillew, tujırımsız joba bolmaydı.",
+    "uz": "Chetlarini qo‘ying: taxmin birinchi, masalalarda qo‘llash oxirgi. O‘rtasi: ta’rifni ifodalash, reja, isbot. Rejasiz isbot, ifodasiz reja bo‘lmaydi.",
+    "ru": "Поставьте края: гипотеза первая, применение в задачах последнее. Середина: формулировка, план, доказательство. Без плана нет доказательства, без формулировки нет плана."
+  },
+  "p1-097": {
+    "kaa": "Ózgeris túrine qarań: birdey qosıladı — sızıqlı, birdey ese ósedi — kórsetkishli, joqarı shıǵıp qaytadı — kvadrat. Boylar diziminde nızamlıq joq, ol artıq.",
+    "uz": "O‘zgarish turiga qarang: bir xil qo‘shiladi — chiziqli, bir xil marta o‘sadi — ko‘rsatkichli, ko‘tarilib qaytadi — kvadrat. Bo‘ylar ro‘yxatida qonuniyat yo‘q, u ortiqcha.",
+    "ru": "Смотрите на тип изменения: прибавляется поровну — линейная, растёт в одно и то же число раз — показательная, взлетает и падает — квадратичная. В списке роста закономерности нет, он лишний."
+  },
+  "met-6": {
+    "kaa": "«Analiz» sebepti tabıw hám keyingi qádemdi belgilew degeni. «Tek» sózi bar eki variant onı tarıltadı, waqıttı arttırıw bolsa payda emes.",
+    "uz": "«Tahlil» sababni topish va keyingi qadamni belgilash degani. «Faqat» so‘zi bor ikki variant uni toraytiradi, vaqtni oshirish esa foyda emas.",
+    "ru": "«Анализ» значит найти причину и наметить следующий шаг. Два варианта с «только» его сужают, а увеличение времени вовсе не польза."
+  },
+  "mth2-07": {
+    "kaa": "Sebep: 35 penen 4 natural san dep salıstırılǵan. Demek, járdem xanalardı teńlestiriwi kerek: 35 hám 40. Natural sanlar menen shınıǵıw qáteni kerisinshe bekkemleydi.",
+    "uz": "Sabab: 35 bilan 4 natural son deb solishtirilgan. Demak, yordam xonalarni tenglashtirishi kerak: 35 va 40. Natural sonlar bilan mashq xatoni aksincha mustahkamlaydi.",
+    "ru": "Причина: 35 и 4 сравнили как натуральные числа. Значит, помощь должна уравнять разряды: 35 и 40. Упражнения с натуральными числами лишь закрепят ошибку."
+  },
+  "mth2-09": {
+    "kaa": "Ańlatpanıń kórinisine qarań: bólshek bar — alım hám bólim, teńsizlik belgisi bar — belgi ózgermegen, qawıs kvadratı bar — eki eselengen kóbeyme. Modul hesh bir mısalda joq, ol artıq.",
+    "uz": "Ifodaning ko‘rinishiga qarang: kasr bor — surat va maxraj, tengsizlik belgisi bor — belgi o‘zgarmagan, qavs kvadrati bor — ikkilangan ko‘paytma. Modul hech bir misolda yo‘q, u ortiqcha.",
+    "ru": "Смотрите на вид записи: дробь — числители и знаменатели, неравенство — не сменён знак, квадрат скобки — удвоенное произведение. Модуля нет ни в одном примере, он лишний."
+  },
+  "p1-098": {
+    "kaa": "x ke bólingenin kórseńiz, birden x = 0 di tekseriń: 0 = 0, koren. Demek, sheshim tolıq emes, biraq 5 te durıs koren. «Hesh qashan bolmaydı» degen kesimli variant ta túsedi.",
+    "uz": "x ga bo‘linganini ko‘rsangiz, darhol x = 0 ni tekshiring: 0 = 0, ildiz. Demak, yechim to‘liq emas, lekin 5 ham to‘g‘ri ildiz. «Hech qachon bo‘lmaydi» degan qat’iy variant ham tushadi.",
+    "ru": "Увидев деление на x, сразу проверьте x = 0: 0 = 0, это корень. Значит, решение неполное, но и 5 верный корень. Категоричное «никогда нельзя» тоже отпадает."
+  },
+  "mth2-08": {
+    "kaa": "Anıqlamanı ortaǵa qoyıń. Oǵan shekem: mısallar, ulıwma belgiler. Onnan keyin: ajıratıw, máselelerde qollanıw. «Mısallardan baslap» degen sóz birinshi qádemdi beredi.",
+    "uz": "Ta’rifni o‘rtaga qo‘ying. Ungacha: misollar, umumiy belgilar. Undan keyin: ajratish, masalalarda qo‘llash. «Misollardan boshlab» degan so‘z birinchi qadamni beradi.",
+    "ru": "Поставьте определение в середину. До него: примеры, общие признаки. После: различение объектов, применение в задачах. Слова «начиная с примеров» дают первый шаг."
+  },
+  "mth2-10": {
+    "kaa": "Belgili nárse (parallelogramm) penen izlengen nárse (úshmúyeshlik) bir tapsırmada ushırasıwı kerek. Bunday variant birew ǵana, qalǵanlarında parallelogramm joq.",
+    "uz": "Ma’lum narsa (parallelogramm) bilan izlangan narsa (uchburchak) bitta topshiriqda uchrashishi kerak. Bunday variant bitta, qolganlarida parallelogramm yo‘q.",
+    "ru": "Известное (параллелограмм) и искомое (треугольник) должны встретиться в одном задании. Такой вариант один, в остальных параллелограмма нет."
+  },
+  "mth2-11": {
+    "kaa": "Izertlew sorawınıń bir sóz benen juwabı bolmaydı. Túyme, y(1) hám bet sanı birden juwap beriletuǵın sorawlar. «Ne ózgeredi, ne ózgermeydi?» baqlawǵa shaqıradı.",
+    "uz": "Tadqiqot savolining bir so‘zli javobi bo‘lmaydi. Tugma, y(1) va bet raqami darhol javob beriladigan savollar. «Nima o‘zgaradi, nima o‘zgarmaydi?» kuzatishga chorlaydi.",
+    "ru": "На исследовательский вопрос нельзя ответить одним словом. Кнопка, y(1) и номер страницы это вопросы с готовым ответом. К наблюдению зовёт «что меняется, а что нет?»."
+  },
+  "mth2-13": {
+    "kaa": "Eki nárseni tekseriń: maqset ortaq pa hám qıyınlıq hár túrli me? Basqa pán tapsırması birinshisin, hámmege birdey yamasa tek ańsat teńlemeler ekinshisin buzadı.",
+    "uz": "Ikki narsani tekshiring: maqsad umumiymi va qiyinlik turlichami? Boshqa fan topshirig‘i birinchisini, hammaga bir xil yoki faqat oson tenglamalar ikkinchisini buzadi.",
+    "ru": "Проверьте два условия: общая ли цель и разная ли сложность? Задание по другому предмету нарушает первое, одинаковые или только лёгкие уравнения второе."
+  },
+  "mth2-12": {
+    "kaa": "Mısallar sanı qansha bolsa da, sheksiz kóp san ushın dálil emes: «tórt jetkilikli» hám «jáne on» túsedi. Tastıyıqlawdıń ózi durıs, demek, «nadurıs» ta túsedi. 2k + 1 jazılǵan variant qaladı.",
+    "uz": "Misollar soni qancha bo‘lsa ham, cheksiz ko‘p son uchun isbot emas: «to‘rttasi yetarli» va «yana o‘nta» tushadi. Tasdiqning o‘zi to‘g‘ri, demak, «noto‘g‘ri» ham tushadi. 2k + 1 yozilgan variant qoladi.",
+    "ru": "Сколько бы ни было примеров, для бесконечного множества чисел это не доказательство: «четырёх достаточно» и «ещё десять» отпадают. Само утверждение верно, отпадает и «неверно». Остаётся запись 2k + 1."
+  },
+  "mth2-14": {
+    "kaa": "Maqsettegi feyildi izleń: «teńleme dúziw». Tayar teńlemeni sheshiw, anıqlamanı aytıw hám pikir jazıwda teńleme dúzilmeydi. Tek tekstli másele qaladı.",
+    "uz": "Maqsaddagi fe’lni izlang: «tenglama tuzish». Tayyor tenglamani yechish, ta’rifni aytish va fikr yozishda tenglama tuzilmaydi. Faqat matnli masala qoladi.",
+    "ru": "Ищите глагол из цели: «составлять уравнение». В решении готового, в определении и в отзыве об уроке уравнение не составляют. Остаётся текстовая задача."
+  },
+  "mth2-15": {
+    "kaa": "Qáteni ózińiz islep kóriń: teris korendi umıtsańız, 3 ti jazasız. Bul shártti orınlaytuǵın variant birew. −3; 3 bolsa durıs juwap, nadurıs variant bola almaydı.",
+    "uz": "Xatoni o‘zingiz qilib ko‘ring: manfiy ildizni unutsangiz, 3 ni yozasiz. Bu shartni bajaradigan variant bitta. −3; 3 esa to‘g‘ri javob, noto‘g‘ri variant bo‘la olmaydi.",
+    "ru": "Сделайте эту ошибку сами: забыв отрицательный корень, вы напишете 3. Такой вариант один. А −3; 3 это верный ответ, неверным вариантом он быть не может."
+  },
+  "mth2-16": {
+    "kaa": "Kvadratqa kóteriw artıq koren qosıwı múmkin, al onı tek dáslepki teńlemege qoyıw tabadı. Diskriminant durıs esaplanǵan, «hámme waqıtta kishisin óshir» degen qaǵıyda joq.",
+    "uz": "Kvadratga ko‘tarish ortiqcha ildiz qo‘shishi mumkin, uni esa faqat dastlabki tenglamaga qo‘yish topadi. Diskriminant to‘g‘ri hisoblangan, «doim kichigini o‘chir» degan qoida yo‘q.",
+    "ru": "Возведение в квадрат может добавить лишний корень, и находит его только подстановка в исходное уравнение. Дискриминант посчитан верно, а правила «всегда зачёркивай меньший» нет."
+  },
+  "mth2-17": {
+    "kaa": "Sanlardı salıstırıń: 28 birinshi túrdi biledi, tek 8 ekinshisin. Demek, mashqala eki túrdi ajıratıwda. Birinshi túrge jáne mısal yamasa temanı basınan ótiw artıqsha, baha qoyıw járdem emes.",
+    "uz": "Sonlarni solishtiring: 28 ta o‘quvchi birinchi turni biladi, faqat 8 tasi ikkinchisini. Demak, muammo ikki turni farqlashda. Birinchi turga yana misol yoki mavzuni boshidan o‘tish ortiqcha, baho qo‘yish yordam emas.",
+    "ru": "Сравните числа: первый тип умеют 28, второй только 8. Значит, трудность в различении типов. Ещё примеры первого типа или вся тема заново не нужны, а низкие оценки не помогают."
   }
 }
