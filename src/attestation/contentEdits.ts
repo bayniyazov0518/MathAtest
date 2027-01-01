@@ -43,7 +43,9 @@ export function editOf(q: BankQuestion): QuestionEdit {
 
 export function withEdit(q: BankQuestion, edit?: ContentEdit): BankQuestion {
   if (!edit) return q;
-  return { ...q, ...edit.question, ...(edit.hidden && { hidden: true }) } as BankQuestion;
+  // A tip is about the numbers and options as they were written.
+  const { tip, ...rest } = q;
+  return { ...(edit.question ? rest : q), ...edit.question, ...(edit.hidden && { hidden: true }) } as BankQuestion;
 }
 
 export function applyEdits(banks: QuestionBank[], edits: ContentEdits): QuestionBank[] {

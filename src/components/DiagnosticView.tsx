@@ -54,7 +54,7 @@ import { CompassArt } from './ArtIcons';
 import { IconTile } from './IconTile';
 import { MathText } from './MathText';
 import { SolutionSteps, StatementFigure } from './SolutionSteps';
-import { reviewCardId, TimeAnalysis } from './TimeAnalysis';
+import { QuickTip, reviewCardId, TimeAnalysis } from './TimeAnalysis';
 
 const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
 const POINTS = SPEC_2026.pointsPerQuestion;
@@ -759,7 +759,7 @@ function Result({
 
       <TimeAnalysis
         timing={session.timing}
-        questions={questions.map((q) => ({ id: q.id, correct: isCorrect(q, session.answers[q.id]) }))}
+        questions={questions.map((q) => ({ id: q.id, correct: isCorrect(q, session.answers[q.id]), tip: q.tip }))}
       />
 
       <div className="space-y-4">
@@ -919,6 +919,7 @@ export function ReviewCard({
         <span className="font-semibold text-heading">{t.tests.solutionPrefix} </span>
         <MathText>{localize(q.solution, lang)}</MathText>
       </div>
+      <QuickTip tip={q.tip} className="mt-3" />
       <SolutionSteps question={q} />
     </div>
   );

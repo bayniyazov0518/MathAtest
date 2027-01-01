@@ -329,7 +329,7 @@ function Sitting({
         </div>
         <TimeAnalysis
           timing={timing}
-          questions={asked.map(({ question }, i) => ({ id: question.id, correct: answers[i].correct }))}
+          questions={asked.map(({ question }, i) => ({ id: question.id, correct: answers[i].correct, tip: question.tip }))}
         />
         <div className="space-y-4">
           <h2 className="text-base font-extrabold text-heading">

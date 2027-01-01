@@ -38,7 +38,7 @@ import { SolutionSteps, TestFigure } from './SolutionSteps';
 import { byOpening, deadlineOf, phaseOf, POINTS_FACTOR, questionCountOf } from '../utils/schedule';
 import { formatDuration, getReadinessStatus } from '../utils/dateUtils';
 import { isGuest } from '../utils/guest';
-import { reviewCardId, TimeAnalysis } from './TimeAnalysis';
+import { QuickTip, reviewCardId, TimeAnalysis } from './TimeAnalysis';
 import { useTiming } from '../utils/useTiming';
 import { submitTestAttempt } from '../services/firestoreService';
 
@@ -212,6 +212,9 @@ export function TestsView({
   };
 
   // --- POST-TEST REVIEW ---
+  // A saved test keeps its own copy of a question, which may since have been edited.
+  const workedOf = (q: MathQuestion) =>
+    worked.find((item) => item.id === q.id && localize(item.prompt, lang) === q.prompt);
   if (result) {
     const resultTest = current(result.test);
     const status = getReadinessStatus(result.scorePercent, t.readiness);
@@ -343,6 +346,7 @@ export function TestsView({
           questions={resultTest.questions.map((q, idx) => ({
             id: String(idx),
             correct: result.answers[idx] === q.correctIndex,
+            tip: workedOf(q)?.tip,
           }))}
         />
 
@@ -354,8 +358,7 @@ export function TestsView({
           {resultTest.questions.map((q, idx) => {
             const chosen = result.answers[idx];
             const isCorrect = chosen === q.correctIndex;
-            // A saved test keeps its own copy of a question, which may since have been edited.
-            const solution = worked.find((item) => item.id === q.id && localize(item.prompt, lang) === q.prompt);
+            const solution = workedOf(q);
             return (
               <div
                 key={q.id + idx}
@@ -430,6 +433,7 @@ export function TestsView({
                   <span className="font-semibold text-heading">{t.tests.solutionPrefix} </span>
                   <MathText>{q.explanation}</MathText>
                 </div>
+                <QuickTip tip={solution?.tip} className="mt-3" />
                 {solution && <SolutionSteps question={solution} />}
               </div>
             );
