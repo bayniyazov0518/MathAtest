@@ -16,6 +16,7 @@ import { ContestBanner } from './ContestBanner';
 import { HeroBoard } from './HeroBoard';
 import { IconTile } from './IconTile';
 import { InAppBrowserNotice } from './InAppBrowserNotice';
+import { TelegramGroupCard } from './TelegramGroup';
 import { useLanguage } from '../i18n/LanguageContext';
 
 interface WelcomeAuthProps {
@@ -104,6 +105,8 @@ export function WelcomeAuth({ onSignIn, onLookAround, authError, signingIn }: We
           <p className="mt-2.5 text-[0.82rem] text-secondary">{t.welcome.bannerCaption}</p>
         </div>
       </section>
+
+      <TelegramGroupCard />
 
       <div className="mk-stats-grid">
         {stats.map((item) => (
