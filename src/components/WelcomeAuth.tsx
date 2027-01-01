@@ -18,6 +18,7 @@ import { HeroBoard } from './HeroBoard';
 import { IconTile } from './IconTile';
 import { InAppBrowserNotice } from './InAppBrowserNotice';
 import { TelegramGroupCard } from './TelegramGroup';
+import { TrailerButton } from './Trailer';
 import { useLanguage } from '../i18n/LanguageContext';
 
 interface WelcomeAuthProps {
@@ -94,6 +95,7 @@ export function WelcomeAuth({ onSignIn, onStartDiagnostic, onLookAround, authErr
               {signingIn ? t.welcome.signingInLong : t.welcome.primaryCta}
               <ArrowRight className="w-4 h-4" />
             </button>
+            <TrailerButton />
             <span className="text-sm text-muted">{t.welcome.googleNote}</span>
           </div>
           {authError && (
