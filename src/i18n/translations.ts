@@ -100,6 +100,13 @@ export interface TranslationDictionary {
     noticeDetail: string;
     notSaved: string;
   };
+  /** The bot's reminders, in the profile window. */
+  telegram: {
+    title: string;
+    desc: string;
+    connectBtn: string;
+    connected: string;
+  };
   /** Shown when the site is open inside Telegram's own browser. */
   inApp: {
     title: string;
@@ -656,6 +663,12 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationDictionary> = {
       notice: 'Siz kirmesten kórip atırsız: nátiyjeler saqlanbaydı.',
       noticeDetail: 'Testler menen sheshimler ashıq. Bet jabılsa yamasa jańalansa, juwaplarıńız óshedi.',
       notSaved: 'Siz kirmesten kórip atırsız, sonlıqtan nátiyje saqlanbadı.',
+    },
+    telegram: {
+      title: 'Telegram eskertiwi',
+      desc: 'Bir neshe kún kirmeseńiz, bot jeke xabar jiberedi. Onı qálegen waqıtta óshiriwge boladı.',
+      connectBtn: 'Telegram eskertiwin qosıw',
+      connected: 'Telegram eskertiwi qosılǵan. Óshiriw ushın botqa /toqtat dep jazıń.',
     },
     inApp: {
       title: 'Sayt Telegram ishinde ashıldı.',
@@ -1229,6 +1242,12 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationDictionary> = {
       noticeDetail: 'Testlar va yechimlar ochiq. Sahifa yopilsa yoki yangilansa, javoblaringiz o‘chadi.',
       notSaved: 'Siz kirmasdan ko‘ryapsiz, shuning uchun natija saqlanmadi.',
     },
+    telegram: {
+      title: 'Telegram eslatmasi',
+      desc: 'Bir necha kun kirmasangiz, bot shaxsiy xabar yuboradi. Uni istalgan vaqtda o‘chirish mumkin.',
+      connectBtn: 'Telegram eslatmasini yoqish',
+      connected: 'Telegram eslatmasi yoqilgan. O‘chirish uchun botga /toqtat deb yozing.',
+    },
     inApp: {
       title: 'Sayt Telegram ichida ochildi.',
       detail:
@@ -1800,6 +1819,12 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationDictionary> = {
       notice: 'Вы смотрите без входа: результаты не сохраняются.',
       noticeDetail: 'Тесты и решения открыты. Если закрыть или обновить страницу, ответы пропадут.',
       notSaved: 'Вы смотрите без входа, поэтому результат не сохранён.',
+    },
+    telegram: {
+      title: 'Напоминания в Telegram',
+      desc: 'Если вы не заходите несколько дней, бот пришлёт личное сообщение. Их можно отключить в любой момент.',
+      connectBtn: 'Включить напоминания',
+      connected: 'Напоминания в Telegram включены. Чтобы отключить, напишите боту /toqtat.',
     },
     inApp: {
       title: 'Сайт открыт внутри Telegram.',

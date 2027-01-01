@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { X } from 'lucide-react';
 import type { TeacherProfile } from '../types';
 import { useLanguage } from '../i18n/LanguageContext';
+import { TelegramReminders } from './TelegramReminders';
 
 interface ProfileModalProps {
   profile: TeacherProfile;
@@ -104,6 +105,7 @@ export function ProfileModal({ profile, onClose, onSave }: ProfileModalProps) {
             </button>
           </div>
         </form>
+        <TelegramReminders />
       </div>
     </div>
   );

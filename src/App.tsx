@@ -44,6 +44,7 @@ import { phaseOf } from './utils/schedule';
 import { crownOf, rankOf, type Standing } from './utils/ranking';
 import { useNow } from './utils/useNow';
 import { watchReset } from './services/adminService';
+import { watchVisits } from './services/telegramService';
 import { forgetResultsBefore } from './utils/resetResults';
 import { correctProfile, correctQuestionTerms } from './utils/terminology';
 import { LanguageProvider, useLanguage } from './i18n/LanguageContext';
@@ -182,6 +183,9 @@ function KAAAtestWorkspace({
   }, []);
 
   const uid = user?.uid ?? null;
+
+  // The Telegram bot reminds only those who have not been here for some days.
+  useEffect(() => (authReady && user ? watchVisits(user) : undefined), [authReady, user]);
 
   // 2. Load one-time attempts & check demo seed status
   const reloadAttempts = useCallback(async () => {
