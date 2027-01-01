@@ -615,7 +615,7 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationDictionary> = {
       authSignInError: 'Google arqalı kiriwde qátelik júz berdi. Qayta urınıp kóriń.',
     },
     trailer: {
-      openBtn: 'Platforma menen tanısıw',
+      openBtn: 'Qalay isleydi?',
       title: 'KAAAtest platforması haqqında',
       closeAria: 'Videonı jabıw',
       loadError: 'Video júklenbedi. Internetti tekserip, qaytadan ashıp kóriń.',
@@ -1244,7 +1244,7 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationDictionary> = {
       authSignInError: 'Google orqali kirishda xatolik yuz berdi. Qayta urinib ko‘ring.',
     },
     trailer: {
-      openBtn: 'Platforma bilan tanishish',
+      openBtn: 'Qanday ishlaydi?',
       title: 'KAAAtest platformasi haqida',
       closeAria: 'Videoni yopish',
       loadError: 'Video yuklanmadi. Internetni tekshirib, qaytadan ochib ko‘ring.',
@@ -1873,7 +1873,7 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationDictionary> = {
       authSignInError: 'Ошибка входа через Google. Попробуйте ещё раз.',
     },
     trailer: {
-      openBtn: 'Знакомство с платформой',
+      openBtn: 'Как это работает?',
       title: 'О платформе KAAAtest',
       closeAria: 'Закрыть видео',
       loadError: 'Видео не загрузилось. Проверьте интернет и откройте ещё раз.',
