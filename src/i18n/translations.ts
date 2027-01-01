@@ -100,8 +100,12 @@ export interface TranslationDictionary {
     noticeDetail: string;
     notSaved: string;
   };
-  /** The bot's reminders, in the profile window. */
+  /** The teachers' group, and the bot's reminders in the profile window. */
   telegram: {
+    groupTitle: string;
+    groupSub: string;
+    groupDesc: string;
+    groupBtn: string;
     title: string;
     desc: string;
     connectBtn: string;
@@ -665,6 +669,11 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationDictionary> = {
       notSaved: 'Siz kirmesten kórip atırsız, sonlıqtan nátiyje saqlanbadı.',
     },
     telegram: {
+      groupTitle: 'Telegram gruppamız',
+      groupSub: 'Muǵallimler menen sóylesiw',
+      groupDesc:
+        'Basqa muǵallimler menen pikir almasıń, soraw beriń hám jańalıqlardan birinshi bolıp xabardar bolıń.',
+      groupBtn: 'Gruppaǵa ótiw',
       title: 'Telegram eskertiwi',
       desc: 'Bir neshe kún kirmeseńiz, bot jeke xabar jiberedi. Onı qálegen waqıtta óshiriwge boladı.',
       connectBtn: 'Telegram eskertiwin qosıw',
@@ -1243,6 +1252,11 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationDictionary> = {
       notSaved: 'Siz kirmasdan ko‘ryapsiz, shuning uchun natija saqlanmadi.',
     },
     telegram: {
+      groupTitle: 'Telegram guruhimiz',
+      groupSub: 'O‘qituvchilar bilan suhbat',
+      groupDesc:
+        'Boshqa o‘qituvchilar bilan fikr almashing, savol bering va yangiliklardan birinchi bo‘lib xabardor bo‘ling.',
+      groupBtn: 'Guruhga o‘tish',
       title: 'Telegram eslatmasi',
       desc: 'Bir necha kun kirmasangiz, bot shaxsiy xabar yuboradi. Uni istalgan vaqtda o‘chirish mumkin.',
       connectBtn: 'Telegram eslatmasini yoqish',
@@ -1821,6 +1835,10 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationDictionary> = {
       notSaved: 'Вы смотрите без входа, поэтому результат не сохранён.',
     },
     telegram: {
+      groupTitle: 'Наша группа в Telegram',
+      groupSub: 'Общение учителей',
+      groupDesc: 'Общайтесь с другими учителями, задавайте вопросы и первыми узнавайте новости.',
+      groupBtn: 'Перейти в группу',
       title: 'Напоминания в Telegram',
       desc: 'Если вы не заходите несколько дней, бот пришлёт личное сообщение. Их можно отключить в любой момент.',
       connectBtn: 'Включить напоминания',

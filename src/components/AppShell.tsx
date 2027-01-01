@@ -4,6 +4,7 @@ import { useLanguage } from '../i18n/LanguageContext';
 import type { IconType } from './ArtIcons';
 import { BrandMark, KaaWord } from './BrandMark';
 import { LanguageSwitcher } from './LanguageSwitcher';
+import { TelegramGroupNavLink } from './TelegramGroup';
 import { ThemeToggle } from './ThemeToggle';
 
 export interface ShellNavItem {
@@ -96,6 +97,7 @@ export function AppShell({
               </span>
             </button>
           ))}
+          <TelegramGroupNavLink onOpen={() => setDrawerOpen(false)} />
         </nav>
         {sidebarFooter && <div className="mk-hide-collapsed">{sidebarFooter}</div>}
       </aside>

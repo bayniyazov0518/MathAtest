@@ -24,6 +24,7 @@ import { ContestBanner } from './ContestBanner';
 import { CrownBadge } from './CrownBadge';
 import { IconTile } from './IconTile';
 import { Star } from './Stars';
+import { TelegramGroupCard } from './TelegramGroup';
 import { questionCountOf } from '../utils/schedule';
 import type { Standing, TopPlace } from '../utils/ranking';
 import { useLanguage } from '../i18n/LanguageContext';
@@ -215,6 +216,7 @@ export function DashboardView({
       </div>
 
       <ContestBanner startsAt={contestStartsAt} onPrepare={isMethodist ? undefined : () => onNavigate('tests')} />
+      <TelegramGroupCard />
 
       {/* Optional one-time starter data seeder for Methodist */}
       {isMethodist && canSeedDemo && (
