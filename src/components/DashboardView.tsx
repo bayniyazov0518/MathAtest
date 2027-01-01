@@ -22,6 +22,7 @@ import { ALL_TOPICS } from '../data/mathQuestionBank';
 import { BulbArt, PeopleArt, TargetArt, TestsArt, TrophyArt, type IconType } from './ArtIcons';
 import { ContestBanner } from './ContestBanner';
 import { CrownBadge } from './CrownBadge';
+import { DiagnosticCard } from './DiagnosticView';
 import { IconTile } from './IconTile';
 import { Star } from './Stars';
 import { TelegramGroupCard } from './TelegramGroup';
@@ -54,6 +55,7 @@ interface DashboardViewProps {
   /** The start of the next scheduled contest, if there is one. */
   contestStartsAt?: string;
   onStartTest: (test: CustomTest) => void;
+  onOpenDiagnostic: (restart: boolean) => void;
   onNavigate: (section: AppSection) => void;
   onEditProfile: () => void;
 }
@@ -81,6 +83,7 @@ export function DashboardView({
   onSeedDemo,
   contestStartsAt,
   onStartTest,
+  onOpenDiagnostic,
   onNavigate,
   onEditProfile,
 }: DashboardViewProps) {
@@ -216,6 +219,7 @@ export function DashboardView({
       </div>
 
       <ContestBanner startsAt={contestStartsAt} onPrepare={isMethodist ? undefined : () => onNavigate('tests')} />
+      <DiagnosticCard uid={profile.uid} attempts={attempts} onOpen={onOpenDiagnostic} />
       <TelegramGroupCard />
 
       {/* Optional one-time starter data seeder for Methodist */}
