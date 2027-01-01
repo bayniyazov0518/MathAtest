@@ -92,9 +92,11 @@ test('every tip belongs to a question, in three languages, and its numbers are r
       const text = localize(tip, lang);
       assert.ok(text?.trim(), `${id} has no ${lang} tip`);
       // Runs of plain arithmetic between the words, such as "24/12 = 2".
-      for (const match of text.matchAll(/(?:log₂|[\d√²³()+\-−·/,^ ])+(?: = (?:log₂|[\d√²³()+\-−·/,^ ])+)+/g)) {
+      for (const match of text.matchAll(/(?:log₂|[\d√⁰¹²³⁴⁵⁶⁷⁸⁹!()+\-−·/,^ ])+(?: = (?:log₂|[\d√⁰¹²³⁴⁵⁶⁷⁸⁹!()+\-−·/,^ ])+)+/g)) {
         const run = match[0];
         // "= 3x" or "x₂ + 1 = …" is cut short by the letter; it is not arithmetic.
+        // "n − 1 = 6": the left side began with a letter.
+        if (/^\s*[+−·/] /.test(run)) continue;
         const around = text.slice(Math.max(0, match.index - 1), match.index + run.length + 1);
         if (/^\p{L}[^ ]|[^ ]\p{L}$/u.test(around)) continue;
         const values = run.replace(/[, ]+$/, '').split(' = ').map((part) => valueOf(part.trim()));
