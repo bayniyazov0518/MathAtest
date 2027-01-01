@@ -2,6 +2,7 @@ import type { AppLanguage } from '../i18n/types';
 import type { AttemptBreakdown, MathTopic, TestAttempt, TopicMetric } from '../types';
 import { localize, type BankQuestion, type Localized, type QuestionBank } from './bank';
 import { SECTION_IDS, SPEC_2026, type SectionId } from './spec2026';
+import { settle, type Timing } from './timing';
 import { storageFor } from '../utils/guest';
 
 export const DIAGNOSTIC_TEST_ID = 'diagnostika';
@@ -155,6 +156,8 @@ export interface DiagnosticSession {
   orders: Record<string, number[]>;
   answers: Record<string, Answer>;
   flagged: string[];
+  /** Time on each question; missing in a sitting begun before it was counted. */
+  timing?: Timing;
 }
 
 export function createSession(
@@ -190,7 +193,9 @@ export function secondsLeft(session: DiagnosticSession, now = Date.now()): numbe
 export function finishSession(session: DiagnosticSession, now = Date.now()): DiagnosticSession {
   if (session.finishedAt) return session;
   const end = session.startedAt + DIAGNOSTIC_DURATION_SEC * 1000;
-  return { ...session, finishedAt: Math.min(now, end) };
+  const finishedAt = Math.min(now, end);
+  const timing = session.timing && { spent: settle(session.timing, finishedAt).spent };
+  return { ...session, finishedAt, ...(timing && { timing }) };
 }
 
 export function durationSec(session: DiagnosticSession): number {
@@ -217,7 +222,10 @@ const storageKey = (uid: string) => `kaaatest-diagnostika-${uid}`;
 export function loadSession(uid: string): DiagnosticSession | null {
   try {
     const saved = JSON.parse(storageFor(uid).getItem(storageKey(uid)) ?? 'null');
-    return saved?.attemptId && saved.startedAt && Array.isArray(saved.questionIds) ? saved : null;
+    if (!saved?.attemptId || !saved.startedAt || !Array.isArray(saved.questionIds)) return null;
+    // The page was closed on this question; the time away from it is not time spent on it.
+    if (saved.timing) delete saved.timing.current;
+    return saved;
   } catch {
     return null;
   }

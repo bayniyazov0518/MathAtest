@@ -1,3 +1,4 @@
+import { loadHistory, storeHistory } from '../attestation/adaptive';
 import { loadSession, storeSession } from '../attestation/diagnostic';
 import { loadPasses, storePasses } from '../attestation/practice';
 import type { TestAttempt } from '../types';
@@ -30,5 +31,11 @@ export function forgetResultsBefore(uid: string, resetAt: number): boolean {
   const oldSession = Boolean(session?.finishedAt && session.finishedAt <= resetAt);
   if (oldSession) storeSession(uid, null);
 
-  return kept.length < passes.length || oldSession;
+  // The best results of the adaptive practice. Questions already met are not a result.
+  const history = loadHistory(uid);
+  const best = Object.entries(history.best);
+  const keptBest = best.filter(([, item]) => item.finishedAt > resetAt);
+  if (keptBest.length < best.length) storeHistory(uid, { ...history, best: Object.fromEntries(keptBest) });
+
+  return kept.length < passes.length || oldSession || keptBest.length < best.length;
 }

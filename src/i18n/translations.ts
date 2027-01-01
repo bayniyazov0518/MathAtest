@@ -302,6 +302,38 @@ export interface TranslationDictionary {
     backBtn: string;
     saveError: string;
   };
+  /** How long each question took, on the result pages. */
+  timing: {
+    title: string;
+    slowest: (numbers: string) => string;
+    allWithin: (norm: string) => string;
+    hint: (norm: string) => string;
+    showAll: (count: number) => string;
+  };
+  adaptive: {
+    title: string;
+    cardDesc: string;
+    openBtn: string;
+    subtitle: (count: number) => string;
+    savedHere: string;
+    levels: Record<'easy' | 'medium' | 'hard', string>;
+    points: (count: number) => string;
+    best: (points: number, level: string) => string;
+    notTried: string;
+    checkBtn: string;
+    right: (points: number) => string;
+    wrong: string;
+    nextHarder: string;
+    nextEasier: string;
+    nextSame: string;
+    pointsLabel: string;
+    levelLabel: string;
+    pathLabel: string;
+    pathHint: string;
+    resultTitle: string;
+    againBtn: string;
+    backBtn: string;
+  };
   analytics: {
     title: string;
     subtitle: string;
@@ -893,6 +925,37 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationDictionary> = {
       backBtn: 'Tapsırmalar dizimi',
       saveError: 'Nátiyje bazaǵa ele saqlanbadı, ol usı brauzerde turıptı.',
     },
+    timing: {
+      title: 'Waqıt analizi',
+      slowest: (n) => `Eń kóp waqıt ketken soraw: ${n}.`,
+      allWithin: (norm) => `Hár sorawǵa ${norm} waqıttan aspadı.`,
+      hint: (norm) => `Attestaciyada bir sorawǵa ortasha ${norm} waqıt tuwrı keledi, sızıqtaǵı belgi sonı kórsetedi. Qatardı bassańız, sorawdıń sheshimi ashıladı.`,
+      showAll: (n) => `Barlıq ${n} sorawdıń waqtı`,
+    },
+    adaptive: {
+      title: 'Maslasıwshı shınıǵıw',
+      cardDesc: 'Sorawlar sizdiń dárejeńizge maslasadı: durıs juwaptan keyin qıyınıraq, qáte juwaptan keyin ańsatıraq soraw beriledi.',
+      openBtn: 'Shınıǵıwdı ashıw',
+      subtitle: (n) => `Bólimdi tańlań: ${n} soraw beriledi, birinshisi ańsat. Soraw qansha qıyın bolsa, balı sonsha kóp.`,
+      savedHere: 'Eń jaqsı nátiyjeńiz tek usı brauzerde saqlanadı.',
+      levels: { easy: 'Ańsat', medium: 'Orta', hard: 'Qıyın' },
+      points: (n) => `${n} ball`,
+      best: (n, level) => `Eń jaqsı nátiyje: ${n} ball, dáreje: ${level.toLowerCase()}`,
+      notTried: 'Ele islenbegen',
+      checkBtn: 'Juwap beriw',
+      right: (n) => `Durıs! +${n} ball`,
+      wrong: 'Juwap qáte',
+      nextHarder: 'Keyingi soraw qıyınıraq boladı.',
+      nextEasier: 'Keyingi soraw ańsatıraq boladı.',
+      nextSame: 'Keyingi soraw usı dárejede boladı.',
+      pointsLabel: 'Ball',
+      levelLabel: 'Jetken dárejeńiz',
+      pathLabel: 'Sorawlardıń dárejesi',
+      pathHint: 'Baǵana qansha biyik bolsa, soraw sonsha qıyın. Jasıl: durıs juwap, qızıl: qáte juwap.',
+      resultTitle: 'Shınıǵıw juwmaqlandı',
+      againBtn: 'Jáne shınıǵıw',
+      backBtn: 'Bólimler dizimi',
+    },
     analytics: {
       title: 'Kúnlik hám háptelik progres analizi',
       subtitle: 'Dinamikanı kúnler, hápteler hám matematika bólimleri kesiminde baqlaw.',
@@ -1483,6 +1546,37 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationDictionary> = {
       backBtn: 'Topshiriqlar ro‘yxati',
       saveError: 'Natija bazaga hali saqlanmadi, u shu brauzerda turibdi.',
     },
+    timing: {
+      title: 'Vaqt tahlili',
+      slowest: (n) => `Eng ko‘p vaqt ketgan savol: ${n}.`,
+      allWithin: (norm) => `Har bir savolga ketgan vaqt ${norm} dan oshmadi.`,
+      hint: (norm) => `Attestatsiyada bitta savolga o‘rtacha ${norm} vaqt to‘g‘ri keladi, chiziqdagi belgi shuni ko‘rsatadi. Qatorni bossangiz, savolning yechimi ochiladi.`,
+      showAll: (n) => `Barcha ${n} ta savolning vaqti`,
+    },
+    adaptive: {
+      title: 'Moslashuvchan mashq',
+      cardDesc: 'Savollar sizning darajangizga moslashadi: to‘g‘ri javobdan keyin qiyinroq, noto‘g‘ri javobdan keyin osonroq savol beriladi.',
+      openBtn: 'Mashqni ochish',
+      subtitle: (n) => `Bo‘limni tanlang: ${n} ta savol beriladi, birinchisi oson. Savol qancha qiyin bo‘lsa, bali shuncha ko‘p.`,
+      savedHere: 'Eng yaxshi natijangiz faqat shu brauzerda saqlanadi.',
+      levels: { easy: 'Oson', medium: 'O‘rta', hard: 'Qiyin' },
+      points: (n) => `${n} ball`,
+      best: (n, level) => `Eng yaxshi natija: ${n} ball, daraja: ${level.toLowerCase()}`,
+      notTried: 'Hali ishlanmagan',
+      checkBtn: 'Javob berish',
+      right: (n) => `To‘g‘ri! +${n} ball`,
+      wrong: 'Javob noto‘g‘ri',
+      nextHarder: 'Keyingi savol qiyinroq bo‘ladi.',
+      nextEasier: 'Keyingi savol osonroq bo‘ladi.',
+      nextSame: 'Keyingi savol shu darajada bo‘ladi.',
+      pointsLabel: 'Ball',
+      levelLabel: 'Yetgan darajangiz',
+      pathLabel: 'Savollar darajasi',
+      pathHint: 'Ustun qancha baland bo‘lsa, savol shuncha qiyin. Yashil: to‘g‘ri javob, qizil: noto‘g‘ri javob.',
+      resultTitle: 'Mashq yakunlandi',
+      againBtn: 'Yana mashq qilish',
+      backBtn: 'Bo‘limlar ro‘yxati',
+    },
     analytics: {
       title: 'Kunlik va haftalik progress tahlili',
       subtitle: 'Dinamikani kunlar, haftalar va matematika bo‘limlari kesimida kuzatish.',
@@ -2071,6 +2165,37 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationDictionary> = {
       repeatBtn: 'Пройти снова',
       backBtn: 'К списку заданий',
       saveError: 'Результат пока не сохранён в базе, он остаётся в этом браузере.',
+    },
+    timing: {
+      title: 'Анализ времени',
+      slowest: (n) => `Больше всего времени ушло на вопросы: ${n}.`,
+      allWithin: (norm) => `На каждый вопрос ушло не больше ${norm}.`,
+      hint: (norm) => `На аттестации на один вопрос приходится в среднем ${norm}, это показывает отметка на полосе. Нажмите на строку, чтобы перейти к решению.`,
+      showAll: (n) => `Время по всем вопросам (${n})`,
+    },
+    adaptive: {
+      title: 'Адаптивная тренировка',
+      cardDesc: 'Вопросы подстраиваются под ваш уровень: после верного ответа вопрос труднее, после неверного легче.',
+      openBtn: 'Открыть тренировку',
+      subtitle: (n) => `Выберите раздел: будет ${n} вопросов, первый лёгкий. Чем труднее вопрос, тем больше баллов.`,
+      savedHere: 'Лучший результат хранится только в этом браузере.',
+      levels: { easy: 'Лёгкий', medium: 'Средний', hard: 'Трудный' },
+      points: (n) => (n === 1 ? '1 балл' : n < 5 ? `${n} балла` : `${n} баллов`),
+      best: (n, level) => `Лучший результат, баллы: ${n}, уровень: ${level.toLowerCase()}`,
+      notTried: 'Ещё не пройдено',
+      checkBtn: 'Ответить',
+      right: (n) => `Верно! Баллы: +${n}`,
+      wrong: 'Ответ неверный',
+      nextHarder: 'Следующий вопрос будет труднее.',
+      nextEasier: 'Следующий вопрос будет легче.',
+      nextSame: 'Следующий вопрос будет того же уровня.',
+      pointsLabel: 'Баллы',
+      levelLabel: 'Достигнутый уровень',
+      pathLabel: 'Уровень вопросов',
+      pathHint: 'Чем выше столбик, тем труднее вопрос. Зелёный: верный ответ, красный: неверный.',
+      resultTitle: 'Тренировка завершена',
+      againBtn: 'Ещё раз',
+      backBtn: 'К списку разделов',
     },
     analytics: {
       title: 'Дневной и недельный анализ прогресса',
