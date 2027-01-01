@@ -576,6 +576,8 @@
     .drawer-open .mk-sidebar { transform: none; visibility: visible; }
     .mk-main-area { margin-left: 0; }
     .mk-header { gap: 0.45rem; padding: 0 0.8rem; }
+    /* The phone header has no free room: the badge hangs on its lower edge. */
+    .mk-trial-badge { position: absolute; left: 0.6rem; bottom: -10px; }
     .main-content { padding: 1rem 0.9rem 1.5rem; }
     .mk-desktop-only { display: none; }
     .mk-mobile-only { display: inline-flex; }

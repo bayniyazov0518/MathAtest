@@ -112,6 +112,14 @@ export interface TranslationDictionary {
     connected: string;
   };
   /** Shown when the site is open inside Telegram's own browser. */
+  /** The notice that the site works in trial mode. */
+  trial: {
+    title: string;
+    report: string;
+    groupLink: string;
+    badge: string;
+    closeAria: string;
+  };
   inApp: {
     title: string;
     detail: string;
@@ -678,6 +686,13 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationDictionary> = {
       desc: 'Bir neshe kún kirmeseńiz, bot jeke xabar jiberedi. Onı qálegen waqıtta óshiriwge boladı.',
       connectBtn: 'Telegram eskertiwin qosıw',
       connected: 'Telegram eskertiwi qosılǵan. Óshiriw ushın botqa /toqtat dep jazıń.',
+    },
+    trial: {
+      title: 'Sayt sınaw rejiminde islep tur.',
+      report: 'Qáte kórseńiz, bizge jazıń:',
+      groupLink: 'Telegram gruppa',
+      badge: 'Sınaw',
+      closeAria: 'Jabıw',
     },
     inApp: {
       title: 'Sayt Telegram ishinde ashıldı.',
@@ -1262,6 +1277,13 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationDictionary> = {
       connectBtn: 'Telegram eslatmasini yoqish',
       connected: 'Telegram eslatmasi yoqilgan. O‘chirish uchun botga /toqtat deb yozing.',
     },
+    trial: {
+      title: 'Sayt sinov rejimida ishlamoqda.',
+      report: 'Xato ko‘rsangiz, bizga yozing:',
+      groupLink: 'Telegram guruh',
+      badge: 'Sinov',
+      closeAria: 'Yopish',
+    },
     inApp: {
       title: 'Sayt Telegram ichida ochildi.',
       detail:
@@ -1843,6 +1865,13 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationDictionary> = {
       desc: 'Если вы не заходите несколько дней, бот пришлёт личное сообщение. Их можно отключить в любой момент.',
       connectBtn: 'Включить напоминания',
       connected: 'Напоминания в Telegram включены. Чтобы отключить, напишите боту /toqtat.',
+    },
+    trial: {
+      title: 'Сайт работает в пробном режиме.',
+      report: 'Нашли ошибку? Пишите:',
+      groupLink: 'группа в Telegram',
+      badge: 'Проба',
+      closeAria: 'Закрыть',
     },
     inApp: {
       title: 'Сайт открыт внутри Telegram.',
