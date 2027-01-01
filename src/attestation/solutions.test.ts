@@ -3,7 +3,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { getStarterPracticeBank } from '../data/mathQuestionBank';
-import { bankUse, localize, validateBanks, withSolutions, type QuestionBank } from './bank';
+import { bankUse, localize, validateBanks, withSolutions, type QuestionBank, type Tips } from './bank';
 import { layoutFigure } from './figure';
 
 const dir = join(import.meta.dirname, 'banks');
@@ -13,6 +13,7 @@ const banks: QuestionBank[] = [
   withSolutions(getStarterPracticeBank(), starterSolutions),
   ...readdirSync(dir).filter((name) => name.endsWith('.json')).map((name) => read(join(dir, name))),
 ];
+const tips: Tips = read(join(dir, '../tips.json'));
 const questions = banks.flatMap((bank) => bank.questions);
 
 /** Value of an expression that holds only numbers, or null when it has letters in it. */
@@ -80,6 +81,30 @@ test('every numeric equality in the worked solutions holds', () => {
     }
   }
   assert.ok(checked > 400, `only ${checked} checked`);
+});
+
+test('every tip belongs to a question, in three languages, and its numbers are right', () => {
+  const byId = new Map(questions.map((q) => [q.id, q]));
+  let checked = 0;
+  for (const [id, tip] of Object.entries(tips)) {
+    assert.ok(byId.has(id), `${id} has no question`);
+    for (const lang of ['kaa', 'uz', 'ru'] as const) {
+      const text = localize(tip, lang);
+      assert.ok(text?.trim(), `${id} has no ${lang} tip`);
+      // Runs of plain arithmetic between the words, such as "24/12 = 2".
+      for (const match of text.matchAll(/(?:log₂|[\d√²³()+\-−·/,^ ])+(?: = (?:log₂|[\d√²³()+\-−·/,^ ])+)+/g)) {
+        const run = match[0];
+        // "= 3x" or "x₂ + 1 = …" is cut short by the letter; it is not arithmetic.
+        const around = text.slice(Math.max(0, match.index - 1), match.index + run.length + 1);
+        if (/^\p{L}[^ ]|[^ ]\p{L}$/u.test(around)) continue;
+        const values = run.replace(/[, ]+$/, '').split(' = ').map((part) => valueOf(part.trim()));
+        if (values.some((value) => value === null)) continue;
+        checked += 1;
+        for (const value of values) assert.ok(Math.abs(value! - values[0]!) < 1e-9, `${id}: ${run}`);
+      }
+    }
+  }
+  assert.ok(checked >= 40, `only ${checked} checked`);
 });
 
 test('every maths question has a worked solution, and all are valid together', () => {

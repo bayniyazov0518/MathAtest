@@ -41,6 +41,8 @@ interface QuestionBase {
   solution: Localized;
   /** The same solution step by step, for the questions that have one. */
   solutionSteps?: SolutionStep[];
+  /** A quicker way to the answer, from tips.json. */
+  tip?: Localized;
   /** Deleted by an admin: no longer given to anyone, but a sitting that has it can go on. */
   hidden?: boolean;
   /** An admin's edit made the worked steps out of date, so they are not shown. */
@@ -94,6 +96,13 @@ export type Solutions = Record<string, Pick<QuestionBase, 'solutionSteps' | 'fig
 
 export function withSolutions(bank: QuestionBank, solutions: Solutions): QuestionBank {
   return { ...bank, questions: bank.questions.map((q) => ({ ...q, ...solutions[q.id] })) };
+}
+
+/** Quicker ways to the answer, by question id. */
+export type Tips = Record<string, Localized>;
+
+export function withTips(bank: QuestionBank, tips: Tips): QuestionBank {
+  return { ...bank, questions: bank.questions.map((q) => (tips[q.id] ? { ...q, tip: tips[q.id] } : q)) };
 }
 
 const LANGS: AppLanguage[] = ['kaa', 'uz', 'ru'];

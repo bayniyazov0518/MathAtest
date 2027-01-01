@@ -1,7 +1,9 @@
-import { CheckCircle2, Hourglass, XCircle } from 'lucide-react';
+import { CheckCircle2, Hourglass, XCircle, Zap } from 'lucide-react';
+import { localize, type Localized } from '../attestation/bank';
 import { secondsOn, SECONDS_PER_QUESTION, slowest, type Timing } from '../attestation/timing';
 import { useLanguage } from '../i18n/LanguageContext';
 import { formatDuration } from '../utils/dateUtils';
+import { MathText } from './MathText';
 
 /** The id of a question's card among the solutions, which a row of the analysis leads to. */
 export const reviewCardId = (number: number) => `soraw-${number}`;
@@ -13,6 +15,24 @@ interface TimedQuestion {
   /** As the time was counted. */
   id: string;
   correct: boolean;
+  tip?: Localized;
+}
+
+/** A quicker way to solve a question, for those that have one written. */
+export function QuickTip({ tip, className = '' }: { tip?: Localized; className?: string }) {
+  const { t, lang } = useLanguage();
+  if (!tip) return null;
+  return (
+    <div
+      className={`flex gap-2.5 px-4 py-3 rounded-lg border border-warn-line bg-warn-soft text-sm leading-relaxed text-heading ${className}`}
+    >
+      <Zap className="w-4 h-4 mt-1 shrink-0 text-warn" aria-hidden="true" />
+      <p className="min-w-0">
+        <span className="font-bold text-warn">{t.timing.tipTitle}: </span>
+        <MathText>{localize(tip, lang)}</MathText>
+      </p>
+    </div>
+  );
 }
 
 /** How long each question took, with those that took the most marked. */
@@ -25,8 +45,8 @@ export function TimeAnalysis({ timing, questions }: { timing?: Timing; questions
 
   const norm = formatDuration(SECONDS_PER_QUESTION);
   const scale = Math.max(...seconds, SECONDS_PER_QUESTION * 1.1);
-  const row = (index: number) => {
-    const { correct } = questions[index];
+  const row = (index: number, withTip: boolean) => {
+    const { correct, tip } = questions[index];
     const isSlow = slow.includes(index);
     const Icon = correct ? CheckCircle2 : XCircle;
     return (
@@ -59,10 +79,12 @@ export function TimeAnalysis({ timing, questions }: { timing?: Timing; questions
             {formatDuration(seconds[index])}
           </span>
         </button>
+        {withTip && isSlow && <QuickTip tip={tip} className="mt-1 mb-2" />}
       </li>
     );
   };
-  const all = <ol className="space-y-0.5">{questions.map((_, index) => row(index))}</ol>;
+  const folded = questions.length > MAX_OPEN_ROWS;
+  const all = <ol className="space-y-0.5">{questions.map((_, index) => row(index, !folded))}</ol>;
 
   return (
     <section className="bg-surface border border-line rounded-xl shadow-sm p-5 sm:p-6">
@@ -75,11 +97,11 @@ export function TimeAnalysis({ timing, questions }: { timing?: Timing; questions
         {seconds[slow[0]] <= SECONDS_PER_QUESTION && t.timing.allWithin(norm)}
       </p>
       <p className="text-xs text-muted mt-1 mb-4">{t.timing.hint(norm)}</p>
-      {questions.length <= MAX_OPEN_ROWS ? (
+      {!folded ? (
         all
       ) : (
         <>
-          <ol className="space-y-0.5">{slow.map(row)}</ol>
+          <ol className="space-y-0.5">{slow.map((index) => row(index, true))}</ol>
           <details className="mt-3">
             <summary className="cursor-pointer text-sm font-semibold text-accent-ink">
               {t.timing.showAll(questions.length)}

@@ -482,7 +482,7 @@ function StageView({
 
         <TimeAnalysis
           timing={timing}
-          questions={questions.map((q) => ({ id: q.id, correct: isCorrect(q, session.answers[q.id]) }))}
+          questions={questions.map((q) => ({ id: q.id, correct: isCorrect(q, session.answers[q.id]), tip: q.tip }))}
         />
 
         <div className="space-y-4">

@@ -1,0 +1,127 @@
+{
+  "alg-3": {
+    "kaa": "27 = 3³ ekenin birden paydalanıp, tek kórsetkishlerdi teńleń: 2x − 1 = 3(x − 2), demek, x = 5.",
+    "uz": "27 = 3³ ekanidan darhol foydalanib, faqat ko‘rsatkichlarni tenglang: 2x − 1 = 3(x − 2), demak, x = 5.",
+    "ru": "Сразу замените 27 = 3³ и приравняйте только показатели: 2x − 1 = 3(x − 2), значит, x = 5."
+  },
+  "p1-028": {
+    "kaa": "Tek shegaralardı hám bir noqattı tekseriń. x = 2 kiredi (bólshek nolge teń), x = −3 kirmeydi (bólshek anıqlanbaǵan). x = 0 de −2/3 ≤ 0 durıs, demek, juwap usı eki san arasında: (−3; 2].",
+    "uz": "Faqat chegaralarni va bitta nuqtani tekshiring. x = 2 kiradi (kasr nolga teng), x = −3 kirmaydi (kasr aniqlanmagan). x = 0 da −2/3 ≤ 0 to‘g‘ri, demak, javob shu ikki son orasida: (−3; 2].",
+    "ru": "Проверьте только границы и одну точку. x = 2 входит (дробь равна нулю), x = −3 не входит (дробь не определена). При x = 0 верно −2/3 ≤ 0, значит, ответ лежит между этими числами: (−3; 2]."
+  },
+  "p1-029": {
+    "kaa": "|x − a| = b teńlemesiniń korenleri a ǵa qarata simmetriyalı, sonlıqtan olardıń qosındısı 2a. Korenlerdi tappay-aq: 2 · 3 = 6.",
+    "uz": "|x − a| = b tenglamaning ildizlari a ga nisbatan simmetrik, shuning uchun ularning yig‘indisi 2a. Ildizlarni topmasdan: 2 · 3 = 6.",
+    "ru": "Корни уравнения |x − a| = b симметричны относительно a, поэтому их сумма равна 2a. Корни искать не нужно: 2 · 3 = 6."
+  },
+  "alg-1": {
+    "kaa": "Variantlardı ornına qoyıń. x > 5 bolıwı kerek, sonlıqtan x = 1 bar variant birden túsip qaladı. x = 7 de log₂4 + log₂2 = 2 + 1 = 3. Kvadrat teńleme sheshiw kerek emes.",
+    "uz": "Variantlarni o‘rniga qo‘ying. x > 5 bo‘lishi kerak, shuning uchun x = 1 bor variant darhol tushib qoladi. x = 7 da log₂4 + log₂2 = 2 + 1 = 3. Kvadrat tenglama yechish shart emas.",
+    "ru": "Подставляйте варианты. Должно быть x > 5, поэтому вариант с x = 1 сразу отпадает. При x = 7 получаем log₂4 + log₂2 = 2 + 1 = 3. Квадратное уравнение решать не нужно."
+  },
+  "eqn2-01": {
+    "kaa": "x lardı koefficienti úlken tárepke jıynań: −6 − 9 = 3x, demek, x = −5. Sonda teris sanǵa bólmeysiz hám belgide qátelespeysiz.",
+    "uz": "x larni koeffitsiyenti katta tomonga yig‘ing: −6 − 9 = 3x, demak, x = −5. Shunda manfiy songa bo‘lmaysiz va ishorada adashmaysiz.",
+    "ru": "Собирайте x на той стороне, где коэффициент больше: −6 − 9 = 3x, значит, x = −5. Так не придётся делить на отрицательное число и ошибаться в знаке."
+  },
+  "eqn2-02": {
+    "kaa": "Diskriminant esaplamań. Qosındısı 7, kóbeymesi 10 bolǵan eki sandı awızeki tabıń: 2 hám 5. Úlkeni 5.",
+    "uz": "Diskriminant hisoblamang. Yig‘indisi 7, ko‘paytmasi 10 bo‘lgan ikki sonni og‘zaki toping: 2 va 5. Kattasi 5.",
+    "ru": "Не считайте дискриминант. Найдите устно два числа с суммой 7 и произведением 10: это 2 и 5. Большее из них 5."
+  },
+  "eqn2-03": {
+    "kaa": "x = 0 di qoyıń: 5 ≥ 11 qáte, demek, 0 bar aralıqlar túsip qaladı. Qalǵan ekewiniń shegarasın tekseriń: x = −3 te 5 + 6 = 11, demek, juwap (−∞; −3].",
+    "uz": "x = 0 ni qo‘ying: 5 ≥ 11 noto‘g‘ri, demak, 0 bor oraliqlar tushib qoladi. Qolgan ikkitasining chegarasini tekshiring: x = −3 da 5 + 6 = 11, demak, javob (−∞; −3].",
+    "ru": "Подставьте x = 0: 5 ≥ 11 неверно, значит, промежутки с нулём отпадают. У двух оставшихся проверьте границу: при x = −3 получаем 5 + 6 = 11, значит, ответ (−∞; −3]."
+  },
+  "eqn2-04": {
+    "kaa": "1 di dárejege bólgende, kórsetkish teris boladı: 1/9 = 1/3² = 3^(−2). Juwap birden kórinedi: x = −2.",
+    "uz": "1 ni darajaga bo‘lganda ko‘rsatkich manfiy bo‘ladi: 1/9 = 1/3² = 3^(−2). Javob darhol ko‘rinadi: x = −2.",
+    "ru": "Единица, делённая на степень, даёт отрицательный показатель: 1/9 = 1/3² = 3^(−2). Ответ виден сразу: x = −2."
+  },
+  "eqn3-01": {
+    "kaa": "Kvadratqa kótermeń. Kvadrat koren teris emes, sonlıqtan x + 1 ≥ 0 hám −4 bar variantlar túsip qaladı. Qalǵanların qoyıń: x = 1 de √4 = 2, durıs.",
+    "uz": "Kvadratga ko‘tarmang. Kvadrat ildiz manfiy emas, shuning uchun x + 1 ≥ 0 va −4 bor variantlar tushib qoladi. Qolganlarini qo‘ying: x = 1 da √4 = 2, to‘g‘ri.",
+    "ru": "Не возводите в квадрат. Корень неотрицателен, поэтому x + 1 ≥ 0 и варианты с −4 отпадают. Подставьте оставшиеся: при x = 1 получаем √4 = 2, верно."
+  },
+  "alg-2": {
+    "kaa": "Korenlerdi tańlap kóriń: qosındısı 6, kvadratlarınıń qosındısı 26 bolǵan sanlar 1 hám 5, sebebi 1² + 5² = 26. Demek, a = 1 · 5 = 5.",
+    "uz": "Ildizlarni tanlab ko‘ring: yig‘indisi 6, kvadratlari yig‘indisi 26 bo‘lgan sonlar 1 va 5, chunki 1² + 5² = 26. Demak, a = 1 · 5 = 5.",
+    "ru": "Подберите корни: сумма 6 и сумма квадратов 26 у чисел 1 и 5, ведь 1² + 5² = 26. Значит, a = 1 · 5 = 5."
+  },
+  "tri-3": {
+    "kaa": "Korenlerdi tabıw shárt emes, tek sanı soralǵan. cos x = c teńlemesiniń −1 < c < 1 bolǵanda [0; 2π] de hár dayım 2 koreni bar. Bul jerde c = √3/2, demek, juwap 2.",
+    "uz": "Ildizlarni topish shart emas, faqat soni so‘ralgan. cos x = c tenglamaning −1 < c < 1 bo‘lganda [0; 2π] da doim 2 ta ildizi bor. Bu yerda c = √3/2, demak, javob 2.",
+    "ru": "Сами корни не нужны, спрашивают только их число. При −1 < c < 1 уравнение cos x = c всегда имеет на [0; 2π] ровно 2 корня. Здесь c = √3/2, значит, ответ 2."
+  },
+  "p1-030": {
+    "kaa": "Korenlerdi tappań. t = 2^x ushın t₁ · t₂ = 4, al 2^(x₁) · 2^(x₂) = 2^(x₁ + x₂). Demek, 2^(x₁ + x₂) = 2², qosındı 2.",
+    "uz": "Ildizlarni topmang. t = 2^x uchun t₁ · t₂ = 4, 2^(x₁) · 2^(x₂) esa 2^(x₁ + x₂) ga teng. Demak, 2^(x₁ + x₂) = 2², yig‘indi 2.",
+    "ru": "Не ищите корни. Для t = 2^x имеем t₁ · t₂ = 4, а 2^(x₁) · 2^(x₂) = 2^(x₁ + x₂). Значит, 2^(x₁ + x₂) = 2², сумма равна 2."
+  },
+  "p1-031": {
+    "kaa": "Eki adam ushın tayar formula: waqıtlardıń kóbeymesin qosındısına bóliń. (6 · 12)/(6 + 12) = 72/18 = 4.",
+    "uz": "Ikki kishi uchun tayyor formula: vaqtlar ko‘paytmasini yig‘indisiga bo‘ling. (6 · 12)/(6 + 12) = 72/18 = 4.",
+    "ru": "Для двоих есть готовая формула: произведение времён разделить на их сумму. (6 · 12)/(6 + 12) = 72/18 = 4."
+  },
+  "p1-032": {
+    "kaa": "x tı ayırıp almań. 0 < 2x − 1 < 9, al pútin x ta 2x − 1 hár dayım taq san. 0 menen 9 arasındaǵı taq sanlar: 1, 3, 5, 7, yaǵnıy 4 sheshim.",
+    "uz": "x ni ajratib olmang. 0 < 2x − 1 < 9, butun x da esa 2x − 1 doim toq son. 0 bilan 9 orasidagi toq sonlar: 1, 3, 5, 7, ya’ni 4 ta yechim.",
+    "ru": "Не выражайте x. 0 < 2x − 1 < 9, а при целом x число 2x − 1 всегда нечётное. Между 0 и 9 нечётные числа 1, 3, 5, 7, то есть 4 решения."
+  },
+  "alg-4": {
+    "kaa": "Sanlardı bir-birlep qospań. −1 den 6 ǵa shekem 8 pútin san bar, olardıń ortashası (−1 + 6)/2 = 2,5. Qosındı: 8 · 2,5 = 20.",
+    "uz": "Sonlarni birma-bir qo‘shmang. −1 dan 6 gacha 8 ta butun son bor, ularning o‘rtachasi (−1 + 6)/2 = 2,5. Yig‘indi: 8 · 2,5 = 20.",
+    "ru": "Не складывайте числа по одному. От −1 до 6 всего 8 целых чисел, их среднее (−1 + 6)/2 = 2,5. Сумма: 8 · 2,5 = 20."
+  },
+  "alg-6": {
+    "kaa": "Kvadratqa kótermey, variantlardı qoyıń. x + 1 ≥ 0 bolıwı kerek, sonlıqtan x = −3 bar variant túsip qaladı. x = 2 de √9 = 3, durıs.",
+    "uz": "Kvadratga ko‘tarmay, variantlarni qo‘ying. x + 1 ≥ 0 bo‘lishi kerak, shuning uchun x = −3 bor variant tushib qoladi. x = 2 da √9 = 3, to‘g‘ri.",
+    "ru": "Не возводите в квадрат, а подставляйте варианты. Должно быть x + 1 ≥ 0, поэтому вариант с x = −3 отпадает. При x = 2 получаем √9 = 3, верно."
+  },
+  "p1-033": {
+    "kaa": "Yadta saqlań: x² + bx + c > 0 barlıq x ta orınlı bolıwı ushın |b| < 2√c bolıwı kerek. Bul jerde |a − 1| < 4, yaǵnıy orayı 1, radiusı 4 bolǵan aralıq: (−3; 5).",
+    "uz": "Yodda tuting: x² + bx + c > 0 barcha x da o‘rinli bo‘lishi uchun |b| < 2√c bo‘lishi kerak. Bu yerda |a − 1| < 4, ya’ni markazi 1, radiusi 4 bo‘lgan oraliq: (−3; 5).",
+    "ru": "Запомните: x² + bx + c > 0 верно при всех x, когда |b| < 2√c. Здесь |a − 1| < 4, то есть промежуток с центром 1 и радиусом 4: (−3; 5)."
+  },
+  "eqn2-05": {
+    "kaa": "x lardı tappań. x² − 3x = t teńlemesinde korenlerdiń qosındısı hár dayım 3. t = 4 hám t = −2 de diskriminant oń, demek, eki juptıń qosındısı 3 + 3 = 6.",
+    "uz": "x larni topmang. x² − 3x = t tenglamada ildizlar yig‘indisi doim 3. t = 4 va t = −2 da diskriminant musbat, demak, ikki juftning yig‘indisi 3 + 3 = 6.",
+    "ru": "Не ищите x. В уравнении x² − 3x = t сумма корней всегда равна 3. При t = 4 и t = −2 дискриминант положителен, значит, сумма двух пар 3 + 3 = 6."
+  },
+  "eqn2-06": {
+    "kaa": "Úsh koren tek tuwrı «shaǵılısqan» tóbege tiygende boladı. Tóbe x = 2 de, sonlıqtan bir esaplaw jetkilikli: |2² − 4 · 2| = |−4| = 4.",
+    "uz": "Uchta ildiz faqat to‘g‘ri chiziq «aks etgan» uchga tekkanda bo‘ladi. Uch x = 2 da, shuning uchun bitta hisoblash yetarli: |2² − 4 · 2| = |−4| = 4.",
+    "ru": "Три корня бывает только тогда, когда прямая касается «отражённой» вершины. Вершина при x = 2, поэтому хватает одного вычисления: |2² − 4 · 2| = |−4| = 4."
+  },
+  "eqn2-07": {
+    "kaa": "Teńleme dúzbey, variantlardı tekseriń. Tezlik 10 bolsa, aǵıs boyınsha 24/12 = 2 saat, qarsı 24/8 = 3 saat, jámi 5 saat. Durıs.",
+    "uz": "Tenglama tuzmay, variantlarni tekshiring. Tezlik 10 bo‘lsa, oqim bo‘yicha 24/12 = 2 soat, qarshi 24/8 = 3 soat, jami 5 soat. To‘g‘ri.",
+    "ru": "Не составляйте уравнение, а проверьте варианты. Если скорость 10, то по течению 24/12 = 2 часа, против течения 24/8 = 3 часа, всего 5 часов. Верно."
+  },
+  "eqn2-08": {
+    "kaa": "Koefficientler qosındısı 1 − 3 + 2 = 0, demek, bir koren 1, ekinshisi 2. log₂x usı ekewiniń arasında, yaǵnıy 2 ≤ x ≤ 4: juwapqa 2, 3, 4 sanları kiredi.",
+    "uz": "Koeffitsiyentlar yig‘indisi 1 − 3 + 2 = 0, demak, bir ildiz 1, ikkinchisi 2. log₂x shu ikkisining orasida, ya’ni 2 ≤ x ≤ 4: javobga 2, 3, 4 sonlari kiradi.",
+    "ru": "Сумма коэффициентов 1 − 3 + 2 = 0, значит, один корень 1, второй 2. log₂x лежит между ними, то есть 2 ≤ x ≤ 4: подходят числа 2, 3, 4."
+  },
+  "eqn2-09": {
+    "kaa": "Shep tárep ósiwshi, sonlıqtan koren birewden artıq emes: durıs kelgen birinshi variant juwap boladı. x = 6 da √9 + √4 = 3 + 2 = 5.",
+    "uz": "Chap tomon o‘suvchi, shuning uchun ildiz bittadan ko‘p emas: to‘g‘ri kelgan birinchi variant javob bo‘ladi. x = 6 da √9 + √4 = 3 + 2 = 5.",
+    "ru": "Левая часть возрастает, поэтому корень не больше одного: первый подошедший вариант и есть ответ. При x = 6 получаем √9 + √4 = 3 + 2 = 5."
+  },
+  "eqn2-10": {
+    "kaa": "Variantlardıń shegaraların tekseriń. a = 2 de 3 > 0, kiredi. a = 5 te 3(x + 1)² > 0 teńsizligi x = −1 de buzıladı, kirmeydi. a = 0 de parabola tómenge qaraydı, jaramaydı. Qalǵanı: [2; 5).",
+    "uz": "Variantlarning chegaralarini tekshiring. a = 2 da 3 > 0, kiradi. a = 5 da 3(x + 1)² > 0 tengsizligi x = −1 da buziladi, kirmaydi. a = 0 da parabola pastga qaraydi, yaramaydi. Qolgani: [2; 5).",
+    "ru": "Проверьте границы из вариантов. При a = 2 верно 3 > 0, входит. При a = 5 неравенство 3(x + 1)² > 0 нарушается в x = −1, не входит. При a = 0 ветви параболы направлены вниз, не подходит. Остаётся [2; 5)."
+  },
+  "eqn2-11": {
+    "kaa": "Birlik sheńberdi kóz aldıńızǵa keltiriń: koordinatalarınıń qosındısı 1 bolǵan noqatlar tek (1; 0) hám (0; 1). Olarǵa 0, π/2 hám 2π sáykes keledi, jámi 3 koren. 2π di umıtpań.",
+    "uz": "Birlik aylanani ko‘z oldingizga keltiring: koordinatalari yig‘indisi 1 bo‘lgan nuqtalar faqat (1; 0) va (0; 1). Ularga 0, π/2 va 2π mos keladi, jami 3 ta ildiz. 2π ni unutmang.",
+    "ru": "Представьте единичную окружность: сумма координат равна 1 только в точках (1; 0) и (0; 1). Им отвечают 0, π/2 и 2π, всего 3 корня. Не забудьте 2π."
+  },
+  "eqn2-12": {
+    "kaa": "Sistemada x penen y tiń ornın almastırıwǵa boladı. Sheshim jalǵız bolsa, x = y = 2 bolıwı shárt. Sonda a = 2² + 2² = 8.",
+    "uz": "Sistemada x bilan y ning o‘rnini almashtirish mumkin. Yechim yagona bo‘lsa, x = y = 2 bo‘lishi shart. Shunda a = 2² + 2² = 8.",
+    "ru": "В системе x и y можно поменять местами. Если решение единственное, то обязательно x = y = 2. Тогда a = 2² + 2² = 8."
+  }
+}

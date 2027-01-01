@@ -309,6 +309,7 @@ export interface TranslationDictionary {
     allWithin: (norm: string) => string;
     hint: (norm: string) => string;
     showAll: (count: number) => string;
+    tipTitle: string;
   };
   adaptive: {
     title: string;
@@ -931,6 +932,7 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationDictionary> = {
       allWithin: (norm) => `Hár sorawǵa ${norm} waqıttan aspadı.`,
       hint: (norm) => `Attestaciyada bir sorawǵa ortasha ${norm} waqıt tuwrı keledi, sızıqtaǵı belgi sonı kórsetedi. Qatardı bassańız, sorawdıń sheshimi ashıladı.`,
       showAll: (n) => `Barlıq ${n} sorawdıń waqtı`,
+      tipTitle: 'Tezirek jolı',
     },
     adaptive: {
       title: 'Maslasıwshı shınıǵıw',
@@ -1552,6 +1554,7 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationDictionary> = {
       allWithin: (norm) => `Har bir savolga ketgan vaqt ${norm} dan oshmadi.`,
       hint: (norm) => `Attestatsiyada bitta savolga o‘rtacha ${norm} vaqt to‘g‘ri keladi, chiziqdagi belgi shuni ko‘rsatadi. Qatorni bossangiz, savolning yechimi ochiladi.`,
       showAll: (n) => `Barcha ${n} ta savolning vaqti`,
+      tipTitle: 'Tezroq yo‘li',
     },
     adaptive: {
       title: 'Moslashuvchan mashq',
@@ -2172,6 +2175,7 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationDictionary> = {
       allWithin: (norm) => `На каждый вопрос ушло не больше ${norm}.`,
       hint: (norm) => `На аттестации на один вопрос приходится в среднем ${norm}, это показывает отметка на полосе. Нажмите на строку, чтобы перейти к решению.`,
       showAll: (n) => `Время по всем вопросам (${n})`,
+      tipTitle: 'Как быстрее',
     },
     adaptive: {
       title: 'Адаптивная тренировка',
