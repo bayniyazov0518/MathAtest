@@ -115,6 +115,8 @@ function KAAAtestWorkspace({
   const [section, setSection] = useState<AppSection>('dashboard');
   const [discussionsOpened, setDiscussionsOpened] = useState(false);
   const [activeTest, setActiveTest] = useState<CustomTest | null>(null);
+  /** The diagnostic test was chosen on the home page and the tests page has yet to open it. */
+  const [diagnosticChosen, setDiagnosticChosen] = useState<{ restart: boolean } | null>(null);
   const [startError, setStartError] = useState<'upcoming' | 'closed' | 'load' | null>(null);
   const [resetCount, setResetCount] = useState(0);
   const [showProfileModal, setShowProfileModal] = useState(false);
@@ -326,19 +328,31 @@ function KAAAtestWorkspace({
     );
   }, [authReady, uid, discussionsOpened]);
 
-  const handleSignIn = async () => {
+  const signIn = async () => {
     setAuthErrorKey(null);
     setSigningIn(true);
     try {
       await signInWithPopup(auth, googleProvider);
+      return true;
     } catch (err) {
       const msg = err instanceof Error ? err.message : String(err);
       if (!msg.includes('popup-closed-by-user')) {
         setAuthErrorKey('signin');
       }
+      return false;
     } finally {
       setSigningIn(false);
     }
+  };
+
+  const handleSignIn = async () => void (await signIn());
+
+  const handleOpenDiagnostic = (restart: boolean) => {
+    setStartError(null);
+    setActiveTest(null);
+    setDiagnosticChosen({ restart });
+    setSection('tests');
+    window.scrollTo({ top: 0 });
   };
 
   const handleSignOut = async () => {
@@ -419,6 +433,9 @@ function KAAAtestWorkspace({
     ) : (
       <WelcomeAuth
         onSignIn={handleSignIn}
+        onStartDiagnostic={async () => {
+          if (await signIn()) handleOpenDiagnostic(false);
+        }}
         onLookAround={() => {
           setLookingAround(true);
           window.scrollTo({ top: 0 });
@@ -522,6 +539,7 @@ function KAAAtestWorkspace({
           seedingDemo={seedingDemo}
           onSeedDemo={handleSeedDemo}
           onStartTest={handleStartTestFromAnywhere}
+          onOpenDiagnostic={handleOpenDiagnostic}
           onNavigate={(next) => setSection(next)}
           onEditProfile={() => setShowProfileModal(true)}
         />
@@ -535,6 +553,8 @@ function KAAAtestWorkspace({
           attempts={attempts}
           activeTest={activeTest}
           startError={startError}
+          openDiagnostic={diagnosticChosen}
+          onDiagnosticOpened={() => setDiagnosticChosen(null)}
           onSelectTest={openTest}
           onAttemptSaved={reloadAttempts}
           onAskInDiscussion={handleAskInDiscussion}

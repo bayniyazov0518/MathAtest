@@ -13,6 +13,7 @@ import {
   TrophyArt,
 } from './ArtIcons';
 import { ContestBanner } from './ContestBanner';
+import { DiagnosticCard } from './DiagnosticView';
 import { HeroBoard } from './HeroBoard';
 import { IconTile } from './IconTile';
 import { InAppBrowserNotice } from './InAppBrowserNotice';
@@ -21,6 +22,8 @@ import { useLanguage } from '../i18n/LanguageContext';
 
 interface WelcomeAuthProps {
   onSignIn: () => Promise<void>;
+  /** Signs in and opens the diagnostic test. */
+  onStartDiagnostic: () => Promise<void>;
   onLookAround: () => void;
   authError: string | null;
   signingIn: boolean;
@@ -33,7 +36,7 @@ const FEATURE_TILES = [
   { icon: ChatArt, color: '#8B5CF6' },
 ];
 
-export function WelcomeAuth({ onSignIn, onLookAround, authError, signingIn }: WelcomeAuthProps) {
+export function WelcomeAuth({ onSignIn, onStartDiagnostic, onLookAround, authError, signingIn }: WelcomeAuthProps) {
   const { t } = useLanguage();
 
   const goTo = (id: string) => () => document.getElementById(id)?.scrollIntoView();
@@ -72,6 +75,9 @@ export function WelcomeAuth({ onSignIn, onLookAround, authError, signingIn }: We
     >
       <InAppBrowserNotice />
       <ContestBanner />
+      <div className="mt-4">
+        <DiagnosticCard busy={signingIn} onOpen={onStartDiagnostic} />
+      </div>
 
       <section id="home" className="mk-hero mt-4 scroll-mt-24">
         <div>

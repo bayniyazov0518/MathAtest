@@ -66,27 +66,32 @@ export function DraftBadge() {
   );
 }
 
-/** The entry on the tests page. */
+/** The entry on the home page and the tests page. */
 export function DiagnosticCard({
   uid,
-  attempts,
+  attempts = [],
+  busy,
   onOpen,
 }: {
-  uid: string;
-  attempts: TestAttempt[];
+  /** Left out on the start page, where nobody is signed in and the button signs in first. */
+  uid?: string;
+  attempts?: TestAttempt[];
+  /** The sign-in is under way. */
+  busy?: boolean;
   onOpen: (restart: boolean) => void;
 }) {
   const { t } = useLanguage();
   const d = t.diagnostic;
-  const session = useMemo(() => loadSession(uid), [uid]);
+  const session = useMemo(() => (uid ? loadSession(uid) : null), [uid]);
   // Also fetches the questions ahead of time, so the test opens at once.
   const [draft, setDraft] = useState(false);
   useEffect(() => {
+    if (!uid) return;
     loadBanks('diagnostic').then(
       (banks) => setDraft(banks.some((bank) => bank.status === 'draft')),
       () => undefined
     );
-  }, []);
+  }, [uid]);
   const latest = useMemo(() => {
     for (const attempt of attempts) {
       const sections = attempt.uid === uid ? sectionResultsOf(attempt) : null;
@@ -109,7 +114,7 @@ export function DiagnosticCard({
           </span>
         </div>
         <p className="text-sm text-secondary mt-1.5 leading-relaxed">{d.cardDesc}</p>
-        <p className="text-xs text-muted mt-1">{d.freeNote}</p>
+        <p className="text-xs text-muted mt-1">{uid ? d.freeNote : t.welcome.googleNote}</p>
         {latest && (
           <p className="text-sm text-heading mt-2">
             {d.lastResult}{' '}
@@ -133,7 +138,7 @@ export function DiagnosticCard({
             {d.retakeBtn}
           </button>
         )}
-        <button type="button" onClick={() => onOpen(false)} className="btn btn-sm btn-primary">
+        <button type="button" onClick={() => onOpen(false)} disabled={busy} className="btn btn-sm btn-primary">
           <Play className="w-3.5 h-3.5" />
           {ended ? d.openResultBtn : session ? d.resumeBtn : d.startBtn}
         </button>

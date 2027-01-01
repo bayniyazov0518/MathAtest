@@ -47,6 +47,9 @@ interface TestsViewProps {
   activeTest: CustomTest | null;
   /** Why the chosen test did not start. */
   startError?: 'upcoming' | 'closed' | 'load' | null;
+  /** Set when the diagnostic test was chosen on the home page: the page opens with it. */
+  openDiagnostic?: { restart: boolean } | null;
+  onDiagnosticOpened?: () => void;
   onSelectTest: (test: CustomTest | null) => void;
   onAttemptSaved: () => Promise<void>;
   /** Left out for a guest, who has no forum. */
@@ -61,6 +64,8 @@ export function TestsView({
   attempts,
   activeTest: chosenTest,
   startError,
+  openDiagnostic = null,
+  onDiagnosticOpened,
   onSelectTest,
   onAttemptSaved,
   onAskInDiscussion,
@@ -80,7 +85,9 @@ export function TestsView({
   const [cadenceFilter, setCadenceFilter] = useState<'all' | TestCadence>('all');
   const [topicFilter, setTopicFilter] = useState<TestTopicFilter>('all');
 
-  const [diagnostic, setDiagnostic] = useState<{ restart: boolean } | null>(null);
+  const [diagnostic, setDiagnostic] = useState(openDiagnostic);
+  // Taken over once, so that coming back to this page later shows the list.
+  useEffect(() => onDiagnosticOpened?.(), []);
 
   const [practice, setPractice] = useState(false);
 
