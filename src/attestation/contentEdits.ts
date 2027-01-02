@@ -94,3 +94,30 @@ export function builtInTests(lang: AppLanguage, edits: ContentEdits): CustomTest
     .map((test) => ({ ...test, title: test.title.replace(/\(\d+/, `(${test.questions.length}`) }))
     .filter((test) => test.questions.length > 0);
 }
+
+/**
+ * The order the admins gave the tests is kept beside the other changes, as a list of ids in the
+ * one field of the published rules that takes a list, so the rules need no change.
+ */
+export const TEST_ORDER_ID = 'test-order';
+
+export function testOrderOf(edits: ContentEdits): string[] {
+  const ids: unknown = edits[TEST_ORDER_ID]?.question?.extra;
+  return Array.isArray(ids) ? ids.filter((id) => typeof id === 'string') : [];
+}
+
+/** Every test there is, in the admins' order. Tests they have not placed yet, the new ones, come first. */
+export function allTestsInOrder(published: CustomTest[], lang: AppLanguage, edits: ContentEdits): CustomTest[] {
+  const changed = new Set(published.map((test) => test.id));
+  const tests = [...published, ...builtInTests(lang, edits).filter((test) => !changed.has(test.id))];
+  const place = new Map(testOrderOf(edits).map((id, index) => [id, index]));
+  return tests.sort((a, b) => (place.get(a.id) ?? -1) - (place.get(b.id) ?? -1));
+}
+
+/** The ids with `id` moved to where `target`, its neighbour on the page, stands. */
+export function movedTo(ids: string[], id: string, target: string): string[] {
+  const to = ids.indexOf(target);
+  const rest = ids.filter((item) => item !== id);
+  rest.splice(to, 0, id);
+  return rest;
+}

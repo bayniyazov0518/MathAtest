@@ -9,6 +9,7 @@ import {
   MessageSquarePlus,
   Play,
   RotateCcw,
+  Settings2,
   XCircle,
 } from 'lucide-react';
 import type {
@@ -57,6 +58,8 @@ interface TestsViewProps {
   onAttemptSaved: () => Promise<void>;
   /** Left out for a guest, who has no forum. */
   onAskInDiscussion?: (topic: DiscussionTopic, title: string, body: string) => void;
+  /** Opens the page where tests are managed; set for admins only. */
+  onManage?: () => void;
 }
 
 const OPTION_LETTERS = ['A', 'B', 'C', 'D'];
@@ -72,6 +75,7 @@ export function TestsView({
   onSelectTest,
   onAttemptSaved,
   onAskInDiscussion,
+  onManage,
 }: TestsViewProps) {
   const { t, lang } = useLanguage();
   const guest = isGuest(profile.uid);
@@ -675,9 +679,17 @@ export function TestsView({
     cadenceFilter === 'monthly' ? filteredTests : filteredTests.filter((item) => !contests.includes(item));
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-[1.68rem] leading-tight font-extrabold text-heading tracking-tight">{t.tests.title}</h1>
-        <p className="text-sm text-secondary mt-1">{t.tests.subtitle}</p>
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <h1 className="text-[1.68rem] leading-tight font-extrabold text-heading tracking-tight">{t.tests.title}</h1>
+          <p className="text-sm text-secondary mt-1">{t.tests.subtitle}</p>
+        </div>
+        {onManage && (
+          <button type="button" onClick={onManage} className="btn btn-outline self-start sm:self-auto shrink-0">
+            <Settings2 className="w-4 h-4" aria-hidden="true" />
+            {t.manage.manageBtn}
+          </button>
+        )}
       </div>
 
       {startError && (

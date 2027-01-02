@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Eye } from 'lucide-react';
 import type { CustomTest } from '../types';
-import { builtInTests } from '../attestation/contentEdits';
+import { allTestsInOrder } from '../attestation/contentEdits';
 import { useContentEdits } from '../attestation/editsStore';
 import { useLanguage } from '../i18n/LanguageContext';
 import { guestProfile } from '../utils/guest';
@@ -23,7 +23,7 @@ export function GuestWorkspace({ onSignIn, onExit, authError, signingIn }: Guest
   const { t, lang } = useLanguage();
   const [activeTest, setActiveTest] = useState<CustomTest | null>(null);
   const edits = useContentEdits();
-  const tests = useMemo(() => builtInTests(lang, edits), [lang, edits]);
+  const tests = useMemo(() => allTestsInOrder([], lang, edits), [lang, edits]);
   const profile = useMemo(() => guestProfile(t.guest.name), [t]);
 
   return (

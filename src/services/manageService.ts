@@ -7,10 +7,11 @@ import {
   serverTimestamp,
   setDoc,
   Timestamp,
+  updateDoc,
   writeBatch,
 } from 'firebase/firestore';
 import { COHORT_GROUP, db } from '../firebase';
-import type { ContentEdit } from '../attestation/contentEdits';
+import { TEST_ORDER_ID, type ContentEdit } from '../attestation/contentEdits';
 import type { CustomTest, MathQuestion, TestCadence, TestTopicFilter } from '../types';
 import { correctQuestionTerms } from '../utils/terminology';
 
@@ -73,6 +74,19 @@ export async function saveTest(
   if (opensAt) batch.set(questionsRef, { questions, updatedAt: serverTimestamp() });
   else if (target.saved?.opensAt) batch.delete(questionsRef);
   await batch.commit();
+}
+
+/** Moves a saved test to another type and leaves all else, its questions included, as it is. */
+export async function saveCadence(test: CustomTest, cadence: TestCadence): Promise<void> {
+  await updateDoc(doc(db, 'tests', test.id), { cadence, updatedAt: serverTimestamp() });
+}
+
+export async function saveTestOrder(ids: string[]): Promise<void> {
+  await setDoc(doc(db, 'contentEdits', TEST_ORDER_ID), {
+    hidden: false,
+    question: { prompt: '', solution: '', extra: ids },
+    updatedAt: serverTimestamp(),
+  });
 }
 
 export async function deleteTest(test: CustomTest): Promise<void> {

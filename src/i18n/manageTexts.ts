@@ -22,6 +22,13 @@ export interface ManageTexts {
   removeBtn: string;
   saveQuestionBtn: string;
   testsTitle: (count: number) => string;
+  manageBtn: string;
+  newTestBtn: string;
+  moveUp: string;
+  moveDown: string;
+  typeAria: string;
+  noneOfType: string;
+  orderHint: string;
   ownSource: string;
   deletedTitle: string;
   opens: (when: string) => string;
@@ -90,6 +97,13 @@ export const MANAGE_TEXTS: Record<'kaa' | 'uz' | 'ru', ManageTexts> = {
     removeBtn: 'Testten alıp taslaw',
     saveQuestionBtn: 'Sorawdı saqlaw',
     testsTitle: (count) => `Barlıq testler (${count})`,
+    manageBtn: 'Testlerdi basqarıw',
+    newTestBtn: 'Jańa test',
+    moveUp: 'Joqarı jılıstırıw',
+    moveDown: 'Tómen jılıstırıw',
+    typeAria: 'Testtiń túri',
+    noneOfType: 'Bul túrde test joq.',
+    orderHint: 'Muǵallimler testlerdi usı tártipte kóredi: birinshi kúnlik hám birinshi háptelik test bas betke shıǵadı. Ele ashılmaǵanları ashılıw waqtı boyınsha turadı.',
     ownSource: 'Sayttıń óz testi',
     deletedTitle: 'Óshirilgen testler',
     opens: (when) => `Ashıladı: ${when} (Tashkent waqtı)`,
@@ -164,6 +178,13 @@ export const MANAGE_TEXTS: Record<'kaa' | 'uz' | 'ru', ManageTexts> = {
     removeBtn: 'Testdan olib tashlash',
     saveQuestionBtn: 'Savolni saqlash',
     testsTitle: (count) => `Barcha testlar (${count})`,
+    manageBtn: 'Testlarni boshqarish',
+    newTestBtn: 'Yangi test',
+    moveUp: 'Yuqoriga surish',
+    moveDown: 'Pastga surish',
+    typeAria: 'Test turi',
+    noneOfType: 'Bu turda test yo‘q.',
+    orderHint: 'O‘qituvchilar testlarni shu tartibda ko‘radi: birinchi kunlik va birinchi haftalik test bosh sahifaga chiqadi. Hali ochilmaganlari ochilish vaqti bo‘yicha turadi.',
     ownSource: 'Saytning o‘z testi',
     deletedTitle: 'O‘chirilgan testlar',
     opens: (when) => `Ochiladi: ${when} (Toshkent vaqti)`,
@@ -238,6 +259,13 @@ export const MANAGE_TEXTS: Record<'kaa' | 'uz' | 'ru', ManageTexts> = {
     removeBtn: 'Убрать из теста',
     saveQuestionBtn: 'Сохранить вопрос',
     testsTitle: (count) => `Все тесты (${count})`,
+    manageBtn: 'Управление тестами',
+    newTestBtn: 'Новый тест',
+    moveUp: 'Переместить выше',
+    moveDown: 'Переместить ниже',
+    typeAria: 'Тип теста',
+    noneOfType: 'Тестов этого типа нет.',
+    orderHint: 'Учителя видят тесты в этом порядке: первый ежедневный и первый недельный попадают на главную страницу. Ещё не открытые стоят по времени открытия.',
     ownSource: 'Тест самого сайта',
     deletedTitle: 'Удалённые тесты',
     opens: (when) => `Откроется: ${when} (по ташкентскому времени)`,
