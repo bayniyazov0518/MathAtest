@@ -26,7 +26,7 @@ import type {
   TestAttempt,
 } from './types';
 import { useTestsInLanguage } from './attestation/useTestsInLanguage';
-import { builtInTests } from './attestation/contentEdits';
+import { allTestsInOrder } from './attestation/contentEdits';
 import { useContentEdits } from './attestation/editsStore';
 import { loadPasses, starsOf, type PracticePass } from './attestation/practice';
 import {
@@ -133,10 +133,10 @@ function KAAAtestWorkspace({
     [user, profile?.role]
   );
 
-  const allTests = useMemo(() => {
-    const changed = new Set(customTests.map((test) => test.id));
-    return [...customTests, ...builtInTests(lang, contentEdits).filter((test) => !changed.has(test.id))];
-  }, [customTests, lang, contentEdits]);
+  const allTests = useMemo(
+    () => allTestsInOrder(customTests, lang, contentEdits),
+    [customTests, lang, contentEdits]
+  );
 
   const now = useNow(customTests.some((test) => test.opensAt || test.closesAt));
   const openTests = allTests.filter((test) => phaseOf(test, now) === 'open');
@@ -558,6 +558,15 @@ function KAAAtestWorkspace({
           onSelectTest={openTest}
           onAttemptSaved={reloadAttempts}
           onAskInDiscussion={handleAskInDiscussion}
+          onManage={
+            isMethodist
+              ? () => {
+                  setActiveTest(null);
+                  setSection('methodist');
+                  window.scrollTo({ top: 0 });
+                }
+              : undefined
+          }
         />
       )}
 

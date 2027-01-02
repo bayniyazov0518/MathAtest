@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { getBuiltInTests, getStarterPracticeBank } from '../data/mathQuestionBank';
 import { assembleTest } from './bank';
-import { applyEdits, builtInTests, editOf, isUsable, starterQuestions, withEdit, type ContentEdits } from './contentEdits';
+import { allTestsInOrder, applyEdits, builtInTests, editOf, isUsable, movedTo, starterQuestions, TEST_ORDER_ID, withEdit, type ContentEdits } from './contentEdits';
 import { pickableQuestions, testInLanguage } from './testBank';
 
 const bank = getStarterPracticeBank();
@@ -49,4 +49,24 @@ test("a changed copy of the app's own test keeps its title in every language", (
   const shown = testInLanguage(copy, new Map(), 'ru');
   assert.equal(shown.title, getBuiltInTests('ru')[1].title);
   assert.equal(shown.description, 'Óz tekstim');
+});
+
+test("the admins' order is kept, and tests not placed yet come first", () => {
+  const own = getBuiltInTests('kaa');
+  const ids = own.map((item) => item.id);
+  const inOrder = (extra: string[], published = [] as typeof own) =>
+    allTestsInOrder(published, 'kaa', {
+      [TEST_ORDER_ID]: { hidden: false, question: { prompt: '', solution: '', extra } } as never,
+    }).map((item) => item.id);
+  assert.deepEqual(allTestsInOrder([], 'kaa', {}).map((item) => item.id), ids);
+  assert.deepEqual(inOrder([...ids].reverse()), [...ids].reverse());
+  const made = { ...own[0], id: 'made', isBuiltIn: undefined };
+  assert.deepEqual(inOrder(['gone', ...ids], [made]), ['made', ...ids]);
+  // A changed copy of the app's own test stays in its place.
+  assert.deepEqual(inOrder(ids, [{ ...own[2], isBuiltIn: undefined }]), ids);
+});
+
+test('a test moves one step within its type, whatever stands between', () => {
+  assert.deepEqual(movedTo(['d1', 'w1', 'd2', 'd3'], 'd2', 'd1'), ['d2', 'd1', 'w1', 'd3']);
+  assert.deepEqual(movedTo(['d1', 'w1', 'd2', 'd3'], 'd1', 'd2'), ['w1', 'd2', 'd1', 'd3']);
 });
